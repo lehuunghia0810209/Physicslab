@@ -49,7 +49,7 @@ export function createRouter(main, context) {
       let studioDispose = () => {};
       if (route === 'simulation') { addExperimentGuide(main, id); studioDispose = installSimulationStudio(main, id, context, { returnHash }); promoteSimulationStage(main,id); }
       dispose = () => { studioDispose(); simulationDispose(); };
-      document.title = `${route === 'simulation' ? badge || 'Mô phỏng' : document.querySelector('[data-nav].active span')?.textContent || 'PhysicsLab'} · PhysicsLab`;
+      document.title = `${route === 'simulation' ? badge || 'Mô phỏng' : document.querySelector('[data-nav].active span')?.textContent || 'PhysicsLab'} · PhysicsLab | EduLab`;
       window.scrollTo(0, 0); main.focus({ preventScroll: true });
     } catch (error) {
       if (token !== sequence) return;
