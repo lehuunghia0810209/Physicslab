@@ -2,8 +2,11 @@
  * 1. A browser still controlled by the pre-2.5 offline worker is migrated:
  *    the worker is unregistered, only PhysicsLab caches are removed and
  *    learner localStorage plus foreign caches survive.
- * 2. The replacement /sw.js retires the old worker on its own (no page code).
- * 3. Fresh clients never register a worker; repeated reloads, lazy routes and
+ * 2. The replacement /sw.js retires the old worker on its own (no page code),
+ *    without reloading a tab that is still open.
+ * 3. A client that is offline when 2.5 ships keeps its cached shell and data,
+ *    and migrates on the first navigation back online.
+ * 4. Fresh clients never register a worker; repeated reloads, lazy routes and
  *    new tabs load without console errors or failed requests. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -16,11 +19,12 @@ const legacyWorker = path.resolve('tests/fixtures/legacy-offline-sw.js');
 const PORT = 5191;
 const ORIGIN = `http://127.0.0.1:${PORT}/`;
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
-// legacy: old worker + a page without 2.5 code; killswitch: new sw.js, page still old; current: real deployment.
+// legacy: old worker + a page without 2.5 code; killswitch: new sw.js, page still old; current: real deployment; down: network failure.
 let phase = 'legacy';
 const legacyPage = '<!doctype html><html lang="vi"><meta charset="utf-8"><title>legacy</title><body>legacy PhysicsLab</body></html>';
 
 const server = http.createServer(async (req, res) => {
+  if (phase === 'down') return req.socket.destroy();
   const pathname = decodeURIComponent(new URL(req.url, ORIGIN).pathname);
   try {
     if (pathname === '/sw.js') {
@@ -93,10 +97,27 @@ async function assertRetired(page) {
 
     context = await browser.newContext();
     page = await installLegacyClient(context);
+    await page.evaluate(() => { window.__openTab = true; });
     phase = 'killswitch';
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
     await assertRetired(page);
-    console.log('PASS Replacement /sw.js retires the old worker by itself without touching learner data');
+    assert.equal(await page.evaluate(() => window.__openTab), true, 'the open tab was reloaded');
+    console.log('PASS Replacement /sw.js retires the old worker by itself, keeps learner data and never reloads the open tab');
+    await context.close();
+
+    context = await browser.newContext();
+    page = await installLegacyClient(context);
+    phase = 'down';
+    await page.reload();
+    await page.locator('body', { hasText: 'legacy PhysicsLab' }).waitFor();
+    const offline = await state(page);
+    assert.equal(offline.registrations, 1);
+    assert.equal(offline.learning, '{"learner":"keep-me"}');
+    phase = 'current';
+    await page.reload();
+    await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+    await assertRetired(page);
+    console.log('PASS Offline during the upgrade: cached shell and learner data survive, migration completes on the next online navigation');
     await context.close();
 
     phase = 'current';
