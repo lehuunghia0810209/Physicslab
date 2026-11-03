@@ -14,7 +14,7 @@ PhysicsLab là web app Vật lý THPT độc lập, miễn phí và local-first 
 - backup hợp nhất và khôi phục dữ liệu cục bộ; từ 2.5 chạy online-only (PWA/offline đã được retire an toàn);
 - mỗi mô phỏng có chế độ Khám phá/Phân tích dùng chung; bàn thí nghiệm chung có chế độ Có hướng dẫn/Tự do.
 
-Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscription. Cloudflare Pages nhận output Vite ở `dist/`; repository không chứa cấu hình deploy tự động.
+Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscription. Cloudflare Pages build từ GitHub và nhận output Vite ở `dist/`; push lên `main` là deploy production (xem mục 10). Repository không chứa file cấu hình deploy.
 
 ## 2. Stack và cấu trúc
 
@@ -120,7 +120,16 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 | `npm run check:online` | Build + migrate client có offline worker cũ, tab cũ không bị reload, mất mạng giữa lúc nâng cấp, 15 reload, lazy routes, tab mới, không lỗi request |
 | `npm run check:release` | `check` + browser + online |
 
-`scripts/check.mjs` cũng đảm bảo registry chỉ lazy-load simulation và named imports tồn tại. Deployment không được tự động thực hiện: sau release gate còn cần review diff, QA thiết bị/trình duyệt thích hợp và phê duyệt chủ dự án.
+`scripts/check.mjs` cũng đảm bảo registry chỉ lazy-load simulation và named imports tồn tại. Sau release gate còn cần review diff, QA thiết bị/trình duyệt thích hợp và phê duyệt chủ dự án.
+
+### Deployment thực tế (Cloudflare API, 2026-11-03)
+
+- Project `physicslab-edulab`, nối GitHub `lehuunghia0810209/Physicslab`, production branch `main`, `npm run build` → `dist`, build bằng Node 22.16.0/npm 10.9.2.
+- **Push lên `main` tự động thay production.** Mọi nhánh khác tạo preview riêng và không chạm production.
+- Production đang chạy `42b8089c` (ad hoc, 2026-10-16, `commit_dirty: true`, nền `120ddcf`): bản 2.5.0-RC deploy từ working tree, không tương ứng commit nào trên GitHub. So với local HEAD cùng nguồn: 53/55 chunk trùng sau khi chuẩn hóa hash, `sw.js` trùng byte, 19 route có DOM và nội dung giống nhau; khác biệt chỉ ở shell branding (`index.js`, `index.css`).
+- Khi `origin/main` chưa có 2.5: không retry deployment Git `2fa4516f` hoặc commit `120ddcf`, vì sẽ hạ production về 2.4.1 và đăng ký lại offline worker. Điểm rollback an toàn là `42b8089c`.
+
+Quy trình đồng bộ: đẩy snapshot lên nhánh `release/*` → kiểm tra preview → so với production → chủ dự án duyệt → fast-forward `main`. Chi tiết trong báo cáo phát hành.
 
 Baseline ngày 2026-10-16 tại workspace: syntax/import/export PASS, 300/300 unit tests PASS, production build PASS, browser QA PASS (60 kịch bản) và 4 online/SW-retirement scenarios PASS (`npm run check:release`, sau thay đổi 2.5 checkpoint). Đây là kết quả của đúng worktree lúc đo, không phải cam kết cho diff tương lai.
 

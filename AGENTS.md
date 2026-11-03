@@ -60,6 +60,8 @@ Chọn targeted tests trong lúc phát triển, rồi chạy regression tương 
 
 Các khóa tương thích hiện tại là `physicslab.progress.v1`, `physicslab.learning.v1` và `physicslab.experiments.v1`; tùy chọn UI `physicslab.simulation-mode` và `physicslab.lab-mode` chỉ là preference. Backup hợp nhất phải validate toàn bộ trước khi ghi và rollback best-effort khi lỗi. Không đổi semantics của dữ liệu lỗi/khác phiên bản: dữ liệu gốc phải còn cứu hộ được.
 
+Push lên `main` tự động deploy production qua Cloudflare Pages; dùng nhánh khác để có preview (`docs/AI_PROJECT_CONTEXT.md` mục 10).
+
 Từ 2.5 không đăng ký Service Worker. `public/sw.js` phải tiếp tục được deploy để client cũ tự cập nhật sang worker tự gỡ: worker này chỉ xóa cache `physicslab-static-*`, không có fetch handler, không reload tab và không chạm localStorage/IndexedDB. Không thêm lại manifest/precache nếu chưa có quyết định sản phẩm mới.
 
 ## Definition of Done
