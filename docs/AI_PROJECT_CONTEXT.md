@@ -1,0 +1,163 @@
+# PhysicsLab — canonical AI project context
+
+> Cập nhật từ source và kiểm thử tại workspace ngày 2026-10-16. Đây là nguồn kiến trúc chuẩn cho AI; các release note, audit và roadmap khác trong `docs/` là hồ sơ lịch sử hoặc phạm vi chuyên biệt.
+
+## 1. Product overview
+
+PhysicsLab là web app Vật lý THPT độc lập, miễn phí và local-first bằng tiếng Việt. Ứng dụng hiện có:
+
+- 13 mô phỏng trong `src/data/registry.js`;
+- 49 bài Learning hoàn chỉnh trong `src/data/learning/lesson-content.js` (17 lớp 10, 16 lớp 11, 16 lớp 12);
+- 15 cấu hình thí nghiệm trong `src/core/lab-experiments.js`;
+- Virtual Laboratory, Experiment Studio, Student Notebook và Teacher Studio;
+- hai cảnh 3D Explorer dùng phép chiếu Canvas 2D từ state SI;
+- backup hợp nhất và khôi phục dữ liệu cục bộ; từ 2.5 chạy online-only (PWA/offline đã được retire an toàn);
+- mỗi mô phỏng có chế độ Khám phá/Phân tích dùng chung; bàn thí nghiệm chung có chế độ Có hướng dẫn/Tự do.
+
+Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscription. Cloudflare Pages nhận output Vite ở `dist/`; repository không chứa cấu hình deploy tự động.
+
+## 2. Stack và cấu trúc
+
+| Path | Trách nhiệm |
+| --- | --- |
+| `index.html`, `src/main.js` | Bootstrap app, theme/role, progress, router, backup UI, retire Service Worker cũ |
+| `src/app/` | Shell, router, search, lesson UI, measurement/studio và update notice |
+| `src/core/` | Mô hình Vật lý, validation, storage, backup, phân tích đo đạc; ưu tiên không phụ thuộc DOM |
+| `src/data/` | Registry, curriculum, Learning content/question bank và metadata hướng dẫn |
+| `src/engines/` | Timeline, graph, SVG, vector và measurement primitives dùng chung |
+| `src/pages/` | Home, Library, Learning, Lab, Tools, Notebook và 3D Explorer |
+| `src/simulations/` | UI/lifecycle của từng mô phỏng, load động từ registry |
+| `src/styles/` | Tokens, shell/layout và CSS theo feature |
+| `scripts/` | Static checks, browser QA và online/SW-retirement QA |
+| `tests/` | Node tests cho model, data contract, storage, routing/SW retirement và regressions |
+| `public/` | Favicon và `sw.js` tự gỡ đăng ký (retire offline worker cũ) |
+
+Runtime dependencies trong manifest hiện gồm `three`; source hiện không import package này. 3D Explorer đang dùng Canvas 2D, vì vậy không được mô tả là Three.js/WebGL. Cần chủ dự án xác nhận trước khi gỡ hoặc áp dụng.
+
+## 3. Application lifecycle và navigation
+
+`index.html` nạp `src/main.js`. Main import global CSS, tạo shell, Progress store, context dùng chung và hash router; sau đó công bố API giới hạn qua `window.PhysicsLabApp`.
+
+`src/app/router.js` hỗ trợ `#/home`, `#/simulations`, `#/simulation/<id>`, `#/learning`, `#/lab`, `#/tools` và `#/explorer3d`.
+
+Các page và mô phỏng đều dùng dynamic `import()`. Mỗi module export `mount(main, context)` và có thể trả cleanup function. Router gọi cleanup trước khi render route mới, chống race bằng sequence token, rồi gắn Experiment Guide/Teacher Studio cho route mô phỏng. Lỗi stale hashed chunk có UI phục hồi; cơ chế này không xóa dữ liệu trình duyệt.
+
+## 4. Simulation và physics pipeline
+
+`SimulationRegistry` là nguồn sự thật cho id, metadata, tham số, phép đo, phương trình và loader của 13 mô phỏng. Luồng chuẩn:
+
+`registry → dynamic simulation module → core physics model → engines/rendering → measurement/progress`
+
+Model nhận đầu vào đã validate, tính state SI hữu hạn; UI chỉ ánh xạ control/gesture và render state. Đồ thị, readout và phép đo phải lấy từ cùng model, không hard-code kết quả. Khi thêm/sửa mô phỏng, kiểm tra registry, core model, simulation view, experiment guide, Learning/Lab links, lifecycle cleanup và tests.
+
+## 5. Learning architecture
+
+- `src/data/thpt-program.js`: bản đồ chương trình/coverage, không phải toàn bộ nội dung.
+- `src/data/learning/lesson-content.js`: catalog canonical 49 Lesson Reader.
+- `src/data/learning/question-bank.js`: câu hỏi và metadata chấm điểm.
+- `src/core/question-engine.js`, `revision-engine.js`, `lesson-filter.js`: validation, grading, ôn tập và lọc.
+- `src/core/learning-store.js` + `learning-session.js`: attempts/notes local-first.
+- `src/pages/learning.js` và `src/app/learning-*.js`: catalog, reader và flow tương tác.
+
+Một lesson chỉ được quảng bá khi đạt content contract và mapping hợp lệ. Không biến học liệu chưa có simulation/lab định lượng thành chức năng tương tác giả. Progress Learning và điểm tương thích cũ phải được giữ khi sửa schema hoặc workflow.
+
+## 6. Laboratory và Experiment Studio
+
+`LAB_EXPERIMENTS` chứa 15 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại.
+
+`experiment-store.js` lưu tối đa 30 runs, 100 rows/run và 1 MB; dữ liệu được validate trước khi commit/import. `experiment-session.js` cung cấp store dùng trong phiên. Notebook chỉ dùng bằng chứng đo thật của đúng experiment; không trộn rows khác loại hoặc tự sinh số đo.
+
+## 7. 3D Explorer
+
+`src/pages/explorer3d.js` render hai cảnh Projectile và Lorentz/Helix bằng Canvas 2D camera-fit. `src/core/projectile.js`, `helix.js`, `helix-viewport.js`, `scene-geometry.js` và `src/engines/timeline.js` cung cấp state, phép chiếu, picking/ruler và thời gian model. Đây không phải scene graph WebGL; chỉ chuyển sang Three.js khi lợi ích học tập/interaction rõ ràng và đã có kế hoạch disposal, fallback, mobile và regression test.
+
+## 8. Persistence, backup và recovery
+
+| Store | Key | Vai trò |
+| --- | --- | --- |
+| Progress | `physicslab.progress.v1` | visited, lesson progress, sessions, notebook tương thích cũ |
+| Learning | `physicslab.learning.v1` | attempts, notes và dữ liệu Learning 3.0 |
+| Experiments | `physicslab.experiments.v1` | drafts và các lần chạy Experiment Studio |
+
+Store bảo vệ dữ liệu JSON lỗi/khác version bằng cách khóa ghi hoặc giữ raw bytes thay vì silently reset. Multi-tab ghi theo snapshot để tránh overwrite không phát hiện. `src/core/unified-backup.js` dùng format `physicslab-unified-backup` version 2, giới hạn 5 MB, validate cả ba store trước khi mutate và rollback best-effort nếu ghi thất bại. Backup progress v1 cũ chỉ thay Progress, không xóa Learning/Experiments.
+
+Mọi thay đổi storage phải có test cho dữ liệu hợp lệ, schema cũ, JSON hỏng, quota/storage unavailable, concurrency tab và backup round-trip.
+
+## 9. Online-only và Service Worker retirement (2.5)
+
+PhysicsLab 2.5 không còn manifest, precache, offline fallback hay update prompt. Vì các trình duyệt cũ có thể vẫn bị offline worker điều khiển, có hai đường retire độc lập:
+
+- `src/app/retire-service-worker.js` (gọi từ `src/main.js` sau `load`): gỡ registration đúng scope của app và xóa cache `physicslab-static-*`. Navigation của worker cũ là network-first nên trang 2.5 luôn được tải và chạy đoạn này.
+- `public/sw.js`: khi trình duyệt kiểm tra cập nhật, worker cũ được thay bằng worker `skipWaiting` → xóa cache `physicslab-static-*` → `unregister()`. Không có fetch handler, không reload tab.
+
+Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab cũ đang mở có thể gặp chunk hash đã bị gỡ; router hiển thị UI "Cập nhật và thử lại" (reload thủ công). Giữ `public/sw.js` trên deploy cho đến khi chắc chắn không còn client cũ.
+
+## 9a. Chế độ mô phỏng và Guided Lab (2.5)
+
+- `src/app/simulation-studio.js` thêm nút Khám phá/Phân tích cho cả 13 mô phỏng. Chế độ chỉ đổi class `sim-mode-explore` trên `main` (CSS trong `remake-studio.css` ẩn graphs, data/equations, measurement panel, compare workspace); controls vẫn mounted nên tham số và state model được giữ. Mặc định Khám phá; lựa chọn lưu ở `physicslab.simulation-mode`.
+- Router truyền `returnHash` khi đi từ `#/learning/<id>` sang mô phỏng; studio hiện "← Quay lại bài học".
+- `src/core/lab-guide.js` tính tiến độ 5 bước Guided Lab từ bằng chứng thật (mở danh mục dụng cụ, setup khác mặc định, số phép đo, ≥3 giá trị x khác nhau, đã xuất CSV/báo cáo). `src/pages/lab.js` render rail; chế độ Tự do ẩn rail và mở toàn bộ thông số. Áp dụng cho bàn chung (12 thí nghiệm) và Hooke (`hookeGuideProgress`, đọc session `hooke-lab`), mạch điện (`circuitGuideProgress`, qua `onState`/`onSamples` của circuit workbench) và khí lí tưởng (`gasGuideProgress`, đọc draft Experiment Studio `ideal-gas`). Công tắc chế độ lab nằm ở đầu trang Lab.
+- Studio chèn `.sim-stage-toolbar` (Khám phá/Phân tích) ngay trước cảnh và nút `⏭ Bước` cạnh `#play` khi mô phỏng có `#scrubber` 0–1000; Bước tạm dừng rồi tua 1% qua scrubber (cùng đường với kéo thanh thời gian).
+- `src/styles/depth-2-5.css` là lớp design system, nạp cuối trong `src/main.js`. Nó gồm:
+  - 3 tầng bề mặt: nền trang → thẻ/panel (`--elevation-1/2`) → toolbar/dock/overlay (`--surface-floating`).
+  - Trạng thái chung cho nút, tab, chip, slider và tay nắm kéo: chỉ đổi `cursor`/`filter`, không đổi vị trí.
+  - `tabular-nums` cho số đo.
+  - Chuyển động qua `--motion-*`/`--ease-*`, về 0 ms khi bật reduced motion.
+  - Cảnh báo: CSS của route lazy (`remake-studio.css`, `lab.css`, CSS mô phỏng) nạp *sau* file này. Override cùng specificity phải đặt trong file sở hữu component.
+  - Token dẫn xuất từ màu theme (`--surface-floating`) khai báo trên `body`, không phải `:root`, để dark mode tính đúng.
+  - Style dùng chung của dock phát và thanh số đo nằm trong `simulation-experience.css` (global), không nằm trong CSS của Ném xiên.
+- Toolbar còn có nút "Nhãn gợi ý" (`physicslab.simulation-mode`/`physicslab.simulation-hints` là preference UI): chỉ ẩn chữ hướng dẫn kéo thả, không ẩn số đo, đơn vị, chú giải khoa học hay cảnh báo.
+- Cảm ứng trên cảnh SVG: Chromium bỏ qua `touch-action` trên phần tử con của SVG, nên cảnh để `pan-y` (cuộn trang được) và `holdTouchOnHandles()` (`src/core/svg-touch-target.js`) chặn `touchstart` chỉ khi chạm vào tay nắm. Mọi phép kéo dùng `getScreenCTM().inverse()` và giữ offset lúc chạm (không nhảy giá trị). Kiểm chứng bằng `scripts/touch-check.cjs` (CDP touch events, 360 px) trong `check:browser`.
+- Đo hiệu năng: `node scripts/perf-audit.cjs [dist] [label]` (không thuộc release gate) đo rAF fps, tỉ lệ bận luồng chính, long tasks ở 1×/4× CPU throttle và heap sau 180/360 lần chuyển trang.
+
+## 10. Build, QA và deployment
+
+| Command | Nội dung |
+| --- | --- |
+| `npm run check:core` | Syntax/import/export scanner + toàn bộ Node tests |
+| `npm run check` | Core gate + Vite production build |
+| `npm run check:browser` | Playwright real-browser QA, responsive, cảm ứng 360 px, console/network và lifecycle |
+| `npm run check:online` | Build + migrate client có offline worker cũ, tab cũ không bị reload, mất mạng giữa lúc nâng cấp, 15 reload, lazy routes, tab mới, không lỗi request |
+| `npm run check:release` | `check` + browser + online |
+
+`scripts/check.mjs` cũng đảm bảo registry chỉ lazy-load simulation và named imports tồn tại. Deployment không được tự động thực hiện: sau release gate còn cần review diff, QA thiết bị/trình duyệt thích hợp và phê duyệt chủ dự án.
+
+Baseline ngày 2026-10-16 tại workspace: syntax/import/export PASS, 300/300 unit tests PASS, production build PASS, browser QA PASS (60 kịch bản) và 4 online/SW-retirement scenarios PASS (`npm run check:release`, sau thay đổi 2.5 checkpoint). Đây là kết quả của đúng worktree lúc đo, không phải cam kết cho diff tương lai.
+
+## 11. Module ownership map
+
+| Yêu cầu | Bắt đầu tại | Ảnh hưởng bắt buộc kiểm tra |
+| --- | --- | --- |
+| Thêm/đổi route | `src/app/router.js` | shell nav, page `mount`, cleanup, lazy error, browser/online QA |
+| Thêm/đổi simulation | `src/data/registry.js` | core model, simulation UI, guide, Learning/Lab mapping, tests |
+| Sửa công thức | `src/core/<domain>.js` | units/edge cases, views, graphs/readouts, independent numeric tests |
+| Sửa Learning | `src/data/learning/**` | question/revision engine, store/session, reader, catalog tests |
+| Sửa Lab | `src/core/lab-*.js`, `src/pages/lab*.js` | experiment store, notebook evidence, backup, browser tests |
+| Sửa 3D | `src/pages/explorer3d.js` | helix/projectile core, viewport/picking, timeline cleanup, theme/mobile |
+| Sửa lưu trữ | `src/core/*store.js` | sessions, unified backup, import UI, corruption/quota/multi-tab tests |
+| Sửa SW retirement | `public/sw.js`, `src/app/retire-service-worker.js` | chunk recovery, `check:online`, retirement unit tests |
+| Sửa UI | feature JS/CSS + `src/styles/tokens.css` | focus, keyboard, labels, contrast, 44 px touch target, 320–1920 px |
+
+## 12. Known risks và roadmap
+
+- Nội dung 49 bài cần phản biện học thuật độc lập của giáo viên; automated tests không chứng minh chất lượng sư phạm.
+- Firefox, screen reader và thiết bị cảm ứng thật chưa được xác minh trong baseline này.
+- Chưa có profiling CPU/FPS dài hạn; Learning (~237.63 kB raw/~67.86 kB gzip) và Lab (~122.67 kB raw/~41.64 kB gzip) là hai JS chunks lớn nhất.
+- 3D Explorer còn giới hạn bởi phép chiếu Canvas 2D; không tuyên bố lighting/occlusion/scene graph thật.
+- UI/workbench giữa các simulation chưa đồng đều; chỉ hợp nhất khi giảm lỗi/lặp có bằng chứng, không refactor toàn bộ.
+- `README.md`, `KNOWN_ISSUES.md` và nhiều release report chứa checkpoint lịch sử. Dùng tài liệu này cho trạng thái kiến trúc hiện tại.
+
+Ưu tiên tiếp theo: review học thuật; QA Firefox/touch/screen reader; profiling thực tế; sau đó mới quyết định tối ưu hai bundle lớn hoặc chuyển 3D sang WebGL.
+
+## 13. AI onboarding workflow
+
+1. Đọc `AGENTS.md`.
+2. Đọc tài liệu này.
+3. Kiểm tra `git status`, diff staged/unstaged và untracked files.
+4. Xác định đúng module, registry, callers, storage và dynamic imports.
+5. Đọc tests và tài liệu feature liên quan.
+6. Chạy baseline phù hợp.
+7. Chốt phạm vi, rủi ro dữ liệu/khoa học/SW retirement và kế hoạch kiểm chứng.
+8. Thực hiện thay đổi nhỏ nhất, không ghi đè công việc khác.
+9. Chạy targeted tests rồi regression/release gate tương ứng.
+10. Báo cáo diff, test thực tế, mục chưa chạy và rủi ro còn lại; không commit/push/deploy.

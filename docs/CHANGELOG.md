@@ -5,7 +5,7 @@
 - PhysicsLab is online-only. New clients do not register a Service Worker; `/sw.js` remains as a temporary self-unregistering replacement for older offline workers.
 - Migration removes only `physicslab-static-*` caches and keeps learner storage plus caches owned by other apps.
 - Refined simulation controls, guided/free experiments, mobile touch interactions, ecosystem branding and release browser coverage.
-- Verification on the release candidate: 304/304 unit tests, production build, browser QA and all four online migration scenarios PASS. Real-device, Firefox and screen-reader review remain outstanding.
+- Verification on the release candidate: 304/304 unit tests, production build, browser QA and all five online migration scenarios PASS, including an open tab that is never reloaded and a client that is offline during the upgrade. Playwright Firefox and WebKit smoke PASS. Real-device, real Firefox/Safari and screen-reader review remain outstanding.
 
 ## PWA refresh & free-access hotfix (2026-10-14)
 

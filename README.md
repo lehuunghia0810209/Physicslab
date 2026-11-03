@@ -1,4 +1,4 @@
-> **PhysicsLab 2.5.0-RC · kiểm chứng workspace 2026-11-03:** 304/304 unit tests, production build, browser QA và online migration QA PASS. Bản 2.5 chạy online-only; `/sw.js` được giữ làm kill switch để retire Service Worker của bản cũ. Đây là Release Candidate, chưa phải tuyên bố phát hành Stable. Các checkpoint bên dưới là lịch sử.
+> **PhysicsLab 2.5.0-RC · kiểm chứng workspace 2026-11-03:** 304/304 unit tests, production build, browser QA, online migration QA (5 kịch bản) và smoke tự động Firefox/WebKit PASS. Bản 2.5 chạy online-only; `/sw.js` được giữ làm kill switch để retire Service Worker của bản cũ. Đây là Release Candidate, chưa phải tuyên bố phát hành Stable. Các checkpoint bên dưới là lịch sử.
 
 > **PhysicsLab 2.4.1 — Data Integrity Hotfix (2026-10-14):** Đã vá AUD-002/003/004 và autosave AUD-005 trong mã nguồn. Changelog & hướng dẫn tại [`docs/PHYSICSLAB_2_4_1_HOTFIX.md`](docs/PHYSICSLAB_2_4_1_HOTFIX.md).
 
