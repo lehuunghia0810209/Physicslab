@@ -4,7 +4,7 @@ import { format } from '../../core/units.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { clampSceneValue } from '../../core/direct-manipulation.js';
 import { opticalRayGeometry, isScreenFocused, opticalScreenFootprint } from '../../core/optical-scene-geometry.js';
-import { minimumSvgHitRadius } from '../../core/svg-touch-target.js';
+import { minimumSvgHitRadius, holdTouchOnHandles } from '../../core/svg-touch-target.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
 
 /** Direct-manipulation optics bench. The physical model stays in SI; SVG is a viewport. */
@@ -80,6 +80,8 @@ export function mount(main, context) {
       <g id="optics-object-handle" data-object-handle="true" tabindex="0" role="slider" aria-label="Kéo vật sáng" aria-valuemin="0.02" aria-valuemax="2" aria-valuenow="0.3">
         <line id="optics-object-line" x1="0" y1="0" x2="0" y2="-55" class="optics-object"/><polygon id="optics-object-tip" points="0,-55 -8,-39 8,-39" class="optics-object"/><circle id="optics-object-hit" cx="0" cy="-55" r="32" class="optics-hit-area"/><circle id="optics-object-knob" cx="0" cy="-55" r="10" class="optics-object-knob"/>
       </g>
+      <!-- F sits on top: on phones the screen/object hit circles are large and would otherwise cover it. -->
+      <g id="optics-focus-handle" data-focus-handle="true" tabindex="0" role="slider" aria-label="Kéo tiêu điểm F để đổi tiêu cự" aria-valuemin="0.02" aria-valuemax="1" aria-valuenow="0.1"><circle id="optics-focus-hit" cx="0" cy="50" r="24" class="optics-hit-area"/><path d="M0 38 L10 50 L0 62 L-10 50Z" class="optics-focus-knob"/></g>
     </g>
     <text id="optics-object-caption" x="190" y="338" text-anchor="middle" class="optics-bottom-label">← KÉO VẬT</text>
     <text x="360" y="338" text-anchor="middle" class="optics-bottom-label">THẤU KÍNH</text>
@@ -107,6 +109,7 @@ export function mount(main, context) {
     const radius=minimumSvgHitRadius(Math.min(scaleX,scaleY));
     $('#optics-object-hit').setAttribute('r',String(radius));
     $('#optics-screen .optics-hit-area').setAttribute('r',String(radius));
+    $('#optics-focus-hit').setAttribute('r',String(radius));
   }
   const hitObserver=typeof ResizeObserver==='function'?new ResizeObserver(resizeHitTargets):null;
   hitObserver?.observe(stage);
@@ -123,6 +126,9 @@ export function mount(main, context) {
     spot.innerHTML=footprint && footprint.x>16 && footprint.x<710?`<circle class="optics-projected-spot" cx="${footprint.x}" cy="${Math.min(312,Math.max(57,footprint.y))}" r="${Math.min(35,Math.max(3,footprint.blurRadius))}"/><text x="${Math.min(675,footprint.x+12)}" y="${Math.min(291,Math.max(70,footprint.y-18))}" class="optics-spot-label">${footprint.focused?'ẢNH RÕ':'ẢNH MỜ'}</text>`:'';
     $('#optics-marks').innerHTML = `<line class="optics-focus" x1="${LENS_X-focalX}" y1="176" x2="${LENS_X-focalX}" y2="192"/><line class="optics-focus" x1="${LENS_X+focalX}" y1="176" x2="${LENS_X+focalX}" y2="192"/><text x="${LENS_X-focalX}" y="214" text-anchor="middle">F</text><text x="${LENS_X+focalX}" y="214" text-anchor="middle">F</text>`;
     $('#optics-object-handle').setAttribute('transform',`translate(${ox}, ${AXIS_Y})`);
+    $('#optics-focus-handle').setAttribute('transform',`translate(${LENS_X+focalX}, ${AXIS_Y})`);
+    $('#optics-focus-handle').setAttribute('aria-valuenow',String(params.focalLength));
+    $('#optics-focus-handle').setAttribute('aria-valuetext',`Tiêu cự ${format(params.focalLength)} mét`);
     $('#optics-object-line').setAttribute('y2',String(oy-AXIS_Y));
     $('#optics-object-tip').setAttribute('points',`0,${oy-AXIS_Y} -8,${oy-AXIS_Y+14} 8,${oy-AXIS_Y+14}`);
     $('#optics-object-hit').setAttribute('cy',String(oy-AXIS_Y));
@@ -156,17 +162,19 @@ export function mount(main, context) {
   }
   const pointer=(e)=>{const matrix=stage.getScreenCTM();return matrix?new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse()):null;};
   for(const key of Object.keys(OPTICS_DEFAULTS))$(`#optics-${key}`).addEventListener('input',e=>update({...params,[key]:Number(e.target.value)},{fit:true}),{signal:abort.signal});
+  holdTouchOnHandles(stage, '[data-object-handle],[data-screen-handle],[data-focus-handle]', abort.signal);
   stage.addEventListener('pointerdown',e=>{
-    const target=e.target.closest('[data-object-handle],[data-screen-handle]');
+    const target=e.target.closest('[data-object-handle],[data-screen-handle],[data-focus-handle]');
     if(!target || (e.pointerType==='mouse'&&e.button!==0))return;
     const p=pointer(e);if(!p)return;
-    drag={id:e.pointerId,kind:target.hasAttribute('data-object-handle')?'object':'screen',point:p,scale,objectDistance:params.objectDistance,screenDistance};
+    drag={id:e.pointerId,kind:target.hasAttribute('data-object-handle')?'object':target.hasAttribute('data-focus-handle')?'focus':'screen',point:p,scale,objectDistance:params.objectDistance,focalLength:params.focalLength,screenDistance};
     stage.setPointerCapture(e.pointerId);e.preventDefault();target.focus({preventScroll:true});
   },{signal:abort.signal});
   stage.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return;const p=pointer(e);if(!p)return;
     const difference=(p.x-drag.point.x)/drag.scale;
     if(drag.kind==='object')update({...params,objectDistance:quantize(drag.objectDistance-difference,.02,2)});
+    else if(drag.kind==='focus')update({...params,focalLength:quantize(drag.focalLength+difference,.02,1)});
     else {screenDistance=quantize(drag.screenDistance+difference,.02,2);render();persist();}
   },{signal:abort.signal});
   const end=e=>{if(drag?.id!==e.pointerId)return;drag=null;graph.setModel(model);render();try{stage.releasePointerCapture(e.pointerId);}catch{/* already released */}};
@@ -174,6 +182,7 @@ export function mount(main, context) {
   stage.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const delta=e.key==='ArrowRight'?.01:-.01;
     if(e.target.closest('[data-screen-handle]')){screenDistance=quantize(screenDistance+delta,.02,2);render();persist();}
+    else if(e.target.closest('[data-focus-handle]'))update({...params,focalLength:quantize(params.focalLength+delta,.02,1)});
     else update({...params,objectDistance:quantize(params.objectDistance-delta,.02,2)});
   },{signal:abort.signal});
   main.querySelectorAll('[data-optics-preset]').forEach(button=>button.addEventListener('click',()=>{

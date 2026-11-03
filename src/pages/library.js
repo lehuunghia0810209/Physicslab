@@ -40,7 +40,7 @@ export function mount(main, { registry }) {
   const readyCount = summarizeSimulations(registry.all()).available;
   main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">HỌC BẰNG THỬ NGHIỆM</p><h1>Thư viện mô phỏng</h1><p>Chạm vào hiện tượng. Nhìn thấy quy luật.</p></div><span class="version-pill">${readyCount} mô phỏng sẵn sàng</span></div><div class="library-toolbar"><label class="search-field">${icon('search')}<input type="search" id="search" placeholder="Tìm hiện tượng, khái niệm…" aria-label="Tìm mô phỏng"></label><label class="grade-filter">Lớp <select id="grade" aria-label="Lọc theo lớp"><option value="all">Tất cả</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label><label class="available-filter"><input id="available" type="checkbox"> Chỉ mô phỏng sẵn sàng</label></div><div class="filter-tabs" aria-label="Lọc lĩnh vực">${categories.map(c => `<button data-filter="${c.id}" class="filter-tab">${icon(c.icon)}${escapeHtml(c.title)}</button>`).join('')}</div><p class="library-count" role="status" id="result-count"></p><div class="simulation-grid" id="library-results"></div><p class="scope-note">${readyCount} mô phỏng tương tác đã sẵn sàng, thuộc các lĩnh vực Cơ học, Sóng, Điện từ học, Quang học và Nhiệt học. Các mô phỏng hoạt động dựa trên mô hình Vật lý có kiểm chứng và nêu rõ giả định.</p>`;
 
-  function render() {
+  function render(animate = true) {
     const normalize = text => text.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     const query = normalize(main.querySelector('#search').value);
     const grade = main.querySelector('#grade').value;
@@ -56,6 +56,8 @@ export function mount(main, { registry }) {
       button.setAttribute('aria-pressed', String(selected));
     });
     main.querySelector('#result-count').textContent = `${items.length} kết quả · ${items.filter(simulation => simulation.status === 'available').length} sẵn sàng`;
+    // Typing re-renders on every keystroke; only filter changes replay the card entrance.
+    main.querySelector('#library-results').classList.toggle('no-enter', !animate);
     main.querySelector('#library-results').innerHTML = items.length
       ? items.map(simulation => `<article class="simulation-card ${simulation.status === 'available' ? 'ready' : ''}"><div class="simulation-art art-${simulation.category}">${simulationIllustration(simulation)}<span class="status-badge ${simulation.status}">${simulation.status === 'available' ? 'Sẵn sàng khám phá' : 'Dự kiến'}</span></div><div class="simulation-body"><p class="eyebrow">${escapeHtml(categories.find(c => c.id === simulation.category).title)} · LỚP ${simulation.grade}</p><h2>${simulation.title}</h2><p>${simulation.description}</p><div class="concepts">${simulation.concepts.map(concept => `<span>${concept}</span>`).join('')}</div>${simulation.status === 'available' ? `<a class="button primary full-width" href="#/simulation/${simulation.id}">Mở mô phỏng</a>` : '<p class="planned-label">Dự kiến phát triển trong các phiên bản tiếp theo</p>'}</div></article>`).join('')
       : '<div class="empty-state"><h2>Chưa có kết quả phù hợp</h2><p>Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p><button class="button secondary" id="clear-filters">Xóa bộ lọc</button></div>';
@@ -69,6 +71,6 @@ export function mount(main, { registry }) {
   }
 
   main.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { category = button.dataset.filter; render(); }));
-  for (const id of ['search', 'grade', 'available']) main.querySelector(`#${id}`).addEventListener('input', render);
+  for (const id of ['search', 'grade', 'available']) main.querySelector(`#${id}`).addEventListener('input', () => render(id !== 'search'));
   render();
 }

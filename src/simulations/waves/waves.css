@@ -1,7 +1,7 @@
 .wave-viewport, .wave-parameters { min-width: 0; }
 .wave-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .wave-toolbar strong { color: var(--primary); font-variant-numeric: tabular-nums; }
-#wave-scene { display: block; width: 100%; height: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb,var(--primary) 5%,var(--surface)); touch-action: none; user-select: none; }
+#wave-scene { display: block; width: 100%; height: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb,var(--primary) 5%,var(--surface)); touch-action: pan-y; user-select: none; }
 #wave-scene text { fill: var(--muted); font: 13px var(--font); }
 .wave-axis { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .wave-grid { stroke: var(--line); stroke-width: 1; }

@@ -2,9 +2,24 @@
   --ink: #183a40; --muted: #647b7d; --primary: #176a60; --primary-dark: #104d46;
   --mint: #a1e8ce; --bg: #f6f8f7; --surface: #fff; --surface-alt: #eef5f2; --line: #e2e9e6;
   --amber: #b36c20; --blue: #356baf; --purple: #8553b0;
-  --radius: 16px; --shadow: 0 3px 16px #123b4204;
+  --radius: 16px; --shadow: var(--elevation-1);
   --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* 2.5 depth + motion tokens (UI chrome only; physics motion uses simulation time). */
+  --elevation-1: 0 1px 2px #123b4214, 0 2px 6px #123b420f;
+  --elevation-2: 0 2px 4px #123b420f, 0 8px 22px #123b4214;
+  --elevation-3: 0 6px 12px #123b4212, 0 18px 44px #123b421c;
+  --elevation-inset: inset 0 1px 2px #123b420d;
+  /* Motion scale: fast = press feedback, normal = hover/toggle, slow = panels, page = route entrance. */
+  --motion-fast: 140ms; --motion-normal: 220ms; --motion-slow: 320ms; --motion-page: 380ms;
+  --ease-standard: cubic-bezier(.2,0,0,1); --ease-emphasized: cubic-bezier(.22,1.2,.36,1);
+  --motion-stagger: 35ms; --motion-micro: var(--motion-normal); --motion-panel: var(--motion-slow);
+  --ease-out: var(--ease-standard); --ease-in-out: cubic-bezier(.65,0,.35,1);
 }
+/* Surface tiers: page background → elevated cards/panels → floating toolbars/overlays.
+   Declared on body, where the theme is applied, so they derive from the active theme's colours
+   (a custom property computed on :root would keep the light --surface in dark mode). */
+body { --surface-floating: color-mix(in srgb, var(--surface) 94%, transparent); }
+@media (prefers-reduced-motion: reduce) { :root { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; --motion-page: 0ms; --motion-stagger: 0ms; } }
 
 body[data-theme='dark'] {
   color-scheme: dark;
@@ -12,6 +27,10 @@ body[data-theme='dark'] {
   --mint: #7fd4ba; --bg: #0f1b1d; --surface: #172327; --surface-alt: #203439; --line: #2a3b3f;
   --amber: #f4b76a; --blue: #8cb9ff; --purple: #c9a1ff;
   --shadow: 0 3px 24px rgba(0, 0, 0, 0.35);
+  --elevation-1: 0 1px 2px #0006, 0 2px 6px #0004;
+  --elevation-2: 0 2px 4px #0005, 0 8px 22px #0006;
+  --elevation-3: 0 6px 12px #0005, 0 18px 44px #0008;
+  --elevation-inset: inset 0 1px 2px #0005;
 }
 
 body[data-theme='dark'] .sidebar,

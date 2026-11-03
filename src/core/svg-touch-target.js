@@ -9,3 +9,15 @@ export function minimumSvgHitRadius(screenScale, targetPx = 48, visibleRadius = 
   if (!Number.isFinite(targetPx) || targetPx <= 0) return visibleRadius;
   return Math.ceil(Math.max(visibleRadius, targetPx / (2 * screenScale)));
 }
+
+/**
+ * Chromium ignores CSS touch-action on SVG child elements, so a scene that allows
+ * vertical page scroll (touch-action: pan-y) would also scroll — and cancel the drag —
+ * when a finger starts on a handle inside it. Blocking only those touchstarts keeps
+ * handles draggable while the rest of the scene still scrolls the page.
+ */
+export function holdTouchOnHandles(scene, selector, signal) {
+  scene.addEventListener('touchstart', event => {
+    if (event.target?.closest?.(selector)) event.preventDefault();
+  }, { passive: false, signal });
+}

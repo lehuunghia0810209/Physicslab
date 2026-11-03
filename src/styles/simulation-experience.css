@@ -81,7 +81,7 @@ body[data-theme=dark] .projectile-scene .traced-path { stroke:#7ae4c3; }
 @media(max-width:600px) { .launch-aim-hint { font-size:12px; } }
 
 /* Wave rope is directly pluckable; amplitude stays constrained by its slider. */
-#wave-scene { cursor:ns-resize; touch-action:none; border-radius:16px; background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface-alt)); }
+#wave-scene { cursor:ns-resize; touch-action:pan-y; border-radius:16px; background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface-alt)); }
 .wave-gesture-hint { padding:8px 4px 4px; color:var(--muted); font-size:13px; }
 .wave-profile { stroke-width:3.8; stroke-linecap:round; fill:none; }
 .wave-probe { stroke:var(--surface); stroke-width:3; r:9; }
@@ -124,7 +124,7 @@ body[data-theme=dark] #gas-scene { background:linear-gradient(150deg,#1b343e,#14
 .circuit-gesture-hint { margin:0 4px 14px; color:var(--muted); font-size:13px; }
 body[data-theme=dark] #circuit-schematic { background:linear-gradient(155deg,#1c343b,#132930); }
 
-#em-scene { cursor:ew-resize; touch-action:none; border-radius:16px; background:linear-gradient(160deg,color-mix(in srgb,var(--purple) 9%,var(--surface)),var(--surface-alt)); }
+#em-scene { cursor:ew-resize; touch-action:pan-y; border-radius:16px; background:linear-gradient(160deg,color-mix(in srgb,var(--purple) 9%,var(--surface)),var(--surface-alt)); }
 .em-gesture-hint { margin:8px 4px 14px; font-size:13px; color:var(--muted); }
 body[data-theme=dark] #em-scene { background:linear-gradient(160deg,#292f45,#1b2936); }
 
@@ -147,3 +147,18 @@ body.presentation-mode .experiment-guide { display: none; }
 .graph-tools button:disabled { opacity: .36; cursor: not-allowed; }
 .graph-svg { touch-action: pan-y; }
 @media(max-width:780px) {.experiment-guide ol { grid-template-columns: 1fr; } .graph-tools-hint { flex-basis: 100%; } }
+
+/* 2.5 mobile: scenes let the page scroll vertically; only the drag handles capture touch. */
+#wave-scene [data-wave-drag] { touch-action:none; }
+/* Shared playback dock and measurement strip: Newton, Waves, Magnetism and Gas use these too, so they
+   load globally instead of with Projectile's chunk (opening those first left them unstyled). */
+.playback-row { border-top: 1px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 16px 0 12px; }
+.playback-row .button { font-size: 14px; padding: 8px 12px; } .playback-row .icon { width: 17px; }
+.speed-control { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; margin-left: auto; }
+.speed-control select { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 6px; border-radius: 6px; min-height: 44px; }
+.time-display { flex-basis: 100%; font-variant-numeric: tabular-nums; text-align: right; font-size: 12px; font-weight: 600; margin-top: 2px; }
+.timeline-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; gap: 10px; }
+.timeline-slider { width: 100%; min-height: 44px; cursor: pointer; margin: 0; }
+.measurement-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.measurement-strip > div { display: flex; flex-direction: column; padding: 15px 12px; background: var(--surface); }
+.measurement-strip span { font-size: 12px; color: var(--muted); } .measurement-strip strong { font-size: clamp(17px, 1.7vw, 24px); line-height: 1.4; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; } .measurement-strip small { font-size: 12px; color: var(--muted); }

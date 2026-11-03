@@ -1,5 +1,19 @@
 **2026-10-14 · 2.4.0-dev Learning 3.0 QA Hardening:** chấm đáp án số cả đơn vị, không ghi điểm toàn bài từ một câu luyện, tương thích practiceWrong với Learning v1 cũ, trộn đề theo nhiều lesson/level, giải thích từng mệnh đề và reset khi đổi chế độ. Unit 275/275 PASS, build/browser/offline chờ Windows. [Chi tiết](LEARNING_3_0_QA_HARDENING.md).
 
+## 2.5.0-RC — Online migration and interactive lab quality (2026-11-03)
+
+- PhysicsLab is online-only. New clients do not register a Service Worker; `/sw.js` remains as a temporary self-unregistering replacement for older offline workers.
+- Migration removes only `physicslab-static-*` caches and keeps learner storage plus caches owned by other apps.
+- Refined simulation controls, guided/free experiments, mobile touch interactions, ecosystem branding and release browser coverage.
+- Verification on the release candidate: 304/304 unit tests, production build, browser QA and all four online migration scenarios PASS. Real-device, Firefox and screen-reader review remain outstanding.
+
+## PWA refresh & free-access hotfix (2026-10-14)
+
+- HTML navigation is network-first with offline fallback; static resources remain versioned and cached.
+- Home no longer presents monthly/yearly plans or pricing previews: PhysicsLab is free for students and teachers.
+- Added PWA navigation failure tests and repeated real-browser reload regression.
+
+
 ## 2.4.0-dev — Learning 3.0 Full Curriculum Content checkpoint (2026-10-14)
 
 - Biên soạn 30 mục còn thiếu cho lớp 11 và 12, tổng 49 Lesson Reader, 98 ví dụ và 245 câu hỏi; giữ 16 bài khám phá cũ.

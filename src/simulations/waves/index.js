@@ -5,6 +5,10 @@ import { GraphRenderer } from '../../engines/graph.js';
 import { Timeline } from '../../engines/timeline.js';
 import { path } from '../../engines/svg.js';
 import { quantizeParameter, clampSceneValue } from '../../core/direct-manipulation.js';
+import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
+
+// SVG units per metre of transverse displacement; string, probe and source knob share it.
+const WAVE_Y_SCALE = 20;
 
 export function mount(main, context) {
   const { progress } = context;
@@ -31,7 +35,7 @@ export function mount(main, context) {
         <line id="wave-boundary-post" class="wave-boundary-post" x1="600" y1="38" x2="600" y2="182"></line><path id="wave-profile" class="wave-profile"></path>
         <line id="wave-probe-line" class="wave-probe-line" x1="180" y1="38" x2="180" y2="182"></line><circle id="wave-probe" class="wave-probe" cx="180" cy="110" r="7"></circle>
         <g id="wave-probe-control" class="wave-control" data-wave-drag="probe" role="slider" tabindex="0" aria-label="Vị trí đầu dò" aria-valuemin="0" aria-valuemax="8" aria-valuenow="2"><circle class="wave-hit-target" cx="180" cy="31" r="60"></circle><circle class="wave-handle-halo" cx="180" cy="31" r="20"></circle><circle class="wave-handle" cx="180" cy="31" r="9"></circle><text x="180" y="16" text-anchor="middle">ĐẦU DÒ</text></g>
-        <g id="wave-source-control" class="wave-control" data-wave-drag="source" role="slider" tabindex="0" aria-label="Biên độ nguồn" aria-valuemin="0.1" aria-valuemax="2" aria-valuenow="0.5"><line id="wave-source-arm" class="wave-source-arm" x1="20" y1="110" x2="40" y2="110"></line><circle class="wave-hit-target" id="wave-source-hit" cx="40" cy="110" r="60"></circle><circle class="wave-handle-halo" id="wave-source-halo" cx="40" cy="110" r="20"></circle><circle class="wave-source-handle" id="wave-source-handle" cx="40" cy="110" r="10"></circle><text x="58" y="187">KÉO NGUỒN</text></g>
+        <g id="wave-source-control" class="wave-control" data-wave-drag="source" role="slider" tabindex="0" aria-label="Biên độ nguồn" aria-valuemin="0.1" aria-valuemax="2" aria-valuenow="0.5"><line id="wave-source-arm" class="wave-source-arm" x1="20" y1="110" x2="40" y2="110"></line><circle class="wave-hit-target" id="wave-source-hit" cx="40" cy="110" r="60"></circle><circle class="wave-handle-halo" id="wave-source-halo" cx="40" cy="110" r="20"></circle><circle class="wave-source-handle" id="wave-source-handle" cx="40" cy="110" r="10"></circle><text x="58" y="187" class="wave-drag-label">KÉO NGUỒN</text></g>
         <text x="48" y="208">0 m</text><text id="wave-length-label" x="585" y="208" text-anchor="end">8 m</text><text x="600" y="104" text-anchor="end">x</text>
       </svg>
       <p class="wave-gesture-hint" id="wave-gesture-hint">Kéo nút NGUỒN lên hoặc xuống rồi thả để phát xung. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.</p>
@@ -98,15 +102,15 @@ export function mount(main, context) {
     const length = model.length ?? 10;
     const sceneX = position => 40 + position / length * 560;
     const probeX = sceneX(state.probePosition);
-    main.querySelector('#wave-profile').setAttribute('d', path(points.map(point => [sceneX(point.x), 110 - point.y * 20])));
+    main.querySelector('#wave-profile').setAttribute('d', path(points.map(point => [sceneX(point.x), 110 - point.y * WAVE_Y_SCALE])));
     main.querySelector('#wave-probe').setAttribute('cx', probeX);
-    main.querySelector('#wave-probe').setAttribute('cy', 110 - state.displacement * 20);
+    main.querySelector('#wave-probe').setAttribute('cy', 110 - state.displacement * WAVE_Y_SCALE);
     for (const element of [main.querySelector('#wave-probe-line'), main.querySelector('#wave-probe-control .wave-hit-target'), main.querySelector('#wave-probe-control .wave-handle-halo'), main.querySelector('#wave-probe-control .wave-handle')]) {
       element.setAttribute('x1', probeX); element.setAttribute('x2', probeX); element.setAttribute('cx', probeX);
     }
     main.querySelector('#wave-probe-control text').setAttribute('x', probeX);
-    const idleSourceY = 110 - params.amplitude * 28;
-    const sourceY = sourcePreviewY ?? (timeline.state.get().playing || state.time > 0 ? 110 - (state.sourceDisplacement ?? points[0].y) * 20 : idleSourceY);
+    const idleSourceY = 110 - params.amplitude * WAVE_Y_SCALE;
+    const sourceY = sourcePreviewY ?? (timeline.state.get().playing || state.time > 0 ? 110 - (state.sourceDisplacement ?? points[0].y) * WAVE_Y_SCALE : idleSourceY);
     main.querySelector('#wave-source-arm').setAttribute('y2', sourceY);
     main.querySelector('#wave-source-hit').setAttribute('cy', sourceY);
     main.querySelector('#wave-source-halo').setAttribute('cy', sourceY);
@@ -168,6 +172,7 @@ export function mount(main, context) {
   bind('#wave-mode', 'change', event => updateModel({ ...params, mode: event.target.value }));
   bind('#wave-boundary', 'change', event => updateModel({ ...params, boundary: event.target.value }));
   const waveScene = main.querySelector('#wave-scene');
+  holdTouchOnHandles(waveScene, '[data-wave-drag]', abort.signal);
   let draggingWave = null;
   const scenePoint = event => {
     const matrix = waveScene.getScreenCTM(); if (!matrix) return;
@@ -182,9 +187,14 @@ export function mount(main, context) {
       const probePosition = quantizeParameter(raw / length, { min: 0, max: length, step: 0.1 });
       updateModel({ ...params, probePosition }, { keepTime: true });
     } else {
-      const raw = clampSceneValue(draggingWave.value + (draggingWave.start.y - point.y) / 28, 0.1, 2);
+      // On small screens 1 m of amplitude is only ~9 px; use at least 36 screen px per metre so a
+      // finger can set 0.1 m steps. The knob still shows the model amplitude, not the finger.
+      const screenScale = Math.hypot(waveScene.getScreenCTM()?.d || 0, waveScene.getScreenCTM()?.c || 0) || 1;
+      const pxPerMetre = Math.max(WAVE_Y_SCALE * screenScale, 36);
+      const raw = clampSceneValue(draggingWave.value + (draggingWave.startClientY - event.clientY) / pxPerMetre, 0.1, 2);
       const amplitude = quantizeParameter((raw - 0.1) / 1.9, { min: 0.1, max: 2, step: 0.1 });
-      sourcePreviewY = clampSceneValue(point.y, 54, 166);
+      // The knob shows exactly the amplitude the model uses (no drift past the clamp).
+      sourcePreviewY = 110 - amplitude * WAVE_Y_SCALE;
       updateModel({ ...params, amplitude }, { keepTime: true });
     }
   };
@@ -194,7 +204,7 @@ export function mount(main, context) {
     if (!control) return;
     const point = scenePoint(event); if (!point) return;
     timeline.pause();
-    draggingWave = { pointerId: event.pointerId, type: control.dataset.waveDrag, start: point, value: control.dataset.waveDrag === 'probe' ? params.probePosition : params.amplitude };
+    draggingWave = { pointerId: event.pointerId, type: control.dataset.waveDrag, start: point, startClientY: event.clientY, value: control.dataset.waveDrag === 'probe' ? params.probePosition : params.amplitude };
     waveScene.setPointerCapture?.(event.pointerId);
     event.preventDefault();
   }, { signal: abort.signal });

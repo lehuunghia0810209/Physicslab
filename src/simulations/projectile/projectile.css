@@ -20,18 +20,9 @@
 .scene-legend { display: flex; flex-wrap: wrap; gap: 9px 16px; font-size: 12px; color: var(--muted); }
 .scene-legend > span { display: flex; align-items: center; gap: 6px; } .scene-legend small { flex-basis: 100%; font-size: 12px; margin: 0 0 14px; }
 .legend-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; } .teal { background: var(--primary); } .amber { background: var(--amber); } .blue { background: var(--blue); } .purple { background: var(--purple); }
-.playback-row { border-top: 1px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 16px 0 12px; }
-.playback-row .button { font-size: 14px; padding: 8px 12px; } .playback-row .icon { width: 17px; }
-.speed-control { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; margin-left: auto; }
-.speed-control select { border: 1px solid var(--line); background: white; color: var(--ink); padding: 4px 6px; border-radius: 6px; min-height: 44px; }
-.time-display { flex-basis: 100%; font-variant-numeric: tabular-nums; text-align: right; font-size: 12px; font-weight: 600; margin-top: 2px; }
-.timeline-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; gap: 10px; }
 input[type=range] { width: 100%; min-height: 44px; cursor: pointer; margin: 0; }
 .display-options { display: flex; flex-wrap: wrap; gap: 0 14px; border-top: 1px solid var(--line); }
 .display-options label { display: flex; gap: 6px; align-items: center; min-height: 44px; font-size: 12px; color: var(--muted); }
-.measurement-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 16px; }
-.measurement-strip > div { display: flex; flex-direction: column; padding: 15px 12px; background: white; }
-.measurement-strip span { font-size: 12px; color: var(--muted); } .measurement-strip strong { font-size: clamp(17px, 1.7vw, 24px); line-height: 1.4; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; } .measurement-strip small { font-size: 12px; color: var(--muted); }
 .control-panel { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: white; }
 .control-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; } .control-heading h2 { font-size: 16px; } .control-heading span { font-size: 12px; color: var(--muted); }
 .preset-buttons { display: flex; gap: 6px; } .preset { display: flex; gap: 6px; justify-content: center; align-items: center; font-size: 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 7px; background: white; flex: 1; padding: 6px; } .preset .icon { width: 15px; height: 15px; } .preset.selected { color: var(--primary); background: #e9f4ec; border-color: #9ccab2; }

@@ -59,3 +59,8 @@
 .optics-ray-toggle input{width:18px;height:18px;accent-color:var(--primary)}
 #optics-scene .optics-projected-spot{fill:var(--amber);opacity:.66;stroke:var(--surface);stroke-width:1.5;pointer-events:none}
 #optics-scene .optics-spot-label{fill:var(--amber);font-size:12px;font-weight:750;pointer-events:none}
+
+/* 2.5: draggable focal point F changes the focal length directly. */
+#optics-scene .optics-focus-knob {fill:var(--amber);stroke:var(--surface);stroke-width:3;cursor:ew-resize;transition:transform var(--motion-micro) var(--ease-out);}
+#optics-scene [data-focus-handle] {cursor:ew-resize;touch-action:none;outline:none;}
+#optics-scene [data-focus-handle]:hover .optics-focus-knob,#optics-scene [data-focus-handle]:focus-visible .optics-focus-knob {stroke-width:5;filter:drop-shadow(0 0 6px var(--amber));}

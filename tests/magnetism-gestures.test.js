@@ -14,3 +14,10 @@ test('induction stage control maps turns 1–1000',()=>{
  assert.equal(magneticKnobValue(1,'turns'),1000);
  assert.throws(()=>magneticKnobValue(NaN,'turns'),/hợp lệ/);
 });
+
+import { magneticKnobX } from '../src/core/magnetism-gestures.js';
+test('Knob x and value round-trip, so grabbing a knob never changes its value', () => {
+  for (const angle of [0, 1, 37, 45, 89, 90]) assert.equal(magneticKnobValue(magneticKnobX(angle, 'pitchAngle') / 620, 'pitchAngle'), angle);
+  for (const turns of [1, 10, 500, 999, 1000]) assert.equal(magneticKnobValue(magneticKnobX(turns, 'turns') / 620, 'turns'), turns);
+  assert.throws(() => magneticKnobX(NaN, 'pitchAngle'), RangeError);
+});

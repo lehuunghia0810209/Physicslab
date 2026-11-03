@@ -32,6 +32,8 @@ export function createRouter(main, context) {
     const token = ++sequence;
     dispose(); dispose = () => {};
     const [route, id] = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+    // Learning → simulation keeps a way back to the exact lesson the learner came from.
+    const returnHash = route === 'simulation' && current?.route === 'learning' && /^[\w-]+$/.test(current.id || '') ? `#/learning/${current.id}` : null;
     current = { route, id };
     const badge = route === 'simulation' ? context.registry.get(id)?.title || 'Mô phỏng' : null;
     updateNavigation(route, badge);
@@ -45,7 +47,7 @@ export function createRouter(main, context) {
       const result = module.mount(main, context);
       const simulationDispose = typeof result === 'function' ? result : () => {};
       let studioDispose = () => {};
-      if (route === 'simulation') { addExperimentGuide(main, id); studioDispose = installSimulationStudio(main, id, context); promoteSimulationStage(main,id); }
+      if (route === 'simulation') { addExperimentGuide(main, id); studioDispose = installSimulationStudio(main, id, context, { returnHash }); promoteSimulationStage(main,id); }
       dispose = () => { studioDispose(); simulationDispose(); };
       document.title = `${route === 'simulation' ? badge || 'Mô phỏng' : document.querySelector('[data-nav].active span')?.textContent || 'PhysicsLab'} · PhysicsLab`;
       window.scrollTo(0, 0); main.focus({ preventScroll: true });
@@ -60,8 +62,7 @@ export function createRouter(main, context) {
           + '<a class="button" href="#/home">Về Tổng quan</a></div>';
         main.querySelector('[data-reload-chunks]')?.addEventListener('click', () => {
           window.dispatchEvent(new Event('physicslab:before-update'));
-          // Navigation in the current SW is network-first, including a safe
-          // offline fallback. Reloading requests the newest HTML/chunk hashes.
+          // PhysicsLab is online-only: a reload fetches the newest HTML/chunk hashes.
           window.location.reload();
         }, { once: true });
       } else {

@@ -16,6 +16,9 @@ import { mountLabNotebook } from './lab-notebook.js';
 import { mount as mountGasWorkbench } from '../simulations/thermal/index.js';
 import { mountAdvancedLab } from './advanced-labs.js';
 import { labGrade } from '../data/thpt-program.js';
+import { guidedLabProgress, hookeGuideProgress, circuitGuideProgress, gasGuideProgress } from '../core/lab-guide.js';
+import { getExperimentStore } from '../core/experiment-session.js';
+import { IDEAL_GAS_DEFAULTS } from '../core/ideal-gas.js';
 
 const DEDICATED_LAB_IDS = new Set(['hooke-law', 'ohms-law', 'gas-law']);
 const GENERIC_EXPERIMENTS = LAB_EXPERIMENTS.filter(experiment => !DEDICATED_LAB_IDS.has(experiment.id));
@@ -74,10 +77,11 @@ export function mount(main, context = {}) {
   let liveStage = null;
   let genericAbort = new AbortController();
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">PHÒNG THÍ NGHIỆM ẢO</p><h1>Khám phá và thực hành</h1><p>Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.</p></div><span class="version-pill">PHYSICSLAB 2.4 · VIRTUAL LAB 3.0</span></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">PHÒNG THÍ NGHIỆM ẢO</p><h1>Khám phá và thực hành</h1><p>Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.</p></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div><span class="version-pill">PHYSICSLAB 2.5 · VIRTUAL LAB</span></div></div>
     <section class="lab-discovery" aria-label="Chọn thí nghiệm"><div class="lab-discovery-head"><strong>Chọn bàn thí nghiệm</strong><span>Chạm một thí nghiệm để bắt đầu</span></div><div class="lab-discovery-grid"><button type="button" class="lab-discovery-card" id="lab-open-circuit" aria-pressed="true"><span class="lab-discovery-icon">🔌</span><strong>Lắp mạch điện tương tác</strong><small>Lắp linh kiện · Nối dây · Đo dòng điện</small></button><button type="button" class="lab-discovery-card" id="lab-open-hooke" aria-pressed="false"><span class="lab-discovery-icon">🪀</span><strong>Lò xo Hooke</strong><small>Treo quả cân · Quan sát dao động · Đo lực</small></button><button type="button" class="lab-discovery-card" id="lab-open-gas" aria-pressed="false"><span class="lab-card-preview gas-lab-preview" aria-hidden="true"><svg viewBox="0 0 240 90"><rect x="26" y="14" width="188" height="62" rx="12" fill="none" stroke="#66cfbf" stroke-width="3"/><g fill="#e9a34f"><circle cx="46" cy="27" r="4"/><circle cx="75" cy="42" r="4"/><circle cx="49" cy="61" r="4"/><circle cx="109" cy="37" r="4"/><circle cx="94" cy="61" r="4"/><circle cx="135" cy="26" r="4"/><circle cx="119" cy="65" r="4"/></g><rect x="155" y="14" width="12" height="62" rx="3" fill="#66cfbf"/><path d="M168 44h46" stroke="#66cfbf" stroke-width="5"/></svg></span><strong>Bình khí & piston</strong><small>Bơm khí · Gia nhiệt · Kéo piston · Đo áp suất</small></button>${GENERIC_EXPERIMENTS.map(item=>`<button type="button" class="lab-discovery-card" data-open-lab="${item.id}" aria-pressed="false"><span class="lab-discovery-icon">${({mechanics:'⚙',electricity:'⚡'})[item.category]||'◇'}</span><strong>${item.title}</strong><small>${item.description}</small></button>`).join('')}</div></section>
-    <div id="circuit-workspace" hidden></div><div id="hooke-workspace" hidden></div><div id="gas-workspace" hidden></div><section class="panel generic-lab" id="lab-generic-workspace" aria-labelledby="generic-lab-title" hidden>
+    <section class="lab-guide" data-guide-for="circuit" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="circuit-workspace" hidden></div><section class="lab-guide" data-guide-for="hooke" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="hooke-workspace" hidden></div><section class="lab-guide" data-guide-for="gas" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="gas-workspace" hidden></div><section class="panel generic-lab" id="lab-generic-workspace" aria-labelledby="generic-lab-title" hidden>
       <div class="header-row"><div><span class="tag">THÍ NGHIỆM THEO CHỦ ĐỀ</span><h2 id="generic-lab-title">Bàn thí nghiệm Vật lý</h2><p>Quan sát hình bố trí, điều chỉnh điều kiện, ghi số đo theo độ chia dụng cụ và rút kết luận.</p></div></div>
+      <section class="lab-guide" id="lab-guide" data-guide-for="generic" aria-label="Các bước thí nghiệm có hướng dẫn"><ol id="lab-guide-steps"></ol><p class="lab-guide-hint" id="lab-guide-hint" role="status" aria-live="polite"></p></section>
       <div class="generic-lab-setup lab15-layout"><label class="field"><span>Thí nghiệm</span><select id="generic-experiment">${GENERIC_EXPERIMENTS.map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label><div id="generic-apparatus" class="generic-apparatus"></div>
         <details class="lab15-advanced"><summary>⚙ Điều chỉnh thông số & chọn độ chia dụng cụ (nâng cao)</summary><div class="lab15-advanced-wrap"><div id="generic-parameters" class="generic-parameters"></div><div id="generic-instruments" class="generic-instruments"></div></div></details></div>
       <p id="generic-lab-status" role="status" aria-live="polite"></p>
@@ -115,7 +119,25 @@ export function mount(main, context = {}) {
     const defaults = { ruler: 'ruler-0.1mm', 'distance-tape': 'distance-tape-0.01m', 'force-sensor': 'force-sensor-0.01n', ammeter: 'ammeter-0.001a', voltmeter: 'voltmeter-0.01v', 'pressure-sensor': 'pressure-sensor-10pa', 'volume-sensor': 'volume-sensor-0.0001m3', thermometer: 'thermometer-0.1k', 'frequency-counter': 'frequency-counter-0.01hz', accelerometer: 'accelerometer-0.01ms2', 'velocity-sensor': 'velocity-sensor-0.01ms', 'energy-meter': 'energy-meter-0.01j', 'momentum-analyzer': 'momentum-analyzer-0.001kgms', 'magnetic-field-sensor': 'magnetic-field-sensor-0.001t', stopwatch: 'stopwatch-0.01s', balance: 'balance-0.001kg', protractor: 'protractor-1deg' };
     return defaults[type];
   }
+  function renderRail(section, state, completeText) {
+    section.querySelector('ol').innerHTML = state.steps.map((step, index) => `<li data-step-state="${step.done ? 'done' : index === state.current ? 'current' : 'todo'}"${index === state.current ? ' aria-current="step"' : ''}><span aria-hidden="true">${step.done ? '✓' : index + 1}</span><strong>${step.title}</strong><small>${step.done ? 'Đã hoàn thành' : index === state.current ? 'Đang làm' : 'Chưa làm'}</small></li>`).join('');
+    section.querySelector('.lab-guide-hint').textContent = state.complete ? completeText : `Bước ${state.current + 1}: ${state.steps[state.current].hint}`;
+  }
+  // Guided Lab state is session-only evidence; measurements themselves stay in the existing store.
+  const reviewedEquipment = new Set();
+  const exportedExperiments = new Set();
+  function renderGuide() {
+    const defaults = defaultLabSetup(activeExperimentId);
+    const state = guidedLabProgress({
+      equipmentReviewed: reviewedEquipment.has(activeExperimentId),
+      setupChanged: Object.keys(defaults).some(key => genericSetup[key] !== defaults[key]),
+      rows: selectedRows(),
+      exported: exportedExperiments.has(activeExperimentId)
+    });
+    renderRail(main.querySelector('#lab-guide'), state, `Hoàn thành! Dựa vào đồ thị ${selectedExperiment().yLabel} theo ${selectedExperiment().xLabel}, viết kết luận và nêu nguồn sai số trong sổ tay.`);
+  }
   function genericStatus(message = '') {
+    renderGuide();
     const savedCount = selectedRows().length;
     main.querySelector('#generic-lab-status').textContent = message || (savedCount
       ? `Đã khôi phục ${savedCount} phép đo đã lưu cho thí nghiệm này.`
@@ -211,10 +233,11 @@ export function mount(main, context = {}) {
     gasCard.setAttribute('aria-pressed',String(isGas));
     main.querySelectorAll('[data-open-lab]').forEach(button=>button.setAttribute('aria-pressed',String(!isHooke && !isCircuit && !isGas && button.dataset.openLab===activeExperimentId)));
     notebook.select(isHooke ? 'hooke-law' : isCircuit ? 'ohms-law' : isGas ? 'gas-law' : activeExperimentId);
+    syncRails();
 
   }
   circuitCard.addEventListener('click', () => {
-    if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress }); mountedCircuit = true; }
+    if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
     showWorkspace('circuit');
     circuitWorkspace.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, { signal: genericAbort.signal });
@@ -262,9 +285,69 @@ export function mount(main, context = {}) {
   }
   main.querySelector('#generic-parameters').addEventListener('input', updateGenericParameter, { signal: genericAbort.signal });
   main.querySelector('#generic-parameters').addEventListener('change', updateGenericParameter, { signal: genericAbort.signal });
+  const LAB_MODE_KEY = 'physicslab.lab-mode';
+  let labMode = 'guided';
+  let circuitEvidence = null;
+  let circuitSamples = [];
+  // Dedicated benches: evidence comes from their persisted stores, never from clicks alone.
+  function renderDedicatedGuide(kind) {
+    const section = main.querySelector(`[data-guide-for="${kind}"]`);
+    if (kind === 'hooke') {
+      const saved = progress?.get?.().sessions?.['hooke-lab'] || {};
+      renderRail(section, hookeGuideProgress({ mass: saved.setup?.mass, rows: Array.isArray(saved.measurements) ? saved.measurements : [], exported: exportedExperiments.has('hooke') }),
+        'Hoàn thành! Từ độ dốc đồ thị F–Δx, nêu độ cứng k và giới hạn đàn hồi trong sổ tay.');
+    } else if (kind === 'circuit') {
+      renderRail(section, circuitGuideProgress({ components: circuitEvidence?.bench?.components || [], status: circuitEvidence?.measurements?.status, samples: circuitSamples, exported: exportedExperiments.has('circuit') }),
+        'Hoàn thành! So sánh U/I giữa các lần đo và kết luận về điện trở của mạch.');
+    } else if (kind === 'gas') {
+      const saved = progress?.get?.().sessions?.['ideal-gas']?.parameters || {};
+      let rows = [];
+      try { rows = getExperimentStore().get().drafts['ideal-gas']?.rows || []; } catch { /* store unavailable: no evidence */ }
+      renderRail(section, gasGuideProgress({ setupChanged: Object.keys(IDEAL_GAS_DEFAULTS).some(key => saved[key] !== undefined && saved[key] !== IDEAL_GAS_DEFAULTS[key]), rows, exported: exportedExperiments.has('gas') }),
+        'Hoàn thành! Kiểm tra PV/T ≈ hằng số giữa các trạng thái và giải thích dấu của W, Q.');
+    }
+  }
+  function syncRails() {
+    for (const [kind, workspace] of [['circuit', circuitWorkspace], ['hooke', hookeWorkspace], ['gas', gasWorkspace]]) {
+      const section = main.querySelector(`[data-guide-for="${kind}"]`);
+      section.hidden = labMode === 'free' || workspace.hidden;
+      if (!section.hidden) renderDedicatedGuide(kind);
+    }
+    main.querySelector('#lab-guide').hidden = labMode === 'free';
+  }
+  let railTimer = 0;
+  const scheduleRails = () => { clearTimeout(railTimer); railTimer = setTimeout(syncRails, 0); };
+  for (const type of ['click', 'input', 'change', 'pointerup']) main.addEventListener(type, scheduleRails, { signal: genericAbort.signal });
+  genericAbort.signal.addEventListener('abort', () => clearTimeout(railTimer));
+  main.addEventListener('click', event => {
+    if (event.target.closest('#hooke-workspace #csv-export')) exportedExperiments.add('hooke');
+    if (event.target.closest('#circuit-workspace [data-export]')) exportedExperiments.add('circuit');
+    if (event.target.closest('#gas-workspace [data-measure-export]')) exportedExperiments.add('gas');
+  }, { capture: true, signal: genericAbort.signal });
+  function setLabMode(mode, persist = true) {
+    labMode = mode;
+    genericWorkspace.classList.toggle('lab-free-mode', mode === 'free');
+    syncRails();
+    main.querySelectorAll('[data-lab-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.labMode === mode)));
+    // Free mode exposes every parameter and instrument resolution at once.
+    if (mode === 'free') main.querySelector('.lab15-advanced').open = true;
+    if (persist) { try { localStorage.setItem(LAB_MODE_KEY, mode); } catch { /* storage unavailable */ } }
+  }
+  let savedLabMode = 'guided';
+  try { if (localStorage.getItem(LAB_MODE_KEY) === 'free') savedLabMode = 'free'; } catch { /* storage unavailable */ }
+  setLabMode(savedLabMode, false);
+  main.addEventListener('click', event => {
+    const mode = event.target.closest('[data-lab-mode]')?.dataset.labMode;
+    if (mode) setLabMode(mode);
+  }, { signal: genericAbort.signal });
+  // `toggle` does not bubble, so listen in the capture phase for the apparatus/instrument details.
+  genericWorkspace.addEventListener('toggle', event => {
+    if (event.target.open && event.target.matches('.lab-apparatus-details,.lab15-advanced')) { reviewedEquipment.add(activeExperimentId); renderGuide(); }
+  }, { capture: true, signal: genericAbort.signal });
   main.querySelector('#generic-instruments').addEventListener('change', event => {
     const key = event.target.dataset.genericInstrument;
     if (!key) return;
+    reviewedEquipment.add(activeExperimentId); renderGuide();
     genericInstruments[key] = event.target.value;
     persistGenericLab();
   }, { signal: genericAbort.signal });
@@ -308,6 +391,7 @@ export function mount(main, context = {}) {
     genericStatus('Các phép đo của thí nghiệm này đã được xóa.');
   }, { signal: genericAbort.signal });
   main.querySelector('#generic-export').addEventListener('click', () => {
+    exportedExperiments.add(activeExperimentId); renderGuide();
     const experiment = selectedExperiment();
     const readingFields = Object.keys(selectedRows()[0]?.readings || {}).filter(key => !['measuredX', 'measuredY'].includes(key));
     const setupFields = experiment.parameters.map(parameter => `setup_${parameter.key}`);
@@ -323,6 +407,7 @@ export function mount(main, context = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, { signal: genericAbort.signal });
   main.querySelector('#generic-report').addEventListener('click', () => {
+    exportedExperiments.add(activeExperimentId); renderGuide();
     const experiment = selectedExperiment();
     const rows = selectedRows();
     const fit = genericGraph.setMeasurements(rows.map(row => ({
@@ -351,7 +436,7 @@ export function mount(main, context = {}) {
   }, { signal: genericAbort.signal });
   renderGenericExperiment();
   persistGenericLab();
-  if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress }); mountedCircuit = true; }
+  if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
   if (advancedRequested) {
     showWorkspace('advanced');
     requestAnimationFrame(()=>main.querySelector('#advanced-physics-stations')?.scrollIntoView({block:'start'}));

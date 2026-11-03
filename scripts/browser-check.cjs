@@ -3,13 +3,15 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const base = process.env.PHYSICSLAB_TEST_URL || 'http://127.0.0.1:5188';
-const out = path.resolve('work'); fs.mkdirSync(out, { recursive: true });
+const out = process.env.PHYSICSLAB_QA_OUTPUT_DIR
+  ? path.resolve(process.env.PHYSICSLAB_QA_OUTPUT_DIR)
+  : path.resolve('work', `browser-qa-${Date.now()}`);
+fs.mkdirSync(out, { recursive: true });
 const report = { base, tests: [], consoleErrors: [], pageErrors: [], requestsFailed: [] };
 function ok(name) { report.tests.push(name); console.log('PASS ' + name); }
 function saveReport() {
   const content = JSON.stringify(report, null, 2);
   fs.writeFileSync(path.join(out, 'browser-report.json'), content);
-  fs.writeFileSync(path.resolve('docs/browser-report.json'), content);
 }
 // Self-start Vite when no server is already listening; CI no longer depends on an
 // undocumented, separately-running npm run dev terminal.
@@ -48,12 +50,42 @@ async function ensureBrowserServer() {
     window.cancelAnimationFrame = id => { active.delete(id); cancel(id); };
     window.__physicslabRafStats = () => ({ active: active.size, fired });
   });
+  // Explore is the default for new learners; the analysis-tool suites below run in Analyze.
+  await context.addInitScript(() => { try { if (!localStorage.getItem('physicslab.simulation-mode')) localStorage.setItem('physicslab.simulation-mode', 'analyze'); } catch {} });
   const page = await context.newPage(); globalThis.testPage = page;
   page.on('pageerror', e => report.pageErrors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') report.consoleErrors.push(m.text()); });
   page.on('requestfailed', r => report.requestsFailed.push(r.url()));
   const requests = []; page.on('request', r => requests.push(r.url()));
   await page.goto(base); await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+  const brand = await page.evaluate(() => ({
+    label: document.querySelector('.ecosystem-brand')?.textContent?.trim(),
+    logoLoaded: Boolean(document.querySelector('.ecosystem-brand img')?.naturalWidth),
+    footer: document.querySelector('.ecosystem-footer')?.textContent?.trim(),
+    homeLink: document.querySelector('.ecosystem-footer')?.getAttribute('href')
+  }));
+  assert.match(brand.label || '', /Thuộc hệ sinh thái EduLab/);
+  assert.ok(brand.logoLoaded);
+  assert.match(brand.footer || '', /Education Laboratory/);
+  assert.equal(brand.homeLink, 'https://edulab-education.pages.dev/');
+  const faviconResponse = await page.request.get(`${base}/brand/physicslab-icon-32.png`);
+  assert.ok(faviconResponse.ok());
+  ok('EduLab brand logo and parent relationship render in the desktop shell and footer');
+  const mobilePage = await context.newPage();
+  await mobilePage.setViewportSize({ width: 320, height: 844 });
+  await mobilePage.goto(base);
+  await mobilePage.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+  const mobileBrand = await mobilePage.evaluate(() => ({
+    label: document.querySelector('.mobile-brand')?.textContent?.trim(),
+    logoLoaded: Boolean(document.querySelector('.mobile-brand img')?.naturalWidth),
+    overflow: document.documentElement.scrollWidth - window.innerWidth
+  }));
+  assert.match(mobileBrand.label || '', /PhysicsLab.*Thuộc hệ sinh thái EduLab/);
+  assert.ok(mobileBrand.logoLoaded);
+  assert.ok(mobileBrand.overflow <= 1, `mobile header overflow: ${mobileBrand.overflow}px`);
+  await mobilePage.screenshot({ path: path.join(out, 'home-mobile.png'), fullPage: true });
+  ok('PhysicsLab mobile header preserves product and EduLab branding without horizontal overflow');
+  await mobilePage.close();
   assert.ok(!requests.some(u => /(?:simulations\/projectile\/(?:index|scene)\.js|assets\/projectile-.*\.js)/.test(u))); ok('Home loads without projectile implementation');
   assert.equal(await page.locator('[data-billing], .pricing-plans, .pricing-faq').count(), 0);
   assert.equal(await page.getByRole('heading', { name: 'PhysicsLab miễn phí cho mọi người' }).count(), 1);
@@ -257,7 +289,7 @@ async function ensureBrowserServer() {
   await page.locator('[data-lesson-anchor="lesson-examples"]').click();
   assert.equal(await page.evaluate(() => location.hash),lessonHash,'Lesson TOC must not overwrite the SPA route hash');
   await page.locator('.learning-reader-tools a[href="#/learning/11-field"]').click();
-  await page.locator('.complete-lesson').waitFor();
+  await page.locator('.complete-lesson h2').filter({ hasText: /Điện tích/i }).waitFor();
   assert.match(await page.locator('.complete-lesson h2').textContent(),/Điện tích/i);
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/12-calorimetry'));await page.locator('.complete-lesson').waitFor();
   assert.equal(await page.locator('a[href="#/lab/advanced-calorimetry"]').count(),1);
@@ -424,7 +456,19 @@ async function ensureBrowserServer() {
   assert.ok(await page.locator('#lab-generic-workspace').isVisible());
   assert.ok(await page.locator('#generic-apparatus [data-lab15-canvas]').isVisible());
   assert.equal(await page.locator('#generic-apparatus [data-lab15-canvas]').getAttribute('tabindex'), '0');
+  assert.equal(await page.locator('[data-lab-mode=guided]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#lab-guide [aria-current=step] strong').textContent(), 'Chuẩn bị dụng cụ');
   await page.locator('.lab15-advanced > summary').click();
+  // A setup restored from earlier sessions may already differ from defaults, so adjust can be done.
+  // The details `toggle` event is async, so wait for the rail to advance.
+  await page.locator('#lab-guide [aria-current=step] strong', { hasText: /Điều chỉnh điều kiện|Ghi phép đo đầu tiên/ }).waitFor({ timeout: 5000 });
+  await page.locator('[data-generic-parameter="force"]').fill('20'); await page.locator('#generic-capture').click();
+  await page.locator('#generic-capture').click();
+  assert.equal(await page.locator('#lab-guide [aria-current=step] strong').textContent(), 'Đo ở ít nhất 3 giá trị khác nhau', 'Repeating one x must not complete the vary step');
+  await page.locator('#generic-table-body tr').count().then(n => assert.equal(n, 2));
+  await page.locator('#generic-clear').click();
+  await page.locator('#generic-lab-status', { hasText: 'đã được xóa' }).waitFor();
+  assert.equal(await page.locator('#generic-table-body tr td').count(), 1, 'Clearing leaves only the empty-state row');
   await page.locator('[data-generic-parameter="force"]').fill('20'); await page.locator('#generic-capture').click();
   await page.locator('[data-generic-parameter="force"]').fill('30'); await page.locator('#generic-capture').click();
   await page.locator('[data-generic-parameter="force"]').fill('40'); await page.locator('#generic-capture').click();
@@ -436,6 +480,14 @@ async function ensureBrowserServer() {
   assert.ok(await page.locator('#generic-report').isEnabled());
   const labReportDownload = page.waitForEvent('download'); await page.locator('#generic-report').click();
   const labReport = await labReportDownload; await labReport.saveAs(path.join(out, 'newton-lab-report.txt'));
+  assert.equal(await page.locator('#lab-guide [data-step-state=done]').count(), 5);
+  assert.match(await page.locator('#lab-guide-hint').textContent(), /Hoàn thành/);
+  await page.locator('[data-lab-mode=free]').click();
+  assert.equal(await page.locator('#lab-guide').isVisible(), false);
+  assert.equal(await page.locator('.lab15-advanced').evaluate(el => el.open), true);
+  assert.equal(await page.locator('#generic-table-body tr').count(), 3, 'Switching lab mode must keep measurements');
+  await page.locator('[data-lab-mode=guided]').click();
+  ok('Guided Lab advances only on real equipment, setup and measurement evidence; Free mode keeps data and opens all controls');
   const reportText = fs.readFileSync(path.join(out, 'newton-lab-report.txt'), 'utf8');
   assert.ok(reportText.includes('Định luật II Newton')); assert.ok(reportText.includes('force=20'));
   const labCsvDownload = page.waitForEvent('download'); await page.locator('#generic-export').click();
@@ -484,6 +536,28 @@ async function ensureBrowserServer() {
     }
   }
   ok('Reusable 15-experiment equipment lab captures valid data and uses fits only for linear relationships');
+  await page.locator('[data-thpt-grade="11"]').click(); await page.locator('#lab-open-hooke').click();
+  const hookeRail = page.locator('[data-guide-for=hooke]');
+  await hookeRail.waitFor();
+  assert.ok(await hookeRail.locator('[data-step-state=done]').count() >= 2, 'Hooke rail must reflect the recorded measurements');
+  assert.equal(await page.locator('#lab-guide').isVisible(), false);
+  await page.locator('[data-lab-mode=free]').click(); assert.equal(await hookeRail.isVisible(), false);
+  await page.locator('[data-lab-mode=guided]').click(); await hookeRail.waitFor();
+  await page.locator('#lab-open-circuit').click();
+  const circuitRail = page.locator('[data-guide-for=circuit]'); await circuitRail.waitFor();
+  assert.equal(await hookeRail.isVisible(), false);
+  await page.locator('#circuit-workspace [data-record]').click();
+  await circuitRail.locator('li[data-step-state=done]', { hasText: 'Ghi số đo mạch kín' }).waitFor({ timeout: 5000 });
+  await page.locator('[data-thpt-grade="12"]').click(); await page.locator('#lab-open-gas').click();
+  const gasRail = page.locator('[data-guide-for=gas]'); await gasRail.waitFor();
+  for (const position of ['0', '500', '1000']) {
+    await page.locator('#gas-workspace #scrubber').fill(position);
+    await page.locator('#gas-workspace [data-measure-capture]').click();
+  }
+  await gasRail.locator('li[data-step-state=done]', { hasText: 'Ghi 3 trạng thái khác nhau' }).waitFor({ timeout: 5000 });
+  const gasCsv = page.waitForEvent('download'); await page.locator('#gas-workspace [data-measure-export]').click(); await gasCsv;
+  await gasRail.locator('.lab-guide-hint', { hasText: 'Hoàn thành' }).waitFor({ timeout: 5000 });
+  ok('Guided rails for Hooke, DC circuit and ideal gas follow persisted measurements; Free mode hides them');
   const mechanicsRoutes = ['friction', 'work-energy', 'momentum-collision', 'spring-oscillation'];
   const apparatusControls={friction:['#motion-block','#param-force'],'work-energy':['#motion-block','#param-distance'],'momentum-collision':['#body-one','#param-velocity1'],'spring-oscillation':['#oscillator-mass','#param-amplitude']};
   for (const id of mechanicsRoutes) {
@@ -682,8 +756,79 @@ async function ensureBrowserServer() {
   await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Hôm nay/ }).waitFor(); await page.waitForTimeout(40);
   assert.equal((await page.evaluate(() => window.__physicslabRafStats())).active, 0);
   ok('Animated simulation and 3D routes produce frames and release every animation loop on navigation');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.evaluate(() => localStorage.removeItem('physicslab.simulation-mode'));
+  const analysisSelector = '.graphs-section,.mechanics-graphs,.physics-first-graphs,.inclined-graph-section,.wave-graphs,.em-graph,.optics-graph,.gas-graph,.simulation-measurement-panel,.compare-workspace,.data-equations';
+  for (const simulation of SimulationRegistry.all().filter(item => item.status === 'available')) {
+    await page.evaluate(id => window.PhysicsLabApp.openSimulation(id), simulation.id); await page.locator('.sim-mode-switch').waitFor();
+    if (simulation === SimulationRegistry.all()[0]) assert.equal(await page.locator('[data-sim-mode=explore]').getAttribute('aria-pressed'), 'true', 'Explore must be the default mode');
+    await page.locator('[data-sim-mode=analyze]').click();
+    const range = page.locator('main input[type=range][id]:visible').first();
+    if (await range.count()) { await range.focus(); await page.keyboard.press('ArrowRight'); }
+    const snapshot = () => page.locator('main input[id],main select[id]').evaluateAll(list => list.map(el => `${el.id}=${el.type === 'checkbox' ? el.checked : el.value}`));
+    const before = await snapshot();
+    await page.locator('[data-sim-mode=explore]').click();
+    assert.equal(await page.locator('#main').evaluate(el => el.classList.contains('sim-mode-explore')), true);
+    assert.equal(await page.locator(analysisSelector).filter({ visible: true }).count(), 0, `${simulation.id} shows analysis panels in Explore`);
+    await page.locator('[data-sim-mode=analyze]').click();
+    assert.deepEqual(await snapshot(), before, `${simulation.id} lost parameters while switching modes`);
+    assert.ok(await page.locator('main svg:visible, main canvas:visible').count() > 0, `${simulation.id} has no visible scene`);
+    const { SIMULATION_STAGE_SELECTORS } = await import('../src/core/simulation-stage-layout.js');
+    const toolbarBox = await page.locator('.sim-stage-toolbar').boundingBox();
+    const stageBox = await page.locator(SIMULATION_STAGE_SELECTORS[simulation.id]).first().boundingBox();
+    assert.ok(toolbarBox.y + toolbarBox.height <= stageBox.y + 1, `${simulation.id} mode switch is not above the scene`);
+    if (await page.locator('[data-sim-step]').count()) {
+      await page.locator('#reset').first().click().catch(() => {});
+      const t0 = await page.evaluate(() => window.PhysicsLabApp.context().simulation?.state?.time ?? null);
+      await page.locator('[data-sim-step]').click(); await page.locator('[data-sim-step]').click();
+      const after = await page.evaluate(() => window.PhysicsLabApp.context().simulation?.state);
+      assert.ok(after && after.time > (t0 ?? 0) && !after.playing, `${simulation.id} Step did not advance the paused model time`);
+      assert.ok(!(await page.locator('#main').innerText()).match(/NaN|Infinity/), `${simulation.id} Step produced non-finite values`);
+    }
+  }
+  await page.locator('[data-sim-mode=explore]').click();
+  await page.evaluate(() => window.PhysicsLabApp.openSimulation('newton')); await page.locator('.sim-mode-switch').waitFor();
+  assert.equal(await page.locator('[data-sim-mode=explore]').getAttribute('aria-pressed'), 'true', 'Mode choice must persist across simulations');
+  await page.locator('[data-studio-graphs]').click();
+  assert.equal(await page.locator('[data-sim-mode=analyze]').getAttribute('aria-pressed'), 'true');
+  assert.ok(await page.locator('.physics-first-graphs').isVisible());
+  ok('All 13 simulations: Explore is default and sits above the scene, Analyze reveals graphs/data, modes keep parameters, Step advances paused model time');
+  await page.evaluate(() => window.PhysicsLabApp.navigate('learning/explore-projectile-discovery')); await page.locator('#lesson-simulation-link').waitFor();
+  await page.locator('#lesson-simulation-link').click(); await page.locator('[data-return-lesson]').waitFor();
+  assert.equal(await page.locator('[data-return-lesson]').getAttribute('href'), '#/learning/explore-projectile-discovery');
+  await page.locator('[data-return-lesson]').click(); await page.locator('#lesson-simulation-link').waitFor();
+  await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+  await page.evaluate(() => window.PhysicsLabApp.openSimulation('newton')); await page.locator('.sim-mode-switch').waitFor();
+  assert.equal(await page.locator('[data-return-lesson]').count(), 0, 'Return link must only appear after arriving from a lesson');
+  ok('Lesson opens its simulation and the simulation links back to the same lesson');
+  await page.evaluate(() => window.PhysicsLabApp.openSimulation('lens')); await page.locator('[data-focus-handle]').waitFor();
+  await page.locator('[data-optics-preset=real]').click();
+  await page.locator('[data-focus-handle]').focus();
+  for (let n = 0; n < 5; n++) await page.keyboard.press('ArrowRight');
+  assert.equal(Number(await page.locator('#optics-focalLength').inputValue()), 0.15);
+  // Thin lens: 1/dᵢ = 1/f − 1/dₒ with dₒ = 0.30 m, f = 0.15 m → dᵢ = 0.30 m.
+  assert.equal(await page.locator('#optics-di').textContent(), '0,30');
+  const focusBox = await page.locator('[data-focus-handle] .optics-focus-knob').boundingBox();
+  await page.mouse.move(focusBox.x + focusBox.width / 2, focusBox.y + focusBox.height / 2); await page.mouse.down();
+  await page.mouse.move(focusBox.x + focusBox.width / 2 - 30, focusBox.y + focusBox.height / 2, { steps: 4 }); await page.mouse.up();
+  const draggedFocal = Number(await page.locator('#optics-focalLength').inputValue());
+  assert.ok(draggedFocal < 0.15 && draggedFocal >= 0.02, `dragging F left must shorten f (got ${draggedFocal})`);
+  assert.equal(Number(await page.locator('[data-focus-handle]').getAttribute('aria-valuenow')), draggedFocal);
+  ok('Lens focal point F is draggable by pointer and keyboard and drives the thin-lens model');
+  await page.locator('[data-sim-hints]').click();
+  assert.equal(await page.locator('[data-sim-hints]').getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('#optics-object-caption').isVisible(), false, 'drag hint should hide');
+  assert.ok(await page.locator('.optics-gesture-hint').isVisible(), 'ray legend is scientific information and must stay visible');
+  assert.ok(await page.locator('#optics-di').isVisible(), 'readouts never hide');
+  await page.evaluate(() => window.PhysicsLabApp.openSimulation('wave-on-string')); await page.locator('[data-sim-hints]').waitFor();
+  assert.equal(await page.locator('[data-sim-hints]').getAttribute('aria-pressed'), 'false', 'hint preference persists across simulations');
+  assert.equal(await page.locator('#wave-gesture-hint').isVisible(), false);
+  await page.locator('[data-sim-hints]').click(); assert.ok(await page.locator('#wave-gesture-hint').isVisible());
+  ok('Shared hint-label toggle hides only drag instructions, persists, and keeps readouts and scientific notes');
   await require('./experiment-check.cjs')(browser,base,out);
   ok('Experiment Studio persists independent runs and selected Notebook evidence, exports real CSV/reports, and restores validated backups');
+  await require('./touch-check.cjs')(browser, base);
+  ok('Phone touch (360 px, Explore and Analyze): wave knob, gas piston and magnetic knob drag without jumps, map to the model, and vertical swipes still scroll');
   await page.evaluate(() => window.PhysicsLabApp.navigate('simulation/nonexistent')); await page.getByRole('heading', { name: 'Chưa thể mở trang này' }).waitFor(); ok('Unavailable simulation fails gracefully');
   assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []); assert.deepEqual(report.requestsFailed, []); ok('No runtime exceptions, console errors or failed requests');
   await browser.close(); report.passed = true; saveReport();

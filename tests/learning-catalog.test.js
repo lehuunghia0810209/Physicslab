@@ -41,7 +41,7 @@ test('incomplete, duplicate or unmapped lessons cannot be advertised as a comple
 test('AUD-001: actual catalog template renders all lessons by selected class and exposes 16 optional discovery links',async()=>{
  const { mountLearningOverview } = await import('../src/app/learning-overview.js');
  const handlers = new Map();
- const node=(id)=>({id, value:'', innerHTML:'', hidden:false, textContent:'',focus(){},addEventListener(event,handler){handlers.set(`${id}:${event}`,handler);},querySelectorAll:()=>[]});
+ const node=(id)=>({id, value:'', innerHTML:'', hidden:false, textContent:'',classList:{toggle(){}},focus(){},addEventListener(event,handler){handlers.set(`${id}:${event}`,handler);},querySelectorAll:()=>[]});
  const nodes=new Map(['#learning-search','#learning-topic','#learning-results','#learning-filter-count','#learning-filter-empty','#learning-reset'].map(id=>[id,node(id)]));
  const buttons=['10','11','12','all'].map(grade=>({dataset:{learningGrade:grade},setAttribute(){},addEventListener(event,handler){handlers.set(`grade:${grade}:${event}`,handler);}}));
  const main={innerHTML:'',querySelector:id=>nodes.get(id),querySelectorAll:selector=>selector==='[data-learning-grade]'?buttons:[]};

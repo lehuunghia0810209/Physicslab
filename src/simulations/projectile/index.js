@@ -10,6 +10,7 @@ import { icon } from '../../app/icons.js';
 import { compareProjectiles } from '../../core/projectile-comparison.js';
 import { projectileShareURL, parseProjectileShare } from '../../core/projectile-share.js';
 import { clampSceneValue, quantizeParameter } from '../../core/direct-manipulation.js';
+import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
 
 export function mount(main, context) {
   const { progress } = context;
@@ -121,6 +122,7 @@ export function mount(main, context) {
     const angle = quantizeParameter(Math.atan2(dy, dx) / (Math.PI / 2), PARAMS[1]);
     apply({ ...params, v0: speed, angle });
   }
+  holdTouchOnHandles(scene.svg, '.launch-aim-handle', abort.signal);
   scene.aim.addEventListener('pointerdown', event => {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
     event.preventDefault();

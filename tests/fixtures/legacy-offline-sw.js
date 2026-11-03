@@ -1,3 +1,4 @@
+const CACHE='physicslab-static-000000000001';const ASSETS=['./index.html'];
 /* PhysicsLab offline worker. CACHE and ASSETS are injected by vite.config.js. */
 const OFFLINE_SHELL = new URL('./index.html', self.registration.scope).href;
 

@@ -10,7 +10,7 @@
 .physics-first-controls .parameter-title label{font-size:13px;font-weight:650}
 .physics-first-controls .parameter-title output{font-size:13px;font-weight:750;color:var(--primary);white-space:nowrap}
 .physics-first-controls .parameter input[type=range]{min-height:48px;width:100%}
-.physics-first-play{padding:12px 0 8px!important;flex-wrap:wrap;gap:8px}
+.physics-first-play{padding:12px 0 8px;flex-wrap:wrap;gap:8px}
 .physics-first-play button{min-height:44px}
 .physics-first-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .physics-first-quick button{font-size:13px;min-width:44px;min-height:44px;padding:8px 13px}

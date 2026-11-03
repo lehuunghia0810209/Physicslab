@@ -28,7 +28,7 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
   const count=main.querySelector('#learning-filter-count');
   const empty=main.querySelector('#learning-filter-empty');
   const buttons=[...main.querySelectorAll('[data-learning-grade]')];
-  function render() {
+  function render(animate=true) {
     buttons.forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.learningGrade===filters.grade));});
     const topics=[...new Set(catalog.filter(x=>filters.grade==='all'||String(x.grade)===filters.grade).map(x=>x.topic))];
     if (filters.topic!=='all'&&!topics.includes(filters.topic)) filters.topic='all';
@@ -40,12 +40,14 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
     empty.hidden=visible.length>0;
     const groups=new Map();
     for(const item of visible){const key=`${item.grade}||${item.topic}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
+    // Typing re-renders on every keystroke; only filter changes replay the card entrance.
+    list.classList.toggle('no-enter',!animate);
     list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}"><div class="learning-home-topic-heading"><h3>${html(group[0].topic)}</h3><span>Lớp ${group[0].grade} · ${group.length} bài</span></div><div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-home-card-meta">LỚP ${item.grade}${item.elective?' · CHUYÊN ĐỀ TỰ CHỌN':''}${item.hasExperiment?' · CÓ THỰC NGHIỆM':''}</span><strong>${html(item.title)}</strong><span class="learning-home-card-description">${html(item.objective)}</span><span class="learning-home-card-footer">${attempt?`Đã luyện · ${attempt.score}%`:'Bắt đầu học'} <span aria-hidden="true">→</span></span></a>`;}).join('')}</div></section>`).join('');
     list.querySelectorAll('[data-lesson]').forEach(link=>link.addEventListener('click',()=>progress.session('learning-active',{setup:{lessonId:link.dataset.lesson}})));
   }
   buttons.forEach(button=>button.addEventListener('click',()=>{filters.grade=button.dataset.learningGrade;filters.topic='all';render();}));
   search.value=filters.query;
-  search.addEventListener('input',()=>{filters.query=search.value;render();});
+  search.addEventListener('input',()=>{filters.query=search.value;render(false);});
   topic.addEventListener('change',()=>{filters.topic=topic.value;render();});
   main.querySelector('#learning-reset').addEventListener('click',()=>{filters={grade:'all',topic:'all',query:''};search.value='';render();search.focus();});
   render();

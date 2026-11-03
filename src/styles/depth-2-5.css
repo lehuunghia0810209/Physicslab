@@ -1,0 +1,116 @@
+/* PhysicsLab 2.5 design-system layer (imported last). Three surface tiers: page background →
+   elevated cards/panels (--elevation-1/2) → floating toolbars, docks and overlays (--surface-floating,
+   --elevation-2/3). Only transform/opacity/shadow/filter animate, all through the motion tokens,
+   which are 0 ms under reduced motion. Physics scenes and dragged objects are never transitioned. */
+
+/* ── Tier 0: page background ── */
+body { background:
+  radial-gradient(1200px 520px at 85% -10%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 70%),
+  radial-gradient(900px 480px at -10% 110%, color-mix(in srgb, var(--blue) 5%, transparent), transparent 70%),
+  var(--bg);
+  background-attachment: fixed; }
+
+/* ── Typography ── */
+h1, h2, h3 { text-wrap: balance; }
+.page-heading h1 { letter-spacing: -.025em; }
+.eyebrow { letter-spacing: .14em; }
+/* Live numbers keep their width so readouts never shift the layout while values change. */
+:is(.measurement-strip, .mechanics-measurements, .em-readouts, .field-readouts, .gas-readouts, .optics-readouts,
+  .wave-readouts, .lab15-readouts, .lab16-meters, .time-label, .stat-card strong, .control-panel output,
+  .library-count) { font-variant-numeric: tabular-nums; }
+
+/* ── Component states: default · hover · pressed · focus · disabled · loading ── */
+.button { transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-normal) var(--ease-standard), border-color var(--motion-normal) var(--ease-standard), background-color var(--motion-normal) var(--ease-standard), color var(--motion-normal) var(--ease-standard); }
+.button:hover:not(:disabled) { box-shadow: var(--elevation-2); }
+.button:active:not(:disabled) { transform: translateY(0) scale(.97); box-shadow: var(--elevation-1); }
+.button:disabled { cursor: not-allowed; opacity: .55; transform: none; box-shadow: none; }
+.button:focus-visible, .sim-mode-switch button:focus-visible, .lab-discovery-card:focus-visible, .simulation-card a:focus-visible,
+:is(.filter-tab, .lab-topic-chip, .thpt-grade-tabs button, .advanced-tabs button, .learning-home-grade-tabs button):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* Tabs, chips and filters share one interaction language. */
+:is(.filter-tab, .lab-topic-chip, .thpt-grade-tabs button, .advanced-tabs button, .learning-home-grade-tabs button) {
+  transition: background-color var(--motion-normal) var(--ease-standard), color var(--motion-normal) var(--ease-standard), border-color var(--motion-normal) var(--ease-standard), box-shadow var(--motion-normal) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
+:is(.filter-tab:not(.selected), .lab-topic-chip:not([aria-pressed=true]), .advanced-tabs button:not([aria-pressed=true]), .learning-home-grade-tabs button:not([aria-pressed=true])):hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); background-color: color-mix(in srgb, var(--primary) 6%, var(--surface)); color: var(--ink); }
+:is(.filter-tab, .lab-topic-chip, .thpt-grade-tabs button, .advanced-tabs button, .learning-home-grade-tabs button):active { transform: scale(.97); }
+:is(.filter-tab.selected, .lab-topic-chip[aria-pressed=true], .advanced-tabs button[aria-pressed=true], .learning-home-grade-tabs button[aria-pressed=true]) { box-shadow: var(--elevation-1); }
+:is(.filter-tab, .lab-topic-chip, .thpt-grade-tabs button, .advanced-tabs button, .learning-home-grade-tabs button):disabled { opacity: .5; cursor: not-allowed; transform: none; }
+input[type='range']::-webkit-slider-thumb { transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-normal) var(--ease-standard); }
+input[type='range']:hover::-webkit-slider-thumb, input[type='range']:focus-visible::-webkit-slider-thumb { transform: scale(1.15); box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 16%, transparent); }
+input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); box-shadow: 0 0 0 7px color-mix(in srgb, var(--primary) 20%, transparent); }
+input[type='range']:disabled { opacity: .5; cursor: not-allowed; }
+details > summary { transition: color var(--motion-normal) var(--ease-standard); }
+.loading::before { content: ''; display: block; width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--primary); animation: physicslab-spin .8s linear infinite; }
+
+/* ── Tier 1: elevated cards and panels ── */
+.simulation-card, .lab-discovery-card, .graph-card, .stat-card, .category-card, .learning-home-cards > * {
+  transition: transform var(--motion-slow) var(--ease-standard), box-shadow var(--motion-slow) var(--ease-standard), border-color var(--motion-normal) var(--ease-standard); }
+.simulation-card:hover, .lab-discovery-card:hover, .category-card:hover, .learning-home-cards > :hover { transform: translateY(-3px); box-shadow: var(--elevation-3); border-color: color-mix(in srgb, var(--primary) 28%, var(--line)); }
+.simulation-card:active, .lab-discovery-card:active, .category-card:active { transform: translateY(-1px); box-shadow: var(--elevation-2); transition-duration: var(--motion-fast); }
+.simulation-card, .category-card { box-shadow: var(--elevation-1); }
+.graph-card:hover, .graph-card:focus-within { box-shadow: var(--elevation-2); }
+/* Scene surfaces sit one layer above their panel; controls sit beside them one layer lower. */
+.viewport-panel, .mechanics-viewport, .field-workbench, .em-workbench, .optics-workbench, .gas-workbench, .wave-viewport { box-shadow: var(--elevation-2); }
+.control-panel, .mechanics-panel, .field-controls, .em-controls, .optics-controls, .gas-controls, .wave-parameters { box-shadow: var(--elevation-1); }
+
+/* ── Tier 2: floating toolbars, docks and overlays ──
+   The stage toolbar itself is styled in remake-studio.css (lazy CSS loads after this file). */
+/* Play/Pause/Step/Reset live in one dock directly under the scene. */
+:is(.playback-row.physics-first-play, .mechanics-playback, .em-playback, .gas-playback, .wave-playback) { padding: 8px; border-radius: 16px; background: var(--surface-floating); border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); box-shadow: var(--elevation-1); }
+.playback-row.physics-first-play .time-display { flex-basis: auto; margin: 0 6px 0 0; }
+.quick-search-dialog { box-shadow: var(--elevation-3), 0 30px 80px #0b22282e; }
+
+/* ── Simulation stage ── */
+/* Direct-manipulation handles: one grab → hover → pressed language. :where() keeps each simulation's own
+   focus ring in charge; only cursor and a filter change, never position, so drags stay 1:1. */
+:where(.wave-control, .launch-aim-handle, [data-object-handle], [data-screen-handle], [data-focus-handle], #gas-piston, .gas-piston-handle,
+  [data-em-gesture], #inclined-grip, #inclined-cart-grip, .field-charge, .field-probe, .newton-force-handle, .newton-block, [data-hooke-weight], [data-lab-drag-handle]) { cursor: grab; transition: filter var(--motion-fast) var(--ease-standard); }
+:where(.wave-control, .launch-aim-handle, [data-object-handle], [data-screen-handle], [data-focus-handle], .gas-piston-handle,
+  [data-em-gesture], .field-charge, .field-probe, .newton-force-handle, .newton-block, [data-hooke-weight], [data-lab-drag-handle]):hover { filter: brightness(1.12); }
+:where(.wave-control, .launch-aim-handle, [data-object-handle], [data-screen-handle], [data-focus-handle], #gas-piston, .gas-piston-handle,
+  [data-em-gesture], #inclined-grip, #inclined-cart-grip, .field-charge, .field-probe, .newton-force-handle, .newton-block, [data-hooke-weight], [data-lab-drag-handle]):active { cursor: grabbing; filter: brightness(.94) saturate(1.15); }
+/* Analyze panels ease in when the mode switches (they were display:none in Explore). */
+main:not(.sim-mode-explore) :is(.graphs-section, .mechanics-graphs, .physics-first-graphs, .inclined-graph-section, .wave-graphs, .em-graph, .optics-graph, .gas-graph, .simulation-measurement-panel, .compare-workspace, .data-equations) { animation: physicslab-enter var(--motion-slow) var(--ease-standard) backwards; }
+/* Scene header and in-scene gesture tip (previously styled only after Projectile's CSS loaded). */
+.viewport-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.physics-stage-tip { position: relative; z-index: 1; padding: 10px 14px 0; font-size: 13px; letter-spacing: .04em; color: #e8f5f2; line-height: 1.4; }
+
+/* ── Home ── */
+.hero-card { background: linear-gradient(135deg, #18454d 0%, #133a41 55%, #10323a 100%); box-shadow: var(--elevation-3); }
+.stat-card { box-shadow: var(--elevation-1); border-radius: 16px; }
+.stat-card:hover { box-shadow: var(--elevation-2); }
+.stat-card > .icon { box-sizing: content-box; padding: 10px; border-radius: 12px; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+.stat-card strong { letter-spacing: -.02em; }
+
+/* ── Laboratory & Learning ── */
+/* The grade picker is the header of the discovery panel, not a second card inside it. */
+.lab-discovery .thpt-lab-program { margin: 0 0 20px; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.lab-discovery .thpt-lab-program h2 { margin-bottom: 14px; }
+.lab-discovery .thpt-lab-program p { margin-top: 12px; }
+.lab-discovery .thpt-grade-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 4px; border-radius: 16px; background: var(--surface-alt); border: 1px solid var(--line); box-shadow: var(--elevation-inset); }
+.lab-discovery .thpt-grade-tabs button { flex: 0 1 auto; min-width: 104px; border-color: transparent; background: transparent; color: var(--muted); }
+.lab-discovery .thpt-grade-tabs button:hover:not([aria-pressed=true]) { color: var(--ink); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.lab-discovery .thpt-grade-tabs button[aria-pressed=true] { background: var(--surface); color: var(--primary); border-color: transparent; box-shadow: var(--elevation-1); }
+@media (max-width: 560px) {
+  .lab-discovery .thpt-grade-tabs { display: flex; flex-wrap: nowrap; }
+  .lab-discovery .thpt-grade-tabs button { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+}
+
+/* ── Motion ── */
+@keyframes physicslab-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes physicslab-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes physicslab-spin { to { transform: rotate(1turn); } }
+#main > .page-heading, #main > .sim-stage-toolbar { animation: physicslab-enter var(--motion-page) var(--ease-standard) both; }
+/* Cards rise in sequence on route entry and on every filter re-render. Fill mode "backwards" so the
+   hover lift still works once the entrance ends. */
+:is(.simulation-grid, .category-grid, .stats-row, .learning-home-cards, .lab-discovery-grid) > * { animation: physicslab-rise var(--motion-slow) var(--ease-emphasized) backwards; }
+:is(.simulation-grid, .category-grid, .stats-row, .learning-home-cards, .lab-discovery-grid) > :nth-child(2) { animation-delay: var(--motion-stagger); }
+:is(.simulation-grid, .category-grid, .stats-row, .learning-home-cards, .lab-discovery-grid) > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+:is(.simulation-grid, .category-grid, .stats-row, .learning-home-cards, .lab-discovery-grid) > :nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+:is(.simulation-grid, .category-grid, .stats-row, .learning-home-cards, .lab-discovery-grid) > :nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+:is(.simulation-grid, .category-grid, .stats-row, .learning-home-cards, .lab-discovery-grid) > :nth-child(n+6) { animation-delay: calc(var(--motion-stagger) * 5); }
+/* Search re-renders while typing (library.js, learning-overview.js) skip the entrance. */
+.simulation-grid.no-enter > *, .no-enter .learning-home-cards > * { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .simulation-card:hover, .lab-discovery-card:hover, .category-card:hover, .learning-home-cards > :hover { transform: none; }
+  .loading::before { animation: none; }
+}

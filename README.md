@@ -1,4 +1,6 @@
-> **PhysicsLab 2.4.1 — Data Integrity Hotfix (2026-10-14):** Đã vá AUD-002/003/004 và autosave AUD-005 trong mã nguồn. `node scripts/check.mjs` PASS (210 modules) và `node --test tests/*.test.js` **291/291 PASS**. Vite build/Browser/Offline **chưa xác minh lại** trong môi trường này vì chưa cài đủ dependency; **chưa Stable**. Changelog & hướng dẫn tại [`docs/PHYSICSLAB_2_4_1_HOTFIX.md`](docs/PHYSICSLAB_2_4_1_HOTFIX.md). Các checkpoint bên dưới là lịch sử các phiên trước.
+> **PhysicsLab 2.5.0-RC · kiểm chứng workspace 2026-11-03:** 304/304 unit tests, production build, browser QA và online migration QA PASS. Bản 2.5 chạy online-only; `/sw.js` được giữ làm kill switch để retire Service Worker của bản cũ. Đây là Release Candidate, chưa phải tuyên bố phát hành Stable. Các checkpoint bên dưới là lịch sử.
+
+> **PhysicsLab 2.4.1 — Data Integrity Hotfix (2026-10-14):** Đã vá AUD-002/003/004 và autosave AUD-005 trong mã nguồn. Changelog & hướng dẫn tại [`docs/PHYSICSLAB_2_4_1_HOTFIX.md`](docs/PHYSICSLAB_2_4_1_HOTFIX.md).
 
 > **AUD-001 fixed in source (2026-10-14):** Trang `#/learning` hiện dùng danh mục 49 bài Learning 3.0 theo lớp 10/11/12, tìm kiếm/chủ đề và tách 16 hoạt động khám phá cũ ra lối vào riêng. `npm run check:core`: **280/280 PASS**. Chưa xác nhận production build/Browser/Offline cho Patch này trên Windows; xem [`docs/audits/AUD_001_RESOLUTION.md`](docs/audits/AUD_001_RESOLUTION.md). Vẫn `2.4.0-dev`, chưa Stable.
 

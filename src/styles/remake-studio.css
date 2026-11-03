@@ -121,3 +121,31 @@ body[data-theme=dark] .vector-handle {fill:#223b41;}
 .lab-discovery-grid .lab-discovery-card{justify-content:flex-start;}
 .lab-discovery-card[aria-pressed=true] .lab-card-preview{border-color:color-mix(in srgb,var(--primary) 60%,var(--line));}
 @media(max-width:600px){.lab-discovery-card{min-height:196px}.lab-card-preview{min-height:76px;max-height:85px}}
+/* 2.5 Explore/Analyze: Explore keeps the scene, direct controls and live readouts;
+   graphs, data tables, measurement logs and run comparison appear in Analyze. */
+.sim-mode-switch {display:inline-flex;padding:4px;gap:4px;border-radius:14px;background:var(--surface-alt);border:1px solid var(--line);box-shadow:var(--elevation-inset);}
+.sim-mode-switch button {min-height:44px;min-width:96px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:background var(--motion-micro) var(--ease-out),color var(--motion-micro) var(--ease-out),box-shadow var(--motion-micro) var(--ease-out),transform var(--motion-micro) var(--ease-out);}
+.sim-mode-switch button:hover {color:var(--ink);}
+.sim-mode-switch button:active {transform:scale(.97);}
+.sim-mode-switch button[aria-pressed=true] {background:var(--surface);color:var(--primary);box-shadow:var(--elevation-1);}
+.sim-mode-switch button:focus-visible {outline:3px solid var(--primary);outline-offset:2px;}
+.sim-mode-explore :is(.graphs-section,.mechanics-graphs,.physics-first-graphs,.inclined-graph-section,.wave-graphs,.em-graph,.optics-graph,.gas-graph,.simulation-measurement-panel,.compare-workspace,.data-equations) {display:none!important;}
+@media(max-width:780px){.sim-mode-switch{display:grid;grid-template-columns:1fr 1fr}.sim-mode-switch button{min-width:0}}
+/* Floating stage toolbar: mode switch directly above every simulation scene. */
+.sim-stage-toolbar {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:6px;border-radius:18px;background:var(--surface-floating);border:1px solid var(--line);box-shadow:var(--elevation-2);position:relative;z-index:2;}
+.sim-stage-toolbar-hint {font-size:13px;color:var(--muted);line-height:1.4;}
+[data-sim-step] {transition:transform var(--motion-micro) var(--ease-out);}
+[data-sim-step]:active {transform:scale(.96);}
+@media(max-width:780px){.sim-stage-toolbar{padding:5px}.sim-stage-toolbar .sim-mode-switch{width:100%}.sim-stage-toolbar-hint{display:none}}
+/* Shared hint-label toggle: hides only drag instructions, never values, units or warnings. */
+.sim-hint-toggle {min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background var(--motion-micro) var(--ease-out),color var(--motion-micro) var(--ease-out),transform var(--motion-micro) var(--ease-out);}
+.sim-hint-toggle::before {content:'○ ';}
+.sim-hint-toggle[aria-pressed=true] {color:var(--primary);border-color:color-mix(in srgb,var(--primary) 45%,var(--line));}
+.sim-hint-toggle[aria-pressed=true]::before {content:'● ';}
+.sim-hint-toggle:active {transform:scale(.97);}
+.sim-hint-toggle:focus-visible {outline:3px solid var(--primary);outline-offset:2px;}
+/* Not hidden on purpose: optics ray legend, gas log-scale note, charge-sign and collision notes, parameter-reset notice. */
+.sim-hide-hints :is(.wave-gesture-hint,.physics-stage-tip,.inclined-gesture-hint,.em-gesture-hint,.optics-bottom-label,.inclined-info,.gas-scene-label,.wave-drag-label,.launch-aim-hint) {display:none!important;}
+@media(max-width:780px){.sim-stage-toolbar{display:grid;grid-template-columns:1fr auto}.sim-stage-toolbar .sim-mode-switch{width:auto}}
+/* Below ~370 px the mode switch and hint toggle no longer fit side by side without wrapping words. */
+@media(max-width:369px){.sim-stage-toolbar{grid-template-columns:1fr}.sim-stage-toolbar .sim-mode-switch{width:100%}.sim-stage-toolbar .sim-mode-switch button{flex:1}}

@@ -4,6 +4,8 @@ const path = require('node:path');
 
 module.exports = async function checkExperiments(browser, base, out) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'vi-VN' });
+  // Experiment Studio (measurement runs) lives in the Analyze mode introduced in 2.5.
+  await context.addInitScript(() => { try { localStorage.setItem('physicslab.simulation-mode', 'analyze'); } catch {} });
   const page = await context.newPage();
   const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
   const snapshot = () => page.evaluate(()=>JSON.parse(localStorage.getItem('physicslab.experiments.v1')));

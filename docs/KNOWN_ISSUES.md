@@ -1,4 +1,6 @@
-**MỚI — AUD-001:** mã nguồn đã chuyển Learning Home sang catalog 49 bài reader-first và tách hoạt động khám phá cũ thành route `explore-*`; 280/280 core tests PASS. Browser, build và offline của Patch mới vẫn chờ kiểm chứng trên Windows. Xem [AUD_001_RESOLUTION.md](audits/AUD_001_RESOLUTION.md).
+> **PhysicsLab 2.5.0-RC · 2026-11-03:** 304/304 unit tests, production build, browser QA và online migration QA PASS. Đây là Release Candidate, chưa phải Stable; các mốc kiểm thử thấp hơn bên dưới là lịch sử.
+
+**AUD-001:** mã nguồn đã chuyển Learning Home sang catalog 49 bài reader-first và tách hoạt động khám phá cũ thành route `explore-*`. Xem [AUD_001_RESOLUTION.md](audits/AUD_001_RESOLUTION.md).
 
 **Cập nhật 2026-10-14, QA Hardening:** sửa chấm câu số/đơn vị, bảo toàn điểm bài kiểm tra khi luyện câu lẻ và trộn đề đa bài; mã mới có 275/275 unit tests PASS. Production Browser/Offline QA của checkpoint **chưa chạy**, cần kiểm tra trên Windows. Nội dung học thuật vẫn cần giáo viên phản biện. Xem [LEARNING_3_0_QA_HARDENING.md](LEARNING_3_0_QA_HARDENING.md). Những dòng 19/49 dưới đây là trạng thái lịch sử.
 
@@ -8,11 +10,11 @@
 
 # Known issues
 
-- PhysicsLab code is `2.4.0-dev` (**not Stable**). 19 bài đã qua automated QA; 30 curriculum items lớp 11–12 còn cần biên soạn và toàn bộ nội dung mới vẫn cần giáo viên phản biện độc lập.
+- PhysicsLab code is `2.5.0-RC` (**not Stable**). Curriculum content and simulations still need independent teacher review.
 - Hooke intentionally models the linear elastic and damped-motion regime; non-linear springs and material failure are outside the current model.
 - The 3D Explorer is a camera-fitted Canvas 2D projection, not WebGL. It now provides SI axes/grids, model-time playback and physical vectors for the two current scenes, but not arbitrary 3D construction, lighting or occlusion.
 - The five Phase B priority simulations now have model-linked direct apparatus controls and a shared session measurement/CSV panel. The remaining simulation benches still vary in interaction depth and need real-student usability comparison; the new session table is not automatically copied into Student Notebook.
 - Student notebooks and Teacher Studio are local-first and do not synchronize between devices or provide accounts/class rosters.
-- PWA manifest, install icons and user-initiated update notice are implemented. Multi-tab upgrades, Firefox and touch devices still require real-device/manual verification.
+- PhysicsLab 2.5 is online-only and no longer publishes a manifest or installs an offline worker. The old worker migration is automated; Firefox, actual touch devices and screen-reader behavior still require manual verification.
 - Animation-loop cleanup and automated 1920 px acceptance are covered, but full CPU/FPS profiling, real touch devices, and Firefox/cross-browser manual testing are not yet verified.
 - All 13 simulation routes received changes through the two Simulation Remake rounds, but equivalence to PhET and usability on all physical devices have **not** been independently established; do not claim such equivalence.

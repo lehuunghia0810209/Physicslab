@@ -72,3 +72,6 @@
 .gas-target-line{stroke:var(--amber);stroke-width:3;stroke-dasharray:9 7;opacity:.9;pointer-events:none}
 #gas-scene .gas-target-label{fill:var(--amber);font-size:12px;font-weight:700;pointer-events:none}
 #gas-target-line[hidden]{display:none}
+
+/* 2.5: rod and grip are draggable handles of the piston. */
+#gas-scene .gas-piston-handle{cursor:ew-resize;touch-action:none;pointer-events:all;}

@@ -6,8 +6,10 @@ import { Timeline } from '../../engines/timeline.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { quantizeParameter, clampSceneValue } from '../../core/direct-manipulation.js';
 import { createInclineRelease, TRACK_LENGTH } from '../../core/incline-release.js';
+import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
 
-export function mount(main, { progress }) {
+export function mount(main, context) {
+  const { progress } = context;
   const id = 'inclined-plane';
   const saved = progress.get().sessions[id];
   let params = { ...DEFAULT_INCLINED };
@@ -110,6 +112,7 @@ export function mount(main, { progress }) {
   for (const key of ['angle','mass','gravity','mu']) main.querySelector(`#${key}`).addEventListener('input',event=>apply({...params,[key]:Number(event.target.value)}),{signal:abort.signal});
   const toScene=e=>{const matrix=stage.getScreenCTM();return matrix?new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse()):null;};
   let drag=null;
+  holdTouchOnHandles(stage, '#inclined-grip,#inclined-cart-grip', abort.signal);
   grip.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;const pt=toScene(e);if(!pt)return;
     drag={id:e.pointerId,kind:'angle',start:pt,angle:params.angle};
@@ -149,5 +152,7 @@ export function mount(main, { progress }) {
   main.querySelector('#playback-rate').addEventListener('change',event=>timeline.rate(Number(event.target.value)),{signal:abort.signal});
   const unsubscribe=timeline.state.subscribe(()=>{play.textContent=timeline.state.get().playing?'Đang chạy':'Chạy';});
   syncParameters();graph.setModel(animation);timeline.seek(saved?.time??0);frame(timeline.state.get().time);
-  return ()=>{persist();unsubscribe();abort.abort();timeline.destroy();};
+  // Shared studio controls (teacher pause, Step) read playback state through this hook.
+  context.activeSimulation=()=>({id,parameters:{...params},state:timeline.state.get(),measurements:animation.at(timeline.state.get().time)});
+  return ()=>{persist();unsubscribe();abort.abort();timeline.destroy();context.activeSimulation=null;};
 }

@@ -6,7 +6,8 @@ import { Timeline } from '../../engines/timeline.js';
 import { path } from '../../engines/svg.js';
 import { normalizePointerX } from '../../core/direct-manipulation.js';
 import { orbitForceDirection } from '../../core/lorentz-vectors.js';
-import { magneticKnobValue } from '../../core/magnetism-gestures.js';
+import { magneticKnobValue, magneticKnobX } from '../../core/magnetism-gestures.js';
+import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
 
 export function mount(main, context) {
   const { progress } = context;
@@ -90,12 +91,17 @@ export function mount(main, context) {
       : readout('flux', 'Từ thông Φ', 'Wb') + readout('emf', 'Suất điện động ε', 'V') + readout('current', 'Dòng cảm ứng I', 'A') + readout('period', 'Chu kỳ T', 's');
   }
 
+  let orbitCache = null;
   function renderScene(state) {
     if (params.mode === 'lorentz') {
-      const samples = Array.from({ length: 121 }, (_, index) => model.at(model.duration * index / 120));
-      const maxRadius = Math.max(1, ...samples.map(point => Math.hypot(point.x, point.y)));
-      const scale = Math.min(18, 105 / maxRadius);
-      const coords = samples.map(point => [300 + point.x * scale, 150 - point.y * scale]);
+      // The full orbit depends only on the model, not on time: sample it once per model.
+      if (orbitCache?.model !== model) {
+        const samples = Array.from({ length: 121 }, (_, index) => model.at(model.duration * index / 120));
+        const maxRadius = Math.max(1, ...samples.map(point => Math.hypot(point.x, point.y)));
+        const scale = Math.min(18, 105 / maxRadius);
+        orbitCache = { model, scale, coords: samples.map(point => [300 + point.x * scale, 150 - point.y * scale]) };
+      }
+      const { scale, coords } = orbitCache;
       const currentX = 300 + state.x * scale;
       const currentY = 150 - state.y * scale;
       const forceDirection = orbitForceDirection(state,params.charge);
@@ -166,11 +172,13 @@ export function mount(main, context) {
   const bind = (selector, event, handler) => main.querySelector(selector).addEventListener(event, handler, { signal: abort.signal });
   let scenePointer = null;
   let sceneGesture = null;
+  let grabOffset = 0;
   const moveScenePointer = event => {
     const matrix=scene.getScreenCTM();
     const scenePoint=matrix?new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse()):null;
     if(!scenePoint)return;
-    const fraction=Math.max(0,Math.min(1,scenePoint.x/620));
+    // Knobs keep the offset between finger and knob centre, so grabbing never jumps the value.
+    const fraction=Math.max(0,Math.min(1,(scenePoint.x-(sceneGesture?grabOffset:0))/620));
     if (sceneGesture === 'pitchAngle') {
       const angle = magneticKnobValue(fraction,'pitchAngle');
       if (angle !== params.pitchAngle) replaceModel({...params,pitchAngle:angle},{retainTime:true});
@@ -181,10 +189,17 @@ export function mount(main, context) {
       timeline.seek(fraction*model.duration);persist();
     }
   };
+  holdTouchOnHandles(scene, '[data-em-gesture]', abort.signal);
   scene.addEventListener('pointerdown',event=>{
     if(event.button!==0&&event.pointerType==='mouse')return;
     scenePointer=event.pointerId;
     sceneGesture=event.target.closest?.('[data-em-gesture]')?.dataset.emGesture||null;
+    grabOffset=0;
+    if(sceneGesture){
+      const matrix=scene.getScreenCTM();
+      const start=matrix?new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse()):null;
+      if(start)grabOffset=start.x-magneticKnobX(params[sceneGesture],sceneGesture);
+    }
     scene.setPointerCapture?.(event.pointerId);moveScenePointer(event);
   },{signal:abort.signal});
   scene.addEventListener('pointermove',event=>{if(event.pointerId===scenePointer)moveScenePointer(event);},{signal:abort.signal});

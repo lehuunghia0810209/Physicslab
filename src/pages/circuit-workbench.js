@@ -94,6 +94,7 @@ export function mountCircuitWorkbench(host, options = {}) {
   function renderSamples() {
     $('#cwb-record-body').innerHTML = samples.length ? samples.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.time)}</td><td>${esc(s.status)}</td><td>${fmt(s.voltage, 2)}</td><td>${fmt(s.current, 4)}</td><td>${fmt(s.power, 2)}</td></tr>`).join('') : '<tr><td colspan="6">Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!</td></tr>';
     $('[data-export]').disabled = $('[data-clear-record]').disabled = !samples.length;
+    options.onSamples?.(structuredClone(samples));
   }
   function renderInspector(solved) {
     const body = $('#cwb-inspector-body');

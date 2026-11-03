@@ -14,14 +14,6 @@
 .mechanics-visual-key,.gas-live-legend { line-height:1.45; }
 .simulation-layout,.mechanics-layout,.field-layout,.gas-layout,.em-layout,.optics-layout { min-width:0; }
 .simulation-studio-bar,.teacher-studio { scroll-margin-top:88px; }
-.offline-update-notice { position:fixed;z-index:900;right:clamp(12px,2vw,25px);bottom:clamp(12px,2vw,25px);width:min(420px,calc(100vw - 24px));padding:15px 17px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);box-shadow:0 15px 45px #0004;display:grid;gap:12px; }
-.offline-update-notice p { margin:0;display:grid;gap:5px;font-size:13px;line-height:1.5; }
-.offline-update-notice p strong { font-size:16px; }
-.offline-update-notice p span { color:var(--muted); }
-.offline-update-notice > div { display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap; }
-.offline-update-notice button { padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface-alt);color:var(--ink);font:inherit;font-weight:700;cursor:pointer; }
-.offline-update-notice button[data-offline-refresh] { background:var(--primary);color:white;border-color:var(--primary); }
-.offline-update-notice button:focus-visible { outline:3px solid var(--primary);outline-offset:3px; }
 @media(max-width:680px) {
  .mechanics-stage-hud { top:8px!important;left:8px!important;right:8px!important; }
  .mechanics-stage-hud span { font-size:10px!important;padding:5px 7px!important;letter-spacing:0; }
@@ -32,5 +24,5 @@
  .mechanics-scene::after { letter-spacing:0!important; white-space:nowrap; font-size:10px; }
 }
 @media(prefers-reduced-motion:reduce) {
- :where(.physics-stage,.mechanics-scene,.newton-scene) *, .offline-update-notice { transition:none!important;animation:none!important;scroll-behavior:auto!important; }
+ :where(.physics-stage,.mechanics-scene,.newton-scene) * { transition:none!important;animation:none!important;scroll-behavior:auto!important; }
 }

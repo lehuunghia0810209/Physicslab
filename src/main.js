@@ -10,26 +10,21 @@ import './styles/simulation-experience.css';
 import './styles/phet-experience.css';
 import './styles/polish-2-0.css';
 import './styles/remake-r4-ux.css';
+import './styles/depth-2-5.css';
 import { shell } from './app/shell.js';
 import { installQuickSearch } from './app/quick-search.js';
 import { createRouter } from './app/router.js';
 import { createProgress, browserStorage } from './core/progress.js';
 import { SimulationRegistry } from './data/registry.js';
-import { installOfflineUpdateNotice } from './app/offline-updates.js';
+import { retireServiceWorker } from './app/retire-service-worker.js';
 import { version as APP_VERSION } from '../package.json';
 
 window.PHYSICSLAB_VERSION = APP_VERSION;
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
-      .then(registration => {
-        installOfflineUpdateNotice(registration);
-        // Updates are only applied after an explicit user action.
-        registration.update().catch(() => {});
-      }).catch(() => {});
-  }, { once: true });
-}
+// Earlier releases installed an offline Service Worker; 2.5 is online-only.
+window.addEventListener('load', () => {
+  retireServiceWorker({ scope: new URL(import.meta.env.BASE_URL, location.href).href });
+}, { once: true });
 
 const progress = createProgress(browserStorage());
 const context = { progress, registry: SimulationRegistry, activeSimulation: null };
