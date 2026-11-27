@@ -75,3 +75,19 @@
 
 /* 2.5: rod and grip are draggable handles of the piston. */
 #gas-scene .gas-piston-handle{cursor:ew-resize;touch-action:none;pointer-events:all;}
+/* Thermometer (linear Kelvin scale) and heat-exchange indicator driven by dQ/dt of the model. */
+.gas-thermo-tube { fill: color-mix(in srgb,var(--surface) 85%,#cfe3e6); stroke: var(--pve-apparatus); stroke-width: 1.5; }
+.gas-thermo-column, .gas-thermo-bulb { fill: #d9534f; }
+.gas-thermo-bulb { stroke: var(--pve-apparatus); stroke-width: 1.5; }
+.gas-thermo-scale line { stroke: var(--muted); stroke-width: 1; }
+#gas-scene .gas-thermo-scale text { font-size: 9.5px; fill: var(--muted); }
+#gas-scene .gas-thermo-value { font-size: 12px; font-weight: 800; fill: var(--ink); }
+.gas-heat-plate { fill: color-mix(in srgb,var(--pve-apparatus) 70%,#000); }
+.gas-flames path { fill: #f08a24; stroke: #ffd36e; stroke-width: 1; }
+.gas-heat[data-flow=none] .gas-flames, .gas-heat[data-flow=out] .gas-flames { display: none; }
+.gas-heat[data-flow=in] .gas-heat-plate { fill: #e07a2a; }
+.gas-heat[data-flow=out] .gas-heat-plate { fill: #4f8fd6; }
+#gas-scene .gas-heat-label { font-size: 12px; font-weight: 800; fill: var(--ink); }
+.gas-heat[data-flow=in] .gas-heat-label { fill: #c4581a; }
+.gas-heat[data-flow=out] .gas-heat-label { fill: #2f6fb6; }
+#gas-scene .gas-thermo-unit{font-size:11px;font-weight:800;fill:var(--muted)}

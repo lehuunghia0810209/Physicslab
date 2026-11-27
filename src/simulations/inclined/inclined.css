@@ -31,3 +31,20 @@
 .inclined-friction{stroke:var(--amber);stroke-width:3;stroke-dasharray:4 3;}
 #inclined-scene{touch-action:pan-y;}
 @media(max-width:650px){.inclined-quick-actions{gap:6px;}.inclined-quick-actions .button{font-size:12px;padding:9px 10px;}}
+/* Free-body diagram on the incline: one force scale, Ox along the slope, Oy along the normal, P split into Pₓ / Pᵧ. */
+.inclined-angle-arc{fill:none;stroke:var(--pve-highlight);stroke-width:2.2}
+#inclined-scene .inclined-angle-arc-label{fill:var(--pve-highlight);font-size:13px;font-weight:800}
+.inclined-axis{stroke:#cfe9e3;stroke-width:1.2;stroke-dasharray:3 4;opacity:.75}
+#inclined-scene .inclined-axis-label{fill:#cfe9e3;font-size:12px;font-style:italic;font-weight:700}
+.inclined-guide{stroke:#cfa8ff;stroke-width:1;stroke-dasharray:2 4;opacity:.8}
+.iv{stroke-width:3.6;stroke-linecap:round}.ih{stroke:none}
+.iv.inclined-gravity{stroke:#cfa8ff}.ih.inclined-gravity{fill:#cfa8ff}
+.iv.inclined-normal{stroke:#8fe3a2;stroke-dasharray:none}.ih.inclined-normal{fill:#8fe3a2}
+.iv.inclined-friction{stroke:var(--pve-friction);stroke-dasharray:none}.ih.inclined-friction{fill:var(--pve-friction)}
+.iv.inclined-component{stroke:#cfa8ff;stroke-width:2.4;stroke-dasharray:6 4}.ih.inclined-component{fill:#cfa8ff}
+#inclined-scene .it{font-size:12px;font-weight:800;paint-order:stroke;stroke:#0b252ecc;stroke-width:3px}
+#inclined-scene .it.inclined-gravity,#inclined-scene .it.inclined-component{fill:#cfa8ff}#inclined-scene .it.inclined-normal{fill:#8fe3a2}#inclined-scene .it.inclined-friction{fill:var(--pve-friction)}
+#inclined-scene .it-sub{font-size:9.5px}
+#inclined-scene .it.inclined-normal{text-anchor:end}
+.inclined-cg{fill:#fff;stroke:#0c2934;stroke-width:2}
+.iv,.ih,.it,.inclined-axis,.inclined-guide{pointer-events:none}

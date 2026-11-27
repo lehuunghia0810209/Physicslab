@@ -1,0 +1,13 @@
+.pve-scene { isolation: isolate; --pve-scene-background: color-mix(in srgb,var(--surface) 96%,var(--primary) 4%); }
+.pve-layer-hidden { display: none !important; }
+.pve-highlight { filter: brightness(1.12) drop-shadow(0 0 7px color-mix(in srgb,var(--pve-highlight) 58%,transparent)); }
+.pve-selected { filter: drop-shadow(0 0 0.35rem color-mix(in srgb,var(--pve-highlight) 72%,transparent)); }
+.pve-presentation { min-height: clamp(420px,62vh,760px); }
+.pve-presentation [data-pve-layer="annotations"] { font-size: 1.08em; }
+[data-pve-layer="measurements"] { font-variant-numeric: tabular-nums; }
+.pve-scene :is([data-pve-layer="measurements"],[data-pve-layer="annotations"],[data-pve-layer="teacher"]) { pointer-events: none; }
+.pve-scene [data-pve-interactive] { pointer-events: auto; }
+.pve-scene [data-pve-layer="interaction"] { touch-action: none; }
+.pve-scene [data-pve-layer="interaction"]:focus-visible { outline: 3px solid var(--pve-focus); outline-offset: 3px; }
+.pve-dragging { cursor: grabbing !important; filter: brightness(.94) saturate(1.15); }
+@media (prefers-reduced-motion: reduce) { .pve-highlight { filter: brightness(1.08); } }

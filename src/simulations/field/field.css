@@ -34,3 +34,11 @@
 .field-charge:focus-visible .field-hit,.field-probe:focus-visible .field-hit{stroke:var(--amber);stroke-width:3}
 .field-stage [role=slider]{outline:none}
 @media(max-width:600px){.field-scene-actions button{flex:1 1 110px}.field-scene-actions label{flex:1 1 92px;justify-content:center}}
+/* Charges as shaded spheres with a halo ∝ |q|; direction heads on field lines from the real E. */
+.field-halo{fill:none;stroke-width:6;opacity:.22;pointer-events:none}
+.field-charge[data-sign=pos] .field-halo{stroke:#16836d}.field-charge[data-sign=neg] .field-halo{stroke:#bb4b64}.field-charge[data-sign=zero] .field-halo{stroke:none}
+.field-body{stroke:#fff;stroke-width:2;filter:drop-shadow(0 3px 4px #0005)}
+.field-q-label{font-size:13px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;pointer-events:none}
+.field-line-head{fill:var(--primary);opacity:.85;pointer-events:none}
+.field-flow-line{stroke-width:1.9;opacity:.75}
+.field-live-head{fill:#f0bc65;pointer-events:none}.field-live-caption{paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px}

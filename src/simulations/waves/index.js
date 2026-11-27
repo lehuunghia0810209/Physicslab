@@ -6,6 +6,7 @@ import { Timeline } from '../../engines/timeline.js';
 import { path } from '../../engines/svg.js';
 import { quantizeParameter, clampSceneValue } from '../../core/direct-manipulation.js';
 import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
+import { VisualScene } from '../../engines/visual-engine.js';
 
 // SVG units per metre of transverse displacement; string, probe and source knob share it.
 const WAVE_Y_SCALE = 20;
@@ -30,14 +31,20 @@ export function mount(main, context) {
   progress.visit(id, 'Khám phá sóng truyền trên dây');
   main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">DAO ĐỘNG & SÓNG · LỚP 11</p><h1>Sóng trên dây</h1><p>Kéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
     <section class="wave-viewport panel"><div class="wave-toolbar"><span class="tag" id="wave-scene-mode">XUNG SÓNG · ĐẦU CỐ ĐỊNH</span><strong id="wave-time">t = 0 s</strong></div>
-      <svg id="wave-scene" viewBox="0 0 640 220" role="img" aria-label="Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được">
-        <line class="wave-axis" x1="40" y1="110" x2="600" y2="110"></line><line class="wave-grid" x1="40" y1="20" x2="40" y2="200"></line>
-        <line id="wave-boundary-post" class="wave-boundary-post" x1="600" y1="38" x2="600" y2="182"></line><path id="wave-profile" class="wave-profile"></path>
-        <line id="wave-probe-line" class="wave-probe-line" x1="180" y1="38" x2="180" y2="182"></line><circle id="wave-probe" class="wave-probe" cx="180" cy="110" r="7"></circle>
-        <g id="wave-probe-control" class="wave-control" data-wave-drag="probe" role="slider" tabindex="0" aria-label="Vị trí đầu dò" aria-valuemin="0" aria-valuemax="8" aria-valuenow="2"><circle class="wave-hit-target" cx="180" cy="31" r="60"></circle><circle class="wave-handle-halo" cx="180" cy="31" r="20"></circle><circle class="wave-handle" cx="180" cy="31" r="9"></circle><text x="180" y="16" text-anchor="middle">ĐẦU DÒ</text></g>
-        <g id="wave-source-control" class="wave-control" data-wave-drag="source" role="slider" tabindex="0" aria-label="Biên độ nguồn" aria-valuemin="0.1" aria-valuemax="2" aria-valuenow="0.5"><line id="wave-source-arm" class="wave-source-arm" x1="20" y1="110" x2="40" y2="110"></line><circle class="wave-hit-target" id="wave-source-hit" cx="40" cy="110" r="60"></circle><circle class="wave-handle-halo" id="wave-source-halo" cx="40" cy="110" r="20"></circle><circle class="wave-source-handle" id="wave-source-handle" cx="40" cy="110" r="10"></circle><text x="58" y="187" class="wave-drag-label">KÉO NGUỒN</text></g>
-        <text x="48" y="208">0 m</text><text id="wave-length-label" x="585" y="208" text-anchor="end">8 m</text><text x="600" y="104" text-anchor="end">x</text>
+      <svg id="wave-scene" viewBox="0 0 640 220" role="group" aria-label="Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được">
+        <defs><pattern id="wave-wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="wave-hatch-line"/></pattern></defs>
+        <line class="wave-axis" data-pve-layer="environment" x1="40" y1="110" x2="600" y2="110"></line><g id="wave-guides" class="wave-guides" data-pve-layer="environment" aria-hidden="true"></g><path id="wave-envelope" class="wave-envelope" data-pve-layer="environment" aria-hidden="true"></path>
+        <g id="wave-driver" class="wave-driver" data-pve-layer="apparatus" aria-hidden="true"><line id="wave-driver-rod" class="wave-driver-rod" x1="40" y1="150" x2="40" y2="110"></line><rect class="wave-driver-box" x="16" y="150" width="48" height="36" rx="6"></rect><rect class="wave-driver-slot" x="36" y="146" width="8" height="8" rx="2"></rect><circle class="wave-driver-dial" cx="30" cy="168" r="7"></circle><path class="wave-driver-wave" d="M44,168 q4,-6 8,0 t8,0"></path></g>
+        <g id="wave-end-fixed" class="wave-end" data-pve-layer="apparatus" aria-hidden="true"><rect class="wave-wall" x="606" y="28" width="30" height="164" fill="url(#wave-wall-hatch)"></rect><line class="wave-wall-face" x1="606" y1="28" x2="606" y2="192"></line><rect class="wave-clamp" x="596" y="101" width="14" height="18" rx="3"></rect></g>
+        <g id="wave-end-free" class="wave-end" data-pve-layer="apparatus" aria-hidden="true"><line class="wave-pole" x1="606" y1="26" x2="606" y2="190"></line><rect class="wave-pole-base" x="590" y="188" width="32" height="8" rx="3"></rect><ellipse id="wave-end-ring" class="wave-ring" cx="606" cy="110" rx="9" ry="5"></ellipse></g>
+        <path id="wave-profile-core" class="wave-profile-core" data-pve-layer="objects" aria-hidden="true"></path><path id="wave-profile" class="wave-profile" data-pve-layer="objects"></path><g id="wave-beads" class="wave-beads" data-pve-layer="objects" aria-hidden="true"></g>
+        <g id="wave-dims" class="wave-dims" data-pve-layer="measurements" aria-hidden="true"><g id="wave-lambda" class="wave-dim"><line class="wave-dim-line"></line><line class="wave-dim-tick"></line><line class="wave-dim-tick"></line><text class="wave-dim-label"></text></g><g id="wave-amp" class="wave-dim"><line class="wave-dim-line"></line><text class="wave-dim-label"></text></g><g id="wave-nodes"></g></g>
+        <line id="wave-probe-line" class="wave-probe-line" data-pve-layer="measurements" x1="180" y1="38" x2="180" y2="182"></line><circle id="wave-probe" class="wave-probe" data-pve-layer="measurements" cx="180" cy="110" r="7"></circle>
+        <g id="wave-probe-control" class="wave-control" data-pve-layer="interaction" data-wave-drag="probe" role="slider" tabindex="0" aria-label="Vị trí đầu dò" aria-valuemin="0" aria-valuemax="8" aria-valuenow="2"><circle class="wave-hit-target" cx="180" cy="31" r="60"></circle><circle class="wave-handle-halo" cx="180" cy="31" r="20"></circle><circle class="wave-handle" cx="180" cy="31" r="9"></circle><text x="180" y="16" text-anchor="middle">ĐẦU DÒ</text></g>
+        <g id="wave-source-control" class="wave-control" data-pve-layer="interaction" data-wave-drag="source" role="slider" tabindex="0" aria-label="Biên độ nguồn" aria-valuemin="0.1" aria-valuemax="2" aria-valuenow="0.5"><line id="wave-source-arm" class="wave-source-arm" x1="20" y1="110" x2="40" y2="110"></line><circle class="wave-hit-target" id="wave-source-hit" cx="40" cy="110" r="60"></circle><circle class="wave-handle-halo" id="wave-source-halo" cx="40" cy="110" r="20"></circle><circle class="wave-source-handle" id="wave-source-handle" cx="40" cy="110" r="10"></circle><text x="72" y="182" class="wave-drag-label">KÉO NGUỒN</text></g>
+        <text x="40" y="212" text-anchor="middle">0 m</text><text id="wave-length-label" x="600" y="212" text-anchor="middle">8 m</text><text x="592" y="104" text-anchor="end">x</text>
       </svg>
+      <p class="wave-legend" aria-hidden="true"><span class="lg-bead">Phần tử dây: chỉ dao động lên – xuống</span><span class="lg-mark">Phần tử đánh dấu</span><span class="lg-dir">Sóng truyền dọc theo dây →</span></p>
       <p class="wave-gesture-hint" id="wave-gesture-hint">Kéo nút NGUỒN lên hoặc xuống rồi thả để phát xung. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.</p>
       <div class="wave-readouts"><div><span>Biên độ thành phần A</span><strong id="wave-amplitude-value"></strong><small>m</small></div><div><span>Tần số f</span><strong id="wave-frequency-value"></strong><small>Hz</small></div><div><span>Bước sóng λ</span><strong id="wave-wavelength-value"></strong><small>m</small></div><div><span>Tốc độ truyền sóng</span><strong id="wave-speed"></strong><small>m/s</small></div><div><span>Li độ tại đầu dò</span><strong id="wave-displacement"></strong><small>m</small></div><div><span>Vận tốc dao động</span><strong id="wave-particle-velocity"></strong><small>m/s</small></div></div>
       <div class="wave-playback"><button class="button primary" id="wave-launch">Phát xung</button><button class="button secondary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
@@ -58,6 +65,8 @@ export function mount(main, context) {
   ];
   const play = main.querySelector('#play');
   const scrubber = main.querySelector('#scrubber');
+  const scene = new VisualScene({ root: main.querySelector('#wave-scene'), id, duration: model.duration }).mount();
+  context.visualScene = scene;
   const timeline = new Timeline(model.duration, frame, () => { progress.complete(id); persist(); });
   const abort = new AbortController();
   const bind = (selector, event, handler) => main.querySelector(selector).addEventListener(event, handler, { signal: abort.signal });
@@ -96,13 +105,91 @@ export function mount(main, context) {
       ? 'Kéo nút NGUỒN lên hoặc xuống rồi thả để phát sóng. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.'
       : 'Kéo nút NGUỒN để đổi biên độ. Kéo ĐẦU DÒ dọc theo dây để quan sát một phần tử khác.';
   }
+  // Beads sit at fixed x (every 5th profile sample = 0.25 m on the 8 m rope) and take the model displacement there:
+  // they move only perpendicular to the string, so particle motion and wave propagation stay visually distinct.
+  const beadLayer = main.querySelector('#wave-beads'), guideLayer = main.querySelector('#wave-guides'), SVGNS = 'http://www.w3.org/2000/svg';
+  const beads = [];
+  for (let index = 0; index <= 32; index++) {
+    const marked = index % 8 === 4;
+    const bead = document.createElementNS(SVGNS, 'circle');
+    bead.setAttribute('class', marked ? 'wave-bead is-marked' : 'wave-bead');
+    bead.setAttribute('r', marked ? '5.5' : '3');
+    beadLayer.append(bead); beads.push(bead);
+    if (marked) { const guide = document.createElementNS(SVGNS, 'line'); guide.dataset.index = String(index); guide.setAttribute('y1', '30'); guide.setAttribute('y2', '190'); guideLayer.append(guide); }
+  }
+  const dim = selector => { const group = main.querySelector(selector); return { group, line: group.querySelector('.wave-dim-line'), ticks: group.querySelectorAll('.wave-dim-tick'), label: group.querySelector('.wave-dim-label') }; };
+  const lambdaDim = dim('#wave-lambda'), ampDim = dim('#wave-amp'), nodeLayer = main.querySelector('#wave-nodes');
+  const set = (element, values) => { for (const key in values) element.setAttribute(key, values[key]); };
+  function drawApparatus(points, state, sceneX) {
+    const rope = isRopeMode();
+    const step = (points.length - 1) / 32;
+    beads.forEach((bead, index) => { const point = points[Math.round(index * step)]; set(bead, { cx: sceneX(point.x).toFixed(2), cy: (110 - point.y * WAVE_Y_SCALE).toFixed(2) }); });
+    for (const guide of guideLayer.children) { const x = sceneX(points[Math.round(Number(guide.dataset.index) * step)].x).toFixed(2); set(guide, { x1: x, x2: x }); }
+    main.querySelector('#wave-driver').style.display = rope ? '' : 'none';
+    main.querySelector('#wave-end-fixed').style.display = rope && params.boundary === 'fixed' ? '' : 'none';
+    main.querySelector('#wave-end-free').style.display = rope && params.boundary === 'free' ? '' : 'none';
+    main.querySelector('#wave-end-ring').setAttribute('cy', (110 - points[points.length - 1].y * WAVE_Y_SCALE).toFixed(2));
+    // Dimension guides come from the closed-form traveling/interference/standing formulas, never from pulse shapes.
+    const length = model.length ?? 10, k = model.waveNumber, w = model.angularFrequency, A = params.amplitude;
+    const phi = params.phase * Math.PI / 180, dphi = params.phaseDifference * Math.PI / 180;
+    let crestAmp = 0, crestPhase = 0;
+    if (params.mode === 'traveling') { crestAmp = A; crestPhase = phi; }
+    if (params.mode === 'interference') { crestAmp = 2 * A * Math.cos(dphi / 2); crestPhase = phi + dphi / 2; if (crestAmp < 0) { crestAmp = -crestAmp; crestPhase += Math.PI; } }
+    const lambda = params.wavelength;
+    let crest = null;
+    if (crestAmp > 0.05) {
+      // y = Ae sin(kx − ωt + φe) peaks where kx − ωt + φe = π/2 + 2πn.
+      const first = (Math.PI / 2 + w * state.time - crestPhase) / k;
+      crest = first - Math.floor(first / lambda) * lambda;
+    }
+    // Any two points one λ apart have equal phase; start at the first quarter-period point so the bracket never blinks out.
+    const start = crest === null ? null : crest % (lambda / 4);
+    const showLambda = start !== null && start + lambda <= length;
+    lambdaDim.group.style.display = showLambda ? '' : 'none';
+    ampDim.group.style.display = crest === null ? 'none' : '';
+    if (crest !== null) {
+      const x1 = sceneX(start), x2 = sceneX(start + lambda), crestY = 110 - crestAmp * WAVE_Y_SCALE, y = Math.max(22, crestY - 12), xc = sceneX(crest);
+      set(lambdaDim.line, { x1, x2, y1: y, y2: y });
+      set(lambdaDim.ticks[0], { x1, x2: x1, y1: y - 5, y2: y + 5 }); set(lambdaDim.ticks[1], { x1: x2, x2, y1: y - 5, y2: y + 5 });
+      set(lambdaDim.label, { x: (x1 + x2) / 2, y: y - 5 }); lambdaDim.label.textContent = `λ = ${format(lambda)} m`;
+      set(ampDim.line, { x1: xc, x2: xc, y1: 110, y2: crestY });
+      set(ampDim.label, { x: xc + 6, y: (110 + crestY) / 2 + 4 }); ampDim.label.textContent = params.mode === 'interference' ? 'Aᵣ' : 'A';
+    }
+    const envelope = main.querySelector('#wave-envelope');
+    main.querySelector('.wave-legend .lg-dir').hidden = params.mode === 'standing';
+    const envelopeKey = `${lambda}|${A}|${length}`;
+    if (params.mode === 'standing' && envelope.dataset.key !== envelopeKey) {
+      envelope.dataset.key = envelopeKey;
+      const upper = [], lower = [];
+      for (let i = 0; i <= 160; i++) { const x = length * i / 160, e = 2 * A * Math.abs(Math.sin(k * x)) * WAVE_Y_SCALE; upper.push([sceneX(x), 110 - e]); lower.push([sceneX(x), 110 + e]); }
+      envelope.setAttribute('d', `${path(upper)} ${path(lower)}`);
+    }
+    if (params.mode === 'standing') {
+      const key = `${lambda}|${length}|${A}`;
+      if (nodeLayer.dataset.key !== key) {
+        nodeLayer.dataset.key = key; nodeLayer.replaceChildren();
+        // Wide spacing: letters N / B. Narrow spacing: small markers so nodes and antinodes stay visible.
+        if (lambda / 2 * 560 / length < 34) {
+          for (let x = 0; x <= length + 1e-9; x += lambda / 2) { const c = document.createElementNS(SVGNS, 'circle'); set(c, { cx: sceneX(x), cy: 110, r: 2.6, class: 'wave-node-dot' }); nodeLayer.append(c); }
+          for (let x = lambda / 4; x <= length + 1e-9; x += lambda / 2) { const c = document.createElementNS(SVGNS, 'circle'); set(c, { cx: sceneX(x), cy: Math.max(16, 110 - 2 * A * WAVE_Y_SCALE - 6), r: 2.6, class: 'wave-antinode-dot' }); nodeLayer.append(c); }
+        } else {
+          for (let x = 0; x <= length + 1e-9; x += lambda / 2) { const t = document.createElementNS(SVGNS, 'text'); set(t, { x: sceneX(x), y: 128, 'text-anchor': 'middle', class: 'wave-node-label' }); t.textContent = 'N'; nodeLayer.append(t); }
+          for (let x = lambda / 4; x <= length + 1e-9; x += lambda / 2) { const t = document.createElementNS(SVGNS, 'text'); set(t, { x: sceneX(x), y: Math.max(20, 110 - 2 * A * WAVE_Y_SCALE - 8), 'text-anchor': 'middle', class: 'wave-antinode-label' }); t.textContent = 'B'; nodeLayer.append(t); }
+        }
+      }
+    } else { envelope.removeAttribute('d'); envelope.dataset.key = ''; if (nodeLayer.dataset.key) { nodeLayer.dataset.key = ''; nodeLayer.replaceChildren(); } }
+  }
   function frame(time) {
     const state = model.at(time);
+    scene.duration=model.duration;scene.renderFrame(time,state);
     const points = model.profile(time);
     const length = model.length ?? 10;
     const sceneX = position => 40 + position / length * 560;
     const probeX = sceneX(state.probePosition);
-    main.querySelector('#wave-profile').setAttribute('d', path(points.map(point => [sceneX(point.x), 110 - point.y * WAVE_Y_SCALE])));
+    const profilePath = path(points.map(point => [sceneX(point.x), 110 - point.y * WAVE_Y_SCALE]));
+    main.querySelector('#wave-profile').setAttribute('d', profilePath);
+    main.querySelector('#wave-profile-core').setAttribute('d', profilePath);
+    drawApparatus(points, state, sceneX);
     main.querySelector('#wave-probe').setAttribute('cx', probeX);
     main.querySelector('#wave-probe').setAttribute('cy', 110 - state.displacement * WAVE_Y_SCALE);
     for (const element of [main.querySelector('#wave-probe-line'), main.querySelector('#wave-probe-control .wave-hit-target'), main.querySelector('#wave-probe-control .wave-handle-halo'), main.querySelector('#wave-probe-control .wave-handle')]) {
@@ -115,7 +202,7 @@ export function mount(main, context) {
     main.querySelector('#wave-source-hit').setAttribute('cy', sourceY);
     main.querySelector('#wave-source-halo').setAttribute('cy', sourceY);
     main.querySelector('#wave-source-handle').setAttribute('cy', sourceY);
-    main.querySelector('#wave-boundary-post').classList.toggle('is-free', params.boundary === 'free' && isRopeMode());
+    main.querySelector('#wave-driver-rod').setAttribute('y2', sourceY);
     main.querySelector('#wave-length-label').textContent = `${format(length)} m`;
     const probeControl = main.querySelector('#wave-probe-control');
     probeControl.setAttribute('aria-valuemax', String(length));
@@ -209,17 +296,18 @@ export function mount(main, context) {
     event.preventDefault();
   }, { signal: abort.signal });
   waveScene.addEventListener('pointermove', updateDrag, { signal: abort.signal });
-  waveScene.addEventListener('pointerup', event => {
+  const endWaveDrag = (event, launchSource) => {
     if (!draggingWave || event.pointerId !== draggingWave.pointerId) return;
     const releasedSource = draggingWave.type === 'source';
+    try { if (waveScene.hasPointerCapture?.(event.pointerId)) waveScene.releasePointerCapture(event.pointerId); } catch { /* detached target */ }
     draggingWave = null; sourcePreviewY = null;
-    if (releasedSource && isRopeMode()) { timeline.reset(model.duration); timeline.play(); } else frame(timeline.state.get().time);
+    if (launchSource && releasedSource && isRopeMode()) { timeline.reset(model.duration); timeline.play(); } else frame(timeline.state.get().time);
     persist();
-  }, { signal: abort.signal });
-  waveScene.addEventListener('pointercancel', event => {
-    if (!draggingWave || event.pointerId !== draggingWave.pointerId) return;
-    draggingWave = null; sourcePreviewY = null; frame(timeline.state.get().time);
-  }, { signal: abort.signal });
+  };
+  waveScene.addEventListener('pointerup', event => endWaveDrag(event, true), { signal: abort.signal });
+  waveScene.addEventListener('pointercancel', event => endWaveDrag(event, false), { signal: abort.signal });
+  waveScene.addEventListener('lostpointercapture', event => endWaveDrag(event, false), { signal: abort.signal });
+  scene.registerCleanup(()=>{if(draggingWave){try{if(waveScene.hasPointerCapture?.(draggingWave.pointerId))waveScene.releasePointerCapture(draggingWave.pointerId);}catch{/* detached target */}draggingWave=null;sourcePreviewY=null;}});
   const adjustHandle = (type, direction) => {
     if (type === 'probe') {
       const length = model.length ?? 10;
@@ -250,5 +338,5 @@ export function mount(main, context) {
   frame(savedTime);
   context.activeSimulation = () => ({ id, parameters: { ...params }, state: timeline.state.get(), measurements: model.at(timeline.state.get().time), graphs: ['displacement', 'particleVelocity'] });
   persist();
-  return () => { persist(); abort.abort(); unsubscribe(); timeline.destroy(); context.activeSimulation = null; };
+  return () => { persist(); abort.abort(); unsubscribe(); timeline.destroy(); scene.destroy(); if(context.visualScene===scene)context.visualScene=null; context.activeSimulation = null; };
 }

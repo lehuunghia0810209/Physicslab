@@ -4,7 +4,7 @@
 #optics-scene text { fill: var(--muted); font: 13px var(--font); }
 .optics-axis { stroke: var(--muted); stroke-dasharray: 5 4; }
 .optics-lens { fill: color-mix(in srgb,var(--blue) 20%,transparent); stroke: var(--blue); stroke-width: 3; }
-.optics-ray { stroke: var(--amber); stroke-width: 2; fill: none; }
+.optics-ray { stroke: var(--pve-ray); stroke-width: 2.4; fill: none; filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--pve-ray) 25%,transparent)); }
 .optics-ray.secondary { stroke: var(--primary); }
 .optics-ray.virtual { stroke-dasharray: 6 4; }
 .optics-object { stroke: var(--primary); fill: var(--primary); stroke-width: 3; }
@@ -40,6 +40,8 @@
 .optics-quick-actions .button {min-height:44px;padding:9px 12px;}
 #optics-scene {border-radius:16px;max-height:none;min-height:0;touch-action:pan-y;background:var(--surface-alt);}
 #optics-scene .optics-scene-back {fill:color-mix(in srgb,var(--primary) 9%,var(--surface-alt));}
+#optics-scene .optics-axis {stroke-width:2;}
+#optics-scene .optics-lens {filter:drop-shadow(0 5px 5px color-mix(in srgb,var(--blue) 25%,transparent));}
 #optics-scene .optics-scene-title {font-size:16px;font-weight:750;letter-spacing:.03em;fill:var(--ink);}
 #optics-scene .optics-bottom-label {font-size:14px;fill:var(--ink);font-weight:700;}
 #optics-scene .optics-screen-shaft {fill:color-mix(in srgb,var(--primary) 46%,var(--surface));stroke:var(--primary);stroke-width:2;}
@@ -64,3 +66,29 @@
 #optics-scene .optics-focus-knob {fill:var(--amber);stroke:var(--surface);stroke-width:3;cursor:ew-resize;transition:transform var(--motion-micro) var(--ease-out);}
 #optics-scene [data-focus-handle] {cursor:ew-resize;touch-action:none;outline:none;}
 #optics-scene [data-focus-handle]:hover .optics-focus-knob,#optics-scene [data-focus-handle]:focus-visible .optics-focus-knob {stroke-width:5;filter:drop-shadow(0 0 6px var(--amber));}
+/* Optical bench apparatus: rail with cm scale, riders, posts, lens clamps, AB / A′B′ labels. */
+.optics-rail { fill: color-mix(in srgb,var(--pve-apparatus) 55%,#d8e2e4); stroke: color-mix(in srgb,var(--pve-apparatus) 80%,#000); stroke-width: 1; }
+.optics-rail-groove { stroke: color-mix(in srgb,var(--pve-apparatus) 70%,#000); stroke-width: 1; opacity: .45; }
+.optics-ruler line { stroke: var(--muted); stroke-width: 1.1; }
+#optics-scene .optics-ruler text { font-size: 10.5px; fill: var(--muted); }
+#optics-scene .optics-ruler .optics-ruler-unit { font-weight: 800; }
+.optics-rider { fill: color-mix(in srgb,var(--pve-apparatus) 85%,#000); stroke: var(--surface); stroke-width: 1; }
+.optics-post { stroke: color-mix(in srgb,var(--pve-apparatus) 75%,#000); stroke-width: 3.5; stroke-linecap: round; }
+.optics-lens { fill: color-mix(in srgb,#8fd0ff 30%,transparent); stroke: color-mix(in srgb,var(--blue) 85%,#0b3b66); stroke-width: 2.5; }
+.optics-lens-sheen { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.optics-lens-clamp { fill: color-mix(in srgb,var(--pve-apparatus) 85%,#000); }
+.optics-screen-shaft { fill: #f6f4ec; stroke: color-mix(in srgb,var(--pve-apparatus) 80%,#000); stroke-width: 1.5; }
+#optics-screen.in-focus .optics-screen-shaft { stroke: var(--primary); stroke-width: 2.5; }
+.optics-object { stroke-width: 4; stroke-linecap: round; }
+.optics-ray-arrow { fill: var(--pve-ray); stroke: none; }
+.optics-ray-arrow.secondary { fill: var(--primary); }
+.optics-image-arrow .optics-image { stroke-width: 4; stroke-linecap: round; }
+.optics-image-arrow.virtual { opacity: .62; }
+.optics-image-arrow.virtual line.optics-image { stroke-dasharray: 6 5; }
+.optics-image-arrow.virtual polygon.optics-image { fill: none; stroke-width: 2; stroke-dasharray: none; }
+#optics-scene .optics-point-label { font-weight: 800; font-size: 13px; fill: var(--ink); }
+#optics-scene .optics-point-label.image { fill: color-mix(in srgb,var(--amber) 75%,#4a2a00); }
+#optics-scene .optics-mark-label { font-weight: 800; font-size: 13px; fill: var(--ink); }
+#optics-scene .optics-mark-label.minor, .optics-focus.minor { opacity: .6; font-size: 11px; }
+#optics-scene.pve-presentation .optics-ruler text{font-size:13px}#optics-scene.pve-presentation .optics-point-label,#optics-scene.pve-presentation .optics-mark-label{font-size:16px}
+.optics-ray.blocked{stroke-dasharray:3 6;opacity:.35;filter:none}

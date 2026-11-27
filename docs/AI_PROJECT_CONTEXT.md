@@ -110,6 +110,10 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 - Cảm ứng trên cảnh SVG: Chromium bỏ qua `touch-action` trên phần tử con của SVG, nên cảnh để `pan-y` (cuộn trang được) và `holdTouchOnHandles()` (`src/core/svg-touch-target.js`) chặn `touchstart` chỉ khi chạm vào tay nắm. Mọi phép kéo dùng `getScreenCTM().inverse()` và giữ offset lúc chạm (không nhảy giá trị). Kiểm chứng bằng `scripts/touch-check.cjs` (CDP touch events, 360 px) trong `check:browser`.
 - Đo hiệu năng: `node scripts/perf-audit.cjs [dist] [label]` (không thuộc release gate) đo rAF fps, tỉ lệ bận luồng chính, long tasks ở 1×/4× CPU throttle và heap sau 180/360 lần chuyển trang.
 
+## 9b. PhysicsLab Visual Engine
+
+`src/engines/visual-engine.js` là runtime đồ họa tăng dần, không thay physics model hay renderer hiện có. Nó cung cấp lifecycle/RAF an toàn, semantic scene layers, world–scene–screen coordinates, HiDPI Canvas, reusable scalar drag, hit testing/selection, presentation mode và evidence-based scene guide. Newton, Sóng trên dây và Thấu kính là ba Golden References ở trạng thái partially migrated; 10 route khác được `Simulation Studio` gắn lifecycle/presentation adapter và giữ renderer hiện tại. `context.visualScene` là reference tạm của route đang mở và phải được xóa khi cleanup. Vector SVG dùng `src/engines/vector.js` với stable node identity. Chi tiết và trạng thái thật tại `docs/PHYSICSLAB_VISUAL_ENGINE_ARCHITECTURE.md` và `docs/PHYSICSLAB_VISUAL_ENGINE_MIGRATION.md`.
+
 ## 10. Build, QA và deployment
 
 | Command | Nội dung |
@@ -131,7 +135,7 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 
 Quy trình đồng bộ: đẩy snapshot lên nhánh `release/*` → kiểm tra preview → so với production → chủ dự án duyệt → fast-forward `main`. Chi tiết trong báo cáo phát hành.
 
-Baseline ngày 2026-10-16 tại workspace: syntax/import/export PASS, 300/300 unit tests PASS, production build PASS, browser QA PASS (60 kịch bản) và 4 online/SW-retirement scenarios PASS (`npm run check:release`, sau thay đổi 2.5 checkpoint). Đây là kết quả của đúng worktree lúc đo, không phải cam kết cho diff tương lai.
+PVE hardening checkpoint ngày 2026-11-23 tại workspace: `npm run check:release` PASS — syntax/import/export, 314/314 unit, production build (173 modules), browser QA trên 13 simulations/7 breakpoint và 5 online/SW-retirement scenarios; không runtime/console/network error. Perf audit headless đạt 60.1–60.3 fps ở 1×, 43.2–59.4 fps ở 4×, 0 long task; heap sau GC 1.28/4.12/4.24 MB tại 0/180/360 route (gần plateau, không phải bằng chứng leak-free). Kết quả chỉ áp dụng đúng worktree lúc đo.
 
 ## 11. Module ownership map
 
@@ -151,7 +155,7 @@ Baseline ngày 2026-10-16 tại workspace: syntax/import/export PASS, 300/300 un
 
 - Nội dung 49 bài cần phản biện học thuật độc lập của giáo viên; automated tests không chứng minh chất lượng sư phạm.
 - Firefox, screen reader và thiết bị cảm ứng thật chưa được xác minh trong baseline này.
-- Chưa có profiling CPU/FPS dài hạn; Learning (~237.63 kB raw/~67.86 kB gzip) và Lab (~122.67 kB raw/~41.64 kB gzip) là hai JS chunks lớn nhất.
+- Chưa có profiling CPU/FPS/heap dài hạn; browser gate chỉ chứng minh frame chạy và active rAF về 0 sau navigation. Learning (~237.67 kB raw/~67.90 kB gzip) và Lab (~131.33 kB raw/~44.21 kB gzip) là hai JS chunks lớn nhất.
 - 3D Explorer còn giới hạn bởi phép chiếu Canvas 2D; không tuyên bố lighting/occlusion/scene graph thật.
 - UI/workbench giữa các simulation chưa đồng đều; chỉ hợp nhất khi giảm lỗi/lặp có bằng chứng, không refactor toàn bộ.
 - `README.md`, `KNOWN_ISSUES.md` và nhiều release report chứa checkpoint lịch sử. Dùng tài liệu này cho trạng thái kiến trúc hiện tại.

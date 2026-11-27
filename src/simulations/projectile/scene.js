@@ -10,7 +10,17 @@ export class ProjectileScene {
     this.comparison = svg('path', { class: 'comparison-path', 'aria-label': 'Đường ném tham chiếu' });
     this.prediction = svg('path', { class: 'predicted-path' }); this.trace = svg('path', { class: 'traced-path' });
     this.apex = svg('g', { class: 'apex-marker' }); this.ball = svg('circle', { class: 'projectile-ball', r: 7 });
-    this.svg.append(this.grid, this.comparison, this.prediction, this.trace, this.apex, this.ball);
+    // Apparatus: launch tower (h₀ > 0), cannon whose barrel follows θ, protractor, landing marker and equal-Δt strobe dots.
+    this.platform = svg('g', { class: 'launch-platform', 'aria-hidden': 'true' });
+    this.strobe = svg('g', { class: 'projectile-strobe', 'aria-hidden': 'true' });
+    for (let i = 0; i <= 12; i++) this.strobe.append(svg('circle', { r: 4 }));
+    this.landing = svg('g', { class: 'landing-marker', 'aria-hidden': 'true' });
+    this.protractor = svg('g', { class: 'launch-protractor', 'aria-hidden': 'true' });
+    this.launcher = svg('g', { class: 'launcher', 'aria-hidden': 'true' });
+    this.barrel = svg('g', { class: 'launcher-barrel' });
+    this.barrel.append(svg('rect', { x: -6, y: -8, width: 50, height: 16, rx: 4 }), svg('rect', { class: 'launcher-muzzle', x: 40, y: -9.5, width: 8, height: 19, rx: 2 }));
+    this.launcher.append(this.barrel, svg('path', { class: 'launcher-mount', d: 'M-16,16 L-9,0 L9,0 L16,16 Z' }), svg('circle', { class: 'launcher-pivot', r: 6 }));
+    this.svg.append(this.grid, this.platform, this.comparison, this.prediction, this.trace, this.strobe, this.apex, this.landing, this.protractor, this.launcher, this.ball);
     this.vectors = new VectorRenderer(this.svg);
     // Direct launch-vector handle: physical v₀ and θ are still supplied by the validated model.
     this.aim = svg('g', { class: 'launch-aim-handle', tabindex: '0', role: 'slider', 'aria-label': 'Kéo đầu mũi tên để đổi vận tốc và góc phóng' });
@@ -46,6 +56,14 @@ export class ProjectileScene {
     const [ax, ay] = this.position(model.at(model.apexTime));
     this.apex.replaceChildren(svg('circle', { cx: ax, cy: ay, r: 3 }), svg('text', { x: ax + 9, y: ay - 12 }, `H = ${format(model.maxHeight)} m`));
     this.launchOrigin = this.position({ x: 0, y: model.parameters.height });
+    const [lx, ly] = this.launchOrigin, theta = model.parameters.angle, rad = theta * Math.PI / 180;
+    this.platform.replaceChildren(...(model.parameters.height > 0 ? [svg('rect', { class: 'launch-tower', x: lx - 22, y: ly + 16, width: 44, height: Math.max(0, 350 - ly - 16) }), svg('text', { class: 'launch-tower-label', x: lx + 28, y: (ly + 366) / 2 }, `h₀ = ${format(model.parameters.height)} m`)] : []));
+    this.launcher.setAttribute('transform', `translate(${lx},${ly})`);
+    this.barrel.setAttribute('transform', `rotate(${-theta})`);
+    const arcR = 58, arcEnd = [lx + arcR * Math.cos(rad), ly - arcR * Math.sin(rad)];
+    this.protractor.replaceChildren(svg('line', { class: 'protractor-base', x1: lx, y1: ly, x2: lx + 86, y2: ly }), svg('path', { class: 'protractor-arc', d: `M${lx + arcR},${ly} A${arcR},${arcR} 0 0 0 ${arcEnd[0]},${arcEnd[1]}` }), svg('text', { class: 'protractor-label', x: lx + (arcR + 16) * Math.cos(rad / 2), y: ly - (arcR + 16) * Math.sin(rad / 2) + 4 }, `θ = ${format(theta, 0)}°`));
+    const landX = 60 + model.range * this.scale;
+    this.landing.replaceChildren(...(landX < 858 ? [svg('path', { d: `M${landX},350 l-7,-12 h14 Z` }), svg('text', { x: landX, y: 334, 'text-anchor': 'middle' }, `L = ${format(model.range)} m`)] : []));
     const launchLength = 30 + model.parameters.v0 * 2;
     const radians = model.parameters.angle * Math.PI / 180;
     const tipX = this.launchOrigin[0] + Math.cos(radians) * launchLength;
@@ -63,6 +81,13 @@ export class ProjectileScene {
     const p = this.model.at(time); const origin = this.position(p);
     this.ball.setAttribute('cx', origin[0]); this.ball.setAttribute('cy', origin[1]);
     this.trace.setAttribute('d', path(Array.from({ length: 101 }, (_, i) => this.position(this.model.at(p.t * i / 100)))));
+    // Equal time steps: horizontal spacing stays constant (vₓ const) while vertical spacing changes (gravity).
+    // Strobe positions depend only on the model: place once per model, then toggle visibility.
+    const dt = this.model.duration / 12;
+    if (this.strobeModel !== this.model) { this.strobeModel = this.model; [...this.strobe.children].forEach((dot, i) => { const [sx, sy] = this.position(this.model.at(i * dt)); dot.setAttribute('cx', sx); dot.setAttribute('cy', sy); }); this.strobeShown = -1; }
+    const shown = Math.min(12, Math.floor(p.t / dt + 1e-9));
+    if (shown !== this.strobeShown) { this.strobeShown = shown; [...this.strobe.children].forEach((dot, i) => dot.setAttribute('visibility', i <= shown ? 'visible' : 'hidden')); }
+    this.strobe.style.display = this.options.trajectory ? '' : 'none';
     this.prediction.style.display = this.trace.style.display = this.apex.style.display = this.comparison.style.display = this.options.trajectory ? '' : 'none';
     this.grid.querySelectorAll('.coordinate-grid').forEach(el => { el.style.display = this.options.grid ? '' : 'none'; });
     this.vectors.render([

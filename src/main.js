@@ -7,6 +7,7 @@ import './styles/content.css';
 import './styles/polish.css';
 import './styles/graph-experience.css';
 import './styles/simulation-experience.css';
+import './styles/visual-engine.css';
 import './styles/phet-experience.css';
 import './styles/polish-2-0.css';
 import './styles/remake-r4-ux.css';
@@ -27,7 +28,7 @@ window.addEventListener('load', () => {
 }, { once: true });
 
 const progress = createProgress(browserStorage());
-const context = { progress, registry: SimulationRegistry, activeSimulation: null };
+const context = { progress, registry: SimulationRegistry, activeSimulation: null, visualScene: null };
 const main = shell(document.querySelector('#app'));
 
 function preferredTheme() {

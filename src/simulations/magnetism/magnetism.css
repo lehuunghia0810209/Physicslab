@@ -58,3 +58,15 @@
 .em-direct-control{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--ink);font-weight:600}
 .em-direct-control strong{color:var(--primary);font-variant-numeric:tabular-nums}
 .em-direct-control input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--primary)}
+/* Lorentz: charged particle with sign, tangent velocity ⟂ force. Faraday: ⊗/⊙ flip with Φ, galvanometer needle ∝ I/Imax. */
+.em-particle.is-pos{fill:#16836d;stroke:#fff;stroke-width:2.5}.em-particle.is-neg{fill:#bb4b64;stroke:#fff;stroke-width:2.5}
+.em-particle-sign{fill:#fff;font-size:14px;font-weight:900;pointer-events:none}
+.em-velocity{stroke:#2f7fd0;stroke-width:3.5;stroke-linecap:round}.em-velocity-head{fill:#2f7fd0}
+#em-scene .em-velocity-label{fill:#2f7fd0;font-size:15px;font-weight:800;font-style:italic}
+.em-field.is-out circle:not(.em-dot){fill:none}.em-field .em-dot{fill:currentColor}
+.em-galv-body{fill:#f4f1e6;stroke:var(--pve-apparatus);stroke-width:2.5}
+.em-galv-scale{fill:none;stroke:var(--muted);stroke-width:1.4}
+.em-galv-needle{stroke:#d9534f;stroke-width:2.5;stroke-linecap:round}
+.em-galv-pivot{fill:var(--pve-apparatus)}
+#em-scene .em-galv-label{font-size:10px;font-weight:800;fill:var(--ink)}
+#em-scene .em-flux-note{font-size:12px;font-weight:700;fill:var(--muted)}

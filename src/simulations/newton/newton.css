@@ -1,22 +1,47 @@
-.newton-scene{height:clamp(315px,35vw,455px);position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y}
-.newton-floor{position:absolute;left:0;right:0;bottom:18%;height:16px;border-top:3px solid #83c7c2;background:linear-gradient(#436a6d55,#285055bb);z-index:1}
-.newton-path{position:absolute;bottom:calc(18% + 16px);height:30%;left:10%;right:10%;border-left:1px dashed #65cbc665;border-right:1px dashed #65cbc665;pointer-events:none}
-.newton-equilibrium{position:absolute;top:24%;height:55%;left:50%;border-left:2px dashed #76a8a566;pointer-events:none}
-.newton-block{position:absolute;left:50%;bottom:calc(18% + 17px);transform:translateX(-50%);z-index:4;width:clamp(76px,11vw,112px);height:clamp(62px,8vw,82px);display:grid;place-items:center;border:2px solid #b5fff2;border-radius:14px;background:linear-gradient(145deg,#2eae98,#147266);color:white;font-size:17px;font-weight:800;box-shadow:0 12px 20px #081e2880;touch-action:none;cursor:ew-resize;user-select:none;transition:none!important}
-.newton-block:focus-visible,.newton-force-handle:focus-visible{outline:3px solid #ffcb69;outline-offset:4px}
-.newton-force-handle{position:absolute;z-index:7;left:58%;top:24%;transform:translate(-50%,-50%);display:grid;justify-items:center;min-width:60px;min-height:50px;cursor:ew-resize;touch-action:none;user-select:none;color:#ffe39e}
-.newton-force-handle span{width:54px;height:46px;border:2px solid #ffc871;border-radius:14px;display:grid;place-items:center;font-size:28px;background:#694e2e;color:#fff}
-.newton-force-handle small{position:absolute;top:50px;background:#28444c;color:#ffe39e;white-space:nowrap;border:1px solid #f8be7780;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:750}
-.newton-force-vector,.newton-friction-vector{position:absolute;z-index:5;bottom:calc(18% + 115px);left:calc(var(--vector-percent,50) * 1%);width:var(--vector-size,0%);height:3px;background:#ffd086;transform:translateX(0);pointer-events:none}
-.newton-force-vector[data-direction=left],.newton-friction-vector[data-direction=left]{transform:translateX(-100%)}
-.newton-force-vector::after,.newton-friction-vector::after{content:'';position:absolute;right:-1px;top:-6px;border:7px solid transparent;border-left:12px solid #ffd086}
-.newton-force-vector[data-direction=left]::after,.newton-friction-vector[data-direction=left]::after{right:auto;left:-13px;border-left:7px solid transparent;border-right:12px solid #ffd086}
-.newton-friction-vector{bottom:calc(18% + 105px);background:#9bbdff}
-.newton-friction-vector::after{border-left-color:#9bbdff}
-.newton-friction-vector[data-direction=left]::after{border-right-color:#9bbdff}
-.newton-stage-tip{position:absolute;z-index:3;left:18px;top:14px;font-size:11px;letter-spacing:.04em;background:#082c32c9;color:#c1ede4;border:1px solid #427b7a;border-radius:9px;padding:9px 12px;max-width:70%;line-height:1.4;pointer-events:none}
-.newton-stage-tip b{color:#ffce7b}
-.newton-direction{position:absolute;z-index:3;bottom:6%;left:50%;transform:translateX(-50%);background:#173d42ee;color:#b6f2e6;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
-.newton-scene.hide-vectors .newton-force-vector,.newton-scene.hide-vectors .newton-friction-vector{display:none}
+.newton-scene{height:clamp(315px,35vw,455px);position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y;background:radial-gradient(ellipse at 50% 0%,#b7f1e41a,transparent 55%),linear-gradient(#143f49,#0c2934);
+  --nw-weight:#cfa8ff;--nw-normal:#8fe3a2;--nw-accel:#ff9fc0;--nw-ink:#e8f7f4}
+.newton-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.newton-svg text{font-family:inherit;fill:var(--nw-ink);paint-order:stroke;stroke:#0b252ecc;stroke-width:3px;stroke-linejoin:round}
+.nw-origin{stroke:#8fd3cc;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:5 6}
+.nw-small-label{font-size:12px;opacity:.75}
+#nw-ghosts rect{fill:none;stroke:#9fe7dc;stroke-width:1.6;stroke-dasharray:4 4}
+.nw-bench-top{fill:color-mix(in srgb,#d9c6a0 calc(100% - var(--nw-mu,0)*100%),#8b6b44)}
+.nw-rough{fill:#7a5d3a;stroke:#5f4528;stroke-width:.6}
+.nw-ruler line{stroke:#3b2a15;stroke-width:1.4}
+.nw-ruler .nw-ruler-base{stroke-width:1.6}
+.newton-svg .nw-ruler text{font-size:12px;font-weight:700;fill:#2e2112;stroke:none}
+.newton-svg .nw-mu-label{font-size:13px;font-weight:850;fill:#3a2a14;stroke:none}
+.newton-block{cursor:ew-resize;touch-action:none;transition:none!important;outline:none}
+.nw-front{stroke:#bdeee8;stroke-width:1.5}
+.nw-side{fill:#24434c;stroke:#bdeee8;stroke-width:1}
+.nw-plate{fill:#0d2a31;stroke:#9ad8cf;stroke-width:1}
+.newton-svg .nw-mass{font-size:16px;font-weight:850;fill:#fff;stroke:none}
+.nw-hit{fill:transparent;stroke:none}
+.newton-block:focus-visible .nw-front,.newton-force-handle:focus-visible .nw-grip{stroke:#ffcb69;stroke-width:4}
+.nw-vec line{stroke-width:5;stroke-linecap:round}
+.newton-svg .nw-vec text{font-size:17px;font-weight:850;font-style:italic}
+.newton-svg .nw-vec .nw-sub{font-size:12px;font-style:normal;font-weight:700}
+.nw-break{fill:none;stroke:#0c2934;stroke-width:3}
+.nw-vec--force line{stroke:var(--pve-force)}.nw-vec--force path:not(.nw-break){fill:var(--pve-force)}.newton-svg .nw-vec--force text{fill:var(--pve-force)}
+.nw-vec--friction line{stroke:var(--pve-friction)}.nw-vec--friction path{fill:var(--pve-friction)}.newton-svg .nw-vec--friction text{fill:var(--pve-friction)}
+.nw-vec--weight line{stroke:var(--nw-weight)}.nw-vec--weight path:not(.nw-break){fill:var(--nw-weight)}.newton-svg .nw-vec--weight text{fill:var(--nw-weight)}
+.nw-vec--normal line{stroke:var(--nw-normal)}.nw-vec--normal path:not(.nw-break){fill:var(--nw-normal)}.newton-svg .nw-vec--normal text{fill:var(--nw-normal)}
+.nw-vec--velocity line{stroke:#7de0cc;stroke-width:4;stroke-dasharray:9 5}.nw-vec--velocity path{fill:#7de0cc}.newton-svg .nw-vec--velocity text{fill:#7de0cc;font-size:15px}
+.nw-vec--accel line{stroke:var(--nw-accel);stroke-width:4}.nw-vec--accel path{fill:var(--nw-accel)}.newton-svg .nw-vec--accel text{fill:var(--nw-accel);font-size:15px}
+.nw-cg{fill:#fff;stroke:#0c2934;stroke-width:2}
+.newton-force-handle{cursor:ew-resize;touch-action:none;outline:none}
+.nw-grip{fill:#694e2e;stroke:#ffc871;stroke-width:3}
+.nw-grip-arrows{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.newton-svg .nw-handle-label{font-size:14px;font-weight:800;fill:#ffe39e;font-style:normal}
+.newton-scene.hide-vectors .newton-vectors{display:none}
+.nw-legend{position:absolute;z-index:3;right:12px;top:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;max-width:58%;font-size:11.5px;font-weight:750;color:var(--nw-ink);background:#082c32b3;border:1px solid #427b7a;border-radius:9px;padding:6px 10px;pointer-events:none}
+.nw-legend span::before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:currentColor}
+.nw-legend .k-force{color:var(--pve-force)}.nw-legend .k-friction{color:var(--pve-friction)}.nw-legend .k-weight{color:var(--nw-weight)}.nw-legend .k-normal{color:var(--nw-normal)}.nw-legend .k-velocity{color:#7de0cc}.nw-legend .k-accel{color:var(--nw-accel)}
+.newton-svg .nw-strobe{font-size:12.5px;font-weight:700;fill:#bfeee6;opacity:1}
+.newton-direction{position:absolute;z-index:3;bottom:3%;left:12px;background:#173d42ee;color:#b6f2e6;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:800;white-space:nowrap}
 .newton-quick{margin:12px 0 2px}
-@media(max-width:640px){.newton-scene{height:330px}.newton-stage-tip{font-size:10px;max-width:62%}.newton-force-handle{top:30%}.newton-force-vector{bottom:calc(18% + 105px)}.newton-friction-vector{bottom:calc(18% + 96px)}}
+.pve-presentation .newton-svg .nw-vec text{font-size:20px}
+.pve-presentation .nw-legend{font-size:13.5px}
+@media(max-width:640px){.newton-scene{height:340px}.nw-legend{display:none}}
+.newton-scene .physics-stage-tip{max-width:42%}
+.newton-svg .nw-ruler text{paint-order:stroke;stroke:#c9ad80;stroke-width:4px}

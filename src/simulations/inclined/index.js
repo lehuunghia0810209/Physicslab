@@ -17,7 +17,7 @@ export function mount(main, context) {
   let model = createInclinedPlane(params);
   let releasePosition = Number.isFinite(saved?.setup?.releasePosition) ? clampSceneValue(saved.setup.releasePosition,0,9.5) : 0;
   let animation = createInclineRelease(model,releasePosition);
-  let showVectors = false;
+  let showVectors = true; // forces are the point of the lesson: visible by default
   const abort = new AbortController();
   progress.visit(id, 'Khám phá mặt phẳng nghiêng');
 
@@ -27,15 +27,15 @@ export function mount(main, context) {
     <svg id="inclined-scene" viewBox="0 0 620 300" role="img" aria-label="Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt">
       <defs><linearGradient id="ramp-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#318e81"/><stop offset="1" stop-color="#14575d"/></linearGradient></defs>
       <g id="inclined-grid"></g><path id="ramp-face" class="ramp-face"/><path id="ramp-surface" class="ramp-surface"/>
-      <g id="inclined-vector-markers"></g><line id="inclined-angle-leader" class="inclined-angle-leader"/>
-      <g id="inclined-moving-block"><rect x="-23" y="-32" width="46" height="32" rx="7" class="inclined-block"/><text x="0" y="-12" text-anchor="middle" class="inclined-block-text">m</text></g>
+      <path id="inclined-angle-arc" class="inclined-angle-arc"/><text id="inclined-angle-arc-label" class="inclined-angle-arc-label"></text><line id="inclined-angle-leader" class="inclined-angle-leader"/>
+      <g id="inclined-moving-block"><rect x="-23" y="-32" width="46" height="32" rx="7" class="inclined-block"/><text x="0" y="-12" text-anchor="middle" class="inclined-block-text">m</text></g><g id="inclined-vector-markers"></g>
       <g id="inclined-cart-grip" tabindex="0" role="slider" aria-label="Di chuyển xe đến vị trí thả trên máng" aria-valuemin="0" aria-valuemax="9.5" aria-valuenow="0"><circle r="56" class="inclined-cart-hit"/><circle r="9" class="inclined-cart-ring"/></g>
       <g id="inclined-grip" tabindex="0" role="slider" aria-label="Kéo lên hoặc xuống để đổi góc dốc" aria-valuemin="5" aria-valuemax="80" aria-valuenow="30"><circle r="56" class="inclined-grip-hit"/><circle r="18" class="inclined-grip-ring"/><path d="M-8 0H8M0 -8V8"/></g>
-      <text id="inclined-angle-text" class="inclined-angle-text"></text><text class="inclined-info" x="20" y="282">KÉO XE ←  ·  KÉO GÓC DỐC ↗</text><text x="20" y="27" class="inclined-info">Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí</text>
+      <text id="inclined-angle-text" class="inclined-angle-text"></text><text class="inclined-info" x="20" y="282">KÉO VẬT ←  ·  KÉO GÓC DỐC ↗</text><text x="20" y="27" class="inclined-info">Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí</text>
     </svg>
     <p class="inclined-gesture-hint">Kéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.</p>
   </div>
-  <div class="inclined-quick-actions"><button class="button secondary" type="button" data-inclined-preset="15">Dốc nhẹ 15°</button><button class="button secondary" type="button" data-inclined-preset="35">Dốc 35°</button><button class="button secondary" type="button" data-inclined-preset="55">Dốc 55°</button><label class="inclined-vector-toggle"><input type="checkbox" id="inclined-show-vectors"> Hiện các lực</label></div><div class="measurement-strip inclined-measurements physics-first-meters"><div><span>Gia tốc</span><strong id="result-accel">0</strong><small>m/s²</small></div><div><span>Lực xuống dốc</span><strong id="result-force">0</strong><small>N</small></div><div><span>Phản lực</span><strong id="result-normal">0</strong><small>N</small></div><div><span>Ma sát</span><strong id="result-friction">0</strong><small>N</small></div><div><span>Vận tốc</span><strong id="result-velocity">0</strong><small>m/s</small></div><div><span>Đã trượt</span><strong id="result-distance">0</strong><small>m</small></div></div>
+  <div class="inclined-quick-actions"><button class="button secondary" type="button" data-inclined-preset="15">Dốc nhẹ 15°</button><button class="button secondary" type="button" data-inclined-preset="35">Dốc 35°</button><button class="button secondary" type="button" data-inclined-preset="55">Dốc 55°</button><label class="inclined-vector-toggle"><input type="checkbox" id="inclined-show-vectors" checked> Hiện các lực</label></div><div class="measurement-strip inclined-measurements physics-first-meters"><div><span>Gia tốc</span><strong id="result-accel">0</strong><small>m/s²</small></div><div><span>Lực xuống dốc</span><strong id="result-force">0</strong><small>N</small></div><div><span>Phản lực</span><strong id="result-normal">0</strong><small>N</small></div><div><span>Ma sát</span><strong id="result-friction">0</strong><small>N</small></div><div><span>Vận tốc</span><strong id="result-velocity">0</strong><small>m/s</small></div><div><span>Đã trượt</span><strong id="result-distance">0</strong><small>m</small></div></div>
   <div class="mechanics-playback"><button class="button primary" id="play">Chạy</button><button class="button secondary" id="pause-simulation">Tạm dừng</button><button class="button secondary" id="reset-time">Đặt lại vị trí xe</button><label class="speed-control">Tốc độ <select id="playback-rate"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
   <label class="timeline-label" for="scrubber">Tua thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Thời gian mô phỏng">
   </div></section><aside class="control-panel physics-first-controls"><div class="control-heading"><h2>Thiết lập mặt phẳng</h2><span>SI</span></div><div class="parameters">
@@ -76,8 +76,25 @@ export function mount(main, context) {
     main.querySelector('#inclined-angle-text').setAttribute('x','495');
     main.querySelector('#inclined-angle-text').setAttribute('y','57');
     main.querySelector('#inclined-angle-text').textContent=`θ = ${format(params.angle,0)}°`;
-    if(showVectors){const vX=bx,vY=by-40,n=theta;const fx=model.gravityComponent>0?Math.min(65,20+model.gravityComponent):0;const normal= Math.min(65,20+model.normal);
-      main.querySelector('#inclined-vector-markers').innerHTML=`<line x1="${vX}" y1="${vY}" x2="${vX}" y2="${vY+54}" class="inclined-gravity"/><line x1="${vX}" y1="${vY}" x2="${vX+Math.sin(n)*normal}" y2="${vY-Math.cos(n)*normal}" class="inclined-normal"/><line x1="${vX}" y1="${vY}" x2="${vX+Math.cos(n)*fx}" y2="${vY-Math.sin(n)*fx}" class="inclined-friction"/>`;
+    // Angle mark at the foot of the ramp (θ between the slope and the horizontal ground).
+    const arcR=46;main.querySelector('#inclined-angle-arc').setAttribute('d',`M${start.x+arcR} ${start.y}A${arcR} ${arcR} 0 0 0 ${start.x+arcR*Math.cos(theta)} ${start.y-arcR*Math.sin(theta)}`);
+    const arcLabel=main.querySelector('#inclined-angle-arc-label');arcLabel.setAttribute('x',String(start.x+(arcR+14)*Math.cos(theta/2)));arcLabel.setAttribute('y',String(start.y-(arcR+14)*Math.sin(theta/2)+4));arcLabel.textContent=`${format(params.angle,0)}°`;
+    if(showVectors){
+      // One scale for every force (80 px = P). Axes: Ox down the slope, Oy along the outward normal.
+      const ux=-Math.cos(theta),uy=Math.sin(theta),nx=-Math.sin(theta),ny=-Math.cos(theta);
+      const cx=bx+nx*16,cy=by-2+ny*16,weight=params.mass*params.gravity,k=80/weight;
+      const arrow=(x,y,dx,dy,len,cls,label,lx=8,ly=4,anchor='start')=>{if(!(len>1))return'';const ex=x+dx*len,ey=y+dy*len,h=Math.min(11,len*.45),w=h*.5;return `<line x1="${x}" y1="${y}" x2="${ex-dx*h*.8}" y2="${ey-dy*h*.8}" class="iv ${cls}"/><path d="M${ex},${ey}L${ex-dx*h-dy*w},${ey-dy*h+dx*w}L${ex-dx*h+dy*w},${ey-dy*h-dx*w}Z" class="ih ${cls}"/>${label?`<text x="${ex+lx}" y="${ey+ly}" text-anchor="${anchor}" class="it ${cls}">${label}</text>`:''}`;};
+      const px=cx+ux*model.gravityComponent*k,py=cy+uy*model.gravityComponent*k,qx=cx-nx*model.normal*k,qy=cy-ny*model.normal*k;
+      main.querySelector('#inclined-vector-markers').innerHTML=
+        `<line x1="${cx-ux*70}" y1="${cy-uy*70}" x2="${cx+ux*104}" y2="${cy+uy*104}" class="inclined-axis"/><text x="${cx+ux*110}" y="${cy+uy*110+4}" class="inclined-axis-label">x</text>`
+        +`<line x1="${cx}" y1="${cy}" x2="${cx+nx*92}" y2="${cy+ny*92}" class="inclined-axis"/><text x="${cx+nx*98-4}" y="${cy+ny*98}" class="inclined-axis-label">y</text>`
+        +`<line x1="${cx}" y1="${cy+80}" x2="${px}" y2="${py}" class="inclined-guide"/><line x1="${cx}" y1="${cy+80}" x2="${qx}" y2="${qy}" class="inclined-guide"/>`
+        +arrow(cx,cy,ux,uy,model.gravityComponent*k,'inclined-component',`P<tspan class="it-sub" dy="4">x</tspan><tspan dy="-4"> = ${format(model.gravityComponent)} N</tspan>`,-10,4,'end')
+        +arrow(cx,cy,-nx,-ny,model.normal*k,'inclined-component',`P<tspan class="it-sub" dy="4">y</tspan><tspan dy="-4"> = ${format(model.normal)} N</tspan>`,10,-6)
+        +arrow(cx,cy,0,1,80,'inclined-gravity',`P = ${format(weight)} N`,8,0)
+        +arrow(cx,cy,nx,ny,model.normal*k,'inclined-normal',`N = ${format(model.normal)} N`,-8,-4)
+        +arrow(bx,by-2,-ux,-uy,model.friction*k,'inclined-friction',`F<tspan class="it-sub" dy="4">ms${model.moving?'t':' nghỉ'}</tspan><tspan dy="-4"> = ${format(model.friction)} N</tspan>`,6,-6)
+        +`<circle cx="${cx}" cy="${cy}" r="3.5" class="inclined-cg"/>`;
     }else main.querySelector('#inclined-vector-markers').replaceChildren();
     main.querySelector('#result-velocity').textContent=format(state.velocity);
     main.querySelector('#result-distance').textContent=format(state.distance);

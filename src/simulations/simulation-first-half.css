@@ -77,3 +77,66 @@ body[data-theme=light] .physics-first-projectile-stage .scene-grid text{fill:#b9
 /* New mechanics routes display the physics stage BEFORE lengthy discovery/classroom panels. */
 .simulation-layout.physics-first-layout+.simulation-studio-bar{margin-top:20px}
 .mechanics-layout.physics-first-layout+.simulation-studio-bar{margin-top:20px}
+/* Spring–mass apparatus: hatched wall, 2.5D helical coil that stretches with x, air-track rail, Hooke force F = −kx. */
+.mechanics-scene--oscillation .oscillator-anchor{left:calc(14% - 26px);top:calc(50% - 58px);width:26px;height:116px;font-size:0;background:repeating-linear-gradient(135deg,#9fc3c4 0 2px,transparent 2px 8px),#21424b;border-right:4px solid #b9d0d4;border-radius:3px 0 0 3px}
+.mechanics-scene--oscillation .oscillator-track svg.oscillator-spring{background:none;left:14%;top:calc(50% - 22px);height:44px;overflow:visible}
+.oscillator-spring .coil-back{fill:none;stroke:#5b7fbf;stroke-width:3;stroke-linecap:round}
+.oscillator-spring .coil-front{fill:none;stroke:#b8d2ff;stroke-width:3.4;stroke-linecap:round}
+.oscillator-spring .coil-lead{fill:none;stroke:#b8d2ff;stroke-width:3;stroke-linecap:round}
+.mechanics-scene--oscillation .oscillator-rail{position:absolute;left:14%;right:8%;top:calc(50% + 33px);height:7px;border-radius:4px;background:linear-gradient(#c9d8da,#7d989c);box-shadow:0 6px 14px #0006}
+.oscillator-force{position:absolute;z-index:4;top:calc(50% - 4px);height:4px;background:var(--pve-force);pointer-events:none}
+.oscillator-force[data-direction=left]{transform:translateX(-100%)}
+.oscillator-force::after{content:'';position:absolute;top:-6px;border:8px solid transparent}
+.oscillator-force[data-direction=right]::after{right:-12px;border-left:13px solid var(--pve-force);border-right:0}
+.oscillator-force[data-direction=left]::after{left:-12px;border-right:13px solid var(--pve-force);border-left:0}
+.oscillator-force b{position:absolute;bottom:8px;white-space:nowrap;color:var(--pve-force);font-size:13px;font-style:italic;text-shadow:0 1px 2px #000a}
+.oscillator-force[data-direction=right] b{right:0}.oscillator-force[data-direction=left] b{left:0}
+.teacher-hide-vectors .oscillator-force{display:none!important}
+/* Shared mechanics apparatus overlay (friction / work–energy / collision). Colours match Newton: F orange, Fms blue, P violet, N green. */
+.mech-apparatus{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;--ma-weight:#cfa8ff;--ma-normal:#8fe3a2;--ma-p1:#7de0cc;--ma-p2:#9cb8ff;--ma-total:#ffd080}
+.mech-apparatus text{font:750 12.5px var(--font);fill:#e8f7f4;paint-order:stroke;stroke:#0b252ecc!important;stroke-width:3px!important;stroke-dasharray:none!important;stroke-linejoin:round}
+.mech-apparatus .ma-sub{font-size:10px}
+.ma-vec{stroke-width:4.5;stroke-linecap:round}
+.ma-break{fill:none;stroke:#0c2934;stroke-width:3}
+.ma-force{stroke:var(--pve-force);fill:var(--pve-force)}.mech-apparatus text.ma-force{fill:var(--pve-force)}
+.ma-force.is-component{stroke-dasharray:7 5}.ma-head.ma-force.is-component{stroke:none}
+.ma-friction{stroke:var(--pve-friction);fill:var(--pve-friction)}.mech-apparatus text.ma-friction{fill:var(--pve-friction)}
+.ma-vec.ma-friction.is-static{stroke-dasharray:6 4}
+.ma-weight{stroke:var(--ma-weight);fill:var(--ma-weight)}.mech-apparatus text.ma-weight{fill:var(--ma-weight)}
+.ma-normal{stroke:var(--ma-normal);fill:var(--ma-normal)}.mech-apparatus text.ma-normal{fill:var(--ma-normal)}
+.ma-head{stroke:none}
+.ma-cg{fill:#fff;stroke:#0c2934;stroke-width:2}
+.ma-rope{stroke:#e9d7b5;stroke-width:2.2}
+.ma-dyn-body{fill:#d9e6e8;stroke:#4e6f76;stroke-width:1.5}
+.ma-dyn-tick{stroke:#2c454b;stroke-width:1.2}
+.ma-dyn-ptr{fill:#d9534f}
+.ma-dyn-ring{fill:none;stroke:#d9e6e8;stroke-width:3}
+.mech-apparatus .ma-dyn-read{font-size:11px;fill:#cfe7e3}
+.ma-gauge-track{fill:#ffffff1f;stroke:#ffffff40}
+.ma-gauge-fill.is-holding{fill:#8fe3a2}.ma-gauge-fill.is-sliding{fill:#ffb36b}
+.ma-gauge-limit{stroke:#fff;stroke-width:2.5}
+.mech-apparatus .ma-gauge-text{font-size:11px}
+.mech-apparatus .ma-gauge-title{font-size:13px}.mech-apparatus .ma-gauge-title.is-holding{fill:#a9f0b9}.mech-apparatus .ma-gauge-title.is-sliding{fill:#ffc58c}
+.ma-marker{stroke:#cfe9e3;stroke-width:1.4;stroke-dasharray:4 5;opacity:.8}
+.ma-flag{fill:#e0457b;stroke:#f4c2d4;stroke-width:1.5}
+.mech-apparatus .ma-small{font-size:11.5px;fill:#cfe9e3}
+.ma-dim{stroke:#e8f7f4;stroke-width:1.6}
+.mech-apparatus .ma-dim-text{font-size:12px}
+.ma-component-guide{stroke:var(--pve-force);stroke-width:1.2;stroke-dasharray:2 4;opacity:.8}
+.ma-angle{fill:none;stroke:var(--pve-highlight);stroke-width:2}
+.mech-apparatus .ma-angle-text{fill:var(--pve-highlight)}
+.ma-rail{stroke:#a9c9cc;stroke-width:3}
+.ma-wheel{fill:#1f2f33;stroke:#c9dcdf;stroke-width:2}
+.ma-velocity.v1{stroke:var(--ma-p1);fill:var(--ma-p1)}.ma-velocity.v2{stroke:var(--ma-p2);fill:var(--ma-p2)}
+.mech-apparatus text.ma-velocity.v1{fill:var(--ma-p1)}.mech-apparatus text.ma-velocity.v2{fill:var(--ma-p2)}
+.ma-momentum.p1{stroke:var(--ma-p1);fill:var(--ma-p1)}.ma-momentum.p2{stroke:var(--ma-p2);fill:var(--ma-p2)}.ma-momentum.total{stroke:var(--ma-total);fill:var(--ma-total)}
+.mech-apparatus text.ma-momentum.p1{fill:var(--ma-p1)}.mech-apparatus text.ma-momentum.p2{fill:var(--ma-p2)}.mech-apparatus text.ma-momentum.total{fill:var(--ma-total)}
+.mechanics-scene--collision .collision-block{bottom:calc(18% + 29px)!important}
+.mechanics-scene--collision .collision-block::after{display:none}
+.teacher-hide-vectors .mech-apparatus :is(.ma-vec,.ma-head,.ma-label,.ma-break){display:none}
+.pve-presentation .mech-apparatus text{font-size:15px}
+@media(max-width:600px){.mech-apparatus text{font-size:11px}.mech-apparatus .ma-gauge-text,.mech-apparatus .ma-dyn-read{font-size:9.5px}}
+.mechanics-scene--work::after{display:none}
+.mechanics-scene--friction .motion-block,.mechanics-scene--work .motion-block{place-items:start;padding:4px 6px;font-size:11px}
+.mechanics-scene--collision #body-one{transform:translateX(-100%)}
+.mechanics-scene::after{content:none!important}

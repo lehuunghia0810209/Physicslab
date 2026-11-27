@@ -6,6 +6,7 @@ import { clampSceneValue } from '../../core/direct-manipulation.js';
 import { opticalRayGeometry, isScreenFocused, opticalScreenFootprint } from '../../core/optical-scene-geometry.js';
 import { minimumSvgHitRadius, holdTouchOnHandles } from '../../core/svg-touch-target.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
+import { VisualScene } from '../../engines/visual-engine.js';
 
 /** Direct-manipulation optics bench. The physical model stays in SI; SVG is a viewport. */
 const LENS_X = 360;
@@ -14,6 +15,8 @@ const WIDTH = 720;
 const HEIGHT = 368;
 const MIN_SCALE = 135;
 const MAX_SCALE = 760;
+const RAIL_Y = 296; // top surface of the optical bench rail
+const RIDER = RAIL_Y - AXIS_Y; // rider offset below the principal axis
 const clamp = clampSceneValue;
 const n = value => Number(value.toFixed(6));
 const quantize = (value, min, max, step = .01) => clamp(n(min + Math.round((clamp(value,min,max) - min) / step) * step), min, max);
@@ -26,27 +29,42 @@ function svgLine(x1,y1,x2,y2,className, extra = '') {
   if (![x1,y1,x2,y2].every(Number.isFinite)) return '';
   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${className}" ${extra}/>`;
 }
-function lensRayMarkup(p, state, scale) {
+function rayArrow(x1,y1,x2,y2,className,at=.5) {
+  const length=Math.hypot(x2-x1,y2-y1);
+  if (!(length>30) || ![x1,y1,x2,y2].every(Number.isFinite)) return '';
+  const ux=(x2-x1)/length, uy=(y2-y1)/length, mx=x1+(x2-x1)*at, my=y1+(y2-y1)*at;
+  return `<path class="optics-ray-arrow ${className}" d="M${mx+ux*6},${my+uy*6} L${mx-ux*5-uy*4.5},${my-uy*5+ux*4.5} L${mx-ux*5+uy*4.5},${my-uy*5-ux*4.5}Z"/>`;
+}
+function lensRayMarkup(p, state, scale, screenX = Infinity) {
   const geometry=opticalRayGeometry(p,state,scale,LENS_X,AXIS_Y);
   const {objectX:ox,objectY:oy,imageX:ix,imageY:realY}=geometry;
   const rightEnd=WIDTH-24;
   const outFirst=geometry.outgoingParallelY(rightEnd);
   const outCentral=geometry.outgoingCentralY(rightEnd);
+  let imageMarkup = '';
   let markup = svgLine(ox,oy,LENS_X,oy,'optics-ray');
   markup += svgLine(ox,oy,LENS_X,AXIS_Y,'optics-ray secondary');
-  markup += svgLine(LENS_X,oy,rightEnd,outFirst,'optics-ray');
-  markup += svgLine(LENS_X,AXIS_Y,rightEnd,outCentral,'optics-ray secondary');
+  // The screen is opaque: outgoing rays are solid up to it and only a faint dashed trace continues behind it.
+  const stopX = screenX > LENS_X + 2 && screenX < rightEnd ? screenX : rightEnd;
+  markup += svgLine(LENS_X,oy,stopX,geometry.outgoingParallelY(stopX),'optics-ray');
+  if (stopX < rightEnd) markup += svgLine(stopX,geometry.outgoingParallelY(stopX),rightEnd,outFirst,'optics-ray blocked');
+  markup += svgLine(LENS_X,AXIS_Y,stopX,geometry.outgoingCentralY(stopX),'optics-ray secondary');
+  if (stopX < rightEnd) markup += svgLine(stopX,geometry.outgoingCentralY(stopX),rightEnd,outCentral,'optics-ray secondary blocked');
+  // Arrowheads show the direction light travels; only real rays get them, never the dashed extensions.
+  markup += rayArrow(ox,oy,LENS_X,oy,'') + rayArrow(ox,oy,LENS_X,AXIS_Y,'secondary') + rayArrow(LENS_X,oy,stopX,geometry.outgoingParallelY(stopX),'',.45) + rayArrow(LENS_X,AXIS_Y,stopX,geometry.outgoingCentralY(stopX),'secondary',.45);
   // A virtual image is found by extending outgoing rays BACKWARDS, not by bending rays left.
   if (state.imageType === 'virtual' && ix !== null && Number.isFinite(realY)) {
     markup += svgLine(LENS_X,oy,ix,realY,'optics-ray virtual');
     markup += svgLine(LENS_X,AXIS_Y,ix,realY,'optics-ray secondary virtual');
   }
   if (state.imageType !== 'infinity' && ix !== null && Number.isFinite(realY) && ix > 10 && ix < WIDTH - 12) {
-    markup += svgLine(ix,AXIS_Y,ix,realY,'optics-image', state.imageType === 'virtual' ? 'stroke-dasharray="6 5"' : '');
+    const kind = state.imageType === 'virtual' ? 'virtual' : 'real';
+
     const direction = realY < AXIS_Y ? 1 : -1;
-    markup += `<polygon class="optics-image" points="${ix},${realY} ${ix-7},${realY+13*direction} ${ix+7},${realY+13*direction}"/>`;
+    imageMarkup += `<g class="optics-image-arrow ${kind}">${svgLine(ix,AXIS_Y,ix,realY+6*direction,'optics-image')}<polygon class="optics-image" points="${ix},${realY} ${ix-8},${realY+15*direction} ${ix+8},${realY+15*direction}"/>`
+      + `<text x="${ix-9}" y="${AXIS_Y+(direction>0?15:-6)}" text-anchor="end" class="optics-point-label image">A′</text><text x="${ix-10}" y="${realY+(direction>0?4:12)}" text-anchor="end" class="optics-point-label image">B′</text></g>`;
   }
-  return {markup,ox,oy,ix,realY};
+  return {markup,imageMarkup,ox,oy,ix,realY};
 }
 export function mount(main, context) {
   const { progress } = context;
@@ -67,25 +85,27 @@ export function mount(main, context) {
   <div class="optics-quick-actions"><button class="button secondary" type="button" data-optics-preset="real">Ảnh thật</button><button class="button secondary" type="button" data-optics-preset="virtual">Ảnh ảo</button><button class="button secondary" type="button" data-optics-preset="infinity">Vật tại F</button><button class="button secondary" type="button" id="optics-align">Đưa màn vào nét</button><button class="button secondary" type="button" id="optics-fit">Vừa khung</button><label class="optics-ray-toggle"><input type="checkbox" id="optics-show-rays" checked> Hiện tia sáng</label></div>
   <svg id="optics-scene" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="Bàn quang học: kéo tay nắm VẬT và MÀN; phím mũi tên để dịch chuyển dụng cụ" tabindex="0">
     <defs><clipPath id="optics-viewport-clip"><rect x="12" y="48" width="696" height="266"/></clipPath></defs>
-    <rect x="0" y="0" width="720" height="368" rx="14" class="optics-scene-back"/>
-    <text x="23" y="31" class="optics-scene-title">BÀN QUANG HỌC · TIA SÁNG</text>
+    <rect x="0" y="0" width="720" height="368" rx="14" class="optics-scene-back" data-pve-layer="background"/>
+    <text x="23" y="31" class="optics-scene-title" data-pve-layer="annotations">BÀN QUANG HỌC · TIA SÁNG</text>
     <g clip-path="url(#optics-viewport-clip)">
-      <line class="optics-axis" x1="20" y1="${AXIS_Y}" x2="700" y2="${AXIS_Y}"/>
-      <g id="optics-rays"></g><g id="optics-screen-footprint" aria-hidden="true"></g>
-      <path class="optics-lens" d="M360 62 Q326 184 360 306 Q394 184 360 62Z"/>
-      <g id="optics-marks"></g>
-      <g id="optics-screen" data-screen-handle="true" tabindex="0" role="slider" aria-label="Kéo màn hứng" aria-valuemin="0.02" aria-valuemax="2" aria-valuenow="0.15">
-         <rect x="-7" y="-105" width="14" height="216" rx="5" class="optics-screen-shaft"/><rect x="-27" y="103" width="54" height="12" rx="4" class="optics-screen-base"/><circle cx="0" cy="0" r="30" class="optics-hit-area"/><circle r="10" class="optics-screen-grip"/>
+      <line class="optics-axis" data-pve-layer="environment" x1="20" y1="${AXIS_Y}" x2="700" y2="${AXIS_Y}"/>
+      <g id="optics-rays" data-pve-layer="vectors"></g><g id="optics-screen-footprint" data-pve-layer="measurements" aria-hidden="true"></g>
+      <g data-pve-layer="apparatus" aria-hidden="true"><line class="optics-post" x1="360" y1="284" x2="360" y2="${RAIL_Y-8}"/><path class="optics-rider" d="M343 ${RAIL_Y} L346 ${RAIL_Y-9} L374 ${RAIL_Y-9} L377 ${RAIL_Y}Z"/><path class="optics-lens" d="M360 82 Q328 184 360 286 Q392 184 360 82Z"/><path class="optics-lens-sheen" d="M354 104 Q340 160 346 214"/><rect class="optics-lens-clamp" x="350" y="76" width="20" height="9" rx="3"/><rect class="optics-lens-clamp" x="350" y="281" width="20" height="9" rx="3"/><text x="368" y="200" class="optics-point-label">O</text></g>
+      <g id="optics-marks" data-pve-layer="annotations"></g>
+      <g id="optics-screen" data-pve-layer="interaction" data-screen-handle="true" tabindex="0" role="slider" aria-label="Kéo màn hứng" aria-valuemin="0.02" aria-valuemax="2" aria-valuenow="0.15">
+         <line class="optics-post" x1="0" y1="90" x2="0" y2="${RIDER-8}"/><rect x="-6" y="-96" width="12" height="188" rx="3" class="optics-screen-shaft"/><path class="optics-rider" d="M-17 ${RIDER} L-14 ${RIDER-9} L14 ${RIDER-9} L17 ${RIDER}Z"/><circle cx="0" cy="${RIDER-22}" r="30" class="optics-hit-area"/><circle cy="${RIDER-22}" r="10" class="optics-screen-grip"/>
       </g>
-      <g id="optics-object-handle" data-object-handle="true" tabindex="0" role="slider" aria-label="Kéo vật sáng" aria-valuemin="0.02" aria-valuemax="2" aria-valuenow="0.3">
-        <line id="optics-object-line" x1="0" y1="0" x2="0" y2="-55" class="optics-object"/><polygon id="optics-object-tip" points="0,-55 -8,-39 8,-39" class="optics-object"/><circle id="optics-object-hit" cx="0" cy="-55" r="32" class="optics-hit-area"/><circle id="optics-object-knob" cx="0" cy="-55" r="10" class="optics-object-knob"/>
+      <g id="optics-image-layer" data-pve-layer="annotations" aria-hidden="true"></g>
+      <g id="optics-object-handle" data-pve-layer="interaction" data-object-handle="true" tabindex="0" role="slider" aria-label="Kéo vật sáng" aria-valuemin="0.02" aria-valuemax="2" aria-valuenow="0.3">
+        <line class="optics-post" x1="0" y1="2" x2="0" y2="${RIDER-8}"/><path class="optics-rider" d="M-17 ${RIDER} L-14 ${RIDER-9} L14 ${RIDER-9} L17 ${RIDER}Z"/><line id="optics-object-line" x1="0" y1="0" x2="0" y2="-55" class="optics-object"/><polygon id="optics-object-tip" points="0,-55 -8,-39 8,-39" class="optics-object"/><text x="-15" y="15" class="optics-point-label">A</text><text id="optics-object-b" x="-16" y="-50" class="optics-point-label">B</text><circle id="optics-object-hit" cx="0" cy="${RIDER-22}" r="32" class="optics-hit-area"/><circle id="optics-object-knob" cx="0" cy="${RIDER-22}" r="10" class="optics-object-knob"/>
       </g>
       <!-- F sits on top: on phones the screen/object hit circles are large and would otherwise cover it. -->
-      <g id="optics-focus-handle" data-focus-handle="true" tabindex="0" role="slider" aria-label="Kéo tiêu điểm F để đổi tiêu cự" aria-valuemin="0.02" aria-valuemax="1" aria-valuenow="0.1"><circle id="optics-focus-hit" cx="0" cy="50" r="24" class="optics-hit-area"/><path d="M0 38 L10 50 L0 62 L-10 50Z" class="optics-focus-knob"/></g>
+      <g id="optics-focus-handle" data-pve-layer="interaction" data-focus-handle="true" tabindex="0" role="slider" aria-label="Kéo tiêu điểm ảnh F′ để đổi tiêu cự" aria-valuemin="0.02" aria-valuemax="1" aria-valuenow="0.1"><circle id="optics-focus-hit" cx="0" cy="50" r="24" class="optics-hit-area"/><path d="M0 38 L10 50 L0 62 L-10 50Z" class="optics-focus-knob"/></g>
     </g>
-    <text id="optics-object-caption" x="190" y="338" text-anchor="middle" class="optics-bottom-label">← KÉO VẬT</text>
-    <text x="360" y="338" text-anchor="middle" class="optics-bottom-label">THẤU KÍNH</text>
-    <text id="optics-screen-caption" x="480" y="338" text-anchor="middle" class="optics-bottom-label">KÉO MÀN →</text>
+    <g id="optics-bench" data-pve-layer="apparatus" aria-hidden="true"><rect x="16" y="${RAIL_Y}" width="688" height="11" rx="3" class="optics-rail"/><line x1="16" x2="704" y1="${RAIL_Y+3}" y2="${RAIL_Y+3}" class="optics-rail-groove"/><g id="optics-ruler" class="optics-ruler"></g></g>
+    <text id="optics-object-caption" x="190" y="342" text-anchor="middle" class="optics-bottom-label">← KÉO VẬT</text>
+    <text x="360" y="342" text-anchor="middle" class="optics-bottom-label">THẤU KÍNH</text>
+    <text id="optics-screen-caption" x="480" y="342" text-anchor="middle" class="optics-bottom-label">KÉO MÀN →</text>
   </svg>
   <p class="optics-gesture-hint">Kéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.</p>
   <div class="optics-readouts"><div><span>Khoảng cách ảnh dᵢ</span><strong id="optics-di"></strong><small>m</small></div><div><span>Độ phóng đại m</span><strong id="optics-mag"></strong><small>lần</small></div><div><span>Chiều cao ảnh hᵢ</span><strong id="optics-hi"></strong><small>m</small></div><div><span>Tính chất ảnh</span><strong id="optics-type"></strong><small id="optics-orientation"></small></div></div></section>
@@ -96,6 +116,8 @@ export function mount(main, context) {
   const $ = selector => main.querySelector(selector);
   const graph = new GraphRenderer($('#graph-image-distance'),{key:'imageDistance',label:'Khoảng cách ảnh · dᵢ–dₒ',unit:'m',xKey:'objectDistance',xLabel:'dₒ (m)',role:'blue'});
   const stage = $('#optics-scene');
+  const scene = new VisualScene({root:stage,id}).mount();
+  context.visualScene=scene;
   mountMeasurementPanel($('#simulation-measurements'),{
     columns:[{key:'objectDistance',label:'Vật dₒ',unit:'m',csv:'object_distance_m'},{key:'focalLength',label:'Tiêu cự f',unit:'m',csv:'focal_length_m'},{key:'imageDistance',label:'Ảnh dᵢ',unit:'m',csv:'image_distance_m'},{key:'magnification',label:'Phóng đại',unit:'lần',csv:'magnification'},{key:'imageHeight',label:'Chiều cao ảnh',unit:'m',csv:'image_height_m'},{key:'screenDistance',label:'Vị trí màn',unit:'m',csv:'screen_distance_m'},{key:'focusError',label:'Sai lệch lấy nét',unit:'m',csv:'focus_error_m'}],
     state:()=>{const reading=model.at(params.objectDistance);return {...reading,screenDistance,focusError:Number.isFinite(reading.imageDistance)?Math.abs(screenDistance-reading.imageDistance):NaN};},
@@ -115,29 +137,47 @@ export function mount(main, context) {
   hitObserver?.observe(stage);
   window.addEventListener('resize',resizeHitTargets,{signal:abort.signal});
   function persist() { progress.session(id,{parameters:{...params},setup:{screenDistance}}); }
+  let rulerScale=null;
+  function renderRuler() {
+    if (rulerScale===scale) return; rulerScale=scale;
+    const step=[.005,.01,.02,.05,.1,.2].find(value=>value*scale>=7)??.2, parts=[];
+    for (let i=-Math.floor((LENS_X-18)/(step*scale)); LENS_X+i*step*scale<=702; i++) {
+      const x=(LENS_X+i*step*scale).toFixed(1), major=i%5===0;
+      parts.push(`<line x1="${x}" x2="${x}" y1="${RAIL_Y+11}" y2="${RAIL_Y+(major?19:15)}"/>`);
+      if (major && Number(x)<684) parts.push(`<text x="${x}" y="${RAIL_Y+29}" text-anchor="middle">${(Math.round(Math.abs(i*step)*1000)/10).toLocaleString('vi-VN')}</text>`);
+    }
+    parts.push(`<text x="700" y="${RAIL_Y+29}" text-anchor="end" class="optics-ruler-unit">cm</text>`);
+    $('#optics-ruler').innerHTML=parts.join('');
+  }
   function render() {
     const state = model.at(params.objectDistance);
-    const {markup,ox,oy,ix} = lensRayMarkup(params,state,scale);
+    scene.renderFrame(params.objectDistance,state);
     const sx = LENS_X + screenDistance*scale;
+    const {markup,imageMarkup,ox,oy,ix} = lensRayMarkup(params,state,scale,sx);
+    $('#optics-image-layer').innerHTML = imageMarkup;
     const focalX = params.focalLength*scale;
     $('#optics-rays').innerHTML = raysVisible?markup:'';
     const footprint=opticalScreenFootprint(params,state,scale,screenDistance);
     const spot=$('#optics-screen-footprint');
     spot.innerHTML=footprint && footprint.x>16 && footprint.x<710?`<circle class="optics-projected-spot" cx="${footprint.x}" cy="${Math.min(312,Math.max(57,footprint.y))}" r="${Math.min(35,Math.max(3,footprint.blurRadius))}"/><text x="${Math.min(675,footprint.x+12)}" y="${Math.min(291,Math.max(70,footprint.y-18))}" class="optics-spot-label">${footprint.focused?'ẢNH RÕ':'ẢNH MỜ'}</text>`:'';
-    $('#optics-marks').innerHTML = `<line class="optics-focus" x1="${LENS_X-focalX}" y1="176" x2="${LENS_X-focalX}" y2="192"/><line class="optics-focus" x1="${LENS_X+focalX}" y1="176" x2="${LENS_X+focalX}" y2="192"/><text x="${LENS_X-focalX}" y="214" text-anchor="middle">F</text><text x="${LENS_X+focalX}" y="214" text-anchor="middle">F</text>`;
+    // A mark keeps its tick but drops its letter when the object's A label sits on it (object at F or 2F).
+    const mark=(x,label,major)=>x>14&&x<706?`<line class="optics-focus${major?'':' minor'}" x1="${x}" y1="${AXIS_Y-(major?8:5)}" x2="${x}" y2="${AXIS_Y+(major?8:5)}"/>${Math.abs(x-ox)<20?'':`<text x="${x}" y="${AXIS_Y+24}" text-anchor="middle" class="optics-mark-label${major?'':' minor'}">${label}</text>`}`:'';
+    $('#optics-marks').innerHTML = mark(LENS_X-focalX,'F',true)+mark(LENS_X+focalX,'F′',true)+mark(LENS_X-2*focalX,'2F',false)+mark(LENS_X+2*focalX,'2F′',false);
+    renderRuler();
     $('#optics-object-handle').setAttribute('transform',`translate(${ox}, ${AXIS_Y})`);
     $('#optics-focus-handle').setAttribute('transform',`translate(${LENS_X+focalX}, ${AXIS_Y})`);
     $('#optics-focus-handle').setAttribute('aria-valuenow',String(params.focalLength));
     $('#optics-focus-handle').setAttribute('aria-valuetext',`Tiêu cự ${format(params.focalLength)} mét`);
     $('#optics-object-line').setAttribute('y2',String(oy-AXIS_Y));
     $('#optics-object-tip').setAttribute('points',`0,${oy-AXIS_Y} -8,${oy-AXIS_Y+14} 8,${oy-AXIS_Y+14}`);
-    $('#optics-object-hit').setAttribute('cy',String(oy-AXIS_Y));
-    $('#optics-object-knob').setAttribute('cy',String(oy-AXIS_Y));
+    $('#optics-object-b').setAttribute('y',String(oy-AXIS_Y+4));
     $('#optics-object-handle').setAttribute('aria-valuenow',String(params.objectDistance));
+    $('#optics-object-handle').setAttribute('aria-valuetext',`Vật cách thấu kính ${format(params.objectDistance)} mét`);
+    $('#optics-screen').setAttribute('aria-valuetext',`Màn cách thấu kính ${format(screenDistance)} mét`);
     $('#optics-screen').setAttribute('transform',`translate(${sx}, ${AXIS_Y})`);
     $('#optics-screen').setAttribute('aria-valuenow',String(screenDistance));
     $('#optics-screen').classList.toggle('in-focus',isScreenFocused(state.imageDistance,screenDistance));
-    $('#optics-object-caption').setAttribute('x',String(clamp(ox,70,280)));
+    $('#optics-object-caption').setAttribute('x',String(clamp(ox,70,250)));
     $('#optics-screen-caption').setAttribute('x',String(clamp(sx,440,640)));
     const type = state.imageType==='real'?'Ảnh thật':state.imageType==='virtual'?'Ảnh ảo':'Ảnh ở vô cực';
     $('#optics-di').textContent=state.imageDistance===null?'∞':format(state.imageDistance);
@@ -179,6 +219,7 @@ export function mount(main, context) {
   },{signal:abort.signal});
   const end=e=>{if(drag?.id!==e.pointerId)return;drag=null;graph.setModel(model);render();try{stage.releasePointerCapture(e.pointerId);}catch{/* already released */}};
   stage.addEventListener('pointerup',end,{signal:abort.signal});stage.addEventListener('pointercancel',end,{signal:abort.signal});stage.addEventListener('lostpointercapture',e=>{if(drag?.id!==e.pointerId)return;drag=null;graph.setModel(model);render();persist();},{signal:abort.signal});
+  scene.registerCleanup(()=>{if(drag){try{if(stage.hasPointerCapture?.(drag.id))stage.releasePointerCapture(drag.id);}catch{/* detached target */}drag=null;}});
   stage.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const delta=e.key==='ArrowRight'?.01:-.01;
     if(e.target.closest('[data-screen-handle]')){screenDistance=quantize(screenDistance+delta,.02,2);render();persist();}
@@ -198,5 +239,5 @@ export function mount(main, context) {
   },{signal:abort.signal});
   graph.setModel(model);render();resizeHitTargets();
   context.activeSimulation=()=>({id,parameters:{...params},state:{time:params.objectDistance,playing:false,rate:1},measurements:model.at(params.objectDistance),graphs:['imageDistance']});
-  return()=>{hitObserver?.disconnect();abort.abort();context.activeSimulation=null;};
+  return()=>{hitObserver?.disconnect();abort.abort();scene.destroy();if(context.visualScene===scene)context.visualScene=null;context.activeSimulation=null;};
 }

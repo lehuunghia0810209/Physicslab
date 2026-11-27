@@ -2,6 +2,9 @@
   --ink: #183a40; --muted: #647b7d; --primary: #176a60; --primary-dark: #104d46;
   --mint: #a1e8ce; --bg: #f6f8f7; --surface: #fff; --surface-alt: #eef5f2; --line: #e2e9e6;
   --amber: #b36c20; --blue: #356baf; --purple: #8553b0;
+  --pve-force: #e39a31; --pve-friction: #6f91d8; --pve-velocity: #268f7e;
+  --pve-field: #7d62b3; --pve-ray: #db7b43; --pve-measurement: #176a60; --pve-highlight: #f0b84f;
+  --pve-positive: #c94f45; --pve-negative: #356baf; --pve-apparatus: #496a70; --pve-grid: #b9cbc7; --pve-focus: #126fbd;
   --radius: 16px; --shadow: var(--elevation-1);
   --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
   /* 2.5 depth + motion tokens (UI chrome only; physics motion uses simulation time). */
@@ -26,6 +29,9 @@ body[data-theme='dark'] {
   --ink: #ebf6f8; --muted: #a8bfc2; --primary: #72d7c7; --primary-dark: #4bb5a5;
   --mint: #7fd4ba; --bg: #0f1b1d; --surface: #172327; --surface-alt: #203439; --line: #2a3b3f;
   --amber: #f4b76a; --blue: #8cb9ff; --purple: #c9a1ff;
+  --pve-force: #ffd080; --pve-friction: #a8c3ff; --pve-velocity: #7de0cc;
+  --pve-field: #d1b4ff; --pve-ray: #ffb38c; --pve-measurement: #83e3d2; --pve-highlight: #ffd36e;
+  --pve-positive: #ff8d82; --pve-negative: #8cb9ff; --pve-apparatus: #b9d0d4; --pve-grid: #42575b; --pve-focus: #9bcbff;
   --shadow: 0 3px 24px rgba(0, 0, 0, 0.35);
   --elevation-1: 0 1px 2px #0006, 0 2px 6px #0004;
   --elevation-2: 0 2px 4px #0005, 0 8px 22px #0006;

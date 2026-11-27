@@ -59,3 +59,18 @@ table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: rig
 @media (max-width: 1050px) { .simulation-layout { grid-template-columns: 1fr; } .parameters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .control-panel { border-radius: 18px; } .control-heading { margin-bottom: 12px; } .preset-buttons { max-width: 300px; } .preset { font-size: 12px; } .parameter { margin: 14px 0; } .parameter-title { font-size: 13px; } .preset-note { margin-bottom: 0; } .control-hint { font-size: 12px; } .assumptions ul { font-size: 12px; } .data-equations { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .simulation-heading .button { font-size: 12px; } .viewport-panel { padding: 14px 12px 6px; } .projectile-scene { min-height: 200px; margin-top: 10px; } .measurement-strip { grid-template-columns: repeat(3, 1fr); } .measurement-strip strong { font-size: 22px; } .measurement-strip span { font-size: 12px; } .control-panel { padding: 20px; background: #fff; box-shadow: 0 -3px 20px #163b4205; } .control-heading::before { content: ''; height: 4px; width: 34px; background: #cadbd1; border-radius: 4px; position: absolute; top: 8px; left: calc(50% - 17px); } .control-panel { position: relative; padding-top: 28px; } .graphs-grid { gap: 10px; } .graph-card { padding: 12px 10px; } .graph-title h3 { font-size: 12px; } .graph-value { font-size: 13px; } .graphs-section .version-pill { display: none; } .parameters { gap: 0 16px; } .number-unit span { font-size: 12px; } }
 @media (max-width: 390px) { .graphs-grid { grid-template-columns: 1fr; } .graph-title h3 { font-size: 12px; } .graph-value { font-size: 13px; } .speed-control { margin-left: 0; } .scene-legend { gap: 6px 10px; } }
+/* Launcher apparatus, protractor, tower, landing marker and equal-Δt strobe. */
+.launch-tower { fill: #5d4a33; stroke: #a8865a; stroke-width: 1.5; }
+.projectile-scene .launch-tower-label { fill: #e9d8b8; font-size: 12px; font-weight: 700; }
+.launcher-barrel rect { fill: #4f6f78; stroke: #d6ecef; stroke-width: 1.5; }
+.launcher-barrel .launcher-muzzle { fill: #2f474d; }
+.launcher-mount { fill: #8a6b45; stroke: #e2c99f; stroke-width: 1.2; }
+.launcher-pivot { fill: #d6ecef; stroke: #2f474d; stroke-width: 2; }
+.protractor-base { stroke: #cfe9e3; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .7; }
+.protractor-arc { fill: none; stroke: var(--pve-highlight); stroke-width: 2; }
+.projectile-scene .protractor-label { fill: var(--pve-highlight); font-size: 13px; font-weight: 800; }
+.projectile-strobe circle { fill: none; stroke: #8fe3cf; stroke-width: 1.6; opacity: .85; }
+.landing-marker path { fill: var(--pve-positive); }
+.projectile-scene .landing-marker text { fill: #ffd2cc; font-size: 12px; font-weight: 800; }
+.projectile-ball { r: 8; fill: #f0b84f; stroke: #fff6dd; stroke-width: 2.5; }
+.projectile-scene .vector text{font-size:14px;font-weight:800;paint-order:stroke;stroke:#0c2934;stroke-width:3px}

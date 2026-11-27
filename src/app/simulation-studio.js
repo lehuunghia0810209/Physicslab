@@ -3,6 +3,7 @@ import { guideForSimulation } from '../data/experiment-guides.js';
 import '../styles/remake-studio.css';
 import '../styles/exploration-studio.css';
 import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
+import { VisualScene } from '../engines/visual-engine.js';
 /** Classroom-first controls: a reversible visual-focus mode shared by every simulation.
  * Never changes simulation model state, saved sessions, DOM control IDs or graph data.
  */
@@ -63,6 +64,11 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  toolbar.className='sim-stage-toolbar';
  toolbar.innerHTML=`<div class="sim-mode-switch" role="group" aria-label="Chế độ mô phỏng"><button type="button" data-sim-mode="explore" aria-pressed="true" title="Không gian lớn, ít bảng số">Khám phá</button><button type="button" data-sim-mode="analyze" aria-pressed="false" title="Đồ thị, bảng dữ liệu, phép đo và so sánh">Phân tích</button></div><button type="button" class="sim-hint-toggle" data-sim-hints aria-pressed="true" title="Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị">Nhãn gợi ý</button><span class="sim-stage-toolbar-hint">Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh</span>`;
  const stage=main.querySelector(SIMULATION_STAGE_SELECTORS[id]||'.page-heading');
+ const legacyScene=!context.visualScene&&stage?new VisualScene({root:stage,id:`${id}-adapter`}).mount():null;
+ if(legacyScene){
+  context.visualScene=legacyScene;
+  if(stage.dataset)stage.dataset.pveCompatibility='legacy-adapter';
+ }
  (stage||heading).insertAdjacentElement(stage?'beforebegin':'afterend',toolbar);
  // Hint labels ("KÉO …") can be hidden for a clean view; readouts, units and warnings are never hidden.
  const HINTS_KEY='physicslab.simulation-hints';
@@ -132,6 +138,8 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
    const layer=event.target.dataset.teacherLayer;
    if(!layer)return;
    main.classList.toggle(`teacher-hide-${layer}`,!event.target.checked);
+   const visualLayer={measurements:'measurements',vectors:'vectors'}[layer];
+   if(visualLayer)context.visualScene?.setLayerVisibility(visualLayer,event.target.checked);
    window.dispatchEvent(new Event('resize'));
  },{signal:abort.signal});
  // Explore/Analyze only toggles visibility: controls stay mounted, so parameters and model state are kept.
@@ -149,6 +157,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  const focusBtn=bar.querySelector('[data-studio-focus]');
  function focus(on) {
   main.classList.toggle('sim-studio-focus',on);
+  context.visualScene?.setPresentationMode(on);
   focusBtn.setAttribute('aria-pressed',String(on));
   focusBtn.textContent=on?'⤡ Hiện đầy đủ điều khiển':'⛶ Tập trung quan sát';
   window.dispatchEvent(new Event('resize'));
@@ -166,5 +175,5 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  },{signal:abort.signal});
  const escape=event=>{if(event.key==='Escape'&&main.classList.contains('sim-studio-focus'))focus(false);};
  document.addEventListener('keydown',escape,{signal:abort.signal});
- return ()=>{focus(false);main.classList.remove('sim-mode-explore','sim-hide-hints');toolbar.remove();main.querySelector('[data-sim-step]')?.remove();['measurements','vectors','graphs','explanations'].forEach(layer=>main.classList.remove(`teacher-hide-${layer}`));abort.abort();};
+ return ()=>{focus(false);main.classList.remove('sim-mode-explore','sim-hide-hints');toolbar.remove();main.querySelector('[data-sim-step]')?.remove();['measurements','vectors','graphs','explanations'].forEach(layer=>main.classList.remove(`teacher-hide-${layer}`));abort.abort();if(legacyScene){legacyScene.destroy();if(context.visualScene===legacyScene)context.visualScene=null;}};
 }
