@@ -1,0 +1,52 @@
+{
+ "plan": "a33",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Newton's Laws guided lesson",
+   "ok": true,
+   "url": "/#/learning/newton-discovery"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/learning/newton-discovery"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1440,
+    "viewport": 1440,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/learning/newton-discovery"
+  },
+  {
+   "i": 3,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a33\\01-lesson-newton-top.png",
+   "ok": true,
+   "url": "/#/learning/newton-discovery"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a33\\02-lesson-newton-full.png",
+   "ok": true,
+   "url": "/#/learning/newton-discovery"
+  },
+  {
+   "i": 5,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: LEARNING 3.0 · LỚP 10\n  - heading \"Ba định luật Newton và hợp lực\" [level=1]\n  - paragraph: 8/17 bài · Động lực học. Lí thuyết, ví dụ và thực nghiệm đi kèm.\n  - navigation \"Điều hướng bài học\":\n    - link \"← Chương trình học\":\n      - /url: \"#/learning\"\n    - link \"Ôn tập lớp 10\":\n      - /url: \"#/learning/revision\"\n    - link \"← Bài trước\":\n      - /url: \"#/learning/10-projectile\"\n    - link \"Bài tiếp theo →\":\n      - /url: \"#/learning/10-forces\"\n    - link \"Khám phá nhanh ↗\":\n      - /url: \"#/learning/explore-newton-discovery\"\n  - article:\n    - text: BÀI HỌC VẬT LÍ · LỚP 10\n    - heading \"Ba định luật Newton và hợp lực\" [level=2]\n    - paragraph: Động lực học · khoảng 45 phút\n    - navigation \"Mục lục bài học\":\n      - button \"Mục tiêu\"\n      - button \"Kiến thức\"\n      - button \"Ví dụ\"\n      - button \"Thực nghiệm\"\n      - button \"Luyện tập\"\n      - button \"Tổng kết\"\n    - heading \"Mục tiêu và chuẩn bị\" [level=3]\n    - list:\n      - listitem: Biểu diễn được các lực bằng vectơ và xác định hợp lực theo một trục.\n      - listitem: Vận dụng được ΣF = ma cho vật có khối lượng không đổi trong hệ quy chiếu quán tính.\n      - listitem: Dùng số đo gia tốc để kiểm tra dự đoán khi thay đổi lực hoặc khối lượng.\n    - heading \"Kiến thức cần có\" [level=4]\n    - list:\n      - listitem: Phân biệt vận tốc và gia tốc.\n      - listitem: Biết cộng các đại lượng có dấu trên cùng một trục.\n    - text: ΣF hợp lực · N m khối lượng · kg a gia tốc · m/s²\n    - complementary:\n      - strong: Khởi động\n      - paragraph: Một xe đẩy nhẹ và một xe chở thêm sách cùng được kéo bằng lực kế chỉ 12 N. Xe nào thay đổi vận tốc nhanh hơn?\n      - paragraph: Lực giống nhau có tạo ra cùng gia tốc cho mọi vật không?\n    - heading \"Kiến thức trọng tâm\" [level=3]\n    - heading \"Từ trạng thái chuyển động đến hợp lực\" [level=4]\n    - paragraph: Định luật I cho biết vận tốc của vật không đổi khi hợp lực bằng 0. Đứng yên chỉ là trường hợp vận tốc bằng 0; vật vẫn có thể chuyển động thẳng đều mà không cần hợp lực duy trì chuyển động.\n    - paragraph: Định luật III mô tả hai lực tương tác xuất hiện đồng thời, cùng độ lớn, ngược chiều nhưng tác dụng lên hai vật khác nhau. Vì không cùng tác dụng lên một vật, chúng không triệt tiêu trong phương trình lực của từng vật.\n    - group: Sai lầm thường gặp\n    - heading \"Định luật II Newton\" [level=4]\n    - paragraph: \"Trong hệ quy chiếu quán tính và với khối lượng không đổi, gia tốc cùng hướng với hợp lực: ΣF⃗ = ma⃗. Phương trình phải được chiếu lên từng trục cùng một quy ước dấu.\"\n    - paragraph: Mô hình của PhysicsLab dùng vật trên mặt phẳng ngang, lực kéo không đổi và mô hình ma sát đã công bố. Khi bỏ ma sát, a = F/m; khi có ma sát, phải dùng hợp lực chứ không dùng riêng lực kéo.\n    - strong: ΣF⃗ = ma⃗\n    - text: \"Điều kiện: Hệ quy chiếu quán tính; khối lượng vật không đổi; các lực ngoài đã được liệt kê.\"\n    - group: Sai lầm thường gặp\n    - heading \"Ví dụ giải mẫu\" [level=3]\n    - group:\n      - text: 1. Tính gia tốc từ hợp lực\n      - paragraph: \"Đề: Vật 4 kg trên mặt phẳng ngang chịu lực kéo 18 N sang phải và lực ma sát 6 N sang trái. Tính gia tốc.\"\n      - paragraph: \"Phân tích: Chọn chiều dương sang phải. Hai lực ngược chiều nên hợp lực là hiệu đại số.\"\n      - list:\n        - listitem: ΣF = 18 − 6 = 12 N.\n        - listitem: Áp dụng ΣF = ma ⇒ a = ΣF/m.\n        - listitem: a = 12/4 = 3 m/s², dấu dương nên hướng sang phải.\n      - paragraph: \"Đáp số: a = 3 m/s² sang phải.\"\n      - paragraph: Mỗi giây vận tốc theo chiều dương tăng 3 m/s nếu các lực giữ nguyên.\n    - group: 2. So sánh khi đổi khối lượng\n    - heading \"Thí nghiệm và quan sát\" [level=3]\n    - paragraph: \"Mục tiêu: Kiểm chứng a tỉ lệ thuận hợp lực và tỉ lệ nghịch khối lượng.\"\n    - paragraph: \"Dự đoán: Dự đoán trước dấu và độ lớn tương đối của gia tốc.\"\n    - paragraph: \"Thiết lập: Đặt hệ số ma sát bằng 0 cho lượt đầu; giữ khối lượng rồi thay đổi lực.\"\n    - list:\n      - listitem: Ghi khối lượng, lực và gia tốc ở ít nhất ba giá trị lực.\n      - listitem: Tạo lần chạy mới, giữ lực và thay đổi khối lượng.\n      - listitem: So sánh thương F/m với gia tốc model và ghi sai khác hiển thị.\n    - paragraph: \"Số đo: m (kg) · F và ΣF (N) · a (m/s²) · thời điểm mẫu (s)\"\n    - list:\n      - listitem: Đồ thị vận tốc–thời gian có độ dốc nào?\n      - listitem: Nếu bật ma sát, lực nào phải được trừ khỏi lực kéo?\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/newton\"\n    - link \"Mở bàn thí nghiệm\":\n      - /url: \"#/lab/newton-second-law\"\n    - paragraph: \"Kết luận cần kiểm chứng: Chỉ kết luận sau khi các mẫu cho thấy a = ΣF/m trong sai số hiển thị của mô hình.\"\n    - text: LUYỆN TẬP CÓ PHẢN HỒI\n    - heading \"Kiểm tra kiến thức bằng 5 câu khác dạng\" [level=3]\n    - group \"Chế độ làm bài\":\n      - button \"Luyện tập\" [pressed]\n      - button \"Kiểm tra\"\n    - group \"Câu 1 · thông hiểu Khi hợp lực lên vật bằng 0, kết luận nào luôn đúng?\":\n      - text: Câu 1 · thông hiểu Khi hợp lực lên vật bằng 0, kết luận nào luôn đúng?\n      - radio \"Vật luôn đứng yên.\"\n      - text: Vật luôn đứng yên.\n      - radio \"Vận tốc của vật không đổi.\"\n      - text: Vận tốc của vật không đổi.\n      - radio \"Vật luôn chuyển động nhanh dần.\"\n      - text: Vật luôn chuyển động nhanh dần.\n      - button \"Kiểm tra câu này\"\n      - status\n    - group \"Câu 2 · thông hiểu Đánh giá các nhận định về lực.\":\n      - text: Câu 2 · thông hiểu Đánh giá các nhận định về lực. Lực và phản lực tác dụng lên hai vật khác nhau.\n      - combobox \"Lực và phản lực tác dụng lên hai vật khác nhau.\":\n        - option \"Chọn\" [selected]\n        - option \"Đúng\"\n        - option \"Sai\"\n      - text: Vật chuyển động theo chiều dương thì hợp lực luôn dương.\n      - combobox \"Vật chuyển động theo chiều dương thì hợp lực luôn dương.\":\n        - option \"Chọn\" [selected]\n        - option \"Đúng\"\n        - option \"Sai\"\n      - button \"Kiểm tra câu này\"\n      - status\n    - group \"Câu 3 · vận dụng Hợp lực 18 N tác dụng lên vật 6 kg. Tính gia tốc.\":\n      - text: Câu 3 · vận",
+   "ok": true,
+   "url": "/#/learning/newton-discovery"
+  }
+ ],
+ "consoleErrors": []
+}

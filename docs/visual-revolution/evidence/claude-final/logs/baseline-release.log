@@ -1,0 +1,546 @@
+
+> physicslab@2.5.0-RC check:release
+> npm run check && npm run check:browser && npm run check:online
+
+
+> physicslab@2.5.0-RC check
+> node scripts/check.mjs && node --test tests/*.test.js && vite build
+
+Syntax OK: 224 JS modules. Relative imports OK: 493. Named exports OK: 639. Lazy registry OK.
+✔ cảm ứng: nam châm đứng yên có emf=0 (1.6711ms)
+✔ cảm ứng: đổi hướng vận tốc đổi dấu suất điện động (1.3222ms)
+✔ cảm ứng: emf = -N dPhi/dt, kiểm tra sai phân (0.3179ms)
+✔ giao thoa: hai nguồn cùng pha tại cùng vị trí tạo biên độ gấp đôi (0.6017ms)
+✔ giao thoa: hai nguồn ngược pha ở cùng vị trí triệt tiêu (0.4492ms)
+✔ nhiệt lượng: nhiệt độ cân bằng, năng lượng hai vật bảo toàn (0.7157ms)
+✔ tất cả trạm loại bỏ giá trị phi vật lý (0.8703ms)
+✔ trạm 2.4 lưu bằng schema Experiment Studio 2.2 không làm mất tiến độ (4.3842ms)
+✔ Hooke calibration options round-trip through version-one local progress without data migration (2.2613ms)
+✔ Cloudflare stale hashed chunks are recognized without swallowing physics errors (2.0433ms)
+✔ Router gives explicit recovery without deleting learning progress (1.0629ms)
+✔ series: Kirchhoff/Ohm, closed switch, source power and wire flows (6.4346ms)
+✔ parallel: both bulbs get source voltage; source current is sum (0.5891ms)
+✔ opening switch interrupts circuit; closed bulb receives zero power (0.457ms)
+✔ direct short across ideal battery triggers warning, never Infinity/NaN (0.2906ms)
+✔ finite internal resistance of A and V instruments (0.6573ms)
+✔ voltage source conflicts cannot return bogus currents (0.237ms)
+✔ malformed stored circuits are ignored or bounded (0.2419ms)
+✔ components unpowered without battery never produce current (0.205ms)
+✔ floating spur connected only at one end cannot drain current (0.407ms)
+✔ Series circuit obeys Ohm law, voltage division, and equivalent resistance (1.5964ms)
+✔ Parallel circuit shares voltage and sums branch currents and powers (0.2641ms)
+✔ Circuit characteristic curve samples are finite and invalid circuits are rejected (1.9223ms)
+✔ Every interactive learning route refers to a functioning simulation or laboratory (1.5038ms)
+✔ Simulation categories and experiment catalogue have valid unique identifiers (0.2923ms)
+✔ dashboard summarizes real learning progress, never hard-coded one lesson (1.7516ms)
+✔ dashboard clamps invalid lesson data and handles empty curriculum (0.389ms)
+✔ quick search matches Vietnamese without diacritics and excludes planned simulations (0.8725ms)
+✔ AUD-002: malformed or unsupported progress is preserved byte-for-byte, even after student actions (2.5061ms)
+✔ AUD-003: progress concurrency preserves previous tab and exposes draft on conflict (0.3737ms)
+✔ AUD-003: Learning multi-tab conflict does not overwrite the first tab (0.6087ms)
+✔ AUD-004: one unified backup restores all three stores and is valid for import (3.5437ms)
+✔ AUD-004: importing old progress-only backup keeps new Learning and Experiment data (1.1303ms)
+✔ AUD-004: bad unified import validates all three stores before touching browser data (4.7195ms)
+✔ AUD-004: failed multi-key restore rolls back keys that were written (0.6411ms)
+✔ raw rescue includes unchanged original bytes for all stores, including invalid JSON (0.2371ms)
+✔ quota failure keeps local student progress and Learning notes available for export (0.4887ms)
+✔ AUD-005: note input is debounced, backup flushes, and leaving lesson preserves latest text (39.6196ms)
+✔ Scene gestures quantize into allowed physical parameter slider values (0.757ms)
+✔ Pointer mapping clamps to the stage and refuses invalid geometry (0.6949ms)
+✔ field lines follow outward direction of a positive point charge and stay finite (1.5954ms)
+✔ negative-only field lines trace backward geometrically while E direction remains inward (4.4344ms)
+✔ dipole has safe streamlines bounded by the viewport (3.6552ms)
+✔ Coulomb field of +1 nC at 1 m has correct direction, potential and magnitude (1.4245ms)
+✔ field obeys superposition and symmetry for equal charges and dipole (0.2489ms)
+✔ field singularities and invalid charge parameters do not produce fabricated values (0.5029ms)
+✔ Zero charge produces no singularity at its location (0.9221ms)
+✔ Lorentz force is perpendicular to motion and reverses for opposite charges (0.929ms)
+✔ Velocity parallel to the field has no magnetic deflection (0.1792ms)
+✔ Faraday induction follows changing flux and Ohm current; zero-crossings are correct (0.2127ms)
+✔ Electromagnetic models reject invalid physical values and nonfinite time (0.4755ms)
+✔ Reusable Hooke workspace assembles compatible apparatus and measuring instruments (0.9961ms)
+✔ Instrument readings quantize to resolution and reject invalid range or device types (1.1459ms)
+✔ Workspace rejects incompatible measurement equipment (0.3608ms)
+✔ Reusable measurement instruments expose quantified readings and uncertainty (0.4368ms)
+✔ Hooke workspace respects persisted forceGaugeId and legacy forceSensorId (0.5743ms)
+✔ Hooke table restoration discards partial records and invalid instruments (0.8823ms)
+✔ all 13 simulations have three actionable, non-empty exploration steps (0.9042ms)
+✔ experiment drafts, complete run metadata and selected notebook evidence survive reload without changing legacy storage (6.1342ms)
+✔ run rename and deletion preserve other runs and the draft (1.2493ms)
+✔ backup round-trip is idempotent, merges independent runs, and rejects conflicting replacements atomically (3.6042ms)
+✔ nonfinite or missing measurements, invalid selection and unknown versions never enter storage (0.8829ms)
+✔ row, run and byte limits reject the whole write without dropping old runs (12.3794ms)
+✔ quota failure retains unsaved data in memory for export and leaves durable data intact (1.835ms)
+✔ corrupted storage is preserved verbatim and other-tab writes cannot be silently overwritten (0.6374ms)
+✔ unavailable storage provides an exportable in-memory draft (0.2562ms)
+✔ every current simulation has three reproducible classroom scenarios (3.5692ms)
+✔ applying scenarios always dispatches input/change to real widgets (0.626ms)
+✔ button scenarios activate direct apparatus presets (0.5451ms)
+✔ PhysicsLab home clearly offers free student and teacher access without billing controls (1.2967ms)
+✔ Static friction balances applied force until its limiting value (2.017ms)
+✔ Kinetic friction opposes motion in either direction and determines acceleration (0.424ms)
+✔ Friction model rejects kinetic coefficient above static coefficient (1.5472ms)
+✔ Hạt khí minh họa chuyển động có thể tái hiện, nằm trong bình (3.1737ms)
+✔ Hạt minh họa từ chối điều kiện phi vật lý (0.8594ms)
+✔ pumping and venting change n and thus pressure without fake readouts (1.9637ms)
+✔ heating at fixed volume increases final pressure but not volume (0.3725ms)
+✔ invalid action rejects and safety limits hold (1.1375ms)
+✔ Đồ thị ném xiên lấy mẫu hữu hạn với đơn vị thời gian đồng nhất (3.052ms)
+✔ Hai lần chạy khác trọng trường đều nằm trong miền đồ thị so sánh (0.7104ms)
+✔ Đầu dò chọn điểm gần nhất, không tự bịa giá trị ngoài tập mẫu (0.3137ms)
+✔ Lõi đồ thị từ chối NaN/Infinity thay vì vẽ kết quả sai (0.7167ms)
+✔ graph zoom preserves the center, clamps viewport, and rejects invalid domains (2.0088ms)
+✔ graph CSV retains real finite samples and escapes column labels (0.6168ms)
+✔ direct force drag supports both directions, clipped to bounds (3.4859ms)
+✔ oscillator grab gives positive amplitude and direction phase (0.3867ms)
+✔ velocity drag clamps and preserves sign (0.2597ms)
+✔ collision momentum conserved with asymmetric masses and restitution (0.8393ms)
+✔ dragging initially preserves force and distance without jumping to center value (0.2983ms)
+✔ Helix automatically fits physical trajectory angle 35, charge 1, field 0.5 (6.855ms)
+✔ Helix automatically fits physical trajectory angle 0, charge 1, field 0.5 (1.1929ms)
+✔ Helix automatically fits physical trajectory angle 90, charge 1, field 0.5 (1.2787ms)
+✔ Helix automatically fits physical trajectory angle 70, charge -1, field 0.2 (0.6715ms)
+✔ Helix automatically fits physical trajectory angle 15, charge 1, field 2 (0.7671ms)
+✔ Helix fit rejects invalid viewport and physically tracks end of visible path (1.547ms)
+✔ helix obeys Lorentz acceleration, speed conservation and period for both charges (2.2143ms)
+✔ helix degenerates to straight path for parallel velocity and validates inputs (0.9106ms)
+✔ Hooke regression uses actual measured points from only the selected spring (1.3188ms)
+✔ Hooke saved measurements and CSV preserve the spring identity and legacy measurements (1.5772ms)
+▶ Physical interactive Hooke workbench
+  ✔ uses mg/k for each mass, stiffness and gravity, in SI units (1.3065ms)
+  ✔ has correct exact initial extension and velocity, without teleporting (1.6171ms)
+  ✔ relaxes toward the true equilibrium while retaining physical forces (0.2932ms)
+  ✔ recomputes spring force from current displacement even during motion (0.2127ms)
+  ✔ maps drag pixels to metres reversibly and draws a valid spring (0.4705ms)
+  ✔ rejects physically impossible input instead of generating NaN (0.5995ms)
+✔ Physical interactive Hooke workbench (6.4923ms)
+✔ Hooke law computes force extension and spring energy consistently (1.7307ms)
+✔ Hooke law validation rejects invalid inputs and preserves spring selection (0.6023ms)
+✔ Hooke equilibrium uses a floating-point tolerance across valid setups (2.2394ms)
+✔ Isothermal expansion obeys ideal gas law and first-law energy balance (1.8648ms)
+✔ Isobaric and isochoric processes conserve first-law energy (0.391ms)
+✔ Ideal-gas model clamps time and validates state and sampling inputs (2.078ms)
+✔ Release cart from mid-track: position, velocity, and end stop derive from the SAME acceleration (1.9411ms)
+✔ Static friction prevents the cart from moving after release (0.3111ms)
+✔ Release cart never leaves the track and invalid inputs are rejected (0.8512ms)
+✔ Inclined plane resolves force components and acceleration with friction (1.624ms)
+✔ Inclined plane locks at rest when static friction exceeds downhill pull (0.3162ms)
+✔ All 12 non-dedicated experiments have a live, touch-friendly handle (1.5984ms)
+✔ Dragging the physical handle recovers the current quantized value (0.6256ms)
+✔ Physical dragging clamps to allowed instrument ranges (0.2764ms)
+✔ Live stage readout uses scientific models for each experiment (5.3951ms)
+✔ Wave probe is local and obeys superposition; projectile probe uses the ballistic trajectory (0.5881ms)
+✔ 16: four benches explicitly routed (2.1728ms)
+✔ 16: ramp position follows s=at²/2 on 4m track (0.4447ms)
+✔ 16: static friction stops the cart (0.1733ms)
+✔ 16: finish stops the cart and honors release position (0.1604ms)
+✔ 16: ramp drag geometry remains inside 960x540 (0.284ms)
+✔ 16: converging lens gives real inverted image in focus on screen (0.6818ms)
+✔ 16: lens virtual image cannot focus on screen (0.2664ms)
+✔ 16: focal-plane object produces image at infinity (0.3522ms)
+✔ 16: wave speed is frequency times wavelength (0.331ms)
+✔ 16: rope is zero before pulse reaches each location (0.4987ms)
+✔ 16: fixed and free boundaries reflect pulse with opposite sign (0.2389ms)
+✔ 16: boundary displacement exactly cancels at fixed end (0.1255ms)
+✔ 16: interference opposite phases cancel everywhere (0.1793ms)
+✔ 16: phase alignment doubles amplitude at antinode (0.0731ms)
+✔ 16: invalid physical inputs rejected (0.4209ms)
+✔ zero-offset correction cancels known deterministic bias without changing underlying model (1.6345ms)
+✔ Hooke measurement uncertainty propagates from force and extension reading bounds (0.4407ms)
+✔ Lab category maps correctly and search ignores Vietnamese diacritics (2.0195ms)
+✔ Lab grade filter keeps genuinely shared experiments and isolates grade-specific work (0.8912ms)
+✔ Reusable lab catalog covers mechanics, circuits, waves, optics, and thermal physics (5.2129ms)
+✔ Newton experiment produces the expected Fnet/m acceleration relationship (0.3047ms)
+✔ Wave travel-time data has slope equal to the wave propagation speed (0.2086ms)
+✔ Ohm and gas experiments preserve Kirchhoff/ideal-gas relationships (0.2819ms)
+✔ Hooke and thin-lens laboratory readings follow their constitutive equations (0.223ms)
+✔ Mechanics laboratory adapters preserve friction, work-energy, momentum, and oscillator equations (0.3063ms)
+✔ Wave and electromagnetic laboratory adapters obey interference and induction laws (0.211ms)
+✔ Projectile and inclined-plane lab adapters reuse their validated analytic models (0.2116ms)
+✔ Unknown laboratory experiment IDs are rejected explicitly (0.4584ms)
+✔ Guided lab starts at equipment and never marks steps done without evidence (1.116ms)
+✔ Repeated measurements at one x do not satisfy the "vary" step (0.2542ms)
+✔ Export only completes analysis once there are three distinct x values; invalid readings are ignored (0.8633ms)
+✔ Hooke guide needs three masses on the same spring and an export (0.3852ms)
+✔ Circuit guide ignores open or shorted samples and requires three different currents (0.2962ms)
+✔ Gas guide counts distinct recorded states, not repeated captures (0.235ms)
+✔ 15 bàn thí nghiệm có hình minh họa và một đại lượng kéo được (22.4477ms)
+✔ AUD-001: canonical catalog exposes each of the 49 complete readers exactly once (2.4681ms)
+✔ AUD-001: legacy collision resolves to full reader, guided exploration has an explicit alias (0.4728ms)
+✔ learning catalog supports exact grade/topic, accent-insensitive search and all-classes reset (0.6956ms)
+✔ incomplete, duplicate or unmapped lessons cannot be advertised as a complete course (0.5455ms)
+✔ AUD-001: actual catalog template renders all lessons by selected class and exposes 16 optional discovery links (5.6016ms)
+✔ complete lessons meet the content contract across all three grades (4.6531ms)
+✔ independent formula checks match numeric answer keys (7.562ms)
+✔ grade 10 numeric answer keys are independently recalculated from their declared data (0.9239ms)
+✔ THPT map links to 49 complete, distinct lessons across 3 grades (6.1193ms)
+✔ new lessons have 60 original worked examples and 150 lesson-linked exercises (1.8569ms)
+✔ independent calculations verify all 30 new numeric answers and units (3.6849ms)
+✔ Learning v1 saves attempts and notes without touching legacy progress (3.2792ms)
+✔ corrupt Learning storage is preserved and cannot be overwritten silently (0.7858ms)
+✔ practice errors survive reload without creating a misleading overall exam score (1.488ms)
+✔ v1 attempts and notes migrate additively, exam score is preserved during wrong-only practice (0.5128ms)
+✔ Interactive lessons have valid predictions, graded quizzes, and available simulations (2.8041ms)
+✔ Topic learning summaries exclude unattempted quizzes and count completed lessons (0.5731ms)
+✔ AUD-001 browser regression: discovery mastery counts only legacy mechanics lessons (0.4299ms)
+✔ Lesson filters combine grade, topic and accent-insensitive search (2.9885ms)
+✔ Experiment verification requires prediction, launch baseline and actual tracked interaction (0.2876ms)
+✔ Lorentz force points towards actual orbit center for both polarities (1.6005ms)
+✔ when motion parallel to B there is no misleading force arrow (0.2752ms)
+✔ Lorentz stage control maps knob location to angle 0–90 (1.4753ms)
+✔ induction stage control maps turns 1–1000 (0.6808ms)
+✔ Knob x and value round-trip, so grabbing a knob never changes its value (0.3599ms)
+✔ Measurement analysis computes sample spread, standard error, and combined instrument uncertainty (1.5876ms)
+✔ Measurement analysis rejects undersized, nonfinite, and invalid-resolution inputs (0.8188ms)
+✔ module scanner detects actual static and dynamic imports but excludes a member import call (1.8911ms)
+✔ Elastic collision conserves both momentum and kinetic energy (1.9162ms)
+✔ Perfectly inelastic collision conserves momentum and reduces kinetic energy (0.3592ms)
+✔ Bodies moving apart do not produce a fictitious collision (1.3532ms)
+✔ Newton second law computes acceleration from net force and friction (1.8794ms)
+✔ Newton second law locks the block when friction exceeds pull (0.7999ms)
+✔ Negative force applies kinetic friction opposite motion and respects time-based motion (3.078ms)
+✔ Notebook evidence is derived from real, finite measurements for the selected experiment only (1.9592ms)
+✔ Hooke notebook reads measured force/extension without mixing with generic lab rows (0.301ms)
+✔ Notebook import validator rejects mismatched IDs, invalid types and missing content (1.4107ms)
+✔ Printable notebook includes a full evidence table and full-text mirror for long notes (7.6626ms)
+✔ Paraxial rays intersect at computed 0.05m image (virtual) (1.8472ms)
+✔ Paraxial rays intersect at computed 0.08m image (virtual) (2.4284ms)
+✔ Paraxial rays intersect at computed 0.15m image (real) (0.4152ms)
+✔ Paraxial rays intersect at computed 0.3m image (real) (0.2626ms)
+✔ Paraxial rays intersect at computed 1.2m image (real) (0.3318ms)
+✔ At focal plane rays are parallel and image is infinity, not a screen image (0.3832ms)
+✔ Real image can be focused onto screen; virtual image cannot (0.2822ms)
+✔ a converging real image produces zero ray separation at its screen position (1.981ms)
+✔ virtual image or image at infinity cannot be caught by a real screen (0.4498ms)
+✔ Converging lens forms a real inverted image and satisfies the thin-lens equation (2.3484ms)
+✔ Object inside focal length forms an upright virtual image (0.7568ms)
+✔ Object at the focal plane produces a collimated image and graph avoids singularity (3.4616ms)
+✔ Simple harmonic motion follows Hooke dynamics and has the expected period (2.3785ms)
+✔ Oscillator exchanges kinetic and potential energy while conserving total energy (1.6228ms)
+✔ Oscillator rejects invalid mass, stiffness, and amplitude (0.8455ms)
+✔ Phase B priority simulations reuse the same model-backed measurement panel (7.6419ms)
+✔ Priority drag gestures clean up pointer cancellation and lost capture (3.8337ms)
+✔ Earth 45° reproduces equal-height flight and range formulas (2.8186ms)
+✔ 30° and 60° ranges match only for equal starting and landing height (0.4743ms)
+✔ Moon preset scales T and R inversely with g at h=0 (0.6184ms)
+✔ Horizontal launch at height obeys free-fall timing (0.2746ms)
+✔ Zero flight, zero speed, vertical launch, endpoint and clamping remain finite (0.4436ms)
+✔ Energy conservation and velocity derivatives across parameter space (2.3457ms)
+✔ Model rejects invalid parameters and non-finite time (0.9261ms)
+✔ SI conversion and CSV measurement preserve real numeric values (0.8071ms)
+✔ Reusable measurement log accepts a finite model-specific schema (1.2382ms)
+✔ Scientific readouts use a normalized zero, never negative zero (27.0105ms)
+✔ The mechanics scene is an accessible group, not a nested slider widget (4.28ms)
+✔ PhysicsLab 2.5 is online-only: no manifest link, no worker registration, no update prompt (2.73ms)
+✔ All 13 simulation identifiers remain available for the learning and classroom routes (0.4333ms)
+✔ Progress survives reload, records real actions, and returns independent snapshots (4.5357ms)
+✔ Corrupt, old-version, invalid and blocked storage have safe fallbacks (1.334ms)
+✔ Progress write APIs reject invalid ids, lesson steps, quiz scores, and malformed sessions (1.8875ms)
+✔ Shared state publishes and unsubscribes changes (0.496ms)
+✔ Corrupted saved Hooke rows are removed without touching generic lab measurements (0.9639ms)
+✔ Electric field saves charge positions and probe through versioned session sanitation (0.5201ms)
+✔ Hooke measurement rows preserve known spring identity across reloads (0.4764ms)
+✔ A local progress backup may be restored safely without exposing internal state (0.8915ms)
+✔ Student lab notebooks persist with bounded text and survive progress backup (1.8324ms)
+✔ Thay góc ném vẫn giữ được mô hình so sánh ban đầu (2.4221ms)
+✔ Mô hình đồng nhất có độ chênh đúng bằng 0 (1.2206ms)
+✔ Mô hình thiếu số đo không được dùng để so sánh (0.9451ms)
+✔ Liên kết chỉ chia sẻ thông số ném xiên, không tiết lộ tiến độ (2.9483ms)
+✔ Tham số được chia sẻ không hợp lệ hoặc vượt biên bị từ chối (1.1927ms)
+✔ Liên kết tương thích với tham số thay đổi của giáo viên (0.5262ms)
+✔ numeric scoring accepts decimal comma and equivalent notation within declared tolerance (2.4959ms)
+✔ question validation rejects duplicates, dangling lessons, bad choices and incomplete solutions (0.5127ms)
+✔ true/false grades each statement and short answers ignore accents and case (2.0149ms)
+✔ numeric grading rejects wrong or malformed physical units instead of accepting a numeric prefix (0.4026ms)
+✔ numeric tolerance metadata cannot contain NaN or Infinity even if another tolerance is valid (0.2953ms)
+✔ revision filters by grade and topic without repeating questions (8.9298ms)
+✔ wrong-answer revision only returns saved wrong ids in the selected pool (0.8832ms)
+✔ mixed revision test covers multiple lessons and cognitive levels instead of registry-first questions (0.6809ms)
+✔ revision question recovery uses corrected practice mistakes over stale graded mistakes (0.2012ms)
+✔ comparison preserves real samples and never interpolates missing measurements (1.943ms)
+✔ comparison supports three runs, sorts snapshots, rejects incompatible or insufficient data (1.4214ms)
+✔ Piston có ánh xạ thuận-nghịch đúng trên miền hợp lệ (0.7935ms)
+✔ Piston từ chối NaN và ngoài miền (0.2278ms)
+✔ Gas catalog and model use work done by gas consistently in the first law (2.1673ms)
+✔ Projectile independent SI oracle covers canonical, horizontal, elevated and parameter limits (2.032ms)
+✔ Kinetic friction stays mu_k N when pull changes, while net force and acceleration change (1.36ms)
+✔ Replacement /sw.js has no fetch handler, so every request goes to the network (2.3815ms)
+✔ Replacement worker activates immediately, deletes only PhysicsLab caches and unregisters (2.2245ms)
+✔ Replacement worker still unregisters when CacheStorage fails (1.7199ms)
+✔ Page-side retirement unregisters only this scope and keeps foreign caches (0.6022ms)
+✔ Page-side retirement never throws when service workers or caches are unavailable (0.4284ms)
+✔ shell exports navigation integration and renders all six routes without removed topbar arrows (3.1823ms)
+✔ router navigation highlights active item, sets aria-current and updates breadcrumb (1.2139ms)
+✔ Newton force changes direction correctly; slider readouts render number and SI unit separately (2.7536ms)
+✔ Friction: static threshold holds until force exceeds friction limit (0.7732ms)
+✔ Work and energy: Wnet = ΔEk at multiple sampled times (0.8592ms)
+✔ Collision: momentum conserved for e=0, e=0.6 and e=1 (0.8632ms)
+✔ Oscillator: model keeps constant mechanical energy throughout its cycle (0.6573ms)
+✔ Projectile: at 45 degrees and zero height, launch range matches analytic formula (0.5805ms)
+✔ Ramp: release from a chosen position never exceeds the 10 m end-stop (0.7007ms)
+✔ all simulation routes present the real scene before the long discovery panel (2.2032ms)
+✔ Simulation counts match active registry and exclude planned/unknown visits (2.0545ms)
+✔ SVG direct-manipulation targets remain 48px at desktop, tablet, and phone scales (2.0018ms)
+✔ Field SVG hit size responds to resize and invalid geometry safely (0.3688ms)
+✔ three program grades include core and clearly marked gaps (2.4633ms)
+✔ all advertised simulation, laboratory, interactive lesson links actually exist (0.5854ms)
+✔ grade-tagged laboratories appear in exactly one program, including special workbenches (0.6868ms)
+✔ electives do not masquerade as core curriculum (0.3373ms)
+✔ Timeline play/pause/reset/seek stops exactly at impact and cleans listeners (2.2572ms)
+✔ 3D picking snaps to an actual sample within a 44px target, resolving overlaps near current time (3.3497ms)
+✔ 3D ruler measures SI straight-line separation and elapsed time without projection distortion (1.4023ms)
+✔ helix time and projectile t normalize to the same SI timeline during picking and marking (0.4823ms)
+✔ trajectory measurement rejects missing, nonfinite times and coordinates (0.5927ms)
+✔ Hai lực vuông góc tạo tam giác 3-4-5 N (0.9833ms)
+✔ Hai lực cùng giá ngược chiều triệt tiêu đúng (0.503ms)
+✔ Tọa độ kéo thành độ lớn lực và góc (1.1634ms)
+✔ Dữ liệu lực không hợp lệ bị từ chối (1.0438ms)
+✔ 1.8: all physical points remain in fitted 3D viewport across camera presets and vertical shots (25.65ms)
+✔ 1.8: timeline pointer endpoints and energy remain physically consistent (1.529ms)
+✔ 1.8: viewport rejects invalid coordinates (0.3973ms)
+✔ 2.1: projectile viewport exposes fitted SI coordinate axes (1.0366ms)
+✔ 1.8: optical bench camera does not zoom during dragging (2.7754ms)
+✔ PVE coordinate space round-trips world and view coordinates, including upward physics y (2.4797ms)
+✔ PVE drag mapping preserves the grab value, quantizes and clamps (0.4149ms)
+✔ PVE drag keeps grab offset, ignores a second pointer, cancels without commit and cleans listeners (1.3979ms)
+✔ Owner abort during drag releases pointer capture and reports cancellation once (0.4356ms)
+✔ HiDPI canvas sizing is bounded and resets the transform (0.3387ms)
+✔ Scientific vector primitive uses physics-up coordinates and rejects corrupt geometry (0.4569ms)
+✔ VisualScene discovers ordered layers, renders external model state and disposes safely (1.1409ms)
+✔ VisualScene owns only one animation loop and cancels it on route disposal (0.4411ms)
+✔ VisualScene mount and destroy can repeat 100 times without retaining observers or cleanup work (2.8795ms)
+✔ Scene guide highlights the active apparatus and requires real evidence (0.5936ms)
+✔ The shared graph renderer explicitly disables path filling (prevents black wedge artifacts) (2.0424ms)
+✔ Hero equation wraps as HTML instead of SVG text at a fixed width (0.4851ms)
+✔ The original simulation registry and local progress data contract remain present (0.6486ms)
+✔ Traveling-wave speed, frequency, wavelength, and period are consistent (1.4142ms)
+✔ A wave particle oscillates while the spatial profile translates (1.0958ms)
+✔ Standing-wave nodes remain fixed and antinodes reach twice component amplitude (0.6501ms)
+✔ Two coherent waves add constructively and cancel at opposite phase (0.2707ms)
+✔ Wave model clamps time and rejects nonphysical values (0.5291ms)
+✔ Rope pulse uses the shared propagation model and movable probe (1.2103ms)
+✔ Rope fixed and free ends reflect with opposite displacement (0.2903ms)
+✔ Work equals force displacement cosine and net work equals kinetic energy change (1.3301ms)
+✔ Friction contributes negative work and stops a decelerating body at zero speed (1.0364ms)
+✔ Work-energy validation rejects invalid angles and non-finite input (0.5112ms)
+✔ Angled upward pulling force reduces the normal and kinetic friction (0.278ms)
+✔ At rest, static friction balances a subthreshold pull rather than accelerating backward (0.1956ms)
+✔ Short high-acceleration runs stop at the physical distance without creating extra kinetic energy (0.1594ms)
+ℹ tests 317
+ℹ suites 1
+ℹ pass 317
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1074.9609
+[36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 174 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   2.31 kB │ gzip:  0.78 kB
+dist/assets/electricity-Cr30lk-Q.css              0.28 kB │ gzip:  0.16 kB
+dist/assets/tools-BGYo9EF2.css                    3.45 kB │ gzip:  1.09 kB
+dist/assets/inclined-CtDecnqy.css                 4.15 kB │ gzip:  1.22 kB
+dist/assets/field-CMYXyBPe.css                    4.38 kB │ gzip:  1.34 kB
+dist/assets/newton-Bvfy071O.css                   4.55 kB │ gzip:  1.52 kB
+dist/assets/magnetism-bhAII01d.css                5.58 kB │ gzip:  1.61 kB
+dist/assets/thermal-DUVbOHSC.css                  7.05 kB │ gzip:  1.93 kB
+dist/assets/mechanics-view-CEla3Msm.css           7.42 kB │ gzip:  2.05 kB
+dist/assets/waves-DRyDerzu.css                    7.56 kB │ gzip:  2.03 kB
+dist/assets/measurement-panel-G5EPgaKw.css        7.72 kB │ gzip:  1.79 kB
+dist/assets/optics-BMVxI-km.css                   7.87 kB │ gzip:  1.97 kB
+dist/assets/explorer3d-DpVJ0_mY.css               8.41 kB │ gzip:  1.89 kB
+dist/assets/projectile-CwEpfHym.css               8.64 kB │ gzip:  2.43 kB
+dist/assets/circuit-workbench-D7ZN1KJc.css       12.70 kB │ gzip:  3.08 kB
+dist/assets/simulation-first-half-Crm0HRYn.css   14.36 kB │ gzip:  3.78 kB
+dist/assets/thpt-learning-BjzyBWye.css           16.11 kB │ gzip:  3.17 kB
+dist/assets/lab-ahgC63wr.css                     36.13 kB │ gzip:  7.06 kB
+dist/assets/index-4XhQ3_qK.css                  106.51 kB │ gzip: 21.29 kB
+dist/assets/learning-session-BV2H1ao7.js          0.15 kB │ gzip:  0.14 kB
+dist/assets/svg-touch-target-BN0ig-MZ.js          0.25 kB │ gzip:  0.21 kB
+dist/assets/experiment-session-ByR3L4JW.js        0.32 kB │ gzip:  0.25 kB
+dist/assets/units-D0ypMx7m.js                     0.66 kB │ gzip:  0.46 kB
+dist/assets/measurements-lCEyUUvB.js              0.79 kB │ gzip:  0.47 kB
+dist/assets/electricity-DUdH5xwY.js               1.08 kB │ gzip:  0.69 kB
+dist/assets/inclined-4c_-hXWL.js                  1.24 kB │ gzip:  0.75 kB
+dist/assets/projectile-qx2RjMcY.js                1.41 kB │ gzip:  0.84 kB
+dist/assets/oscillation-8iBY7Qh9.js               1.67 kB │ gzip:  0.91 kB
+dist/assets/timeline-69_7bCA0.js                  1.83 kB │ gzip:  0.71 kB
+dist/assets/work-energy-Cvu0PaZa.js               1.95 kB │ gzip:  0.99 kB
+dist/assets/momentum-D3C1qxLm.js                  2.06 kB │ gzip:  0.95 kB
+dist/assets/friction-Cw5HtW_3.js                  2.14 kB │ gzip:  1.04 kB
+dist/assets/learning-store-c93H3V8E.js            2.69 kB │ gzip:  1.26 kB
+dist/assets/electromagnetism-Mv_wbcxO.js          2.95 kB │ gzip:  1.29 kB
+dist/assets/unified-backup-C0w9YX90.js            2.98 kB │ gzip:  1.49 kB
+dist/assets/experiment-store-DJX_GXA8.js          5.21 kB │ gzip:  2.22 kB
+dist/assets/home-BqBv_t67.js                      8.76 kB │ gzip:  3.84 kB
+dist/assets/library-D5OhGJiA.js                   9.15 kB │ gzip:  3.40 kB
+dist/assets/waves-C_qvM8xo.js                     9.59 kB │ gzip:  3.10 kB
+dist/assets/graph-CvMPp-IO.js                    13.71 kB │ gzip:  4.68 kB
+dist/assets/thpt-program-gh5Kvpio.js             15.56 kB │ gzip:  5.06 kB
+dist/assets/inclined-W4XQDb0Q.js                 15.71 kB │ gzip:  5.69 kB
+dist/assets/field-r0zlchWD.js                    15.91 kB │ gzip:  5.79 kB
+dist/assets/curriculum-CWscIaC_.js               16.67 kB │ gzip:  4.72 kB
+dist/assets/magnetism-DD6uzRAa.js                16.80 kB │ gzip:  6.47 kB
+dist/assets/thermal-D7FAczi7.js                  17.29 kB │ gzip:  6.34 kB
+dist/assets/newton-R8Og8vic.js                   19.85 kB │ gzip:  7.78 kB
+dist/assets/optics-B4R42Lyr.js                   20.13 kB │ gzip:  7.30 kB
+dist/assets/waves-B9wQaSYA.js                    22.08 kB │ gzip:  7.26 kB
+dist/assets/projectile-FaNfvVyM.js               25.70 kB │ gzip:  9.36 kB
+dist/assets/circuit-workbench-SwfXYiFE.js        26.69 kB │ gzip: 10.09 kB
+dist/assets/tools-DNLqnhng.js                    28.53 kB │ gzip: 10.35 kB
+dist/assets/explorer3d-Du18ci5c.js               30.52 kB │ gzip:  9.56 kB
+dist/assets/mechanics-view-C-9YIe-q.js           31.81 kB │ gzip: 10.87 kB
+dist/assets/measurement-panel-CBJm_S1A.js        60.18 kB │ gzip: 17.31 kB
+dist/assets/index-Cx0Gp2oD.js                    71.38 kB │ gzip: 24.43 kB
+dist/assets/lab-B9Cc2o1U.js                     131.31 kB │ gzip: 44.20 kB
+dist/assets/learning-D4ZRDXBe.js                237.67 kB │ gzip: 67.89 kB
+
+[32m✓ built in 409ms[39m
+
+> physicslab@2.5.0-RC check:browser
+> node scripts/browser-check.cjs
+
+INFO Browser QA started its own Vite server at http://127.0.0.1:5188
+PASS EduLab brand logo and parent relationship render in the desktop shell and footer
+PASS PhysicsLab mobile header preserves product and EduLab branding without horizontal overflow
+PASS Home loads without projectile implementation
+PASS Home has free access for students and teachers, with no pricing or billing UI
+PASS Quick search matches Vietnamese without accents and closes with Escape
+PASS Teacher mode offers presentation and exits on Escape without changing learning data
+PASS Vietnamese accent-insensitive library search
+PASS Library category / availability / empty / reset filters
+PASS Every available simulation has its own SVG illustration
+PASS Projectile lazy loads on navigation
+PASS Teacher Studio saves/restores a real setup, pauses the model, and controls presentation layers
+PASS Play advances physical time; Pause freezes it
+PASS Reset preserves parameters and returns time to zero
+PASS Moon preset and all four graph cursors synchronize at apex
+PASS 13-model exploration guide, graph zoom/reset and measured CSV export work
+PASS Comparison captures two valid models, graph inspection supports keyboard, and clearing keeps active simulation intact
+PASS The classroom share panel is present; parameters are link-serializable without student progress
+PASS Measurement capture and real CSV download
+PASS Parameter changes reset time and clear incompatible samples
+PASS Invalid gravity is rejected without mutating active model
+PASS Exact impact stops playback and records a completed run
+PASS Parameters / time / progress persist after reload
+PASS Display toggles change actual SVG layers
+PASS Prediction is persisted; ordered experiment, observation, quiz feedback, and lesson completion work
+PASS Hooke lesson completion requires a saved prediction and real instrumented laboratory measurement
+PASS Lesson grade and accent-insensitive search filter results
+PASS Learning dashboard updates topic coverage and best quiz scores without counting unattempted lessons
+PASS AUD-001 canonical catalog: 17/16/16 grade choices, 49 working reader routes, search, reset and legacy exploration
+PASS Learning 3.0 deep link, worked solutions, real grading, wrong-answer review and notes survive reload
+PASS Reader-only curriculum lessons deep-link, reload and present offline activities without fake resources
+PASS Learning 3.0 grade 11/12 lesson readers, real advanced stations, curriculum sequence and hash-safe TOC work
+PASS Revision Home builds unique graded tests, saves results, restores them and filters by grade
+PASS SI unit conversion and repeated-measurement uncertainty analysis handle valid and invalid inputs
+PASS 3D helix probe and A/B ruler use real SI coordinates and normalized model time
+PASS 3D camera presets and vector visibility work without hiding the particle
+PASS Helix visibly contains fitted SI axes, grid, trajectory and particle; layer toggles change the actual canvas
+PASS Lorentz helix and 3D projectile scenes share model time, presets, SI readouts and physical vectors
+PASS Dark/light theme toggle changes the document and redraws the canvas scene
+PASS Newton playback, direct force handle, graph cursor and model-backed measurement stay synchronized
+PASS Shared graph path has fill:none outside Projectile route
+PASS Inclined-plane slope, draggable angle handle and physically driven acceleration display
+PASS Hooke zero-offset calibration and measurement-uncertainty workflow are usable
+PASS Guided Lab advances only on real equipment, setup and measurement evidence; Free mode keeps data and opens all controls
+PASS Reusable 15-experiment equipment lab captures valid data and uses fits only for linear relationships
+PASS Guided rails for Hooke, DC circuit and ideal gas follow persisted measurements; Free mode hides them
+PASS Friction, work-energy, collision, and oscillation directly edit models and export measured states
+PASS Hand-launched pulse, movable probe, boundary choice, analytic wave modes, and synced graphs work
+PASS Circuit simulation constructs components and wires, toggles a real switch, measures open/running states, and reuses the Kirchhoff workbench
+PASS Lorentz trajectory, Faraday induction mode, model measurements, and synchronized timeline work
+PASS Lens ray diagram and controls produce real, virtual, and focal-plane images
+PASS Gas kinetic tracers move with real timeline while pressure stays analytic
+PASS Ideal-gas process timeline, PV state equation, first-law energy balance, and process controls work
+PASS Electric field measurement responds to charge/probe and persists valid session
+PASS Simulation library exposes all implemented simulations
+PASS All routes at 1920 / 1440 / 1024 / 768 / 390 / 360 / 320 px: no page overflow, control targets >=44px
+PASS Light theme and named interactive controls persist across every application route
+PASS Degenerate and extreme scene/graph parameter setups remain finite
+PASS Animated simulation and 3D routes produce frames and release every animation loop on navigation
+PASS All 13 simulations: Explore is default and sits above the scene, Analyze reveals graphs/data, modes keep parameters, Step advances paused model time
+PASS Lesson opens its simulation and the simulation links back to the same lesson
+PASS Lens focal point F is draggable by pointer and keyboard and drives the thin-lens model
+PASS Shared hint-label toggle hides only drag instructions, persists, and keeps readouts and scientific notes
+PASS Experiment Studio persists independent runs and selected Notebook evidence, exports real CSV/reports, and restores validated backups
+PASS Phone touch (360 px, Explore and Analyze): wave knob, gas piston and magnetic knob drag without jumps, map to the model, and vertical swipes still scroll
+PASS Unavailable simulation fails gracefully
+PASS No runtime exceptions, console errors or failed requests
+
+> physicslab@2.5.0-RC check:online
+> vite build && node scripts/online-check.cjs
+
+[36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 174 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   2.31 kB │ gzip:  0.78 kB
+dist/assets/electricity-Cr30lk-Q.css              0.28 kB │ gzip:  0.16 kB
+dist/assets/tools-BGYo9EF2.css                    3.45 kB │ gzip:  1.09 kB
+dist/assets/inclined-CtDecnqy.css                 4.15 kB │ gzip:  1.22 kB
+dist/assets/field-CMYXyBPe.css                    4.38 kB │ gzip:  1.34 kB
+dist/assets/newton-Bvfy071O.css                   4.55 kB │ gzip:  1.52 kB
+dist/assets/magnetism-bhAII01d.css                5.58 kB │ gzip:  1.61 kB
+dist/assets/thermal-DUVbOHSC.css                  7.05 kB │ gzip:  1.93 kB
+dist/assets/mechanics-view-CEla3Msm.css           7.42 kB │ gzip:  2.05 kB
+dist/assets/waves-DRyDerzu.css                    7.56 kB │ gzip:  2.03 kB
+dist/assets/measurement-panel-G5EPgaKw.css        7.72 kB │ gzip:  1.79 kB
+dist/assets/optics-BMVxI-km.css                   7.87 kB │ gzip:  1.97 kB
+dist/assets/explorer3d-DpVJ0_mY.css               8.41 kB │ gzip:  1.89 kB
+dist/assets/projectile-CwEpfHym.css               8.64 kB │ gzip:  2.43 kB
+dist/assets/circuit-workbench-D7ZN1KJc.css       12.70 kB │ gzip:  3.08 kB
+dist/assets/simulation-first-half-Crm0HRYn.css   14.36 kB │ gzip:  3.78 kB
+dist/assets/thpt-learning-BjzyBWye.css           16.11 kB │ gzip:  3.17 kB
+dist/assets/lab-ahgC63wr.css                     36.13 kB │ gzip:  7.06 kB
+dist/assets/index-4XhQ3_qK.css                  106.51 kB │ gzip: 21.29 kB
+dist/assets/learning-session-BV2H1ao7.js          0.15 kB │ gzip:  0.14 kB
+dist/assets/svg-touch-target-BN0ig-MZ.js          0.25 kB │ gzip:  0.21 kB
+dist/assets/experiment-session-ByR3L4JW.js        0.32 kB │ gzip:  0.25 kB
+dist/assets/units-D0ypMx7m.js                     0.66 kB │ gzip:  0.46 kB
+dist/assets/measurements-lCEyUUvB.js              0.79 kB │ gzip:  0.47 kB
+dist/assets/electricity-DUdH5xwY.js               1.08 kB │ gzip:  0.69 kB
+dist/assets/inclined-4c_-hXWL.js                  1.24 kB │ gzip:  0.75 kB
+dist/assets/projectile-qx2RjMcY.js                1.41 kB │ gzip:  0.84 kB
+dist/assets/oscillation-8iBY7Qh9.js               1.67 kB │ gzip:  0.91 kB
+dist/assets/timeline-69_7bCA0.js                  1.83 kB │ gzip:  0.71 kB
+dist/assets/work-energy-Cvu0PaZa.js               1.95 kB │ gzip:  0.99 kB
+dist/assets/momentum-D3C1qxLm.js                  2.06 kB │ gzip:  0.95 kB
+dist/assets/friction-Cw5HtW_3.js                  2.14 kB │ gzip:  1.04 kB
+dist/assets/learning-store-c93H3V8E.js            2.69 kB │ gzip:  1.26 kB
+dist/assets/electromagnetism-Mv_wbcxO.js          2.95 kB │ gzip:  1.29 kB
+dist/assets/unified-backup-C0w9YX90.js            2.98 kB │ gzip:  1.49 kB
+dist/assets/experiment-store-DJX_GXA8.js          5.21 kB │ gzip:  2.22 kB
+dist/assets/home-BqBv_t67.js                      8.76 kB │ gzip:  3.84 kB
+dist/assets/library-D5OhGJiA.js                   9.15 kB │ gzip:  3.40 kB
+dist/assets/waves-C_qvM8xo.js                     9.59 kB │ gzip:  3.10 kB
+dist/assets/graph-CvMPp-IO.js                    13.71 kB │ gzip:  4.68 kB
+dist/assets/thpt-program-gh5Kvpio.js             15.56 kB │ gzip:  5.06 kB
+dist/assets/inclined-W4XQDb0Q.js                 15.71 kB │ gzip:  5.69 kB
+dist/assets/field-r0zlchWD.js                    15.91 kB │ gzip:  5.79 kB
+dist/assets/curriculum-CWscIaC_.js               16.67 kB │ gzip:  4.72 kB
+dist/assets/magnetism-DD6uzRAa.js                16.80 kB │ gzip:  6.47 kB
+dist/assets/thermal-D7FAczi7.js                  17.29 kB │ gzip:  6.34 kB
+dist/assets/newton-R8Og8vic.js                   19.85 kB │ gzip:  7.78 kB
+dist/assets/optics-B4R42Lyr.js                   20.13 kB │ gzip:  7.30 kB
+dist/assets/waves-B9wQaSYA.js                    22.08 kB │ gzip:  7.26 kB
+dist/assets/projectile-FaNfvVyM.js               25.70 kB │ gzip:  9.36 kB
+dist/assets/circuit-workbench-SwfXYiFE.js        26.69 kB │ gzip: 10.09 kB
+dist/assets/tools-DNLqnhng.js                    28.53 kB │ gzip: 10.35 kB
+dist/assets/explorer3d-Du18ci5c.js               30.52 kB │ gzip:  9.56 kB
+dist/assets/mechanics-view-C-9YIe-q.js           31.81 kB │ gzip: 10.87 kB
+dist/assets/measurement-panel-CBJm_S1A.js        60.18 kB │ gzip: 17.31 kB
+dist/assets/index-Cx0Gp2oD.js                    71.38 kB │ gzip: 24.43 kB
+dist/assets/lab-B9Cc2o1U.js                     131.31 kB │ gzip: 44.20 kB
+dist/assets/learning-D4ZRDXBe.js                237.67 kB │ gzip: 67.89 kB
+
+[32m✓ built in 238ms[39m
+PASS Legacy offline client: 2.5 page unregisters the worker, removes PhysicsLab caches, keeps learner data and foreign caches
+PASS Replacement /sw.js retires the old worker by itself, keeps learner data and never reloads the open tab
+PASS Offline during the upgrade: cached shell and learner data survive, migration completes on the next online navigation
+PASS 15 successive reloads come from the network with no Service Worker registered
+PASS Newton, Tools, Learning, Lab, Projectile and 3D lazy routes load twice and in a new tab without errors or failed requests

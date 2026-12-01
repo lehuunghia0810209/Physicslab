@@ -113,3 +113,6 @@ body[data-theme='dark'] .simulation-card:hover { box-shadow: 0 16px 30px rgba(0,
 body[data-theme='dark'] .nav-link:hover { background: #1e2e32; }
 body[data-theme='dark'] .nav-link.active { background: #25413f; color: #ddfbf2; }
 body[data-theme='dark'] .avatar { background: #25413f; color: #d8f6ee; }
+body[data-theme='dark'] .lab-topic-chip[aria-pressed=true],
+body[data-theme='dark'] .advanced-tabs button[aria-pressed=true],
+body[data-theme='dark'] .lesson-mode button[aria-pressed=true] { color: #102b2d; }

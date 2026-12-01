@@ -1,0 +1,188 @@
+{
+ "plan": "f14",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 3,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f14\\01-01-mob-incline-play-before-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 5,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 7,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 8,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f14\\02-02-mob-wave-play-before-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 10,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 12,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f14\\03-03-mob-magnetic-play-before-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 15,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 16,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 17,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 18,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f14\\04-04-mob-idealgas-play-before-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 20,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 21,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 22,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 23,
+   "action": "tap",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 24,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 25,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f14\\05-05-mob-projectile-focus-mode.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  }
+ ],
+ "consoleErrors": []
+}

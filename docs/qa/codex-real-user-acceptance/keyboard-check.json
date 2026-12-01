@@ -1,0 +1,428 @@
+{
+  "errors": [],
+  "firstTab": {
+    "tag": "A",
+    "role": null,
+    "text": "Đi đến nội dung",
+    "aria": null,
+    "href": "#main",
+    "type": "",
+    "outline": "solid",
+    "tabIndex": 0
+  },
+  "searchOpen": {
+    "rect": {
+      "w": 627.567138671875,
+      "h": 537.9146728515625
+    },
+    "active": "Thử: ném xiên, điện, thí nghiệm…"
+  },
+  "searchResults": "ĐIỀU HƯỚNG NHANH\n\nBạn muốn khám phá gì?\n✕\nTìm trang hoặc mô phỏng\nMặt phẳng nghiêng\nMÔ PHỎNG · LỚP 10 · Từ trọng lực và ma sát, xác định khi nào khối bắt đầu trượt và gia tốc của nó.\n\n↑ ↓ Di chuyển · Enter Mở · Esc Đóng · Ctrl K Tìm nhanh",
+  "searchNavigated": "http://localhost:5198/#/simulation/inclined-plane",
+  "searchHeading": "Mặt phẳng nghiêng",
+  "circuitSearch": "ĐIỀU HƯỚNG NHANH\n\nBạn muốn khám phá gì?\n✕\nTìm trang hoặc mô phỏng\n\nKhông có kết quả phù hợp. Hãy thử từ khóa khác.\n\n↑ ↓ Di chuyển · Enter Mở · Esc Đóng · Ctrl K Tìm nhanh",
+  "circuitURL": "http://localhost:5198/#/simulation/inclined-plane",
+  "circuitHeading": "Mặt phẳng nghiêng",
+  "circuitFocusSequence": [
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "✕",
+      "aria": "Đóng tìm kiếm",
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "INPUT",
+      "role": null,
+      "text": "Lắp mạch điện một chiều",
+      "aria": "Tìm trang hoặc mô phỏng",
+      "href": null,
+      "type": "search",
+      "outline": "none",
+      "tabIndex": 0
+    }
+  ]
+}

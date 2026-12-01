@@ -1,0 +1,178 @@
+{
+  "build": "2.5.0-RC packaged dist",
+  "checks": [
+    {
+      "id": "PJT-01",
+      "title": "Projectile 30 degree task",
+      "status": "OBSERVED",
+      "result": {
+        "before": [
+          "H = 10,19 m",
+          "L = 40,77 m"
+        ],
+        "after": [
+          "H = 5,10 m",
+          "L = 35,31 m"
+        ],
+        "inputs": [
+          {
+            "value": "20"
+          },
+          {
+            "value": "30"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "9.81"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PJT-02",
+      "title": "Projectile nonzero launch height",
+      "status": "OBSERVED",
+      "result": {
+        "readings": [
+          "H = 30,19 m",
+          "L = 55,47 m"
+        ]
+      }
+    },
+    {
+      "id": "PJT-03",
+      "title": "Projectile horizontal launch at ground height",
+      "status": "OBSERVED",
+      "result": {
+        "readings": [
+          "H = 0,00 m",
+          "L = 0,00 m"
+        ],
+        "visibleText": "← Thư viện mô phỏng\n\nCƠ HỌC · LỚP 10\n\nChuyển động ném xiên\n\nThay một tham số. Quan sát cả một quỹ đạo.\n\nBài khám phá\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nBÀN MÔ PHỎNG 2D\nVật ở mặt đất · không có thời gian bay\n0\n5\n10\n15\n20\n25\n0\n5\nx (m)\ny (m)\nMẶT ĐẤT · y = 0\nH = 0,00 m\nL = 0,00 m\nα = 0°\nv\nvₓ\na = g\na = g\nKÉO\n\nThử ngay: kéo nút “KÉO” trên mũi tên để đổi góc và vận tốc phóng; số liệu và quỹ đạo tự cập nhật.\n\nQuỹ đạo hiện tại\nQuỹ đạo tham chiếu\nVận tốc v\nvₓ\nvᵧ\nv và a (hồng, luôn hướng xuống) dùng hai thang riêng. Trục x và y cùng tỉ lệ, tự vừa khung.\n30°\n45°\n60°\nLưu quỹ đạo đối chiếu\nChạy\n⏭ "
+      }
+    },
+    {
+      "id": "FR-01",
+      "title": "Friction pull and friction components",
+      "status": "OBSERVED",
+      "result": {
+        "before": [
+          "F kéo = 22,00 N | F mst = 12,26 N",
+          "Lực ma sát (có hướng)\n-12,26\nN\nNgưỡng ma sát nghỉ\n1",
+          "Lực tổng\n9,74\nN\nGia tốc\n1,95\nm/s²\nVận ",
+          "Gia tốc trọng trường\n9,81 m/s²\n\nVật t"
+        ],
+        "atMax": [
+          "F kéo = 80,00 N | F mst = 12,26 N",
+          "Lực ma sát (có hướng)\n-12,26\nN\nNgưỡng ma sát nghỉ\n1",
+          "Lực tổng\n67,74\nN\nGia tốc\n13,55\nm/s²\nVậ",
+          "Gia tốc trọng trường\n9,81 m/s²\n\nVật t",
+          "Fₘₛₜ = μₜN = 12.26 N, ngược chiều chuyển động. Giữ μₜ và N không đổi thì ma sát trượt không đổi khi tăng lực kéo. ΣF là tổng các lực, a = ΣF/m."
+        ],
+        "atMin": [
+          "F kéo = -80,00 N | F mst = 12,26 N",
+          "Lực ma sát (có hướng)\n12,26\nN\nNgưỡng ma sát nghỉ\n19",
+          "Lực tổng\n-67,74\nN\nGia tốc\n-13,55\nm/s²\n",
+          "Gia tốc trọng trường\n9,81 m/s²\n\nVật t"
+        ]
+      }
+    },
+    {
+      "id": "WV-01",
+      "title": "Wave frequency and pulse controls",
+      "status": "ERROR",
+      "error": "locator.getAttribute: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('slider', { name: /Tần số nguồn/ })\u001b[22m\n"
+    },
+    {
+      "id": "GAS-01",
+      "title": "Isothermal expansion process",
+      "status": "OBSERVED",
+      "result": {
+        "readings": [
+          "ÁP SUẤT\n62,36 kPa\nKHÍ LÍ TƯỞNG · MÔ HÌNH VI MÔ",
+          "Áp suất p\n62.358,47\nPa\nThể tích V\n0,04\nm³\nNhiệt đ",
+          "Nội năng U\n3.741,51\nJ\nCông khí nhận A\n-1",
+          "Nhiệt lượng khí nhận Q\n1.728,94\nJ\nTiến trình\n/ 10,00"
+        ],
+        "body": "NHIỆT HỌC · LỚP 12\n\nKhí lí tưởng và các quá trình\n\nĐiều khiển piston và quan sát mối liên hệ giữa áp suất, thể tích, nhiệt độ cùng trao đổi năng lượng.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nMÔ HÌNH KHÍ LÍ TƯỞNG ĐƠN NGUYÊN TỬ\nt = 10,00 s\nGiãn nở\nNén khí\nĐẳng tích: gia nhiệt\n➕ Bơm khí\n➖ Xả khí\n♨️ Gia nhiệt\n❄️ Làm lạnh\n0\n250\n500\n750\n1000\nK\n300 K\nKhí nhận nhiệt\nV hiện tại = 0,040 m³\nV đích = 0,040 m³\n1\n10\n100\n1000\nkPa\nthang log\nÁP SUẤT\n62,36 kPa\nKHÍ LÍ TƯỞNG · MÔ HÌNH VI MÔ\nKÉO PISTON ↔\n│ Nét đứt: thể tích đích, nét liền: piston thực\n Phân tử khí đang chuyển động\nChuyển động minh họa · số đo lấy từ pV = nRT\n\nKéo piston sang trái hoặc phải để thay đổi thể tích cuối. Khi chọn đẳng tích, piston được cố định. Vị trí piston dùng thang logarit để dễ thấy cả thể tích nhỏ; số đo và công thức luôn sử dụng thể tích thực.\n\nChạy lại\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nÁp suất p\n62.358,47\nPa\nThể tích V\n0,04\nm³\nNhiệt độ T\n300,00\nK\nNội năng U\n3.741,51\nJ\nCông khí nhận A\n-1.728,94\nJ\nNhiệt lượng khí nhận Q\n1.728,94\nJ\nTiến trình\n/ 10,00 s\nĐiều kiện ban đầu và quá trình\nQuá trình nhiệt\nĐẳng nhiệt\nĐẳng áp\nĐẳng tích\nLượng chất n\n1,00 mol\nThể tích đầu V₀\n0,02 m³\nThể tích cuối V₁\n0,04 m³\nNhiệt độ đầu T₀\n300,00 K\n\npV = nRT · p = 62.358,47 Pa · A = -1.728,94 J · Q = 1.728,94 J · ΔU = A + Q = 0,00 J\n\npV = nRT, khí lí tưởng đơn nguyên tử: U = 3nRT/2. Định luật I (SGK): ΔU = A + Q, với A > 0 khi khí nhận công (bị nén), A < 0 khi khí thực hiện công (giãn nở); Q > 0 khi khí nhận nhiệt.\n\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo piston để thay đổi thể tích; theo dõi va chạm của phân tử.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ"
+      }
+    },
+    {
+      "id": "LENS-01",
+      "title": "Lens real versus virtual image presets",
+      "status": "OBSERVED",
+      "result": {
+        "default": [
+          "Ảnh thật đã hội tụ trên màn\nẢnh thật\nẢnh ảo\nVật tại F\nĐưa màn vào nét\nVừa khung\nHiện tia sáng\nBÀN QUANG HỌC · TIA SÁNG\nẢNH RÕ\nO\nF\nF′\n2F\n2F′\nA′\nB′\nA\nB\n45\n40\n35\n30\n25\n20\n15\n10\n5\n0\n5\n10\n15\n20\n25\n30\n35\n40\ncm\n← KÉO VẬT\nTHẤU KÍNH\nKÉO MÀN →\n\nKéo vật ở bên trái; kéo"
+        ],
+        "virtual": [
+          "Ảnh ảo · màn không hứng được\nẢnh thật\nẢnh ảo\nVật tại F\nĐưa màn vào nét\nVừa khung\nHiện tia sáng\nBÀN QUANG HỌC · TIA SÁNG\nO\nF\nF′\n2F\n2F′\nA′\nB′\nA\nB\n45\n40\n35\n30\n25\n20\n15\n10\n5\n0\n5\n10\n15\n20\n25\n30\n35\n40\ncm\n← KÉO VẬT\nTHẤU KÍNH\nKÉO MÀN →\n\nKéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.\n\nKhoảng các"
+        ],
+        "text": "QUANG HỌC · LỚP 11\n\nThấu kính hội tụ\n\nKéo vật sáng, di chuyển màn hứng và quan sát tia sáng ngay trên bàn quang học.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nKHÁM PHÁ TRỰC TIẾP\nẢnh ảo · màn không hứng được\nẢnh thật\nẢnh ảo\nVật tại F\nĐưa màn vào nét\nVừa khung\nHiện tia sáng\nBÀN QUANG HỌC · TIA SÁNG\nO\nF\nF′\n2F\n2F′\nA′\nB′\nA\nB\n45\n40\n35\n30\n25\n20\n15\n10\n5\n0\n5\n10\n15\n20\n25\n30\n35\n40\ncm\n← KÉO VẬT\nTHẤU KÍNH\nKÉO MÀN →\n\nKéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.\n\nKhoảng cách ảnh d′\n-0,10\nm · d′ < 0: ảnh ảo\nTỉ số h′/h\n2,00\nlần\nChiều cao ảnh h′\n0,100\nm\nTính chất ảnh\nẢnh ảo\ncùng chiều\nThử thay đổi điều kiện\nTiêu cự f\n0,10 m\nKhoảng cách vật d\n0,05 m\nChiều cao vật h\n0,05 m\n\n1/f = 1/d + 1/d′ · 10,00 = 20,00 + -10,00 m⁻¹ · h′/h = |d′|/d = 2,00\n\nTia ló phân kỳ. Đường kéo dài gặp nhau bên trái thấu kính.\n\nGiải thích và giới hạn mô hình\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo vật lại gần hoặc ra xa thấu kính, quan sát ảnh.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n\n01\nVật trong tiêu cự\n02\nTại tiêu điểm\n03\nNgoài 2f\n💡 Dự đoán trước khi thử\nHướng dẫn khám phá · 3 bước"
+      }
+    },
+    {
+      "id": "CIR-01",
+      "title": "Circuit topology presets",
+      "status": "OBSERVED",
+      "result": {
+        "series": "ĐIỆN HỌC · LỚP 11\n\nLắp mạch điện một chiều\n\nKéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nVIRTUAL LAB / ĐIỆN HỌC\nHãy tự lắp một mạch điện.\n\nChọn linh kiện, đặt lên bàn, chạm hai đầu nối để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n\nDC · Mô hình lí tưởng\nBắt đầu với:\n● Mạch nối tiếp\n◎ Mạch song song\n＋ Bàn trống\nKhay dụng cụ\nChạm để thêm · Hoặc kéo vào bàn\n🔋\nNguồn điện\n+\n💡\nBóng đèn\n+\n▰\nĐiện trở\n+\n◉\nCông tắc\n+\nⒶ\nAmpe kế\n+\nⓋ\nVôn kế\n+\n BÀN THỰC HÀNH\nⅡ Dừng hiệu ứng\nXóa dây\nĐặt lại mẫu\n+\n−\nNguồn điện\n9 V\nCông tắc\nĐã đóng\nBóng đèn\n12 Ω\nChạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n\nMũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\n\n✓\nMạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.\nDÒNG ĐIỆN TỪ NGUỒN\n0,75 A\nCÔNG SUẤT NGUỒN CẤP\n6,75 W\nLINH KIỆN\n3\n🔎 Xem & thao tác\n👆\n\nChọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.\n\nHỌC QUA KHÁM PHÁ\nTự kiểm tra\nĐóng/ngắt công tắc: bóng đèn thay đổi thế nào?\nThử lắp hai bóng song song. Dòng nguồn có tăng không?\nThêm ampe kế nối tiếp hoặc vôn kế song song với bóng đèn.\nTại sao bóng đèn sáng?\n📒 Sổ tay quan sát\n\nGhi dòng điện, điện áp và công suất của mạch bạn tự lắp. Các phép đo không tự ghi.\n\n＋ Ghi phép đo\nXuất CSV\nXóa sổ\nSTT\tThời điểm\tTrạng thái\tU nguồn (V)\tI nguồn (A)\t𝒫 nguồn (W)\nChưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!\n\nMô hình mạch điện một chiều dùng định luật Ohm và Kirchhoff, dây dẫn/công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω; vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.\n\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nChọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.\n\n⛶ Tập trung quan sát\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n\n01\nNối tiếp\n02\nSong song\n03\nBàn trống\n💡 Dự đoán trước khi thử\nHướng dẫn khám phá · 3 bước",
+        "parallel": "ĐIỆN HỌC · LỚP 11\n\nLắp mạch điện một chiều\n\nKéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nVIRTUAL LAB / ĐIỆN HỌC\nHãy tự lắp một mạch điện.\n\nChọn linh kiện, đặt lên bàn, chạm hai đầu nối để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n\nDC · Mô hình lí tưởng\nBắt đầu với:\n● Mạch nối tiếp\n◎ Mạch song song\n＋ Bàn trống\nKhay dụng cụ\nChạm để thêm · Hoặc kéo vào bàn\n🔋\nNguồn điện\n+\n💡\nBóng đèn\n+\n▰\nĐiện trở\n+\n◉\nCông tắc\n+\nⒶ\nAmpe kế\n+\nⓋ\nVôn kế\n+\n BÀN THỰC HÀNH\nⅡ Dừng hiệu ứng\nXóa dây\nĐặt lại mẫu\n+\n−\nNguồn điện\n9 V\nCông tắc\nĐã đóng\nBóng đèn\n12 Ω\nBóng đèn\n12 Ω\nChạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n\nMũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\n\n✓\nMạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.\nDÒNG ĐIỆN TỪ NGUỒN\n1,5 A\nCÔNG SUẤT NGUỒN CẤP\n13,5 W\nLINH KIỆN\n4\n🔎 Xem & thao tác\n👆\n\nChọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.\n\nHỌC QUA KHÁM PHÁ\nTự kiểm tra\nĐóng/ngắt công tắc: bóng đèn thay đổi thế nào?\nThử lắp hai bóng song song. Dòng nguồn có tăng không?\nThêm ampe kế nối tiếp hoặc vôn kế song song với bóng đèn.\nTại sao bóng đèn sáng?\n📒 Sổ tay quan sát\n\nGhi dòng điện, điện áp và công suất của mạch bạn tự lắp. Các phép đo không tự ghi.\n\n＋ Ghi phép đo\nXuất CSV\nXóa sổ\nSTT\tThời điểm\tTrạng thái\tU nguồn (V)\tI nguồn (A)\t𝒫 nguồn (W)\nChưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!\n\nMô hình mạch điện một chiều dùng định luật Ohm và Kirchhoff, dây dẫn/công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω; vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.\n\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nChọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.\n\n⛶ Tập trung quan sát\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n\n01\nNối tiếp\n02\nSong song\n03\nBàn trống\n💡 Dự đoán trước khi thử\nHướng dẫn khám phá · "
+      }
+    },
+    {
+      "id": "MAG-01",
+      "title": "Magnetic perpendicular and parallel velocity",
+      "status": "OBSERVED",
+      "result": {
+        "perpendicular": "ĐIỆN TỪ HỌC · LỚP 11–12\n\nTừ trường và cảm ứng điện từ\n\nKhảo sát lực Lorentz lên điện tích chuyển động và suất điện động cảm ứng khi từ thông biến thiên.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nMÔ HÌNH ĐIỆN TỪ\nLỰC LORENTZ · QUỸ ĐẠO HẠT\nv ⟂ B\nv ∥ B\nĐổi dấu q\nKhảo sát cảm ứng\nGóc giữa v và B\n90°\nr = 16,00 m\nv\n+\nB hướng vào mặt phẳng · q = 1,00 C\nF = 4,00 N\nKÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · 90°\n\nKéo nút trên cảnh để đổi góc vận tốc hoặc số vòng dây. Kéo trên nền để tua thời gian; số đo luôn lấy từ cùng mô hình.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nt = 0,00 s\nLực từ F\n4,00\nN\nGia tốc a\n4,00\nm/s²\nBán kính r\n16,00\nm\nChu kỳ T\n12,57\ns\nThời gian\n/ 25,13 s\nThiết lập thí nghiệm\nHiện tượng\nLực Lorentz\nCảm ứng điện từ\nĐiện tích q\n1,00 C\n\nDấu của điện tích quyết định chiều lực từ.\n\nKhối lượng m\n1,00 kg\nTốc độ v\n8,00 m/s\nCảm ứng từ B\n0,50 T\nGóc với B\n90,00 °\n\nLực Lorentz (mở rộng ngoài SGK Vật lí 12): F = |q|vB sinα · r = mv⊥/(|q|B) · T = 2πm/(|q|B)\n\nĐiện tích chuyển động trong từ trường đều; mũi tên F luôn hướng về tâm quỹ đạo tròn. Dấu q quyết định chiều quay; thành phần song song B không bị đổi hướng. Giá trị F trên đồ thị mang dấu q.\n\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nThay đổi hướng vận tốc để quan sát lực Lorentz.\n\n⛶ Tập trung quan",
+        "parallel": "ĐIỆN TỪ HỌC · LỚP 11–12\n\nTừ trường và cảm ứng điện từ\n\nKhảo sát lực Lorentz lên điện tích chuyển động và suất điện động cảm ứng khi từ thông biến thiên.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nMÔ HÌNH ĐIỆN TỪ\nLỰC LORENTZ · QUỸ ĐẠO HẠT\nv ⟂ B\nv ∥ B\nĐổi dấu q\nKhảo sát cảm ứng\nGóc giữa v và B\n0°\n+\nB hướng vào mặt phẳng · q = 1,00 C\nKÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · 0°\n\nKéo nút trên cảnh để đổi góc vận tốc hoặc số vòng dây. Kéo trên nền để tua thời gian; số đo luôn lấy từ cùng mô hình.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nt = 0,00 s\nLực từ F\n0,00\nN\nGia tốc a\n0,00\nm/s²\nBán kính r\n0,00\nm\nChu kỳ T\n12,57\ns\nThời gian\n/ 25,13 s\nThiết lập thí nghiệm\nHiện tượng\nLực Lorentz\nCảm ứng điện từ\nĐiện tích q\n1,00 C\n\nDấu của điện tích quyết định chiều lực từ.\n\nKhối lượng m\n1,00 kg\nTốc độ v\n8,00 m/s\nCảm ứng từ B\n0,50 T\nGóc với B\n0,00 °\n\nLực Lorentz (mở rộng ngoài SGK Vật lí 12): F = |q|vB sinα · r = mv⊥/(|q|B) · T = 2πm/(|q|B)\n\nĐiện tích chuyển động trong từ trường đều; mũi tên F luôn hướng về tâm quỹ đạo tròn. Dấu q quyết định chiều quay; thành phần song song B không bị đổi hướng. Giá trị F trên đồ thị mang dấu q.\n\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nThay đổi hướng vận tốc để quan sát lực Lorentz.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn"
+      }
+    },
+    {
+      "id": "NEWTON-01",
+      "title": "Newton leftward force state",
+      "status": "OBSERVED",
+      "result": {
+        "initial": [
+          "Gia tốc\n2,93\nm/s²\nHợp lực",
+          "Vận tốc\n0,00\nm/s\nĐộ dời",
+          "Lực tác dụng\n22,00 N\nHệ số ma sát\n0,15"
+        ],
+        "left": [
+          "Gia tốc\n-7,53\nm/s²\nHợp lực",
+          "Vận tốc\n0,00\nm/s\nĐộ dời",
+          "Lực tác dụng\n-45,00 N\nHệ số ma sát\n0,15"
+        ]
+      }
+    },
+    {
+      "id": "INC-01",
+      "title": "Inclined plane steep angle task",
+      "status": "OBSERVED",
+      "result": {
+        "before": [
+          "Gia tốc\n2,78\nm/s²\nLực xuống dốc\n19,62",
+          "Phản lực\n33,98\nN\nMa sát\n8,50\nN\nVận tốc"
+        ],
+        "after": [
+          "Gia tốc\n6,63\nm/s²\nLực xuống dốc\n32,14",
+          "Phản lực\n22,51\nN\nMa sát\n5,63\nN\nVận tốc"
+        ]
+      }
+    },
+    {
+      "id": "SPR-01",
+      "title": "Spring stiffness control change",
+      "status": "OBSERVED",
+      "result": {
+        "before": "CƠ HỌC · LỚP 11\n\nLò xo và dao động điều hòa\n\nKhảo sát li độ, vận tốc và trao đổi động năng – thế năng trong dao động lò xo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nDAO ĐỘNG CỦA VẬT GẮN LÒ XO\nt = 0,00 s\nCHU KỲ T = 1,57 s\nx = 0,50 m\nFđh = 8,00 N\n1,00 kg\n\nx = 0,50 m\n\nKéo trái\nKéo phải\nLò xo mềm\nVật mô phỏng\nKéo vật để thiết lập\nThả để quan sát\n\nKéo quả nặng sang trái hoặc phải rồi thả để bắt đầu dao động. Vạch giữa là vị trí cân bằng. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nThời gian\n/ 4,71 s\nĐỘNG NĂNG: 0,00 J\nTHẾ NĂNG: 2,00 J\nLi độ\n0,50\nm\nVận tốc\n0,00\nm/s\nGia tốc\n-8,00\nm/s²\nĐộng năng\n0,00\nJ\nThế năng đàn hồi\n2,00\nJ\nCơ năng\n2,00\nJ\nThiết lập\nSI\nKhối lượng vật\n1,00 kg\nĐộ cứng lò xo\n16,00 N/m\nBiên độ\n0,50 m\nPha ban đầu\n0,00 °\n\nω = √(k/m) = 4 rad/s; chu kỳ T = 1.57 s. Cơ năng không đổi khi bỏ qua ma sát. Vectơ lực: 1 N = 0,6% chiều rộng cảnh; dấu // chỉ vectơ rút gọn.\n\nGiả định vật lý\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo vật và quan sát li độ thay đổi theo thời gian.\n\n⛶ T",
+        "after": "CƠ HỌC · LỚP 11\n\nLò xo và dao động điều hòa\n\nKhảo sát li độ, vận tốc và trao đổi động năng – thế năng trong dao động lò xo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nDAO ĐỘNG CỦA VẬT GẮN LÒ XO\nt = 0,00 s\nCHU KỲ T = 0,44 s\nx = 0,50 m\nFđh = 100,00 N\n1,00 kg\n\nx = 0,50 m\n\nKéo trái\nKéo phải\nLò xo mềm\nVật mô phỏng\nKéo vật để thiết lập\nThả để quan sát\n\nKéo quả nặng sang trái hoặc phải rồi thả để bắt đầu dao động. Vạch giữa là vị trí cân bằng. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nThời gian\n/ 1,33 s\nĐỘNG NĂNG: 0,00 J\nTHẾ NĂNG: 25,00 J\nLi độ\n0,50\nm\nVận tốc\n0,00\nm/s\nGia tốc\n-100,00\nm/s²\nĐộng năng\n0,00\nJ\nThế năng đàn hồi\n25,00\nJ\nCơ năng\n25,00\nJ\nThiết lập\nSI\nKhối lượng vật\n1,00 kg\nĐộ cứng lò xo\n200,00 N/m\nBiên độ\n0,50 m\nPha ban đầu\n0,00 °\n\nω = √(k/m) = 14.14 rad/s; chu kỳ T = 0.44 s. Cơ năng không đổi khi bỏ qua ma sát. Vectơ lực: 1 N = 0,6% chiều rộng cảnh; dấu // chỉ vectơ rút gọn.\n\nGiả định vật lý\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo vật và quan sát li độ thay đổi theo thờ",
+        "value": "16"
+      }
+    }
+  ],
+  "errors": []
+}

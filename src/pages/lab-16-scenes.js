@@ -67,7 +67,7 @@ export function drawOptics(c,setup,screenDistance,flags){
  const d=v.imageDistance;
  const type=d===null?'Ảnh ở vô cực':d>0?'Ảnh thật, ngược chiều':'Ảnh ảo, cùng chiều';
  pill(c,type,34,99, d===null?'#4e4559':d>0?'#1a4d4a':'#453653');
- text(c,d===null?'dᵢ = ∞':`dᵢ = ${d.toFixed(3)} m`,40,160,22,C.mint);
+ text(c,d===null?'d′ = ∞':`d′ = ${d.toFixed(3)} m`,40,160,22,C.mint);
  text(c,v.screenFocused?'✓ Màn đang đúng vị trí ảnh thật':d!==null&&d<0?'Ảnh ảo: không hứng được trên màn':'Hãy kéo màn tới vị trí ảnh để lấy nét',40,200,16,C.sub);
  return {state:v,handles:[{id:'lens-object',x:ox,y:oy,r:49},{id:'lens-screen',x:sx,y:axis+21,r:49}],telemetry:[['KHOẢNG CÁCH VẬT',`${setup.objectDistance.toFixed(2)} m`],['KHOẢNG CÁCH ẢNH',d===null?'Vô cực':`${d.toFixed(3)} m`],['MÀN HỨNG',v.screenFocused?'Đã lấy nét':`${screenDistance.toFixed(2)} m`]]};
 }
@@ -100,8 +100,10 @@ export function drawWave(c,experimentId,setup,time,probe,flags){
    text(c,flags.waveMode==='pulse'?'XUNG SÓNG LAN TRUYỀN':'SÓNG ĐIỀU HÒA TRÊN DÂY',38,105,17,C.text);
    text(c,flags.boundary==='fixed'?'Phản xạ tại đầu cố định: đảo dấu':'Phản xạ tại đầu tự do: không đảo dấu',38,141,15,C.sub);
  }
- text(c,`v = fλ = ${speed.toFixed(2)} m/s`,42,isInterference?102:181,23,C.mint);
+ // The speed bench asks the student to measure c = d/t, so the scene must not print the answer; a pulse has no f or λ.
+ if(isInterference)text(c,`v = fλ = ${speed.toFixed(2)} m/s`,42,102,23,C.mint);
+ else text(c,flags.waveMode==='pulse'?'Đo tốc độ truyền sóng v = d/t bằng đầu dò và đồng hồ':`f = ${Number(setup.frequency).toFixed(2)} Hz · đo v = d/t rồi tính λ = v/f`,42,181,19,C.mint);
  const local=isInterference?interferenceDisplacement(setup,probe,time).total:ropeDisplacement(setup,probe,time,{mode:flags.waveMode,boundary:flags.boundary});
- return {state:{speed,probe,displacement:local},handles:isInterference?[{id:'wave-phase',x:904,y:315-setup.phaseDifference*.55,r:52}]:[{id:'wave-probe',x:probePx,y:235,r:50}],telemetry:[['VẬN TỐC',`${speed.toFixed(2)} m/s`],['VỊ TRÍ ĐẦU DÒ',`${probe.toFixed(2)} m`],['LI ĐỘ TẠI ĐẦU DÒ',`${local.toFixed(2)} m`]]};
+ return {state:{speed,probe,displacement:local},handles:isInterference?[{id:'wave-phase',x:904,y:315-setup.phaseDifference*.55,r:52}]:[{id:'wave-probe',x:probePx,y:235,r:50}],telemetry:[isInterference?['VẬN TỐC',`${speed.toFixed(2)} m/s`]:['TỐC ĐỘ v','đo bằng d/t'],['VỊ TRÍ ĐẦU DÒ',`${probe.toFixed(2)} m`],['LI ĐỘ TẠI ĐẦU DÒ',`${local.toFixed(2)} m`]]};
 }
 export const LAB16_DRAW_HELPERS=Object.freeze({clamp});

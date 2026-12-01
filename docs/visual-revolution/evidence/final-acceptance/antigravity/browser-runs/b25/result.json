@@ -1,0 +1,297 @@
+{
+ "plan": "b25",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Keyboard-only: explore Electric Circuits focus order & operability",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 2,
+   "action": "press",
+   "note": "Tab into Khay dụng cụ",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 3,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "▰Điện trở+",
+    "id": "",
+    "rect": [
+     657,
+     521,
+     104,
+     88
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 4,
+   "action": "press",
+   "note": "Tab past Khay dụng cụ to Bàn thực hành controls",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 5,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Đặt lại mẫu",
+    "id": "",
+    "rect": [
+     1013,
+     634,
+     81,
+     44
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 6,
+   "action": "press",
+   "note": "Tab into SVG circuit board",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 7,
+   "action": "focused",
+   "focused": {
+    "tag": "circle",
+    "role": "button",
+    "name": "Cực 2 của Nguồn điện",
+    "id": "",
+    "rect": [
+     444,
+     729,
+     39,
+     39
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 8,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b25\\01-kb-circuits-tab-first-svg.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "focused",
+   "focused": {
+    "tag": "circle",
+    "role": "button",
+    "name": "Cực 1 của Công tắc",
+    "id": "",
+    "rect": [
+     607,
+     549,
+     39,
+     39
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 11,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 12,
+   "action": "focused",
+   "focused": {
+    "tag": "circle",
+    "role": "button",
+    "name": "Cực 2 của Công tắc",
+    "id": "",
+    "rect": [
+     689,
+     549,
+     39,
+     39
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 13,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 14,
+   "action": "focused",
+   "focused": {
+    "tag": "circle",
+    "role": "button",
+    "name": "Cực 1 của Bóng đèn",
+    "id": "",
+    "rect": [
+     897,
+     647,
+     39,
+     39
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 15,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 16,
+   "action": "focused",
+   "focused": {
+    "tag": "circle",
+    "role": "button",
+    "name": "Cực 2 của Bóng đèn",
+    "id": "",
+    "rect": [
+     897,
+     729,
+     39,
+     39
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 17,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 18,
+   "action": "focused",
+   "focused": {
+    "tag": "SUMMARY",
+    "role": null,
+    "name": "Tại sao bóng đèn sáng?",
+    "id": "",
+    "rect": [
+     1145,
+     766,
+     234,
+     19
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 19,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 20,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "＋ Ghi phép đo",
+    "id": "",
+    "rect": [
+     312,
+     428,
+     123,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 21,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 22,
+   "action": "focused",
+   "focused": {
+    "tag": "DIV",
+    "role": "region",
+    "name": "Bảng số đo mạch điện, cuộn ngang để xem",
+    "id": "",
+    "rect": [
+     312,
+     486,
+     1064,
+     85
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 23,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b25\\02-kb-circuits-after-board.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  }
+ ],
+ "consoleErrors": []
+}

@@ -7,6 +7,7 @@ import { createNewtonMotion } from '../core/newton.js';
 import { createFrictionMotion } from '../core/friction.js';
 import { createWorkEnergyMotion } from '../core/work-energy.js';
 import { measureLabExperiment } from '../core/lab-experiments.js';
+import { waveLength } from '../core/lab-16-physics.js';
 import { BENCH_SIZE, benchHandleFor, benchHandlePoint, benchValueFromPoint, benchGuidance, benchLocalObservation } from '../core/lab-workbench-model.js';
 import '../styles/lab-1-5.css';
 
@@ -101,7 +102,7 @@ function drawSpring(c,s,t){
  label(c,425,249,'VỊ TRÍ CÂN BẰNG',palette.muted,15);handle(c,benchHandlePoint('spring-oscillation',s));
 }
 function drawWaves(c,id,s,t){
- const isSpeed=id==='wave-speed',freq=s.frequency,wave=s.wavelength||3;
+ const isSpeed=id==='wave-speed',freq=s.frequency,wave=waveLength(s);
  const phase=(s.phaseDifference||0)*Math.PI/180;
  const amplitude=(s.amplitude||.5)*75;
  const plot=(offset,colour,a,phi=0)=>{
@@ -144,7 +145,7 @@ function drawLorentz(c,s,t){
  const particleX=310+clamp(vz*16*t,0,460),particleY=305+radius*Math.sin(omega*t);
  c.beginPath();for(let i=0;i<=140;i++){const time=t*i/140,x=310+clamp(vz*16*time,0,460),y=305+radius*Math.sin(omega*time);if(i)c.lineTo(x,y);else c.moveTo(x,y);}c.strokeStyle=palette.gold;c.lineWidth=3;c.stroke();
  circle(c,particleX,particleY,15,palette.mint,'#1b5358');arrow(c,310,305,310+105*Math.cos(theta),305-105*Math.sin(theta),palette.orange);
- pill(c,45,111,`B = ${fmt(B)} T`);pill(c,45,152,`θ = ${fmt(s.pitchAngle)}°`);label(c,140,470,'× TỪ TRƯỜNG HƯỚNG VÀO MÀN HÌNH',palette.muted,15);
+ pill(c,45,111,`B = ${fmt(B)} T`);pill(c,45,152,`α = ${fmt(s.pitchAngle)}°`);label(c,140,470,'× TỪ TRƯỜNG HƯỚNG VÀO MÀN HÌNH',palette.muted,15);
  handle(c,benchHandlePoint('lorentz-force',s));
 }
 function drawInduction(c,s,t){

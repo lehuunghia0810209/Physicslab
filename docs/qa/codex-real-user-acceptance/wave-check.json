@@ -1,0 +1,54 @@
+{
+  "ranges": [
+    {
+      "label": "Thời điểm trong mô phỏng",
+      "value": "0",
+      "min": "0",
+      "max": "1000",
+      "step": "1"
+    },
+    {
+      "label": "Biên độ",
+      "value": "0.5",
+      "min": "0.1",
+      "max": "2",
+      "step": "0.1"
+    },
+    {
+      "label": "Tần số nguồn f",
+      "value": "1.5",
+      "min": "0.5",
+      "max": "5",
+      "step": "0.1"
+    },
+    {
+      "label": "Tốc độ truyền sóng v (do dây quy định)",
+      "value": "6",
+      "min": "1",
+      "max": "10",
+      "step": "0.1"
+    },
+    {
+      "label": "Pha ban đầu",
+      "value": "0",
+      "min": "-180",
+      "max": "180",
+      "step": "5"
+    },
+    {
+      "label": "Độ lệch pha hai nguồn",
+      "value": "0",
+      "min": "-180",
+      "max": "180",
+      "step": "5"
+    }
+  ],
+  "idx": 2,
+  "afterFreq": "1.5",
+  "afterText": "DAO ĐỘNG & SÓNG · LỚP 11\n\nSóng trên dây\n\nKéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nXUNG SÓNG · ĐẦU CỐ ĐỊNH\nt = 0,00 s\nĐẦU DÒ\nKÉO NGUỒN\n0 m\n8,00 m\nx\n\nPhần tử dây: chỉ dao động lên – xuống\nPhần tử đánh dấu\nSóng truyền dọc theo dây →\n\nKéo nút NGUỒN lên hoặc xuống rồi thả để phát sóng. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.\n\nPhát xung\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nBiên độ thành phần A\n0,50\nm\nĐộ rộng xung (nửa cực đại)\n1,25\nm\nTốc độ truyền sóng\n6,00\nm/s\nLi độ tại đầu dò\n0,00\nm\nVận tốc dao động\n0,00\nm/s\nThời gian\n/ 4,00 s\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo dây lên xuống; quan sát nút, bụng và bước sóng.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n\n01\nSóng truyền\n02\nSóng dừng\n03\nGiao thoa\n💡 Dự đoán trước khi thử\nHướng dẫn khám phá · 3 bước\nThông số sóng\nKiểu khám phá\nXung và phản xạ\nNguồn rung tuần hoàn\nSóng truyền lý tưởng\nSóng dừng\nGiao thoa hai sóng\nĐiều kiện biên\nĐầu cố định · đảo dấu\nĐầu tự do · không đảo dấu\nBiên độ\n0,50 m\nTốc độ truyền sóng v (do dây quy định)\n6,00 m/s\n\nXung truyền với v = 6,00 m/s (do dây quy định) · kích thích ≈ 0,21 s → độ rộng xung ≈ v·Δt = 1,25 m · phản xạ đảo dấu\n\nDây 1D lý tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần số n",
+  "pulseButtons": [
+    "Phát xung"
+  ],
+  "pulseText": "DAO ĐỘNG & SÓNG · LỚP 11\n\nSóng trên dây\n\nKéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nXUNG SÓNG · ĐẦU CỐ ĐỊNH\nt = 0,00 s\nĐẦU DÒ\nKÉO NGUỒN\n0 m\n8,00 m\nx\n\nPhần tử dây: chỉ dao động lên – xuống\nPhần tử đánh dấu\nSóng truyền dọc theo dây →\n\nKéo nút NGUỒN lên hoặc xuống rồi thả để phát sóng. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.\n\nPhát xung\nTạm dừng\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nBiên độ thành phần A\n0,50\nm\nĐộ rộng xung (nửa cực đại)\n1,25\nm\nTốc độ truyền sóng\n6,00\nm/s\nLi độ tại đầu dò\n0,00\nm\nVận tốc dao động\n0,00\nm/s\nThời gian\n/ 4,00 s\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo dây lên xuống; quan sát nút, bụng và bước sóng.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n\n01\nSóng truyền\n02\nSóng dừng\n03\nGiao thoa\n💡 Dự đoán trước khi thử\nHướng dẫn khám phá · 3 bước\nThông số sóng\nKiểu khám phá\nXung và phản xạ\nNguồn rung tuần hoàn\nSóng truyền lý tưởng\nSóng dừng\nGiao thoa hai sóng\nĐiều kiện biên\nĐầu cố định · đảo dấu\nĐầu tự do · không đảo dấu\nBiên độ\n0,50 m\nTốc độ truyền sóng v (do dây quy định)\n6,00 m/s\n\nXung truyền với v = 6,00 m/s (do dây quy định) · kích thích ≈ 0,21 s → độ rộng xung ≈ v·Δt = 1,25 m · phản xạ đảo dấu\n\nDây 1D lý tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần ",
+  "errors": []
+}

@@ -1,0 +1,2664 @@
+{
+  "axe": [
+    {
+      "width": 1440,
+      "route": "home",
+      "passes": 21,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 33
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mini-progress"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "html": "<div class=\"mini-progress\" style=\"--progress:0%\" aria-label=\"Tiến độ học tập 0%\"></div>"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "learning",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 32
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "lab",
+      "passes": 36,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 69
+        },
+        {
+          "id": "th-has-data-cells",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                "#lab-open-circuit"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" id=\"lab-open-circuit\" aria-pressed=\"true\" data-topic=\"electricity\" aria-label=\"Mở thí nghiệm Lắp mạch điện tương tác\">"
+            },
+            {
+              "target": [
+                "#lab-open-hooke"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" id=\"lab-open-hooke\" aria-pressed=\"false\" data-topic=\"mechanics\" aria-label=\"Mở thí nghiệm Lò xo Hooke\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"wave-speed\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"wave-speed\" aria-pressed=\"false\" data-topic=\"waves\" aria-label=\"Mở thí nghiệm Đo tốc độ truyền sóng\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"thin-lens\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"thin-lens\" aria-pressed=\"false\" data-topic=\"optics\" aria-label=\"Mở thí nghiệm Dựng ảnh qua thấu kính\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"spring-oscillation\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"spring-oscillation\" aria-pressed=\"false\" data-topic=\"mechanics\" aria-label=\"Mở thí nghiệm Dao động điều hòa của lò xo\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"wave-interference\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"wave-interference\" aria-pressed=\"false\" data-topic=\"waves\" aria-label=\"Mở thí nghiệm Giao thoa hai sóng\">"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "tools",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 15
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "explorer3d",
+      "passes": 27,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 6
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/projectile-motion",
+      "passes": 33,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 3
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".comparison-path"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"path\" elements with no valid role attribute.",
+              "html": "<path class=\"comparison-path\" aria-label=\"Đường ném tham chiếu\" d=\"\"></path>"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".projectile-scene"
+              ],
+              "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "html": "<svg viewBox=\"0 0 920 440\" role=\"img\" aria-label=\"Quỹ đạo ném xiên trên hệ tọa độ x ngang, y thẳng đứng; đơn vị mét.\" class=\"projectile-scene\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/inclined-plane",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#inclined-scene"
+              ],
+              "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "html": "<svg id=\"inclined-scene\" viewBox=\"0 0 620 300\" role=\"img\" aria-label=\"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/newton",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 45
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/friction",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 33
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"3.51\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mech...\" tabindex=\"0\" role=\"group\" aria-label=\"KHỐI TRÊN MẶT PHẲNG ...\" aria-valuemax=\"3.51\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\" data-surface=\"wood\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/work-energy",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 26
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"1.902\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mechanics-scene--work physics-stage\" tabindex=\"0\" role=\"group\" aria-label=\"CÔNG CỦA LỰC TRÊN MẶT PHẲNG. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\" aria-valuemax=\"1.902\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/momentum-collision",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 3
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 30
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"4.5\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mech...\" tabindex=\"0\" role=\"group\" aria-label=\"VA CHẠM MỘT CHIỀU. C...\" aria-valuemax=\"4.5\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\" data-momentum-check=\"Bảo toàn động lượng\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/spring-oscillation",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 21
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"4.712\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mechanics-scene--oscillation physics-stage\" tabindex=\"0\" role=\"group\" aria-label=\"DAO ĐỘNG CỦA VẬT GẮN LÒ XO. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\" aria-valuemax=\"4.712\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/wave-on-string",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/electric-circuits",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 43
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/electric-field",
+      "passes": 27,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 19
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/magnetic-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 19
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/lens",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 48
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "simulation/ideal-gas",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 29
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".brand"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a href=\"#/home\" class=\"brand\" aria-label=\"PhysicsLab, về Tổng quan\">"
+            },
+            {
+              "target": [
+                "#quick-search-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"quick-search-toggle\" id=\"quick-search-toggle\" type=\"button\" aria-label=\"Tìm nhanh trang và mô phỏng, phím Ctrl K\">"
+            },
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#gas-scene"
+              ],
+              "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "html": "<svg id=\"gas-scene\" viewBox=\"0 0 620 300\" role=\"img\" aria-label=\"Bình khí có piston kéo được, các phân tử khí minh họa chuyển động nhiệt\" data-thermal=\"normal\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "home",
+      "passes": 21,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 29
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mini-progress"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "html": "<div class=\"mini-progress\" style=\"--progress:0%\" aria-label=\"Tiến độ học tập 0%\"></div>"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "learning",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 13
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "lab",
+      "passes": 36,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 64
+        },
+        {
+          "id": "th-has-data-cells",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                "#lab-open-circuit"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" id=\"lab-open-circuit\" aria-pressed=\"true\" data-topic=\"electricity\" aria-label=\"Mở thí nghiệm Lắp mạch điện tương tác\">"
+            },
+            {
+              "target": [
+                "#lab-open-hooke"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" id=\"lab-open-hooke\" aria-pressed=\"false\" data-topic=\"mechanics\" aria-label=\"Mở thí nghiệm Lò xo Hooke\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"wave-speed\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"wave-speed\" aria-pressed=\"false\" data-topic=\"waves\" aria-label=\"Mở thí nghiệm Đo tốc độ truyền sóng\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"thin-lens\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"thin-lens\" aria-pressed=\"false\" data-topic=\"optics\" aria-label=\"Mở thí nghiệm Dựng ảnh qua thấu kính\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"spring-oscillation\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"spring-oscillation\" aria-pressed=\"false\" data-topic=\"mechanics\" aria-label=\"Mở thí nghiệm Dao động điều hòa của lò xo\">"
+            },
+            {
+              "target": [
+                "button[data-open-lab=\"wave-interference\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" class=\"lab-discovery-card\" data-open-lab=\"wave-interference\" aria-pressed=\"false\" data-topic=\"waves\" aria-label=\"Mở thí nghiệm Giao thoa hai sóng\">"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".cwb-scroll"
+              ],
+              "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+              "html": "<div class=\"cwb-scroll\"><table><thead><tr><th>STT</th><th>Thời điểm</th><th>Trạng thái</th><th>U nguồn (V)</th><th>I nguồn (A)</th><th>P nguồn (W)</th></tr></thead><tbody id=\"cwb-record-body\"><tr><td colspan=\"6\">Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!</td></tr></tbody></table></div>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "tools",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 16
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "explorer3d",
+      "passes": 27,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 9
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/projectile-motion",
+      "passes": 33,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".comparison-path"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"path\" elements with no valid role attribute.",
+              "html": "<path class=\"comparison-path\" aria-label=\"Đường ném tham chiếu\" d=\"\"></path>"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".projectile-scene"
+              ],
+              "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "html": "<svg viewBox=\"0 0 920 440\" role=\"img\" aria-label=\"Quỹ đạo ném xiên trên hệ tọa độ x ngang, y thẳng đứng; đơn vị mét.\" class=\"projectile-scene\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/inclined-plane",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 32
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#inclined-scene"
+              ],
+              "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "html": "<svg id=\"inclined-scene\" viewBox=\"0 0 620 300\" role=\"img\" aria-label=\"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/newton",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 38
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/friction",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 33
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"3.51\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mech...\" tabindex=\"0\" role=\"group\" aria-label=\"KHỐI TRÊN MẶT PHẲNG ...\" aria-valuemax=\"3.51\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\" data-surface=\"wood\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/work-energy",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 26
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"1.902\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mechanics-scene--work physics-stage\" tabindex=\"0\" role=\"group\" aria-label=\"CÔNG CỦA LỰC TRÊN MẶT PHẲNG. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\" aria-valuemax=\"1.902\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/momentum-collision",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 28
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"4.5\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mech...\" tabindex=\"0\" role=\"group\" aria-label=\"VA CHẠM MỘT CHIỀU. C...\" aria-valuemax=\"4.5\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\" data-momentum-check=\"Bảo toàn động lượng\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/spring-oscillation",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 21
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".mechanics-scene"
+              ],
+              "summary": "Fix all of the following:\n  ARIA attributes are not allowed: aria-valuemax=\"4.712\", aria-valuenow=\"0\", aria-valuetext=\"0,00 giây\"",
+              "html": "<div class=\"mechanics-scene mechanics-scene--oscillation physics-stage\" tabindex=\"0\" role=\"group\" aria-label=\"DAO ĐỘNG CỦA VẬT GẮN LÒ XO. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\" aria-valuemax=\"4.712\" aria-valuenow=\"0\" aria-valuetext=\"0,00 giây\">"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/wave-on-string",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 19
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/electric-circuits",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 37
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".cwb-scroll"
+              ],
+              "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+              "html": "<div class=\"cwb-scroll\"><table><thead><tr><th>STT</th><th>Thời điểm</th><th>Trạng thái</th><th>U nguồn (V)</th><th>I nguồn (A)</th><th>P nguồn (W)</th></tr></thead><tbody id=\"cwb-record-body\"><tr><td colspan=\"6\">Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!</td></tr></tbody></table></div>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/electric-field",
+      "passes": 27,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 18
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/magnetic-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 18
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/lens",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 47
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "simulation/ideal-gas",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 28
+        }
+      ],
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#theme-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button class=\"theme-toggle\" id=\"theme-toggle\" type=\"button\" aria-label=\"Chuyển đổi giao diện\">☀️ Sáng</button>"
+            },
+            {
+              "target": [
+                "#role-toggle"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button id=\"role-toggle\" type=\"button\" class=\"role-toggle\" aria-label=\"Đang ở chế độ học sinh. Chuyển sang giáo viên\" title=\"Chế độ học sinh · chuyển sang giáo viên\" aria-pressed=\"false\">HS</button>"
+            },
+            {
+              "target": [
+                ".ecosystem-footer"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<a class=\"ecosystem-footer\" href=\"https://edulab-education.pages.dev/\" aria-label=\"Về EduLab Home\"><img src=\"/brand/edulab-logo-96.png\" width=\"18\" height=\"18\" alt=\"\" loading=\"lazy\">Thuộc hệ sinh thái EduLab — <span lang=\"en\">Education Laboratory</span></a>"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#gas-scene"
+              ],
+              "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "html": "<svg id=\"gas-scene\" viewBox=\"0 0 620 300\" role=\"img\" aria-label=\"Bình khí có piston kéo được, các phân tử khí minh họa chuyển động nhiệt\" data-thermal=\"normal\">"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "browsers": [
+    {
+      "name": "Firefox",
+      "checks": [
+        {
+          "width": 1440,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "newton",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "friction",
+          "heading": "Ma sát nghỉ và ma sát trượt",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "momentum-collision",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "spring-oscillation",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "wave-on-string",
+          "heading": "Sóng trên dây",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "magnetic-field",
+          "heading": "Từ trường và cảm ứng điện từ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "lens",
+          "heading": "Thấu kính hội tụ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "ideal-gas",
+          "heading": "Khí lí tưởng và các quá trình",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "newton",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "friction",
+          "heading": "Ma sát nghỉ và ma sát trượt",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "momentum-collision",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "spring-oscillation",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "wave-on-string",
+          "heading": "Sóng trên dây",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "magnetic-field",
+          "heading": "Từ trường và cảm ứng điện từ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "lens",
+          "heading": "Thấu kính hội tụ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "ideal-gas",
+          "heading": "Khí lí tưởng và các quá trình",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        }
+      ],
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "name": "WebKit",
+      "checks": [
+        {
+          "width": 1440,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "newton",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "friction",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "momentum-collision",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "spring-oscillation",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "wave-on-string",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        }
+      ],
+      "errors": [],
+      "status": "FAIL",
+      "failure": "page.evaluate: TypeError: null is not an object (evaluating 'document.querySelector('main h1').textContent')"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1481 @@
+{
+  "base": "http://127.0.0.1:5197",
+  "questions": 245,
+  "lessons": 49,
+  "passed": 245,
+  "failed": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "results": [
+    {
+      "id": "10-intro-q1",
+      "lessonId": "10-intro",
+      "correct": true,
+      "feedback": "Đúng. Biến độc lập được chủ động thay đổi; biến phụ thuộc được đo. Cần ôn: Thiết kế biến."
+    },
+    {
+      "id": "10-intro-q2",
+      "lessonId": "10-intro",
+      "correct": true,
+      "feedback": "Đúng. Dữ liệu phải được xử lí minh bạch. Cần ôn: Đạo đức dữ liệu.\nĐúng — Lặp phép đo giúp nhận ra độ phân tán.: Nhiều lần đo cho biết mức dao động của kết quả.\nĐúng — Có thể bỏ mọi số liệu không hợp dự đoán.: Phải tìm nguyên nhân và ghi rõ tiêu chí loại dữ liệu."
+    },
+    {
+      "id": "10-intro-q3",
+      "lessonId": "10-intro",
+      "correct": true,
+      "feedback": "Đúng. x̄ = (2 + 4 + 6)/3 = 4 s. Cần ôn: Giá trị trung bình."
+    },
+    {
+      "id": "10-intro-q4",
+      "lessonId": "10-intro",
+      "correct": true,
+      "feedback": "Đúng. Đó là biến phụ thuộc. Cần ôn: Biến trong thực nghiệm."
+    },
+    {
+      "id": "10-intro-q5",
+      "lessonId": "10-intro",
+      "correct": true,
+      "feedback": "Đúng. Bằng chứng luôn gắn với phạm vi và điều kiện khảo sát. Cần ôn: Giới hạn kết luận."
+    },
+    {
+      "id": "10-measure-q1",
+      "lessonId": "10-measure",
+      "correct": true,
+      "feedback": "Đúng. Các lần lặp cho thấy độ phân tán ngẫu nhiên. Cần ôn: Sai số ngẫu nhiên."
+    },
+    {
+      "id": "10-measure-q2",
+      "lessonId": "10-measure",
+      "correct": true,
+      "feedback": "Đúng. Cần hiệu chuẩn riêng sai số hệ thống. Cần ôn: Hiệu chuẩn.\nĐúng — Lệch điểm 0 là một nguồn sai số hệ thống.: Nó đẩy nhiều số đọc cùng lệch một phía.\nĐúng — Lấy trung bình luôn loại bỏ lệch điểm 0.: Trung bình không sửa được độ lệch cố định."
+    },
+    {
+      "id": "10-measure-q3",
+      "lessonId": "10-measure",
+      "correct": true,
+      "feedback": "Đúng. u = 0,10/2 = 0,05 cm. Cần ôn: Độ không đảm bảo dụng cụ."
+    },
+    {
+      "id": "10-measure-q4",
+      "lessonId": "10-measure",
+      "correct": true,
+      "feedback": "Đúng. Đó là sai số hệ thống. Cần ôn: Phân loại sai số."
+    },
+    {
+      "id": "10-measure-q5",
+      "lessonId": "10-measure",
+      "correct": true,
+      "feedback": "Đúng. Giá trị và u cùng bậc thập phân, có đơn vị. Cần ôn: Cách ghi kết quả."
+    },
+    {
+      "id": "10-speed-q1",
+      "lessonId": "10-speed",
+      "correct": true,
+      "feedback": "Đúng. Điểm cuối trùng điểm đầu nên Δx = 0. Cần ôn: Độ dịch chuyển."
+    },
+    {
+      "id": "10-speed-q2",
+      "lessonId": "10-speed",
+      "correct": true,
+      "feedback": "Đúng. Hai đại lượng mô tả hai khía cạnh khác nhau. Cần ôn: Quãng đường và độ dịch chuyển.\nĐúng — Quãng đường không âm.: Quãng đường là tổng độ dài quỹ đạo.\nĐúng — Độ dịch chuyển luôn bằng quãng đường.: Chỉ bằng về độ lớn khi đi thẳng một chiều."
+    },
+    {
+      "id": "10-speed-q3",
+      "lessonId": "10-speed",
+      "correct": true,
+      "feedback": "Đúng. v = 120/20 = 6 m/s. Cần ôn: Tốc độ trung bình."
+    },
+    {
+      "id": "10-speed-q4",
+      "lessonId": "10-speed",
+      "correct": true,
+      "feedback": "Đúng. Đó là độ dịch chuyển. Cần ôn: Khái niệm Δx."
+    },
+    {
+      "id": "10-speed-q5",
+      "lessonId": "10-speed",
+      "correct": true,
+      "feedback": "Đúng. Tốc độ trung bình dựa trên tổng quãng đường và tổng thời gian. Cần ôn: Tốc độ trung bình."
+    },
+    {
+      "id": "10-acceleration-q1",
+      "lessonId": "10-acceleration",
+      "correct": true,
+      "feedback": "Đúng. Vận tốc và gia tốc trái dấu nên độ lớn vận tốc giảm. Cần ôn: Dấu v và a."
+    },
+    {
+      "id": "10-acceleration-q2",
+      "lessonId": "10-acceleration",
+      "correct": true,
+      "feedback": "Đúng. Cần phân biệt giá trị và độ dốc. Cần ôn: Đồ thị v–t.\nĐúng — Độ dốc đồ thị v–t là gia tốc.: Độ dốc bằng Δv/Δt.\nĐúng — Vận tốc bằng 0 thì gia tốc luôn bằng 0.: Ở điểm đổi chiều, v có thể bằng 0 trong khi a khác 0."
+    },
+    {
+      "id": "10-acceleration-q3",
+      "lessonId": "10-acceleration",
+      "correct": true,
+      "feedback": "Đúng. a = (14 − 2)/4 = 3 m/s². Cần ôn: Gia tốc trung bình."
+    },
+    {
+      "id": "10-acceleration-q4",
+      "lessonId": "10-acceleration",
+      "correct": true,
+      "feedback": "Đúng. Đó là gia tốc. Cần ôn: Ý nghĩa đồ thị."
+    },
+    {
+      "id": "10-acceleration-q5",
+      "lessonId": "10-acceleration",
+      "correct": true,
+      "feedback": "Đúng. Tích phân vận tốc theo thời gian cho độ dịch chuyển. Cần ôn: Diện tích v–t."
+    },
+    {
+      "id": "10-freefall-q1",
+      "lessonId": "10-freefall",
+      "correct": true,
+      "feedback": "Đúng. Thời gian rơi do chuyển động đứng quyết định. Cần ôn: Tính độc lập hai thành phần."
+    },
+    {
+      "id": "10-freefall-q2",
+      "lessonId": "10-freefall",
+      "correct": true,
+      "feedback": "Đúng. Mô hình bỏ qua lực cản không khí. Cần ôn: Giả định rơi tự do.\nĐúng — Gia tốc luôn hướng xuống trong suốt chuyển động.: Trọng lực vẫn tác dụng kể cả khi vật đi lên.\nĐúng — Khối lượng làm g lớn hơn trong cùng điều kiện.: Trong mô hình bỏ cản, g không phụ thuộc khối lượng vật thử."
+    },
+    {
+      "id": "10-freefall-q3",
+      "lessonId": "10-freefall",
+      "correct": true,
+      "feedback": "Đúng. h = 10 × 2²/2 = 20 m. Cần ôn: Rơi từ nghỉ."
+    },
+    {
+      "id": "10-freefall-q4",
+      "lessonId": "10-freefall",
+      "correct": true,
+      "feedback": "Đúng. Đó là rơi tự do. Cần ôn: Khái niệm."
+    },
+    {
+      "id": "10-freefall-q5",
+      "lessonId": "10-freefall",
+      "correct": true,
+      "feedback": "Đúng. Hai vật có cùng chuyển động ban đầu theo phương đứng. Cần ôn: So sánh thời gian."
+    },
+    {
+      "id": "10-kinematics-q1",
+      "lessonId": "10-kinematics",
+      "correct": true,
+      "feedback": "Đúng. Theo định nghĩa, độ dốc Δx/Δt là vận tốc. Cần ôn: Đồ thị x–t."
+    },
+    {
+      "id": "10-kinematics-q2",
+      "lessonId": "10-kinematics",
+      "correct": true,
+      "feedback": "Đúng. Đồ thị biểu diễn quan hệ đại lượng với thời gian. Cần ôn: Đọc đồ thị.\nĐúng — Diện tích dưới v–t là độ dịch chuyển.: Tích phân vận tốc theo thời gian cho Δx.\nĐúng — Đường x–t cong chứng tỏ quỹ đạo cong.: x–t không phải hình vẽ quỹ đạo trong không gian."
+    },
+    {
+      "id": "10-kinematics-q3",
+      "lessonId": "10-kinematics",
+      "correct": true,
+      "feedback": "Đúng. v = 4 + 2×3 = 10 m/s. Cần ôn: Phương trình vận tốc."
+    },
+    {
+      "id": "10-kinematics-q4",
+      "lessonId": "10-kinematics",
+      "correct": true,
+      "feedback": "Đúng. Đó là độ dịch chuyển. Cần ôn: Diện tích v–t."
+    },
+    {
+      "id": "10-kinematics-q5",
+      "lessonId": "10-kinematics",
+      "correct": true,
+      "feedback": "Đúng. Công thức được suy ra cho gia tốc không đổi. Cần ôn: Điều kiện công thức."
+    },
+    {
+      "id": "10-projectile-q1",
+      "lessonId": "10-projectile",
+      "correct": true,
+      "feedback": "Đúng. Chỉ thành phần vận tốc đứng tức thời bằng 0. Cần ôn: Trạng thái tại đỉnh."
+    },
+    {
+      "id": "10-projectile-q2",
+      "lessonId": "10-projectile",
+      "correct": true,
+      "feedback": "Đúng. Điều kiện mô hình quyết định kết luận. Cần ôn: Tầm xa.\nĐúng — Hai góc phụ nhau cho cùng L khi cùng độ cao đầu–cuối.: sin(2α) bằng nhau cho α và 90°−α.\nĐúng — 45° luôn tối ưu kể cả có lực cản mạnh.: Công thức không cản không áp dụng trong trường hợp đó."
+    },
+    {
+      "id": "10-projectile-q3",
+      "lessonId": "10-projectile",
+      "correct": true,
+      "feedback": "Đúng. L = 20²/10 = 40 m. Cần ôn: Công thức tầm xa."
+    },
+    {
+      "id": "10-projectile-q4",
+      "lessonId": "10-projectile",
+      "correct": true,
+      "feedback": "Đúng. Quỹ đạo là một nhánh parabol. Cần ôn: Dạng quỹ đạo."
+    },
+    {
+      "id": "10-projectile-q5",
+      "lessonId": "10-projectile",
+      "correct": true,
+      "feedback": "Đúng. Hai góc phụ cho cùng sin2α nên cùng tầm xa. Cần ôn: So sánh góc."
+    },
+    {
+      "id": "10-forces-q1",
+      "lessonId": "10-forces",
+      "correct": true,
+      "feedback": "Đúng. Phải cộng đại số theo chiều chọn. Cần ôn: Cộng lực cùng phương."
+    },
+    {
+      "id": "10-forces-q2",
+      "lessonId": "10-forces",
+      "correct": true,
+      "feedback": "Đúng. Hướng lực quyết định phép cộng. Cần ôn: Tổng vectơ.\nĐúng — Chỉ cộng các lực cùng tác dụng lên vật đang xét.: Phương trình lực được lập riêng cho từng vật.\nĐúng — Hai lực vuông góc 6 N và 8 N có hợp lực 14 N.: Độ lớn là √(6²+8²)=10 N."
+    },
+    {
+      "id": "10-forces-q3",
+      "lessonId": "10-forces",
+      "correct": true,
+      "feedback": "Đúng. F=√(36+64)=10 N. Cần ôn: Tam giác lực."
+    },
+    {
+      "id": "10-forces-q4",
+      "lessonId": "10-forces",
+      "correct": true,
+      "feedback": "Đúng. Đó là hợp lực. Cần ôn: Khái niệm."
+    },
+    {
+      "id": "10-forces-q5",
+      "lessonId": "10-forces",
+      "correct": true,
+      "feedback": "Đúng. Khi α đo từ Ox, hình chiếu lên Ox là Fcosα. Cần ôn: Phân tích lực."
+    },
+    {
+      "id": "10-equilibrium-q1",
+      "lessonId": "10-equilibrium",
+      "correct": true,
+      "feedback": "Đúng. ΣF=0 nên a=0. Cần ôn: Điều kiện cân bằng."
+    },
+    {
+      "id": "10-equilibrium-q2",
+      "lessonId": "10-equilibrium",
+      "correct": true,
+      "feedback": "Đúng. Cân bằng là hợp lực bằng 0. Cần ôn: Cân bằng.\nĐúng — Vật chuyển động thẳng đều có thể cân bằng.: Gia tốc bằng 0 dù vận tốc khác 0.\nĐúng — Cân bằng nghĩa là vật không chịu lực nào.: Các lực có thể cùng tồn tại và triệt tiêu vectơ."
+    },
+    {
+      "id": "10-equilibrium-q3",
+      "lessonId": "10-equilibrium",
+      "correct": true,
+      "feedback": "Đúng. Hợp lực hiện tại 11 N sang phải nên cần 11 N sang trái. Cần ôn: Lực cân bằng."
+    },
+    {
+      "id": "10-equilibrium-q4",
+      "lessonId": "10-equilibrium",
+      "correct": true,
+      "feedback": "Đúng. Đó là sơ đồ lực. Cần ôn: Sơ đồ lực."
+    },
+    {
+      "id": "10-equilibrium-q5",
+      "lessonId": "10-equilibrium",
+      "correct": true,
+      "feedback": "Đúng. Hai lực của cặp tác dụng lên hai vật khác nhau. Cần ôn: Định luật III."
+    },
+    {
+      "id": "10-friction-q1",
+      "lessonId": "10-friction",
+      "correct": true,
+      "feedback": "Đúng. Ma sát nghỉ tự điều chỉnh. Cần ôn: Ma sát nghỉ."
+    },
+    {
+      "id": "10-friction-q2",
+      "lessonId": "10-friction",
+      "correct": true,
+      "feedback": "Đúng. Phải xác định trạng thái trước khi dùng công thức. Cần ôn: Các loại ma sát.\nĐúng — Ma sát trượt ngược vận tốc tương đối.: Nó cản trượt giữa hai bề mặt.\nĐúng — Ma sát nghỉ luôn đạt cực đại.: Chỉ đạt cực đại tại ngưỡng trượt."
+    },
+    {
+      "id": "10-friction-q3",
+      "lessonId": "10-friction",
+      "correct": true,
+      "feedback": "Đúng. Fₘₛₙ,max=0,3×5×10=15 N. Cần ôn: Ngưỡng trượt."
+    },
+    {
+      "id": "10-friction-q4",
+      "lessonId": "10-friction",
+      "correct": true,
+      "feedback": "Đúng. Đó là ma sát nghỉ. Cần ôn: Phân loại."
+    },
+    {
+      "id": "10-friction-q5",
+      "lessonId": "10-friction",
+      "correct": true,
+      "feedback": "Đúng. Ma sát trượt ngược vận tốc tương đối. Cần ôn: Chiều ma sát."
+    },
+    {
+      "id": "10-energy-q1",
+      "lessonId": "10-energy",
+      "correct": true,
+      "feedback": "Đúng. cos90°=0. Cần ôn: Công của lực."
+    },
+    {
+      "id": "10-energy-q2",
+      "lessonId": "10-energy",
+      "correct": true,
+      "feedback": "Đúng. Dấu công theo hướng lực và độ dịch chuyển. Cần ôn: Công–động năng.\nĐúng — Tổng công bằng độ biến thiên động năng.: Đây là nội dung định lí.\nĐúng — Công ma sát trượt luôn dương.: Khi ngược chuyển động, công ma sát âm."
+    },
+    {
+      "id": "10-energy-q3",
+      "lessonId": "10-energy",
+      "correct": true,
+      "feedback": "Đúng. A=12×3=36 J. Cần ôn: Công lực không đổi."
+    },
+    {
+      "id": "10-energy-q4",
+      "lessonId": "10-energy",
+      "correct": true,
+      "feedback": "Đúng. Đó là động năng. Cần ôn: Dạng năng lượng."
+    },
+    {
+      "id": "10-energy-q5",
+      "lessonId": "10-energy",
+      "correct": true,
+      "feedback": "Đúng. ΔWđ=A<0 nên động năng giảm. Cần ôn: Dấu của tổng công."
+    },
+    {
+      "id": "10-power-q1",
+      "lessonId": "10-power",
+      "correct": true,
+      "feedback": "Đúng. Một watt bằng một joule mỗi giây. Cần ôn: Đơn vị công suất."
+    },
+    {
+      "id": "10-power-q2",
+      "lessonId": "10-power",
+      "correct": true,
+      "feedback": "Đúng. Hai đại lượng có ý nghĩa khác nhau. Cần ôn: Công suất.\nĐúng — Cùng công, thời gian ngắn hơn cho công suất lớn hơn.: 𝒫=A/t.\nĐúng — Công suất và công có cùng đơn vị.: Công đo bằng J, công suất bằng W."
+    },
+    {
+      "id": "10-power-q3",
+      "lessonId": "10-power",
+      "correct": true,
+      "feedback": "Đúng. 𝒫=600/20=30 W. Cần ôn: Công suất trung bình."
+    },
+    {
+      "id": "10-power-q4",
+      "lessonId": "10-power",
+      "correct": true,
+      "feedback": "Đúng. Đó là công suất. Cần ôn: Khái niệm."
+    },
+    {
+      "id": "10-power-q5",
+      "lessonId": "10-power",
+      "correct": true,
+      "feedback": "Đúng. 𝒫=Fv khi cùng hướng. Cần ôn: Công suất tức thời."
+    },
+    {
+      "id": "10-kinetic-q1",
+      "lessonId": "10-kinetic",
+      "correct": true,
+      "feedback": "Đúng. Wđ tỉ lệ v². Cần ôn: Động năng."
+    },
+    {
+      "id": "10-kinetic-q2",
+      "lessonId": "10-kinetic",
+      "correct": true,
+      "feedback": "Đúng. Phải kiểm tra lực không thế. Cần ôn: Bảo toàn cơ năng.\nĐúng — Mốc thế năng có thể chọn.: Chỉ chênh lệch thế năng có ý nghĩa trong bài toán.\nĐúng — Có ma sát thì Wđ+Wt vẫn luôn không đổi.: Một phần cơ năng chuyển thành nội năng."
+    },
+    {
+      "id": "10-kinetic-q3",
+      "lessonId": "10-kinetic",
+      "correct": true,
+      "feedback": "Đúng. Wđ=2×6²/2=36 J. Cần ôn: Động năng."
+    },
+    {
+      "id": "10-kinetic-q4",
+      "lessonId": "10-kinetic",
+      "correct": true,
+      "feedback": "Đúng. Đó là cơ năng. Cần ôn: Khái niệm."
+    },
+    {
+      "id": "10-kinetic-q5",
+      "lessonId": "10-kinetic",
+      "correct": true,
+      "feedback": "Đúng. Cơ năng bảo toàn nên ΔWđ=−ΔWt. Cần ôn: Chuyển hóa năng lượng."
+    },
+    {
+      "id": "10-momentum-q1",
+      "lessonId": "10-momentum",
+      "correct": true,
+      "feedback": "Đúng. Nội lực không đổi tổng động lượng hệ. Cần ôn: Bảo toàn."
+    },
+    {
+      "id": "10-momentum-q2",
+      "lessonId": "10-momentum",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt hai định luật bảo toàn. Cần ôn: Va chạm.\nĐúng — Động lượng là vectơ.: Nó cùng hướng vận tốc.\nĐúng — Va chạm không đàn hồi bảo toàn động năng.: Một phần động năng chuyển dạng."
+    },
+    {
+      "id": "10-momentum-q3",
+      "lessonId": "10-momentum",
+      "correct": true,
+      "feedback": "Đúng. p=2×3+1×(−1)=5 kg·m/s. Cần ôn: Tổng động lượng."
+    },
+    {
+      "id": "10-momentum-q4",
+      "lessonId": "10-momentum",
+      "correct": true,
+      "feedback": "Đúng. Đó là xung lượng. Cần ôn: Khái niệm."
+    },
+    {
+      "id": "10-momentum-q5",
+      "lessonId": "10-momentum",
+      "correct": true,
+      "feedback": "Đúng. Điều kiện là hệ cô lập trong khoảng xét. Cần ôn: Hệ kín."
+    },
+    {
+      "id": "10-circular-q1",
+      "lessonId": "10-circular",
+      "correct": true,
+      "feedback": "Đúng. Vận tốc tức thời tiếp tuyến với đường tròn. Cần ôn: Vectơ vận tốc."
+    },
+    {
+      "id": "10-circular-q2",
+      "lessonId": "10-circular",
+      "correct": true,
+      "feedback": "Đúng. Gia tốc mô tả thay đổi vectơ vận tốc. Cần ôn: Gia tốc hướng tâm.\nĐúng — Gia tốc hướng vào tâm.: Hướng vận tốc đổi về phía tâm cong.\nĐúng — Tốc độ không đổi nên gia tốc bằng 0.: Vectơ vận tốc vẫn đổi hướng."
+    },
+    {
+      "id": "10-circular-q3",
+      "lessonId": "10-circular",
+      "correct": true,
+      "feedback": "Đúng. aₕₜ=4²/2=8 m/s². Cần ôn: Gia tốc hướng tâm."
+    },
+    {
+      "id": "10-circular-q4",
+      "lessonId": "10-circular",
+      "correct": true,
+      "feedback": "Đúng. Đó là chu kì. Cần ôn: Đại lượng tuần hoàn."
+    },
+    {
+      "id": "10-circular-q5",
+      "lessonId": "10-circular",
+      "correct": true,
+      "feedback": "Đúng. Đó là vai trò của hợp lực hướng tâm. Cần ôn: Phân tích lực."
+    },
+    {
+      "id": "10-deformation-q1",
+      "lessonId": "10-deformation",
+      "correct": true,
+      "feedback": "Đúng. F=kΔℓ nên độ dốc bằng k. Cần ôn: Đồ thị Hooke."
+    },
+    {
+      "id": "10-deformation-q2",
+      "lessonId": "10-deformation",
+      "correct": true,
+      "feedback": "Đúng. Mô hình có phạm vi áp dụng. Cần ôn: Giới hạn đàn hồi.\nĐúng — Định luật Hooke chỉ dùng trong miền tuyến tính đàn hồi.: Ngoài miền này k không còn hằng.\nĐúng — Mọi vật trở lại hình dạng cũ sau mọi lực.: Vượt giới hạn có thể gây biến dạng dư."
+    },
+    {
+      "id": "10-deformation-q3",
+      "lessonId": "10-deformation",
+      "correct": true,
+      "feedback": "Đúng. Δℓ=6/30=0,20 m. Cần ôn: Định luật Hooke."
+    },
+    {
+      "id": "10-deformation-q4",
+      "lessonId": "10-deformation",
+      "correct": true,
+      "feedback": "Đúng. k là độ cứng của lò xo. Cần ôn: Đại lượng k."
+    },
+    {
+      "id": "10-deformation-q5",
+      "lessonId": "10-deformation",
+      "correct": true,
+      "feedback": "Đúng. Lực đàn hồi có xu hướng đưa vật về cân bằng. Cần ôn: Chiều lực."
+    },
+    {
+      "id": "11-osc-q1",
+      "lessonId": "11-osc",
+      "correct": true,
+      "feedback": "Đúng. Hệ số đứng trước cos chính là biên độ. Cần ôn: Li độ và pha dao động"
+    },
+    {
+      "id": "11-osc-q2",
+      "lessonId": "11-osc",
+      "correct": true,
+      "feedback": "Đúng. Gia tốc và vận tốc biến thiên khác pha. Cần ôn: Chu kì con lắc lò xo\nĐúng — Vật dao động điều hòa có gia tốc hướng về vị trí cân bằng.: a=−ω²x nên dấu của a ngược dấu x.\nĐúng — Vận tốc lớn nhất tại hai biên.: Tại biên v=0; độ lớn vận tốc cực đại ở cân bằng."
+    },
+    {
+      "id": "11-osc-q3",
+      "lessonId": "11-osc",
+      "correct": true,
+      "feedback": "Đúng. T=2π√(1/(4π²))=1 s. Cần ôn: T = 2π√(m/k)"
+    },
+    {
+      "id": "11-osc-q4",
+      "lessonId": "11-osc",
+      "correct": true,
+      "feedback": "Đúng. Đó là biên độ. Cần ôn: Li độ và pha dao động"
+    },
+    {
+      "id": "11-osc-q5",
+      "lessonId": "11-osc",
+      "correct": true,
+      "feedback": "Đúng. T tỉ lệ nghịch √k. Cần ôn: Chu kì con lắc lò xo"
+    },
+    {
+      "id": "11-osc-energy-q1",
+      "lessonId": "11-osc-energy",
+      "correct": true,
+      "feedback": "Đúng. Vận tốc tại biên bằng 0. Cần ôn: Chuyển hóa năng lượng"
+    },
+    {
+      "id": "11-osc-energy-q2",
+      "lessonId": "11-osc-energy",
+      "correct": true,
+      "feedback": "Đúng. Thế năng phụ thuộc bình phương li độ. Cần ôn: Cơ năng trong dao động\nĐúng — Cơ năng lí tưởng không phụ thuộc thời điểm.: Chỉ lực thế sinh công; không có lực cản tiêu hao.\nĐúng — Thế năng đàn hồi lớn nhất tại x=0.: Wt=kx²/2 nên nhỏ nhất tại cân bằng."
+    },
+    {
+      "id": "11-osc-energy-q3",
+      "lessonId": "11-osc-energy",
+      "correct": true,
+      "feedback": "Đúng. W=200×0,1²/2=1 J. Cần ôn: W = 1/2 kA² = 1/2 mv² + 1/2 kx²"
+    },
+    {
+      "id": "11-osc-energy-q4",
+      "lessonId": "11-osc-energy",
+      "correct": true,
+      "feedback": "Đúng. Đó là động năng. Cần ôn: Chuyển hóa năng lượng"
+    },
+    {
+      "id": "11-osc-energy-q5",
+      "lessonId": "11-osc-energy",
+      "correct": true,
+      "feedback": "Đúng. W tỉ lệ với A². Cần ôn: Cơ năng trong dao động"
+    },
+    {
+      "id": "11-damping-q1",
+      "lessonId": "11-damping",
+      "correct": true,
+      "feedback": "Đúng. Lực cản tiêu hao cơ năng. Cần ôn: Dao động tắt dần"
+    },
+    {
+      "id": "11-damping-q2",
+      "lessonId": "11-damping",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt mô hình hiện có và hiện tượng lí thuyết. Cần ôn: Cưỡng bức và cộng hưởng\nĐúng — Cộng hưởng cần có kích thích tuần hoàn.: Ngoại lực có thể bù năng lượng hao phí.\nĐúng — Bàn Hooke tắt dần chứng minh trực tiếp đường cong cộng hưởng.: Bàn hiện chưa có nguồn cưỡng bức với tần số quét."
+    },
+    {
+      "id": "11-damping-q3",
+      "lessonId": "11-damping",
+      "correct": true,
+      "feedback": "Đúng. (4/8)²×100%=25%. Cần ôn: W ∝ A² (cùng k)"
+    },
+    {
+      "id": "11-damping-q4",
+      "lessonId": "11-damping",
+      "correct": true,
+      "feedback": "Đúng. Đó là dao động tắt dần. Cần ôn: Dao động tắt dần"
+    },
+    {
+      "id": "11-damping-q5",
+      "lessonId": "11-damping",
+      "correct": true,
+      "feedback": "Đúng. Độ cản nhỏ cho đỉnh cộng hưởng rõ hơn. Cần ôn: Cưỡng bức và cộng hưởng"
+    },
+    {
+      "id": "11-wavelength-q1",
+      "lessonId": "11-wavelength",
+      "correct": true,
+      "feedback": "Đúng. Hai điểm lệch pha π nên cách nửa bước sóng. Cần ôn: Khoảng cách cùng pha"
+    },
+    {
+      "id": "11-wavelength-q2",
+      "lessonId": "11-wavelength",
+      "correct": true,
+      "feedback": "Đúng. Các đại lượng tần số–chu kì là nghịch đảo. Cần ôn: Chu kì và tần số\nĐúng — Nếu tốc độ truyền không đổi, f tăng thì λ giảm.: λ=v/f.\nĐúng — Nếu f tăng gấp đôi, T cũng gấp đôi.: T=1/f nên T giảm một nửa."
+    },
+    {
+      "id": "11-wavelength-q3",
+      "lessonId": "11-wavelength",
+      "correct": true,
+      "feedback": "Đúng. λ=12/4=3 m. Cần ôn: λ = v/f; T = 1/f"
+    },
+    {
+      "id": "11-wavelength-q4",
+      "lessonId": "11-wavelength",
+      "correct": true,
+      "feedback": "Đúng. Đó là chu kì. Cần ôn: Khoảng cách cùng pha"
+    },
+    {
+      "id": "11-wavelength-q5",
+      "lessonId": "11-wavelength",
+      "correct": true,
+      "feedback": "Đúng. T=1/5=0,2 s. Cần ôn: Chu kì và tần số"
+    },
+    {
+      "id": "11-standing-q1",
+      "lessonId": "11-standing",
+      "correct": true,
+      "feedback": "Đúng. Sóng tới và phản xạ triệt tiêu tại nút. Cần ôn: Nút và bụng sóng"
+    },
+    {
+      "id": "11-standing-q2",
+      "lessonId": "11-standing",
+      "correct": true,
+      "feedback": "Đúng. Công thức mode phụ thuộc biên. Cần ôn: Điều kiện cộng hưởng trên dây\nĐúng — Hai nút kế tiếp cách nhau λ/2.: Từ dạng không gian của sóng dừng.\nĐúng — Mọi dây có một đầu tự do cũng dùng L=nλ/2.: Điều kiện biên thay đổi quy luật mode."
+    },
+    {
+      "id": "11-standing-q3",
+      "lessonId": "11-standing",
+      "correct": true,
+      "feedback": "Đúng. λ=2L/n=2×1,5/3=1 m. Cần ôn: L = nλ/2 (hai đầu cố định)"
+    },
+    {
+      "id": "11-standing-q4",
+      "lessonId": "11-standing",
+      "correct": true,
+      "feedback": "Đúng. Đó là nút. Cần ôn: Nút và bụng sóng"
+    },
+    {
+      "id": "11-standing-q5",
+      "lessonId": "11-standing",
+      "correct": true,
+      "feedback": "Đúng. λ=2L/n. Cần ôn: Điều kiện cộng hưởng trên dây"
+    },
+    {
+      "id": "11-interf-q1",
+      "lessonId": "11-interf",
+      "correct": true,
+      "feedback": "Đúng. Hiệu đường đi bằng 0 nên hai dao động đến cùng pha. Cần ôn: Nguyên lí chồng chất"
+    },
+    {
+      "id": "11-interf-q2",
+      "lessonId": "11-interf",
+      "correct": true,
+      "feedback": "Đúng. Nguồn phải kết hợp. Cần ôn: Điều kiện cực đại–cực tiểu\nĐúng — Hai nguồn ngược pha có thể đảo vị trí cực đại và cực tiểu.: Pha ban đầu thay đổi điều kiện giao thoa.\nĐúng — Hai nguồn khác tần số ổn định tạo vân đứng yên mãi.: Hiệu pha trôi theo thời gian khiến hình không bền."
+    },
+    {
+      "id": "11-interf-q3",
+      "lessonId": "11-interf",
+      "correct": true,
+      "feedback": "Đúng. Δd/λ=8/4=2. Cần ôn: |d₂−d₁| = kλ (cực đại khi nguồn cùng pha)"
+    },
+    {
+      "id": "11-interf-q4",
+      "lessonId": "11-interf",
+      "correct": true,
+      "feedback": "Đúng. Đó là hai sóng kết hợp. Cần ôn: Nguyên lí chồng chất"
+    },
+    {
+      "id": "11-interf-q5",
+      "lessonId": "11-interf",
+      "correct": true,
+      "feedback": "Đúng. Lệch pha π nên triệt tiêu. Cần ôn: Điều kiện cực đại–cực tiểu"
+    },
+    {
+      "id": "11-field-q1",
+      "lessonId": "11-field",
+      "correct": true,
+      "feedback": "Đúng. Điện tích thử dương bị đẩy ra xa. Cần ôn: Điện trường và điện tích thử"
+    },
+    {
+      "id": "11-field-q2",
+      "lessonId": "11-field",
+      "correct": true,
+      "feedback": "Đúng. Không nhầm lực và trường. Cần ôn: Chồng chất vectơ điện trường\nĐúng — Điện trường tổng tuân theo nguyên lí chồng chất vectơ.: Mỗi nguồn đóng góp E tại cùng điểm.\nĐúng — Thay điện tích thử dương bằng âm sẽ làm E của nguồn đổi chiều.: E là thuộc tính điện trường; lực trên thử mới đổi chiều."
+    },
+    {
+      "id": "11-field-q3",
+      "lessonId": "11-field",
+      "correct": true,
+      "feedback": "Đúng. E=9×10⁹×2×10⁻⁹=18 V/m. Cần ôn: E = k|Q|/r² (điện tích điểm)"
+    },
+    {
+      "id": "11-field-q4",
+      "lessonId": "11-field",
+      "correct": true,
+      "feedback": "Đúng. Đó là cường độ điện trường. Cần ôn: Điện trường và điện tích thử"
+    },
+    {
+      "id": "11-field-q5",
+      "lessonId": "11-field",
+      "correct": true,
+      "feedback": "Đúng. E∝1/r². Cần ôn: Chồng chất vectơ điện trường"
+    },
+    {
+      "id": "11-potential-q1",
+      "lessonId": "11-potential",
+      "correct": true,
+      "feedback": "Đúng. Điện thế là vô hướng đại số. Cần ôn: Điện thế là đại lượng vô hướng"
+    },
+    {
+      "id": "11-potential-q2",
+      "lessonId": "11-potential",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt điện thế và trường. Cần ôn: Hiệu điện thế và công\nĐúng — Hiệu điện thế UAB đổi dấu khi đảo điểm A và B.: UBA=−UAB.\nĐúng — V=0 luôn đồng nghĩa E=0.: Có thể V=0 tại điểm trường vẫn khác 0."
+    },
+    {
+      "id": "11-potential-q3",
+      "lessonId": "11-potential",
+      "correct": true,
+      "feedback": "Đúng. A=qU=2×10⁻⁶×50=10⁻⁴ J. Cần ôn: AAB = q(VA − VB)"
+    },
+    {
+      "id": "11-potential-q4",
+      "lessonId": "11-potential",
+      "correct": true,
+      "feedback": "Đúng. Đó là hiệu điện thế UAB. Cần ôn: Điện thế là đại lượng vô hướng"
+    },
+    {
+      "id": "11-potential-q5",
+      "lessonId": "11-potential",
+      "correct": true,
+      "feedback": "Đúng. Điện thế cộng đại số. Cần ôn: Hiệu điện thế và công"
+    },
+    {
+      "id": "11-capacitor-q1",
+      "lessonId": "11-capacitor",
+      "correct": true,
+      "feedback": "Đúng. C là đặc trưng cấu tạo trong mô hình. Cần ôn: Điện dung của tụ"
+    },
+    {
+      "id": "11-capacitor-q2",
+      "lessonId": "11-capacitor",
+      "correct": true,
+      "feedback": "Đúng. An toàn tụ điện. Cần ôn: Năng lượng và giới hạn an toàn\nĐúng — Năng lượng tụ tỉ lệ với bình phương điện áp khi C cố định.: W=CU²/2.\nĐúng — Ngắt nguồn là tụ luôn hết điện ngay lập tức.: Tụ có thể giữ điện tích sau khi ngắt nguồn."
+    },
+    {
+      "id": "11-capacitor-q3",
+      "lessonId": "11-capacitor",
+      "correct": true,
+      "feedback": "Đúng. W=0,5×200×10⁻⁶×100=0,01 J. Cần ôn: W = 1/2 C U²"
+    },
+    {
+      "id": "11-capacitor-q4",
+      "lessonId": "11-capacitor",
+      "correct": true,
+      "feedback": "Đúng. Đó là điện dung. Cần ôn: Điện dung của tụ"
+    },
+    {
+      "id": "11-capacitor-q5",
+      "lessonId": "11-capacitor",
+      "correct": true,
+      "feedback": "Đúng. W∝U². Cần ôn: Năng lượng và giới hạn an toàn"
+    },
+    {
+      "id": "11-current-q1",
+      "lessonId": "11-current",
+      "correct": true,
+      "feedback": "Đúng. Ampe kế có điện trở trong nhỏ, mắc nối tiếp nhánh đo. Cần ôn: Dòng điện và điện trở"
+    },
+    {
+      "id": "11-current-q2",
+      "lessonId": "11-current",
+      "correct": true,
+      "feedback": "Đúng. Quy tắc đấu dụng cụ. Cần ôn: Định luật Ohm trong điện trở thuần\nĐúng — Với R không đổi, I tỉ lệ thuận U.: I=U/R.\nĐúng — Mắc ampe kế trực tiếp hai đầu pin luôn an toàn.: Điện trở nhỏ của ampe kế có thể gây ngắn mạch."
+    },
+    {
+      "id": "11-current-q3",
+      "lessonId": "11-current",
+      "correct": true,
+      "feedback": "Đúng. I=12/6=2 A. Cần ôn: I = U/R"
+    },
+    {
+      "id": "11-current-q4",
+      "lessonId": "11-current",
+      "correct": true,
+      "feedback": "Đúng. Đó là vôn kế. Cần ôn: Dòng điện và điện trở"
+    },
+    {
+      "id": "11-current-q5",
+      "lessonId": "11-current",
+      "correct": true,
+      "feedback": "Đúng. I tỉ lệ nghịch R. Cần ôn: Định luật Ohm trong điện trở thuần"
+    },
+    {
+      "id": "11-electric-power-q1",
+      "lessonId": "11-electric-power",
+      "correct": true,
+      "feedback": "Đúng. 1 W = 1 J/s. Cần ôn: Công suất điện"
+    },
+    {
+      "id": "11-electric-power-q2",
+      "lessonId": "11-electric-power",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt công suất và điện năng. Cần ôn: Điện năng tiêu thụ\nĐúng — Với điện trở thuần, 𝒫=U²/R.: Từ I=U/R thay vào 𝒫=UI.\nĐúng — kWh là đơn vị công suất.: kWh là đơn vị năng lượng."
+    },
+    {
+      "id": "11-electric-power-q3",
+      "lessonId": "11-electric-power",
+      "correct": true,
+      "feedback": "Đúng. 𝒫=12×2=24 W. Cần ôn: 𝒫 = UI; A = 𝒫t"
+    },
+    {
+      "id": "11-electric-power-q4",
+      "lessonId": "11-electric-power",
+      "correct": true,
+      "feedback": "Đúng. Đơn vị thường dùng là kWh. Cần ôn: Công suất điện"
+    },
+    {
+      "id": "11-electric-power-q5",
+      "lessonId": "11-electric-power",
+      "correct": true,
+      "feedback": "Đúng. 𝒫=U²/R. Cần ôn: Điện năng tiêu thụ"
+    },
+    {
+      "id": "11-source-q1",
+      "lessonId": "11-source",
+      "correct": true,
+      "feedback": "Đúng. U=ℰ−Ir. Cần ôn: Nguồn điện có điện trở trong"
+    },
+    {
+      "id": "11-source-q2",
+      "lessonId": "11-source",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt nguồn lí tưởng và thực. Cần ôn: Đặc tuyến tải\nĐúng — Khi I=0, mô hình cho U=ℰ.: Ir bằng 0 lúc hở tải.\nĐúng — Điện trở trong không bao giờ gây hao phí năng lượng.: Nguồn tỏa nhiệt I²r khi có dòng."
+    },
+    {
+      "id": "11-source-q3",
+      "lessonId": "11-source",
+      "correct": true,
+      "feedback": "Đúng. U=12−2×1=10 V. Cần ôn: U = ℰ − Ir; I = ℰ/(R+r)"
+    },
+    {
+      "id": "11-source-q4",
+      "lessonId": "11-source",
+      "correct": true,
+      "feedback": "Đúng. Đó là suất điện động. Cần ôn: Nguồn điện có điện trở trong"
+    },
+    {
+      "id": "11-source-q5",
+      "lessonId": "11-source",
+      "correct": true,
+      "feedback": "Đúng. U=ℰ−rI. Cần ôn: Đặc tuyến tải"
+    },
+    {
+      "id": "11-circuit-q1",
+      "lessonId": "11-circuit",
+      "correct": true,
+      "feedback": "Đúng. Dòng chỉ có một đường đi. Cần ôn: Mạch nối tiếp và song song"
+    },
+    {
+      "id": "11-circuit-q2",
+      "lessonId": "11-circuit",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt hai cách mắc. Cần ôn: Định luật Kirchhoff\nĐúng — Tổng dòng đi vào nút bằng tổng dòng đi ra ở trạng thái ổn định.: Điện tích không tích lũy ở nút lí tưởng.\nĐúng — Rtđ mạch song song luôn lớn hơn điện trở nhánh lớn nhất.: Rtđ nhỏ hơn điện trở từng nhánh dương."
+    },
+    {
+      "id": "11-circuit-q3",
+      "lessonId": "11-circuit",
+      "correct": true,
+      "feedback": "Đúng. Rtđ=4+6=10 Ω. Cần ôn: Rtđ = R₁+R₂ (nối tiếp); 1/Rtđ=1/R₁+1/R₂ (song song)"
+    },
+    {
+      "id": "11-circuit-q4",
+      "lessonId": "11-circuit",
+      "correct": true,
+      "feedback": "Đúng. Đó là định luật Kirchhoff. Cần ôn: Mạch nối tiếp và song song"
+    },
+    {
+      "id": "11-circuit-q5",
+      "lessonId": "11-circuit",
+      "correct": true,
+      "feedback": "Đúng. 1/Rtđ=2/R. Cần ôn: Định luật Kirchhoff"
+    },
+    {
+      "id": "11-lens-extension-q1",
+      "lessonId": "11-lens-extension",
+      "correct": true,
+      "feedback": "Đúng. d<f nên d′<0: ảnh ảo. Cần ôn: Dựng tia sáng qua thấu kính"
+    },
+    {
+      "id": "11-lens-extension-q2",
+      "lessonId": "11-lens-extension",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt hai kiểu ảnh. Cần ôn: Phương trình thấu kính mỏng\nĐúng — Ảnh thật có thể hứng bằng màn đặt đúng vị trí.: Tia thực giao nhau tại ảnh.\nĐúng — Ảnh ảo của kính hội tụ nằm phía đối diện vật và hứng được.: Ảnh ảo nằm cùng phía vật trong quy ước của bài."
+    },
+    {
+      "id": "11-lens-extension-q3",
+      "lessonId": "11-lens-extension",
+      "correct": true,
+      "feedback": "Đúng. d′=fd/(d−f)=300/20=15 cm. Cần ôn: 1/f = 1/d + 1/d′"
+    },
+    {
+      "id": "11-lens-extension-q4",
+      "lessonId": "11-lens-extension",
+      "correct": true,
+      "feedback": "Đúng. Đó là tiêu điểm ảnh. Cần ôn: Dựng tia sáng qua thấu kính"
+    },
+    {
+      "id": "11-lens-extension-q5",
+      "lessonId": "11-lens-extension",
+      "correct": true,
+      "feedback": "Đúng. Các tia ló song song. Cần ôn: Phương trình thấu kính mỏng"
+    },
+    {
+      "id": "11-gravity-elective-q1",
+      "lessonId": "11-gravity-elective",
+      "correct": true,
+      "feedback": "Đúng. Lực hướng theo đường nối tâm. Cần ôn: Tương tác hấp dẫn"
+    },
+    {
+      "id": "11-gravity-elective-q2",
+      "lessonId": "11-gravity-elective",
+      "correct": true,
+      "feedback": "Đúng. Tương tác hai vật. Cần ôn: Trường hấp dẫn và giới hạn\nĐúng — Tăng r hai lần, F giảm bốn lần khi m không đổi.: Từ F∝1/r².\nĐúng — Hai vật hút nhau bằng lực có độ lớn khác nhau.: Định luật III Newton cho độ lớn bằng nhau."
+    },
+    {
+      "id": "11-gravity-elective-q3",
+      "lessonId": "11-gravity-elective",
+      "correct": true,
+      "feedback": "Đúng. F=6,67×10⁻¹¹×2×3=4,002×10⁻¹⁰ N. Cần ôn: F = Gm₁m₂/r²"
+    },
+    {
+      "id": "11-gravity-elective-q4",
+      "lessonId": "11-gravity-elective",
+      "correct": true,
+      "feedback": "Đúng. Đó là lực hấp dẫn. Cần ôn: Tương tác hấp dẫn"
+    },
+    {
+      "id": "11-gravity-elective-q5",
+      "lessonId": "11-gravity-elective",
+      "correct": true,
+      "feedback": "Đúng. F∝1/r². Cần ôn: Trường hấp dẫn và giới hạn"
+    },
+    {
+      "id": "12-thermal-q1",
+      "lessonId": "12-thermal",
+      "correct": true,
+      "feedback": "Đúng. Định luật I: ΔU = A + Q, A và Q là công và nhiệt lượng khí nhận được. Cần ôn: Nội năng và trao đổi năng lượng"
+    },
+    {
+      "id": "12-thermal-q2",
+      "lessonId": "12-thermal",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt quá trình và trạng thái. Cần ôn: Nguyên lí I nhiệt động lực học\nĐúng — Nén đoạn nhiệt có thể làm nội năng khí tăng.: Công nén được truyền vào hệ.\nĐúng — Q là lượng nhiệt chứa sẵn trong khí.: Q mô tả năng lượng truyền do chênh lệch nhiệt độ."
+    },
+    {
+      "id": "12-thermal-q3",
+      "lessonId": "12-thermal",
+      "correct": true,
+      "feedback": "Đúng. A=−200 J; ΔU=A+Q=−200+500=300 J. Cần ôn: ΔU = A + Q (A, Q là công và nhiệt lượng khí nhận được)"
+    },
+    {
+      "id": "12-thermal-q4",
+      "lessonId": "12-thermal",
+      "correct": true,
+      "feedback": "Đúng. Đó là nội năng. Cần ôn: Nội năng và trao đổi năng lượng"
+    },
+    {
+      "id": "12-thermal-q5",
+      "lessonId": "12-thermal",
+      "correct": true,
+      "feedback": "Đúng. Q=0 và A<0 nên ΔU=A<0. Cần ôn: Nguyên lí I nhiệt động lực học"
+    },
+    {
+      "id": "12-temperature-q1",
+      "lessonId": "12-temperature",
+      "correct": true,
+      "feedback": "Đúng. T=0+273,15 K. Cần ôn: Thang nhiệt độ"
+    },
+    {
+      "id": "12-temperature-q2",
+      "lessonId": "12-temperature",
+      "correct": true,
+      "feedback": "Đúng. Dùng đúng thang. Cần ôn: Đọc nhiệt kế và so sánh\nĐúng — Tăng 5 °C tương ứng tăng 5 K.: Hai thang có cùng độ chia.\nĐúng — Có thể dùng °C trực tiếp trong tỉ số nhiệt độ của định luật khí.: Tỉ số nhiệt độ phải dùng kelvin."
+    },
+    {
+      "id": "12-temperature-q3",
+      "lessonId": "12-temperature",
+      "correct": true,
+      "feedback": "Đúng. T=27+273,15=300,15 K. Cần ôn: T(K) = t(°C) + 273,15"
+    },
+    {
+      "id": "12-temperature-q4",
+      "lessonId": "12-temperature",
+      "correct": true,
+      "feedback": "Đúng. Đơn vị là kelvin. Cần ôn: Thang nhiệt độ"
+    },
+    {
+      "id": "12-temperature-q5",
+      "lessonId": "12-temperature",
+      "correct": true,
+      "feedback": "Đúng. Đây là mốc không tuyệt đối. Cần ôn: Đọc nhiệt kế và so sánh"
+    },
+    {
+      "id": "12-phase-q1",
+      "lessonId": "12-phase",
+      "correct": true,
+      "feedback": "Đúng. Năng lượng dùng thay đổi cấu trúc pha. Cần ôn: Quá trình chuyển thể"
+    },
+    {
+      "id": "12-phase-q2",
+      "lessonId": "12-phase",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt nhiệt ẩn. Cần ôn: Nhiệt nóng chảy\nĐúng — Đun băng đã ở 0 °C có thể tăng phần khối lượng đã tan mà T không đổi.: Có nhiệt nóng chảy riêng.\nĐúng — Vì ΔT=0 nên năng lượng làm tan băng bằng 0.: Nhiệt chuyển pha có thể khác 0."
+    },
+    {
+      "id": "12-phase-q3",
+      "lessonId": "12-phase",
+      "correct": true,
+      "feedback": "Đúng. Q=334000×0,20=66800 J. Cần ôn: Q = λm (nóng chảy đẳng nhiệt)"
+    },
+    {
+      "id": "12-phase-q4",
+      "lessonId": "12-phase",
+      "correct": true,
+      "feedback": "Đúng. Đó là nóng chảy. Cần ôn: Quá trình chuyển thể"
+    },
+    {
+      "id": "12-phase-q5",
+      "lessonId": "12-phase",
+      "correct": true,
+      "feedback": "Đúng. Khi hết chuyển pha, nhiệt mới làm tăng nhiệt độ nếu không có quá trình khác. Cần ôn: Nhiệt nóng chảy"
+    },
+    {
+      "id": "12-specific-heat-q1",
+      "lessonId": "12-specific-heat",
+      "correct": true,
+      "feedback": "Đúng. Từ Q=mcΔT suy ra đơn vị. Cần ôn: Nhiệt dung riêng"
+    },
+    {
+      "id": "12-specific-heat-q2",
+      "lessonId": "12-specific-heat",
+      "correct": true,
+      "feedback": "Đúng. Không nhầm giá trị T với ΔT. Cần ôn: Quy đổi đơn vị và sai số\nĐúng — Với cùng m và ΔT, c lớn hơn cần Q lớn hơn.: Q tỉ lệ c.\nĐúng — Tăng 10 °C tương ứng tăng 283,15 K.: Độ chênh trong °C và K bằng nhau."
+    },
+    {
+      "id": "12-specific-heat-q3",
+      "lessonId": "12-specific-heat",
+      "correct": true,
+      "feedback": "Đúng. Q=0,5×4200×10=21000 J. Cần ôn: Q = mcΔT"
+    },
+    {
+      "id": "12-specific-heat-q4",
+      "lessonId": "12-specific-heat",
+      "correct": true,
+      "feedback": "Đúng. Đó là nhiệt dung riêng. Cần ôn: Nhiệt dung riêng"
+    },
+    {
+      "id": "12-specific-heat-q5",
+      "lessonId": "12-specific-heat",
+      "correct": true,
+      "feedback": "Đúng. ΔT=Q/(mc). Cần ôn: Quy đổi đơn vị và sai số"
+    },
+    {
+      "id": "12-calorimetry-q1",
+      "lessonId": "12-calorimetry",
+      "correct": true,
+      "feedback": "Đúng. Bảo toàn năng lượng của hệ kín. Cần ôn: Nhiệt truyền giữa hai vật"
+    },
+    {
+      "id": "12-calorimetry-q2",
+      "lessonId": "12-calorimetry",
+      "correct": true,
+      "feedback": "Đúng. Dùng trung bình có trọng số. Cần ôn: Phương trình cân bằng\nĐúng — tcb nằm giữa hai nhiệt độ ban đầu khi không có chuyển pha hay nguồn khác.: Nhiệt truyền từ nóng sang lạnh.\nĐúng — Pha các lượng nước bất kì luôn cho trung bình số học T.: Phải cân theo khối lượng, cùng c."
+    },
+    {
+      "id": "12-calorimetry-q3",
+      "lessonId": "12-calorimetry",
+      "correct": true,
+      "feedback": "Đúng. tcb=(0,2×80+0,3×20)/0,5=44 °C. Cần ôn: m₁c₁(t₁−tcb) = m₂c₂(tcb−t₂)"
+    },
+    {
+      "id": "12-calorimetry-q4",
+      "lessonId": "12-calorimetry",
+      "correct": true,
+      "feedback": "Đúng. Đó là nhiệt độ cân bằng. Cần ôn: Nhiệt truyền giữa hai vật"
+    },
+    {
+      "id": "12-calorimetry-q5",
+      "lessonId": "12-calorimetry",
+      "correct": true,
+      "feedback": "Đúng. Trọng số nhiệt dung của vật nóng lớn hơn. Cần ôn: Phương trình cân bằng"
+    },
+    {
+      "id": "12-isothermal-q1",
+      "lessonId": "12-isothermal",
+      "correct": true,
+      "feedback": "Đúng. pV không đổi. Cần ôn: Quá trình đẳng nhiệt"
+    },
+    {
+      "id": "12-isothermal-q2",
+      "lessonId": "12-isothermal",
+      "correct": true,
+      "feedback": "Đúng. Giữ lượng chất cố định. Cần ôn: Đồ thị p–V\nĐúng — Đồ thị p(V) đẳng nhiệt là hyperbol trong mô hình khí lí tưởng.: p=C/V.\nĐúng — Boyle dùng được khi n thay đổi trong quá trình.: Định luật yêu cầu một lượng khí xác định."
+    },
+    {
+      "id": "12-isothermal-q3",
+      "lessonId": "12-isothermal",
+      "correct": true,
+      "feedback": "Đúng. p₂=100×4/2=200 kPa. Cần ôn: p₁V₁ = p₂V₂"
+    },
+    {
+      "id": "12-isothermal-q4",
+      "lessonId": "12-isothermal",
+      "correct": true,
+      "feedback": "Đúng. Đó là đẳng nhiệt. Cần ôn: Quá trình đẳng nhiệt"
+    },
+    {
+      "id": "12-isothermal-q5",
+      "lessonId": "12-isothermal",
+      "correct": true,
+      "feedback": "Đúng. pV=nRT hằng số. Cần ôn: Đồ thị p–V"
+    },
+    {
+      "id": "12-isochoric-q1",
+      "lessonId": "12-isochoric",
+      "correct": true,
+      "feedback": "Đúng. Đẳng tích là thể tích cố định. Cần ôn: Quá trình đẳng tích"
+    },
+    {
+      "id": "12-isochoric-q2",
+      "lessonId": "12-isochoric",
+      "correct": true,
+      "feedback": "Đúng. Đúng thang nhiệt độ. Cần ôn: Quá trình đẳng áp\nĐúng — Đẳng áp với n không đổi có V/T không đổi.: Từ pV=nRT.\nĐúng — Tính p₂/p₁ bằng t₂(°C)/t₁(°C) luôn đúng.: Định luật dùng kelvin."
+    },
+    {
+      "id": "12-isochoric-q3",
+      "lessonId": "12-isochoric",
+      "correct": true,
+      "feedback": "Đúng. p₂=150×400/300=200 kPa. Cần ôn: p₁/T₁=p₂/T₂ (đẳng tích); V₁/T₁=V₂/T₂ (đẳng áp)"
+    },
+    {
+      "id": "12-isochoric-q4",
+      "lessonId": "12-isochoric",
+      "correct": true,
+      "feedback": "Đúng. Đó là đẳng áp. Cần ôn: Quá trình đẳng tích"
+    },
+    {
+      "id": "12-isochoric-q5",
+      "lessonId": "12-isochoric",
+      "correct": true,
+      "feedback": "Đúng. V∝T trong quá trình đẳng áp. Cần ôn: Quá trình đẳng áp"
+    },
+    {
+      "id": "12-magnet-q1",
+      "lessonId": "12-magnet",
+      "correct": true,
+      "feedback": "Đúng. sin0=0. Cần ôn: Cảm ứng từ và lực"
+    },
+    {
+      "id": "12-magnet-q2",
+      "lessonId": "12-magnet",
+      "correct": true,
+      "feedback": "Đúng. Hướng lực từ. Cần ôn: Chuyển động của hạt tích điện\nĐúng — Đổi dấu q sẽ đổi chiều lực từ ở cùng v,B.: Tích có hướng nhân q.\nĐúng — Lực từ của B đều luôn làm tăng tốc độ hạt.: F vuông góc v nên không sinh công."
+    },
+    {
+      "id": "12-magnet-q3",
+      "lessonId": "12-magnet",
+      "correct": true,
+      "feedback": "Đúng. F=2×10⁻⁶×1000×0,5=0,001 N. Cần ôn: F = |q|vB|sinα|"
+    },
+    {
+      "id": "12-magnet-q4",
+      "lessonId": "12-magnet",
+      "correct": true,
+      "feedback": "Đúng. Đơn vị tesla. Cần ôn: Cảm ứng từ và lực"
+    },
+    {
+      "id": "12-magnet-q5",
+      "lessonId": "12-magnet",
+      "correct": true,
+      "feedback": "Đúng. F=q(v×B). Cần ôn: Chuyển động của hạt tích điện"
+    },
+    {
+      "id": "12-induction-q1",
+      "lessonId": "12-induction",
+      "correct": true,
+      "feedback": "Đúng. dΦ/dt=0. Cần ôn: Từ thông và biến thiên"
+    },
+    {
+      "id": "12-induction-q2",
+      "lessonId": "12-induction",
+      "correct": true,
+      "feedback": "Đúng. Không nhầm từ thông với biến thiên từ thông. Cần ôn: Định luật Faraday–Lenz\nĐúng — Tăng tốc độ biến thiên từ thông có thể tăng độ lớn suất điện động.: |ℰ|=N|dΦ/dt|.\nĐúng — Giữ nam châm đứng yên trước cuộn kín luôn tạo suất điện động liên tục.: Từ thông không biến đổi thì suất điện động bằng 0."
+    },
+    {
+      "id": "12-induction-q3",
+      "lessonId": "12-induction",
+      "correct": true,
+      "feedback": "Đúng. 100×0,02/0,5=4 V. Cần ôn: ℰ = −N ΔΦ/Δt (trung bình)"
+    },
+    {
+      "id": "12-induction-q4",
+      "lessonId": "12-induction",
+      "correct": true,
+      "feedback": "Đúng. Đó là định luật Lenz. Cần ôn: Từ thông và biến thiên"
+    },
+    {
+      "id": "12-induction-q5",
+      "lessonId": "12-induction",
+      "correct": true,
+      "feedback": "Đúng. Dấu ΔΦ/Δt đảo khi đổi chiều chuyển động. Cần ôn: Định luật Faraday–Lenz"
+    },
+    {
+      "id": "12-magnetic-force-q1",
+      "lessonId": "12-magnetic-force",
+      "correct": true,
+      "feedback": "Đúng. sin0=0. Cần ôn: Lực từ lên dòng điện"
+    },
+    {
+      "id": "12-magnetic-force-q2",
+      "lessonId": "12-magnetic-force",
+      "correct": true,
+      "feedback": "Đúng. Xác định góc chính xác. Cần ôn: Chiều lực và hệ quả\nĐúng — Đổi chiều dòng làm lực từ đổi chiều.: Tích có hướng phụ thuộc chiều dòng.\nĐúng — Lực từ lớn nhất khi dây song song B.: Lực lớn nhất khi sinα=1."
+    },
+    {
+      "id": "12-magnetic-force-q3",
+      "lessonId": "12-magnetic-force",
+      "correct": true,
+      "feedback": "Đúng. F=0,5×3×0,2=0,3 N. Cần ôn: F = B I l |sinα|"
+    },
+    {
+      "id": "12-magnetic-force-q4",
+      "lessonId": "12-magnetic-force",
+      "correct": true,
+      "feedback": "Đúng. Đó là cảm ứng từ. Cần ôn: Lực từ lên dòng điện"
+    },
+    {
+      "id": "12-magnetic-force-q5",
+      "lessonId": "12-magnetic-force",
+      "correct": true,
+      "feedback": "Đúng. F∝I. Cần ôn: Chiều lực và hệ quả"
+    },
+    {
+      "id": "12-atom-q1",
+      "lessonId": "12-atom",
+      "correct": true,
+      "feedback": "Đúng. Nguyên tố được xác định bởi Z. Cần ôn: Thành phần hạt nhân"
+    },
+    {
+      "id": "12-atom-q2",
+      "lessonId": "12-atom",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt nguyên tố và đồng vị. Cần ôn: Độ hụt khối và liên kết\nĐúng — Số khối A bằng số proton cộng số neutron.: Số khối là tổng số nucleon của hạt nhân.\nĐúng — Đồng vị khác nhau phải có số proton khác nhau.: Các đồng vị có cùng Z."
+    },
+    {
+      "id": "12-atom-q3",
+      "lessonId": "12-atom",
+      "correct": true,
+      "feedback": "Đúng. N=A−Z=14−6=8. Cần ôn: A = Z + N; Wlk = Δm·c²"
+    },
+    {
+      "id": "12-atom-q4",
+      "lessonId": "12-atom",
+      "correct": true,
+      "feedback": "Đúng. Đó là các nucleon. Cần ôn: Thành phần hạt nhân"
+    },
+    {
+      "id": "12-atom-q5",
+      "lessonId": "12-atom",
+      "correct": true,
+      "feedback": "Đúng. c là tốc độ ánh sáng trong chân không. Cần ôn: Độ hụt khối và liên kết"
+    },
+    {
+      "id": "12-half-life-q1",
+      "lessonId": "12-half-life",
+      "correct": true,
+      "feedback": "Đúng. (1/2)²=1/4. Cần ôn: Phân rã ngẫu nhiên"
+    },
+    {
+      "id": "12-half-life-q2",
+      "lessonId": "12-half-life",
+      "correct": true,
+      "feedback": "Đúng. Nhận biết quy luật mũ. Cần ôn: Quy luật bán rã thống kê\nĐúng — Sau 3 chu kì, tỉ lệ chưa phân rã kì vọng bằng 1/8.: Từ mô hình lũy thừa.\nĐúng — Sau 2 chu kì mọi hạt bắt buộc phân rã xong.: Vẫn còn kì vọng 1/4 lượng ban đầu."
+    },
+    {
+      "id": "12-half-life-q3",
+      "lessonId": "12-half-life",
+      "correct": true,
+      "feedback": "Đúng. N=8000/2³=1000. Cần ôn: N(t) = N₀·2^(−t/T₁/₂)"
+    },
+    {
+      "id": "12-half-life-q4",
+      "lessonId": "12-half-life",
+      "correct": true,
+      "feedback": "Đúng. Đó là chu kì bán rã. Cần ôn: Phân rã ngẫu nhiên"
+    },
+    {
+      "id": "12-half-life-q5",
+      "lessonId": "12-half-life",
+      "correct": true,
+      "feedback": "Đúng. Hằng số phân rã là đặc trưng đồng vị. Cần ôn: Quy luật bán rã thống kê"
+    },
+    {
+      "id": "12-nuclear-q1",
+      "lessonId": "12-nuclear",
+      "correct": true,
+      "feedback": "Đúng. 1 Bq = 1 phân rã/s. Cần ôn: Bức xạ và hoạt độ"
+    },
+    {
+      "id": "12-nuclear-q2",
+      "lessonId": "12-nuclear",
+      "correct": true,
+      "feedback": "Đúng. Phân biệt hoạt độ với liều. Cần ôn: An toàn bức xạ\nĐúng — Bq đặc trưng số phân rã mỗi giây.: Đơn vị hoạt độ được định nghĩa như vậy.\nĐúng — Mọi bức xạ ion hóa đều cần cùng một loại tấm chắn.: Cơ chế xuyên thấu và cách chắn khác nhau."
+    },
+    {
+      "id": "12-nuclear-q3",
+      "lessonId": "12-nuclear",
+      "correct": true,
+      "feedback": "Đúng. H=0,002×5000=10 Bq. Cần ôn: H = λN (hoạt độ trung bình)"
+    },
+    {
+      "id": "12-nuclear-q4",
+      "lessonId": "12-nuclear",
+      "correct": true,
+      "feedback": "Đúng. Đó là becquerel. Cần ôn: Bức xạ và hoạt độ"
+    },
+    {
+      "id": "12-nuclear-q5",
+      "lessonId": "12-nuclear",
+      "correct": true,
+      "feedback": "Đúng. Tăng khoảng cách có thể giảm phơi nhiễm khi phù hợp nguồn. Cần ôn: An toàn bức xạ"
+    },
+    {
+      "id": "12-ac-elective-q1",
+      "lessonId": "12-ac-elective",
+      "correct": true,
+      "feedback": "Đúng. Từ bình phương trung bình trên chu kì. Cần ôn: Biến thiên điều hòa"
+    },
+    {
+      "id": "12-ac-elective-q2",
+      "lessonId": "12-ac-elective",
+      "correct": true,
+      "feedback": "Đúng. Giới hạn công thức. Cần ôn: Giá trị hiệu dụng\nĐúng — Điện áp hiệu dụng U của sóng sin luôn nhỏ hơn U₀.: Chia cho √2.\nĐúng — Mọi dạng sóng đều có điện áp hiệu dụng U=U₀/√2.: Chỉ đúng dạng sin thuần."
+    },
+    {
+      "id": "12-ac-elective-q3",
+      "lessonId": "12-ac-elective",
+      "correct": true,
+      "feedback": "Đúng. U=(100√2)/√2=100 V. Cần ôn: U = U₀/√2 (hình sin)"
+    },
+    {
+      "id": "12-ac-elective-q4",
+      "lessonId": "12-ac-elective",
+      "correct": true,
+      "feedback": "Đúng. Đó là giá trị hiệu dụng. Cần ôn: Biến thiên điều hòa"
+    },
+    {
+      "id": "12-ac-elective-q5",
+      "lessonId": "12-ac-elective",
+      "correct": true,
+      "feedback": "Đúng. T=1/50 s. Cần ôn: Giá trị hiệu dụng"
+    },
+    {
+      "id": "12-quantum-elective-q1",
+      "lessonId": "12-quantum-elective",
+      "correct": true,
+      "feedback": "Đúng. E=hf. Cần ôn: Lượng tử năng lượng"
+    },
+    {
+      "id": "12-quantum-elective-q2",
+      "lessonId": "12-quantum-elective",
+      "correct": true,
+      "feedback": "Đúng. Điều kiện năng lượng photon. Cần ôn: Hiệu ứng quang điện\nĐúng — Nếu f tăng gấp đôi, E mỗi photon tăng gấp đôi.: E=hf.\nĐúng — Ánh sáng dưới ngưỡng vẫn bật electron nhờ tăng cường độ không giới hạn trong mô hình một photon.: Điều kiện hf≥A không được đáp ứng."
+    },
+    {
+      "id": "12-quantum-elective-q3",
+      "lessonId": "12-quantum-elective",
+      "correct": true,
+      "feedback": "Đúng. E=6,626×10⁻³⁴×5×10¹⁴=3,313×10⁻¹⁹ J. Cần ôn: E = hf; Wđmax = hf − A (khi hf ≥ A)"
+    },
+    {
+      "id": "12-quantum-elective-q4",
+      "lessonId": "12-quantum-elective",
+      "correct": true,
+      "feedback": "Đúng. Đó là photon. Cần ôn: Lượng tử năng lượng"
+    },
+    {
+      "id": "12-quantum-elective-q5",
+      "lessonId": "12-quantum-elective",
+      "correct": true,
+      "feedback": "Đúng. Photon phải có đủ năng lượng vượt công thoát. Cần ôn: Hiệu ứng quang điện"
+    },
+    {
+      "id": "n3-single-inertia",
+      "lessonId": "newton-discovery",
+      "correct": true,
+      "feedback": "Đúng. Theo định luật I, gia tốc bằng 0 nên vận tốc không đổi; vận tốc có thể bằng 0 hoặc khác 0. Cần ôn: Định luật I Newton."
+    },
+    {
+      "id": "n3-tf-forces",
+      "lessonId": "newton-discovery",
+      "correct": true,
+      "feedback": "Đúng. Phải lập phương trình cho từng vật và cộng các lực cùng tác dụng lên vật đó. Cần ôn: Hợp lực và cặp lực–phản lực.\nĐúng — Lực và phản lực tác dụng lên hai vật khác nhau.: Đây là đặc điểm bắt buộc của cặp lực theo định luật III.\nĐúng — Vật chuyển động theo chiều dương thì hợp lực luôn dương.: Vật có thể chậm dần khi hợp lực ngược chiều vận tốc."
+    },
+    {
+      "id": "n3-num-basic",
+      "lessonId": "newton-discovery",
+      "correct": true,
+      "feedback": "Đúng. a = ΣF/m = 18/6 = 3 m/s². Cần ôn: Công thức ΣF = ma."
+    },
+    {
+      "id": "n3-num-friction",
+      "lessonId": "newton-discovery",
+      "correct": true,
+      "feedback": "Đúng. ΣF = 20 − 8 = 12 N; a = 12/4 = 3 m/s². Cần ôn: Chọn chiều dương và tính hợp lực trước."
+    },
+    {
+      "id": "n3-short-resultant",
+      "lessonId": "newton-discovery",
+      "correct": true,
+      "feedback": "Đúng. Đó là hợp lực (hay lực tổng hợp). Cần ôn: Khái niệm hợp lực."
+    },
+    {
+      "id": "w3-single-medium",
+      "lessonId": "wave-discovery",
+      "correct": true,
+      "feedback": "Đúng. Các phần tử dây dao động quanh vị trí cân bằng; trạng thái dao động và năng lượng lan truyền. Cần ôn: Bản chất truyền sóng."
+    },
+    {
+      "id": "w3-num-speed",
+      "lessonId": "wave-discovery",
+      "correct": true,
+      "feedback": "Đúng. v = fλ = 2 × 3 = 6 m/s. Cần ôn: Hệ thức v = fλ."
+    },
+    {
+      "id": "w3-tf-phase",
+      "lessonId": "wave-discovery",
+      "correct": true,
+      "feedback": "Đúng. Bước sóng gắn với độ lệch pha và quãng đường pha truyền trong một chu kì. Cần ôn: Định nghĩa bước sóng.\nĐúng — Hai đỉnh liên tiếp cách nhau một bước sóng.: Hai đỉnh liên tiếp là hai điểm gần nhau nhất cùng pha.\nĐúng — Một đỉnh và đáy kề nhau cách một bước sóng.: Khoảng đỉnh–đáy kề nhau bằng λ/2."
+    },
+    {
+      "id": "w3-num-wavelength",
+      "lessonId": "wave-discovery",
+      "correct": true,
+      "feedback": "Đúng. λ = v/f = 4/8 = 0,5 m. Cần ôn: Biến đổi λ = v/f."
+    },
+    {
+      "id": "w3-short-node",
+      "lessonId": "wave-discovery",
+      "correct": true,
+      "feedback": "Đúng. Đó là nút sóng. Cần ôn: Nút và bụng sóng."
+    },
+    {
+      "id": "g3-single-kelvin",
+      "lessonId": "ideal-gas-discovery",
+      "correct": true,
+      "feedback": "Đúng. Kelvin có mốc 0 tuyệt đối nên tỉ lệ nhiệt độ có ý nghĩa vật lí trong phương trình trạng thái. Cần ôn: Nhiệt độ tuyệt đối."
+    },
+    {
+      "id": "g3-num-isochoric",
+      "lessonId": "ideal-gas-discovery",
+      "correct": true,
+      "feedback": "Đúng. Đẳng tích: p₂ = p₁T₂/T₁ = 200 kPa. Cần ôn: Quá trình đẳng tích."
+    },
+    {
+      "id": "g3-tf-model",
+      "lessonId": "ideal-gas-discovery",
+      "correct": true,
+      "feedback": "Đúng. Khí lí tưởng là mô hình gần đúng và phương trình trạng thái dùng nhiệt độ tuyệt đối. Cần ôn: Giả định khí lí tưởng.\nĐúng — Mô hình bỏ qua kích thước phân tử so với khoảng cách giữa chúng.: Đó là một giả định của mô hình khí lí tưởng.\nĐúng — Có thể dùng trực tiếp °C thay K trong p/T.: Tỉ số phải dùng nhiệt độ tuyệt đối tính bằng kelvin."
+    },
+    {
+      "id": "g3-num-boyle",
+      "lessonId": "ideal-gas-discovery",
+      "correct": true,
+      "feedback": "Đúng. V₂ = p₁V₁/p₂ = 100×3/150 = 2 L. Cần ôn: Định luật Boyle."
+    },
+    {
+      "id": "g3-short-temperature",
+      "lessonId": "ideal-gas-discovery",
+      "correct": true,
+      "feedback": "Đúng. Đó là nhiệt độ tuyệt đối, đơn vị kelvin. Cần ôn: Thang nhiệt độ Kelvin."
+    }
+  ]
+}

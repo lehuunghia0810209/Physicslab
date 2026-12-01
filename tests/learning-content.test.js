@@ -27,3 +27,13 @@ test('grade 10 numeric answer keys are independently recalculated from their dec
  assert.equal(grade10Numeric.length,16);
  for(const question of grade10Numeric)assert.equal(question.answer,calculate(question.verification),question.id);
 });
+test('lesson and question text uses KNTT notation without raw underscores or English shorthand',()=>{
+ const lessons=Object.fromEntries(COMPLETE_LESSONS.map(l=>[l.id,JSON.stringify([l,QUESTION_BANK.filter(q=>q.lessonId===l.id)])]));
+ const all=Object.values(lessons).join('\n');
+ assert.doesNotMatch(all,/[A-Za-z]_[A-Za-z]/,'raw underscore subscripts render literally');
+ assert.doesNotMatch(all,/\bemf\b|\bReq\b|U_rms|K_?max/);
+ assert.doesNotMatch(lessons['10-projectile'],/(?<![\p{L}])R(?![\p{L}])/u,'projectile range is L');
+ assert.doesNotMatch(lessons['10-power'],/P=W\//,'power is 𝒫 = A/t');
+ assert.doesNotMatch(lessons['12-nuclear'],/A *= *λN/,'activity is H = λN');
+ for(const l of COMPLETE_LESSONS) for(const e of l.examples) assert.doesNotMatch(e.title,/undefined/,`${l.id} example title`);
+});

@@ -138,3 +138,6 @@
 .lab-guide-hint {margin:12px 2px 0;font-size:15px;line-height:1.55;color:var(--ink);}
 @media(max-width:900px){.lab-guide ol{grid-template-columns:1fr}.lab-guide li{padding:8px}}
 .lab-heading-tools {display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+
+/* 2.5 contrast: --primary is light in dark theme, so the done tick needs dark ink */
+body[data-theme='dark'] .lab-guide li[data-step-state=done] span{color:#062b26}

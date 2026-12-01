@@ -90,3 +90,11 @@ test('Unknown laboratory experiment IDs are rejected explicitly', () => {
   assert.throws(() => measureLabExperiment('newton-second-law', null), TypeError);
   assert.throws(() => measureLabExperiment('ohms-law', { ...defaultLabSetup('ohms-law'), voltage: -1 }), RangeError);
 });
+
+test('Wave-speed bench: the string fixes c, so a new source frequency changes λ = c/f and never the measured speed', () => {
+  const base = measureLabExperiment('wave-speed', { ...defaultLabSetup('wave-speed'), frequency: 2, speed: 6, distance: 6 });
+  const faster = measureLabExperiment('wave-speed', { ...defaultLabSetup('wave-speed'), frequency: 4, speed: 6, distance: 6 });
+  assert.equal(base.values.speed, 6); assert.equal(faster.values.speed, 6);
+  assert.equal(base.values.wavelength, 3); assert.equal(faster.values.wavelength, 1.5);
+  assert.equal(faster.x, base.x, 'travel time depends on the string only');
+});

@@ -36,9 +36,9 @@ export function mountMechanicsSimulation(main, context, config) {
               ? '<div class="collision-track"><span class="collision-separation-handle scene-grabbable" id="collision-separation-handle" tabindex="0" role="slider" aria-label="Kéo để đặt khoảng cách ban đầu">↔ khoảng cách</span><span class="collision-block collision-block--one scene-grabbable" id="body-one" tabindex="0" role="slider" aria-label="Kéo để đặt vận tốc đầu xe số 1">m₁</span><span class="collision-block collision-block--two scene-grabbable" id="body-two" tabindex="0" role="slider" aria-label="Kéo để đặt vận tốc đầu xe số 2">m₂</span><span class="collision-floor"></span></div><p id="scene-caption" role="status"></p>'
               : config.kind === 'oscillation'
                 ? '<div class="oscillator-track"><span class="oscillator-rail" aria-hidden="true"></span><span class="oscillator-anchor" aria-hidden="true"></span><svg class="oscillator-spring" id="spring-coil" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path class="coil-lead" vector-effect="non-scaling-stroke" d="M0,22 L4,6 M96,6 L100,22"/><path class="coil-back" vector-effect="non-scaling-stroke" d="M4.00,6 L7.29,38 M10.57,6 L13.86,38 M17.14,6 L20.43,38 M23.71,6 L27.00,38 M30.29,6 L33.57,38 M36.86,6 L40.14,38 M43.43,6 L46.71,38 M50.00,6 L53.29,38 M56.57,6 L59.86,38 M63.14,6 L66.43,38 M69.71,6 L73.00,38 M76.29,6 L79.57,38 M82.86,6 L86.14,38 M89.43,6 L92.71,38"/><path class="coil-front" vector-effect="non-scaling-stroke" d="M7.29,38 L10.57,6 M13.86,38 L17.14,6 M20.43,38 L23.71,6 M27.00,38 L30.29,6 M33.57,38 L36.86,6 M40.14,38 L43.43,6 M46.71,38 L50.00,6 M53.29,38 L56.57,6 M59.86,38 L63.14,6 M66.43,38 L69.71,6 M73.00,38 L76.29,6 M79.57,38 L82.86,6 M86.14,38 L89.43,6 M92.71,38 L96.00,6"/></svg><span class="oscillator-force" id="oscillator-force" aria-hidden="true"><b>F<sub>đh</sub></b></span><span class="oscillator-mass scene-grabbable" id="oscillator-mass" tabindex="0" role="slider" aria-label="Kéo quả nặng sang trái hoặc phải rồi thả để dao động">m</span><span class="oscillator-center"></span></div><p id="scene-caption" role="status"></p>'
-                : `<div class="force-track"><span class="force-label">${config.kind === 'work' ? 'F cos θ' : 'F tác dụng'}</span><span class="force-arrow" role="slider" aria-label="Kéo ngang để thay đổi lực tác dụng" tabindex="0" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="0" title="Kéo mũi tên để đổi lực">⟶</span><span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối để thiết lập thí nghiệm"></span><span class="motion-floor"></span></div><p id="scene-caption" role="status"></p>`}
+                : `<div class="force-track"><span class="force-label">${config.kind === 'work' ? 'F cos α' : 'F tác dụng'}</span><span class="force-arrow" role="slider" aria-label="Kéo ngang để thay đổi lực tác dụng" tabindex="0" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="0" title="Kéo mũi tên để đổi lực">⟶</span><span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối để thiết lập thí nghiệm"></span><span class="motion-floor"></span></div><p id="scene-caption" role="status"></p>`}
           </div>
-          <div class="mechanics-quick physics-first-quick" aria-label="Tình huống thử nhanh">${config.kind==='friction' ? `<button type="button" class="button secondary" data-mech-example="smooth">Mặt nhẵn</button><button type="button" class="button secondary" data-mech-example="wood">Mặt gỗ</button><button type="button" class="button secondary" data-mech-example="rough">Mặt thô</button><button type="button" class="button secondary" data-mech-example="zero">Ngừng đẩy</button>` : config.kind==='work' ? `<button type="button" class="button secondary" data-mech-example="clean">Không ma sát</button><button type="button" class="button secondary" data-mech-example="resist">Có ma sát</button><button type="button" class="button secondary" data-mech-example="angle">Kéo chếch 30°</button>` : config.kind==='collision' ? `<button type="button" class="button secondary" data-mech-example="elastic">Đàn hồi hoàn toàn</button><button type="button" class="button secondary" data-mech-example="inelastic">Dính vào nhau</button><button type="button" class="button secondary" data-mech-example="headon">Đối đầu</button>` : `<button type="button" class="button secondary" data-mech-example="left">Kéo trái</button><button type="button" class="button secondary" data-mech-example="right">Kéo phải</button><button type="button" class="button secondary" data-mech-example="soft">Lò xo mềm</button>`}</div>
+          <div class="mechanics-quick physics-first-quick" role="group" aria-label="Tình huống thử nhanh">${config.kind==='friction' ? `<button type="button" class="button secondary" data-mech-example="smooth">Mặt nhẵn</button><button type="button" class="button secondary" data-mech-example="wood">Mặt gỗ</button><button type="button" class="button secondary" data-mech-example="rough">Mặt thô</button><button type="button" class="button secondary" data-mech-example="zero">Ngừng đẩy</button>` : config.kind==='work' ? `<button type="button" class="button secondary" data-mech-example="clean">Không ma sát</button><button type="button" class="button secondary" data-mech-example="resist">Có ma sát</button><button type="button" class="button secondary" data-mech-example="angle">Kéo chếch 30°</button>` : config.kind==='collision' ? `<button type="button" class="button secondary" data-mech-example="elastic">Đàn hồi hoàn toàn</button><button type="button" class="button secondary" data-mech-example="inelastic">Dính vào nhau</button><button type="button" class="button secondary" data-mech-example="headon">Đối đầu</button>` : `<button type="button" class="button secondary" data-mech-example="left">Kéo trái</button><button type="button" class="button secondary" data-mech-example="right">Kéo phải</button><button type="button" class="button secondary" data-mech-example="soft">Lò xo mềm</button>`}</div>
           <div class="mechanics-visual-key" aria-hidden="true"><span><i></i> Vật mô phỏng</span><span><i></i> Kéo vật để thiết lập</span><span>Thả để quan sát</span></div>
           <p class="scene-gesture-hint" id="mechanics-gesture-hint">${config.kind === 'collision' ? 'Kéo xe để điều chỉnh vận tốc xuất phát. Hai xe chỉ va chạm khi đang tiến lại gần nhau.' : config.kind === 'oscillation' ? 'Kéo quả nặng sang trái hoặc phải rồi thả để bắt đầu dao động. Vạch giữa là vị trí cân bằng.' : config.kind === 'friction' ? 'Kéo khối sang trái/phải để tác dụng lực. Thử tìm lực nhỏ nhất khiến vật bắt đầu trượt.' : 'Kéo khối trên bàn để thiết lập quãng đường khảo sát. Quan sát công và động năng khi thả.'} Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.</p>
           <div class="mechanics-controls">
@@ -46,7 +46,7 @@ export function mountMechanicsSimulation(main, context, config) {
             <label class="timeline-label" for="scrubber">Thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Thời điểm trong mô phỏng">
           </div>
           <div class="mechanics-energy-bars" id="mechanics-energy-bars" ${['work','oscillation','collision'].includes(config.kind) ? '' : 'hidden'}><div class="energy-item"><span id="energy-label-one">ĐỘNG NĂNG</span><progress id="energy-one" value="0" max="100"></progress></div><div class="energy-item"><span id="energy-label-two">THẾ NĂNG / CÔNG</span><progress id="energy-two" value="0" max="100"></progress></div></div>
-          ${config.kind==='collision'?'<div class="collision-balance" aria-label="So sánh trước và sau va chạm"><div><span>Động lượng trước</span><strong data-collision-balance="momentum-before"></strong></div><div><span>Động lượng sau</span><strong data-collision-balance="momentum-after"></strong></div><div><span>Động năng trước</span><strong data-collision-balance="energy-before"></strong></div><div><span>Động năng sau</span><strong data-collision-balance="energy-after"></strong></div></div>':''}
+          ${config.kind==='collision'?'<div class="collision-balance" role="group" aria-label="So sánh trước và sau va chạm"><div><span>Động lượng trước</span><strong data-collision-balance="momentum-before"></strong></div><div><span>Động lượng sau</span><strong data-collision-balance="momentum-after"></strong></div><div><span>Động năng trước</span><strong data-collision-balance="energy-before"></strong></div><div><span>Động năng sau</span><strong data-collision-balance="energy-after"></strong></div></div>':''}
           <div class="mechanics-measurements physics-first-meters">${config.readouts.map(readout => `<div><span>${readout.label}</span><strong data-readout="${readout.key}">0</strong><small>${readout.unit}</small></div>`).join('')}</div>
         </div>
       </section>
@@ -89,14 +89,19 @@ export function mountMechanicsSimulation(main, context, config) {
   }
   // Scientific apparatus + vectors drawn from the same model state (friction, work–energy, collision).
   const apparatus = ['friction', 'work', 'collision'].includes(config.kind) ? createMechanicsApparatus(main.querySelector('.mechanics-scene'), config.kind) : null;
+  if (config.kind === 'friction') {
+    const caption = main.querySelector('#scene-caption');
+    caption.className = 'scene-gesture-hint';
+    main.querySelector('.mechanics-scene').after(caption);
+  }
   let worldExtent=collisionExtent();
+  const energyRef = { model: null, value: 1 };
+  const energyOther = state => config.kind==='oscillation'?Math.max(0,state.potentialEnergy||0):config.kind==='work'?Math.abs(state.netWork||0):Math.max(0,model.kineticBefore||0);
   function updateScene(state) {
     const caption = main.querySelector('#scene-caption');
     const stage = main.querySelector('.mechanics-scene');
     if (stage) {
-      stage.setAttribute('aria-valuemax', String(Number(model.duration.toFixed(3))));
-      stage.setAttribute('aria-valuenow', String(Number(state.time.toFixed(3))));
-      stage.setAttribute('aria-valuetext', `${format(state.time)} giây`);
+      scrubber.setAttribute('aria-valuetext', `${format(state.time)} giây`);
     }
     if (config.kind === 'collision') {
       const outcome = momentumBalance(model);
@@ -130,16 +135,20 @@ export function mountMechanicsSimulation(main, context, config) {
       // Hooke restoring force F = −kx: always points back to x = 0, length ∝ |x|/A on the shared 2 m scale.
       const force = main.querySelector('#oscillator-force'), spring = -params.stiffness * state.position;
       force.style.left = `calc(${50 + x * 30}% ${spring >= 0 ? '+' : '-'} 32px)`; // starts at the mass edge, length ∝ |F|
-      force.style.width = `${Math.abs(state.position) / 2 * 30}%`;
+      const forceWidth = Math.abs(spring) * .6, shownWidth = Math.min(forceWidth, 30);
+      force.style.width = `${shownWidth}%`;
+      force.classList.toggle('is-truncated', forceWidth > shownWidth);
       force.dataset.direction = spring >= 0 ? 'right' : 'left';
       force.hidden = Math.abs(state.position) < 1e-3;
       const forceText = format(Math.abs(spring));
       if (force.dataset.value !== forceText) { force.dataset.value = forceText; force.title = `F = −kx = ${format(spring)} N`; force.querySelector('b').innerHTML = `F<sub>đh</sub> = ${forceText} N`; }
       caption.textContent = `x = ${format(state.position)} m`;
     } else {
-      const travel = config.kind === 'work' ? model.distance : model.maxDistance;
+      // Work: the flag marks the planned distance s, so an early stop must not slide the block onto it.
+      const travel = config.kind === 'work' ? params.distance : Math.max(model.maxDistance, Math.abs(model.at(model.duration).position));
       const ratio = Math.max(-1, Math.min(1, state.position / Math.max(0.1, travel)));
       const block = main.querySelector('#motion-block');
+      if(config.kind==='friction'){const glyph=params.force<0?'⟵':'⟶';const handle=main.querySelector('.force-arrow');if(handle&&handle.textContent!==glyph)handle.textContent=glyph;}
       if(config.kind==='friction')stage.dataset.surface=params.staticCoefficient<=.1?'smooth':params.staticCoefficient>=.7?'rough':'wood';
       block.style.left = `${50 + ratio * 34}%`;
       apparatus?.update({ xPct: 50 + ratio * 34, state, model, params });
@@ -166,10 +175,10 @@ export function mountMechanicsSimulation(main, context, config) {
     const left=main.querySelector('#stage-left-status'),right=main.querySelector('#stage-right-status');
     if(config.kind==='friction'){
       left.textContent=model.threshold?'ĐỨNG YÊN · MA SÁT NGHỈ':'ĐANG TRƯỢT · MA SÁT TRƯỢT';
-      right.textContent=`F = ${format(params.force)} N · Fms = ${format(Math.abs(state.frictionForce))} N`;
+      right.textContent=`F kéo = ${format(params.force)} N | ${model.threshold ? 'F msn' : 'F mst'} = ${format(Math.abs(state.frictionForce))} N`;
     } else if(config.kind==='work'){
-      left.textContent=`W hợp lực = ${format(state.netWork)} J`;
-      right.textContent=`ΔEₖ = ${format(state.energyChange)} J`;
+      left.textContent=`A hợp lực = ${format(state.netWork)} J`;
+      right.textContent=`ΔWđ = ${format(state.energyChange)} J`;
     } else if(config.kind==='collision'){
       left.textContent=state.collided?'ĐÃ VA CHẠM':'TRƯỚC VA CHẠM';
       right.textContent=`p = ${format(state.momentum)} kg·m/s`;
@@ -179,14 +188,17 @@ export function mountMechanicsSimulation(main, context, config) {
     }
     if(['work','oscillation','collision'].includes(config.kind)){
       const ek=Math.max(0,state.kineticEnergy||0);
-      const other=config.kind==='oscillation'?Math.max(0,state.potentialEnergy||0):config.kind==='work'?Math.abs(state.netWork||0):Math.max(0,model.kineticBefore||0);
-      const max=Math.max(ek,other,1);
+      const other=energyOther(state);
+      // One reference per model run (largest value over the whole run), so bar lengths compare across time
+      // and Wđ + Wt keeps a constant total instead of both bars snapping to 100 %.
+      if (energyRef.model !== model) { energyRef.model = model; energyRef.value = Math.max(1e-9, ...model.sample(120).map(sample => Math.max(Math.max(0, sample.kineticEnergy || 0), energyOther(sample)))); }
+      const max=energyRef.value;
       main.querySelector('#energy-one').value=100*ek/max;
       main.querySelector('#energy-two').value=100*other/max;
       main.querySelector('#energy-label-one').textContent=`ĐỘNG NĂNG: ${format(ek)} J`;
       main.querySelector('#energy-label-two').textContent=`${config.kind==='oscillation'?'THẾ NĂNG':config.kind==='work'?'|CÔNG TỔNG|':'ĐỘNG NĂNG TRƯỚC'}: ${format(other)} J`;
     }
-    main.querySelector('#model-note').textContent = config.explain(model);
+    main.querySelector('#model-note').textContent = config.explain(model) + (config.kind === 'oscillation' ? ' Vectơ lực: 1 N = 0,6% chiều rộng cảnh; dấu // chỉ vectơ rút gọn.' : '');
   }
 
   function apply(next) {

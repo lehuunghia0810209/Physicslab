@@ -1,0 +1,52 @@
+{
+ "plan": "a01",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Arrive at homepage as new student",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1440,
+    "viewport": 1440,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a01\\01-home-top.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a01\\02-home-full.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: KHÔNG GIAN KHÁM PHÁ VẬT LÝ\n  - heading \"Hôm nay, bạn muốn khám phá điều gì?\" [level=1]\n  - paragraph: Đặt câu hỏi. Thử nghiệm. Tìm ra quy luật của riêng bạn.\n  - text: PhysicsLab v2.5.0-RC · Trải nghiệm tương tác BẮT ĐẦU TỪ MỘT CÂU HỎI\n  - heading \"Một cú ném. Vô vàn điều để hiểu.\" [level=2]\n  - paragraph: Điều gì quyết định tầm xa của một vật? Thay đổi góc ném và tự tìm câu trả lời.\n  - link \"Khám phá ném xiên\":\n    - /url: \"#/simulation/projectile-motion\"\n  - text: Lớp 10 ·Cơ học ·Mô phỏng tương tác\n  - strong: 0 / 13\n  - paragraph: Mô phỏng đã khám phá\n  - strong: \"0\"\n  - paragraph: Lượt thí nghiệm đã ghi nhận\n  - strong: 0 / 16\n  - paragraph: Bài học đã hoàn thành\n  - img \"Tiến độ học tập 0%\"\n  - heading \"Lộ trình đầu tiên của bạn\" [level=2]\n  - link \"Học tập\":\n    - /url: \"#/learning\"\n  - link \"BÀI HỌC · LỚP 10 Khám phá chuyển động ném xiên Dự đoán → thử nghiệm → đo lường → giải thích 0/4 bước · 0 bài học hoàn thành\":\n    - /url: \"#/learning\"\n    - text: BÀI HỌC · LỚP 10\n    - heading \"Khám phá chuyển động ném xiên\" [level=3]\n    - paragraph: Dự đoán → thử nghiệm → đo lường → giải thích\n    - text: 0/4 bước · 0 bài học hoàn thành\n  - heading \"Hoạt động gần đây\" [level=2]\n  - text: Trên thiết bị này\n  - strong: Mọi khám phá đều bắt đầu từ đây.\n  - paragraph: Mở mô phỏng để ghi lại hoạt động đầu tiên.\n  - heading \"Khám phá thế giới Vật lý\" [level=2]\n  - paragraph: Sáu lĩnh vực, một tinh thần tò mò.\n  - link \"Xem thư viện\":\n    - /url: \"#/simulations\"\n  - link \"Cơ học 7 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Cơ học\" [level=3]\n    - paragraph: 7 mô phỏng sẵn sàng\n  - link \"Dao động & Sóng 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Dao động & Sóng\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Điện học 2 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Điện học\" [level=3]\n    - paragraph: 2 mô phỏng sẵn sàng\n  - link \"Từ trường 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Từ trường\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Quang học 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Quang học\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Nhiệt học 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Nhiệt học\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - heading \"Không chỉ đọc Vật lý — hãy nhìn thấy và tương tác với nó.\" [level=3]\n  - paragraph: Thay một tham số. Quan sát một thay đổi. Hiểu thêm một quy luật.\n  - link \"Công cụ nhanh\":\n    - /url: \"#/tools\"\n  - region \"Thông tin sử dụng và câu hỏi thường gặp\":\n    - text: HỌC TẬP KHÔNG GIỚI HẠN\n    - heading \"PhysicsLab miễn phí cho mọi người\" [level=2]\n    - paragraph: Học sinh và giáo viên có thể sử dụng bài học, mô phỏng, phòng thí nghiệm ảo và công cụ đo lường mà không cần đăng ký gói sử dụng hay thanh toán.\n    - link \"Bắt đầu học miễn phí\":\n      - /url: \"#/learning\"\n    - link \"Khám phá phòng thí nghiệm\":\n      - /url: \"#/lab\"\n    - heading \"Câu hỏi thường gặp\" [level=2]\n    - group: PhysicsLab có bám chương trình Vật lí THPT Việt Nam không? +\n    - group: Thí nghiệm ảo có thay thế hoàn toàn thí nghiệm thật không? +\n    - group: Dữ liệu thí nghiệm của tôi được lưu ở đâu? +\n    - group: Tôi có cần tài khoản để sử dụng PhysicsLab không? +",
+   "ok": true,
+   "url": "/#/"
+  }
+ ],
+ "consoleErrors": []
+}

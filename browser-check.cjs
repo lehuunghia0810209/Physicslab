@@ -62,6 +62,14 @@ function ok(name) { report.tests.push(name); console.log('PASS ' + name); }
   await page.locator('input[name="prediction"][value="a"]').check(); await page.locator('#prediction').click();
   await page.locator('#lesson-simulation-link').click(); await page.locator('#record-measurement').waitFor();
   await page.locator('#record-measurement').click();
+  const initialHookeMass = await page.locator('#hw-mass-value').textContent();
+  await page.locator('[data-add-mass="0.1"]').click();
+  assert.notEqual(await page.locator('#hw-mass-value').textContent(), initialHookeMass);
+  await page.locator('#hw-equilibrate').click();
+  assert.ok(await page.locator('#record-measurement').isEnabled());
+  await page.locator('#hw-vectors').check();
+  assert.equal(await page.locator('#hw-force-down').evaluate(e=>getComputedStyle(e).display), 'inline');
+  ok('Hooke workbench: attach weight, settle, show physical force vectors, record');
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning'));
   await page.locator('[data-lesson="hooke-discovery"].selected').waitFor();
   await page.locator('#experiment-done').click(); await page.locator('#observation').click();
@@ -121,11 +129,12 @@ function ok(name) { report.tests.push(name); console.log('PASS ' + name); }
   assert.ok(newtonCursor > 48 && newtonCursor < 378); ok('Newton playback advances and synchronizes model time with graph cursor');
   await page.evaluate(() => window.PhysicsLabApp.navigate('simulation/inclined-plane')); await page.locator('#plane-visual').waitFor();
   await page.locator('#angle').fill('35'); assert.ok((await page.locator('#result-accel').textContent()).includes('m/s')); ok('Inclined-plane controls recalculate acceleration');
-  await page.evaluate(() => window.PhysicsLabApp.navigate('lab')); await page.locator('#record-measurement').waitFor();
+  await page.evaluate(() => window.PhysicsLabApp.navigate('lab')); await page.locator('#lab-open-hooke').click(); await page.locator('#record-measurement').waitFor();
   assert.equal(await page.locator('#generic-graph .graph-value').textContent(), 'Chưa có điểm đo.');
   const hookeRowsBefore = await page.locator('#hooke-table-body tr').count();
   await page.locator('#record-measurement').click(); assert.equal(await page.locator('#hooke-table-body tr').count(), hookeRowsBefore + 1);
   assert.ok(await page.locator('#csv-export').isEnabled());
+  await page.locator('[data-open-lab="newton-second-law"]').click();
   await page.locator('[data-generic-parameter="force"]').fill('20'); await page.locator('#generic-capture').click();
   await page.locator('[data-generic-parameter="force"]').fill('30'); await page.locator('#generic-capture').click();
   await page.locator('[data-generic-parameter="force"]').fill('40'); await page.locator('#generic-capture').click();

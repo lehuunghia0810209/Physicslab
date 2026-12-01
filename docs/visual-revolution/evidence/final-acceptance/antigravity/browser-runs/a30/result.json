@@ -1,0 +1,58 @@
+{
+ "plan": "a30",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Lab in Free mode -> Grade 10 -> Newton's 2nd Law",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 3,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 4,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a30\\01-lab-free-newton-full.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 7,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: PHÒNG THÍ NGHIỆM ẢO\n  - heading \"Khám phá và thực hành\" [level=1]\n  - paragraph: Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.\n  - group \"Chế độ phòng thí nghiệm\":\n    - button \"Có hướng dẫn\"\n    - button \"Tự do\" [pressed]\n  - text: PHYSICSLAB 2.5 · VIRTUAL LAB\n  - region \"Chọn thí nghiệm\":\n    - text: CHƯƠNG TRÌNH THPT\n    - heading \"Chọn lớp để thực hành\" [level=2]\n    - group \"Chọn chương trình thí nghiệm\":\n      - button \"Lớp 10\" [pressed]\n      - button \"Lớp 11\"\n      - button \"Lớp 12\"\n    - status: Chương trình lớp 10 · Chọn một bàn thí nghiệm bên dưới, hoặc tìm theo tên và lĩnh vực.\n    - strong: Chọn bàn thí nghiệm\n    - text: Chạm một thí nghiệm để bắt đầu Tìm thí nghiệm\n    - searchbox \"Tìm thí nghiệm\"\n    - group \"Lọc thí nghiệm theo lĩnh vực\":\n      - button \"Tất cả\" [pressed]\n      - button \"Cơ học\"\n      - button \"Điện học\"\n      - button \"Sóng\"\n      - button \"Từ trường\"\n      - button \"Quang học\"\n      - button \"Nhiệt học\"\n      - button \"Đặt lại bộ lọc\"\n    - status: 7 thí nghiệm lớp 10\n    - button \"Lò xo Hooke Treo quả cân · Quan sát dao động · Đo lực\":\n      - strong: Lò xo Hooke\n      - text: Treo quả cân · Quan sát dao động · Đo lực\n    - button \"Định luật II Newton Thay đổi lực kéo, đo gia tốc và kiểm tra a = Fnet/m.\" [pressed]:\n      - strong: Định luật II Newton\n      - text: Thay đổi lực kéo, đo gia tốc và kiểm tra a = Fnet/m.\n    - button \"Khảo sát lực ma sát Thay đổi lực kéo, đo lực ma sát và xác định ngưỡng trượt.\":\n      - strong: Khảo sát lực ma sát\n      - text: Thay đổi lực kéo, đo lực ma sát và xác định ngưỡng trượt.\n    - button \"Công và định lý công–động năng Thay đổi quãng đường, đo tổng công và đối chiếu độ biến thiên động năng.\":\n      - strong: Công và định lý công–động năng\n      - text: Thay đổi quãng đường, đo tổng công và đối chiếu độ biến thiên động năng.\n    - button \"Bảo toàn động lượng khi va chạm Thay đổi khối lượng và vận tốc, so sánh tổng động lượng trước và sau va chạm.\":\n      - strong: Bảo toàn động lượng khi va chạm\n      - text: Thay đổi khối lượng và vận tốc, so sánh tổng động lượng trước và sau va chạm.\n    - button \"Tầm xa theo góc phóng Thay đổi góc phóng, đo tầm xa và đối chiếu quỹ đạo ném xiên.\":\n      - strong: Tầm xa theo góc phóng\n      - text: Thay đổi góc phóng, đo tầm xa và đối chiếu quỹ đạo ném xiên.\n    - button \"Gia tốc trên mặt phẳng nghiêng Thay đổi góc nghiêng, đo gia tốc của vật dọc theo mặt phẳng.\":\n      - strong: Gia tốc trên mặt phẳng nghiêng\n      - text: Thay đổi góc nghiêng, đo gia tốc của vật dọc theo mặt phẳng.\n  - region \"Bàn thí nghiệm Vật lý\":\n    - text: THÍ NGHIỆM THEO CHỦ ĐỀ\n    - heading \"Bàn thí nghiệm Vật lý\" [level=2]\n    - paragraph: Quan sát hình bố trí, điều chỉnh điều kiện, ghi số đo theo độ chia dụng cụ và rút kết luận.\n    - text: Thí nghiệm\n    - combobox \"Thí nghiệm\":\n      - option \"Định luật II Newton\" [selected]\n      - option \"Đo tốc độ truyền sóng\"\n      - option \"Dựng ảnh qua thấu kính\"\n      - option \"Khảo sát lực ma sát\"\n      - option \"Công và định lý công–động năng\"\n      - option \"Bảo toàn động lượng khi va chạm\"\n      - option \"Dao động điều hòa của lò xo\"\n      - option \"Giao thoa hai sóng\"\n      - option \"Lực Lorentz lên hạt tích điện\"\n      - option \"Suất điện động cảm ứng\"\n      - option \"Tầm xa theo góc phóng\"\n      - option \"Gia tốc trên mặt phẳng nghiêng\"\n    - heading \"Định luật II Newton\" [level=3]\n    - paragraph: Thay đổi lực kéo, đo gia tốc và kiểm tra a = Fnet/m.\n    - text: 🖱️ Kéo dụng cụ trên bàn · ⌨️ Dùng Tab để chọn điều khiển · Ghi số đo vào sổ phía dưới\n    - strong: BÀN THÍ NGHIỆM TƯƠNG TÁC\n    - text: Kéo mũi tên lực\n    - button \"▶ Chạy\"\n    - button \"↺ Thử lại\"\n    - button \"◎ Đầu dò\"\n    - 'group \"Định luật II Newton: Kéo mũi tên lực; dùng các phím mũi tên trái và phải để điều chỉnh\"'\n    - text: ● Tạm dừng · Thử thao tác kéo vật TRỤC X · ĐẠI LƯỢNG ĐO\n    - strong: 25,095\n    - text: Fnet (N) TRỤC Y · ĐẠI LƯỢNG ĐO\n    - strong: 5,019\n    - text: a (m/s²) THỜI GIAN MÔ PHỎNG\n    - strong: 0 s\n    - text: Đồng hồ chạy / dừng\n    - strong: 🧪 Hãy tự khám phá\n    - list:\n      - listitem: Dùng chuột kéo mũi tên lực ở đầu xe.\n      - listitem: \"Khối lượng không đổi: lực tổng hợp càng lớn thì gia tốc càng lớn.\"\n      - listitem: Thử đổi khối lượng để kiểm tra a = Fnet/m.\n    - strong: 📍 Đầu dò & quan sát\n    - paragraph: Bấm «Đầu dò», sau đó chạm vùng thí nghiệm để đặt điểm quan sát.\n    - button \"＋ Ghi phép đo vào sổ\"\n    - group: Giới hạn của mô hình và cách đọc kết quả\n    - group: Danh mục dụng cụ thực hành\n    - group:\n      - text: ⚙ Điều chỉnh thông số & chọn độ chia dụng cụ (nâng cao) Khối lượng (kg)\n      - slider \"Khối lượng\": \"5\"\n      - strong: 5,00 kg\n      - text: Lực kéo (N)\n      - slider \"Lực kéo\": \"30\"\n      - strong: 30,00 N\n      - text: Hệ số ma sát ()\n      - slider \"Hệ số ma sát\": \"0.1\"\n      - strong: 0,10\n      - text: Trọng trường (m/s²)\n      - slider \"Trọng trường\": \"9.8\"\n      - strong: 9,81 m/s²\n      - text: Dụng cụ đo Fnet (N)\n      - combobox \"Dụng cụ đo Fnet (N)\":\n        - option \"Lực kế 0,01 N · độ chia 0.01 N\" [selected]\n        - option \"Cảm biến lực 0,001 N · độ chia 0.001 N\"\n      - text: Dụng cụ đo a (m/s²)\n      - combobox \"Dụng cụ đo a (m/s²)\":\n        - option \"Gia tốc kế 0,01 m/s² · độ chia 0.01 m/s²\" [selected]\n    - status: Dữ liệu thí nghiệm được lưu tự động trên thiết bị này.\n    - button \"Ghi phép đo\"\n    - button \"Xuất CSV\" [disabled]\n    - button \"Tải báo cáo\" [disabled]\n    - button \"Xóa dữ liệu\" [disabled]\n    - heading \"a (m/s²) theo Fnet (N)\" [level=3]\n    - article:\n      - heading \"a (m/s²) theo Fnet (N)\" [level=3]\n      - text: a (m/s²)\n      - img \"Đồ thị a (m/s²) theo Fnet (N), đơn vị a (m/s²)\": Fnet (N) a (m/s²)\n      - paragraph: Chưa có điểm đo.\n      - text: Chạm vào đường để đọc số liệu\n      - group \"Tùy chọn đồ thị\":\n        - button \"Phóng to trục thời gian\" [disabled]: ＋\n        - button \"Thu nhỏ trục thời gian\" [d",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

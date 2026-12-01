@@ -29,6 +29,7 @@ export function mount(main, context = {}) {
   let activeExperimentId = GENERIC_EXPERIMENTS.some(item => item.id === savedGenericLab.setup?.experimentId) ? savedGenericLab.setup.experimentId : GENERIC_EXPERIMENTS[0].id;
   function cleanExperimentSetup(experimentId, values = {}) {
     const setup = defaultLabSetup(experimentId);
+    values = getLabExperiment(experimentId).normalize?.(values || {}) ?? values;
     for (const parameter of getLabExperiment(experimentId).parameters) {
       const value = values[parameter.key];
       if (parameter.type === 'select') {
@@ -97,7 +98,7 @@ export function mount(main, context = {}) {
 
   // Visual previews are generated from our own apparatus scenes, not copied PhET assets.
   for(const button of main.querySelectorAll('.lab-discovery-card')) {
-    const simulationId=button.dataset.openLab||'hooke-law';
+    const simulationId=button.dataset.openLab||({'lab-open-circuit':'ohms-law','lab-open-gas':'gas-law'})[button.id]||'hooke-law';
     const experiment=LAB_EXPERIMENTS.find(item=>item.id===simulationId);
     if(!experiment)continue;
     button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true">${labPreviewMarkup(experiment)}</span>`);
@@ -237,7 +238,7 @@ export function mount(main, context = {}) {
 
   }
   circuitCard.addEventListener('click', () => {
-    if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
+    if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; notebook.refresh(); }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
     showWorkspace('circuit');
     circuitWorkspace.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, { signal: genericAbort.signal });
@@ -295,7 +296,7 @@ export function mount(main, context = {}) {
     if (kind === 'hooke') {
       const saved = progress?.get?.().sessions?.['hooke-lab'] || {};
       renderRail(section, hookeGuideProgress({ mass: saved.setup?.mass, rows: Array.isArray(saved.measurements) ? saved.measurements : [], exported: exportedExperiments.has('hooke') }),
-        'Hoàn thành! Từ độ dốc đồ thị F–Δx, nêu độ cứng k và giới hạn đàn hồi trong sổ tay.');
+        'Hoàn thành! Từ độ dốc đồ thị F–Δℓ, nêu độ cứng k và giới hạn đàn hồi trong sổ tay.');
     } else if (kind === 'circuit') {
       renderRail(section, circuitGuideProgress({ components: circuitEvidence?.bench?.components || [], status: circuitEvidence?.measurements?.status, samples: circuitSamples, exported: exportedExperiments.has('circuit') }),
         'Hoàn thành! So sánh U/I giữa các lần đo và kết luận về điện trở của mạch.');
@@ -304,7 +305,7 @@ export function mount(main, context = {}) {
       let rows = [];
       try { rows = getExperimentStore().get().drafts['ideal-gas']?.rows || []; } catch { /* store unavailable: no evidence */ }
       renderRail(section, gasGuideProgress({ setupChanged: Object.keys(IDEAL_GAS_DEFAULTS).some(key => saved[key] !== undefined && saved[key] !== IDEAL_GAS_DEFAULTS[key]), rows, exported: exportedExperiments.has('gas') }),
-        'Hoàn thành! Kiểm tra PV/T ≈ hằng số giữa các trạng thái và giải thích dấu của W, Q.');
+        'Hoàn thành! Kiểm tra pV/T ≈ hằng số giữa các trạng thái và giải thích dấu của A, Q theo ΔU = A + Q.');
     }
   }
   function syncRails() {
@@ -425,7 +426,7 @@ export function mount(main, context = {}) {
       `Số phép đo: ${rows.length}`,
       `Hồi quy tuyến tính: ${experiment.fit === false ? 'Không áp dụng cho quan hệ phi tuyến này.' : fit ? `slope=${fit.slope}; intercept=${fit.intercept}; R²=${fit.rSquared}` : 'Chưa đủ hai giá trị x khác nhau.'}`,
       '',
-      `${experiment.xLabel},${experiment.yLabel},Δx uncertainty,Δy uncertainty,instruments,setup`,
+      `${experiment.xLabel},${experiment.yLabel},Δℓ uncertainty,Δy uncertainty,instruments,setup`,
       ...rows.map(row => `${row.readings.measuredX},${row.readings.measuredY},${row.uncertainties.x},${row.uncertainties.y},${row.instruments.xId}+${row.instruments.yId},"${Object.entries(row.setup).map(([key, value]) => `${key}=${value}`).join('; ')}"`),
       '',
       `Kết luận cần đối chiếu: ${experiment.description}`
@@ -436,7 +437,7 @@ export function mount(main, context = {}) {
   }, { signal: genericAbort.signal });
   renderGenericExperiment();
   persistGenericLab();
-  if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
+  if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; notebook.refresh(); }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
   if (advancedRequested) {
     showWorkspace('advanced');
     requestAnimationFrame(()=>main.querySelector('#advanced-physics-stations')?.scrollIntoView({block:'start'}));

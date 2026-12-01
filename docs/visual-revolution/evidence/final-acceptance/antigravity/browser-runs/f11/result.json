@@ -1,0 +1,193 @@
+{
+ "plan": "f11",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 4,
+   "action": "check",
+   "note": "Uncheck Teacher Studio Vecto on Newton",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 6,
+   "action": "snapshot",
+   "note": "Verify both Vecto and Hien vecto are unchecked on Newton",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n  - heading \"Định luật II Newton\" [level=1]\n  - paragraph: Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n  - link \"Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: SÂN THÍ NGHIỆM LỰC t = 0,00 s\n  - group \"Mô phỏng khối chịu lực trên mặt bàn nằm ngang\":\n    - text: KÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\n    - img:\n      - slider \"Kéo khối để xem các thời điểm chuyển động\": 5 kg\n      - slider \"Kéo tay nắm để thay đổi lực tác dụng\": +22,00 N\n    - status: ĐẨY SANG PHẢI\n  - paragraph: \"Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\"\n  - group \"Tình huống thử nhanh\":\n    - button \"Cân bằng\"\n    - button \"Đẩy phải\"\n    - button \"Đẩy trái\"\n    - checkbox \"Hiện vectơ\"\n    - text: Hiện vectơ\n  - button \"▶ Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"⏮ Thả lại từ đầu\"\n  - button \"↺ Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 – 3,17 s\n  - slider \"Thời điểm mô phỏng\": \"0\"\n  - text: Gia tốc\n  - strong: 2,93\n  - text: m/s² Hợp lực\n  - strong: 14,64\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m Ma sát\n  - strong: 7,36\n  - text: \"N\"\n  - status: Hợp lực 14,64 N tạo gia tốc 2,93 m/s². Đổi khối lượng để quan sát a = Fₕ/m.\n  - complementary:\n    - heading \"Tùy chỉnh điều kiện\" [level=2]\n    - text: SI\n    - paragraph: Thử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n    - text: Khối lượng\n    - status: 5,00 kg\n    - slider \"Khối lượng\": \"5\"\n    - text: Lực tác dụng\n    - status: 22,00 N\n    - slider \"Lực tác dụng\": \"22\"\n    - text: Hệ số ma sát\n    - status: 0,15\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: Trọng trường\n    - status: 9,81 m/s²\n    - slider \"Trọng trường\": \"9.8\"\n    - group: Giả thiết và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đứng yên\"\n        - button \"02 Lực 20 N\"\n        - button \"03 Lực 60 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\"\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 7,
+   "action": "check",
+   "note": "Re-check sim Hien vecto on Newton",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 9,
+   "action": "snapshot",
+   "note": "Verify both Hien vecto and Vecto are checked on Newton",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n  - heading \"Định luật II Newton\" [level=1]\n  - paragraph: Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n  - link \"Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: SÂN THÍ NGHIỆM LỰC t = 0,00 s\n  - group \"Mô phỏng khối chịu lực trên mặt bàn nằm ngang\":\n    - text: KÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\n    - img:\n      - slider \"Kéo khối để xem các thời điểm chuyển động\": 5 kg\n      - text: Fmst = 7,36 N P = 49,05 N N = 49,05 N F a = 2,93 m/s² ΣF = 14,64 N\n      - slider \"Kéo tay nắm để thay đổi lực tác dụng\": +22,00 N\n    - status: ĐẨY SANG PHẢI\n  - paragraph: \"Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\"\n  - group \"Tình huống thử nhanh\":\n    - button \"Cân bằng\"\n    - button \"Đẩy phải\"\n    - button \"Đẩy trái\"\n    - checkbox \"Hiện vectơ\" [checked]\n    - text: Hiện vectơ\n  - button \"▶ Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"⏮ Thả lại từ đầu\"\n  - button \"↺ Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 – 3,17 s\n  - slider \"Thời điểm mô phỏng\": \"0\"\n  - text: Gia tốc\n  - strong: 2,93\n  - text: m/s² Hợp lực\n  - strong: 14,64\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m Ma sát\n  - strong: 7,36\n  - text: \"N\"\n  - status: Hợp lực 14,64 N tạo gia tốc 2,93 m/s². Đổi khối lượng để quan sát a = Fₕ/m.\n  - complementary:\n    - heading \"Tùy chỉnh điều kiện\" [level=2]\n    - text: SI\n    - paragraph: Thử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n    - text: Khối lượng\n    - status: 5,00 kg\n    - slider \"Khối lượng\": \"5\"\n    - text: Lực tác dụng\n    - status: 22,00 N\n    - slider \"Lực tác dụng\": \"22\"\n    - text: Hệ số ma sát\n    - status: 0,15\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: Trọng trường\n    - status: 9,81 m/s²\n    - slider \"Trọng trường\": \"9.8\"\n    - group: Giả thiết và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đứng yên\"\n        - button \"02 Lực 20 N\"\n        - button \"03 Lực 60 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 10,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 12,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 14,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f11\\01-01-incline-35deg-top-y-label.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 16,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 18,
+   "action": "check",
+   "note": "Uncheck Teacher Studio Vecto on Inclined Plane",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 20,
+   "action": "snapshot",
+   "note": "Verify both Vecto and Hien cac luc are unchecked on Inclined Plane",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Mặt phẳng nghiêng\" [level=1]\n  - paragraph: Kéo góc dốc, đặt xe ở vị trí muốn thả rồi quan sát lực và chuyển động.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: THÍ NGHIỆM TƯƠNG TÁC · CƠ HỌC\n  - strong: t = 0,00 s\n  - group \"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\":\n    - text: 30° m\n    - slider \"Di chuyển xe đến vị trí thả trên máng\"\n    - slider \"Kéo lên hoặc xuống để đổi góc dốc\"\n    - text: \"θ = 30° Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí\"\n  - paragraph: Kéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.\n  - button \"Dốc nhẹ 15°\"\n  - button \"Dốc 35°\"\n  - button \"Dốc 55°\"\n  - checkbox \"Hiện các lực\"\n  - text: Hiện các lực\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Tạm dừng\"\n  - button \"Đặt lại vị trí xe\"\n  - text: Tốc độ\n  - combobox \"Tốc độ\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Gia tốc\n  - strong: 2,78\n  - text: m/s² Lực xuống dốc\n  - strong: 19,62\n  - text: N Phản lực\n  - strong: 33,98\n  - text: N Ma sát\n  - strong: 8,50\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Đã trượt\n  - strong: 0,00\n  - text: m Tua thời gian 0 → 3,48 s\n  - slider \"Thời gian mô phỏng\": \"0\"\n  - complementary:\n    - heading \"Thiết lập mặt phẳng\" [level=2]\n    - text: SI Góc nghiêng θ\n    - slider \"Góc nghiêng θ\": \"30\"\n    - text: 30 ° Khối lượng m\n    - slider \"Khối lượng m\": \"4\"\n    - text: 4,00 kg Trọng trường g\n    - slider \"Trọng trường g\": \"9.8\"\n    - text: 9,81 m/s² Hệ số ma sát μ\n    - slider \"Hệ số ma sát μ\": \"0.25\"\n    - text: 0,25\n    - button \"Khôi phục cấu hình\"\n    - status: \"Vật trượt xuống: hợp lực hướng xuống dốc, ma sát trượt F_mst = μN.\"\n    - paragraph: F∥ = 19,62 N · Fma sát = 8,50 N\n    - group: Giả định của mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Dốc 10°\"\n        - button \"02 Dốc 30°\"\n        - button \"03 Dốc 60°\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\"\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 21,
+   "action": "check",
+   "note": "Re-check Hien cac luc on Inclined Plane",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 22,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 23,
+   "action": "snapshot",
+   "note": "Verify both Hien cac luc and Vecto are checked on Inclined Plane",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Mặt phẳng nghiêng\" [level=1]\n  - paragraph: Kéo góc dốc, đặt xe ở vị trí muốn thả rồi quan sát lực và chuyển động.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: THÍ NGHIỆM TƯƠNG TÁC · CƠ HỌC\n  - strong: t = 0,00 s\n  - group \"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\":\n    - text: \"30° m x y Px = 19,62 N Py = 33,98 N P = 39,24 N N = 33,98 N Fmst = 8,50 N Lực vẽ cùng tỉ lệ: 80 đv SVG ↔ P = 39,24 N\"\n    - slider \"Di chuyển xe đến vị trí thả trên máng\"\n    - slider \"Kéo lên hoặc xuống để đổi góc dốc\"\n    - text: \"θ = 30° Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí\"\n  - paragraph: Kéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.\n  - button \"Dốc nhẹ 15°\"\n  - button \"Dốc 35°\"\n  - button \"Dốc 55°\"\n  - checkbox \"Hiện các lực\" [checked]\n  - text: Hiện các lực\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Tạm dừng\"\n  - button \"Đặt lại vị trí xe\"\n  - text: Tốc độ\n  - combobox \"Tốc độ\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Gia tốc\n  - strong: 2,78\n  - text: m/s² Lực xuống dốc\n  - strong: 19,62\n  - text: N Phản lực\n  - strong: 33,98\n  - text: N Ma sát\n  - strong: 8,50\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Đã trượt\n  - strong: 0,00\n  - text: m Tua thời gian 0 → 3,48 s\n  - slider \"Thời gian mô phỏng\": \"0\"\n  - complementary:\n    - heading \"Thiết lập mặt phẳng\" [level=2]\n    - text: SI Góc nghiêng θ\n    - slider \"Góc nghiêng θ\": \"30\"\n    - text: 30 ° Khối lượng m\n    - slider \"Khối lượng m\": \"4\"\n    - text: 4,00 kg Trọng trường g\n    - slider \"Trọng trường g\": \"9.8\"\n    - text: 9,81 m/s² Hệ số ma sát μ\n    - slider \"Hệ số ma sát μ\": \"0.25\"\n    - text: 0,25\n    - button \"Khôi phục cấu hình\"\n    - status: \"Vật trượt xuống: hợp lực hướng xuống dốc, ma sát trượt F_mst = μN.\"\n    - paragraph: F∥ = 19,62 N · Fma sát = 8,50 N\n    - group: Giả định của mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Dốc 10°\"\n        - button \"02 Dốc 30°\"\n        - button \"03 Dốc 60°\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 24,
+   "action": "setRange",
+   "note": "Scrub near t_impact ~2.68s (77% of 3.48s)",
+   "value": "760",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 25,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 26,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f11\\02-02-incline-near-impact.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 27,
+   "action": "snapshot",
+   "note": "Check velocity at t_impact",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Mặt phẳng nghiêng\" [level=1]\n  - paragraph: Kéo góc dốc, đặt xe ở vị trí muốn thả rồi quan sát lực và chuyển động.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: THÍ NGHIỆM TƯƠNG TÁC · CƠ HỌC\n  - strong: t = 2,65 s\n  - group \"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\":\n    - text: \"m x y Px = 19,62 N Py = 33,98 N P = 39,24 N N = 33,98 N Fmst = 8,50 N Lực vẽ cùng tỉ lệ: 80 đv SVG ↔ P = 39,24 N\"\n    - slider \"Di chuyển xe đến vị trí thả trên máng\"\n    - slider \"Kéo lên hoặc xuống để đổi góc dốc\"\n    - text: \"θ = 30° Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí\"\n  - paragraph: Kéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.\n  - button \"Dốc nhẹ 15°\"\n  - button \"Dốc 35°\"\n  - button \"Dốc 55°\"\n  - checkbox \"Hiện các lực\" [checked]\n  - text: Hiện các lực\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Tạm dừng\"\n  - button \"Đặt lại vị trí xe\"\n  - text: Tốc độ\n  - combobox \"Tốc độ\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Gia tốc\n  - strong: 2,78\n  - text: m/s² Lực xuống dốc\n  - strong: 19,62\n  - text: N Phản lực\n  - strong: 33,98\n  - text: N Ma sát\n  - strong: 8,50\n  - text: N Vận tốc\n  - strong: 7,36\n  - text: m/s Đã trượt\n  - strong: 9,74\n  - text: m Tua thời gian 0 → 3,48 s\n  - slider \"Thời gian mô phỏng\": \"760\"\n  - complementary:\n    - heading \"Thiết lập mặt phẳng\" [level=2]\n    - text: SI Góc nghiêng θ\n    - slider \"Góc nghiêng θ\": \"30\"\n    - text: 30 ° Khối lượng m\n    - slider \"Khối lượng m\": \"4\"\n    - text: 4,00 kg Trọng trường g\n    - slider \"Trọng trường g\": \"9.8\"\n    - text: 9,81 m/s² Hệ số ma sát μ\n    - slider \"Hệ số ma sát μ\": \"0.25\"\n    - text: 0,25\n    - button \"Khôi phục cấu hình\"\n    - status: \"Vật trượt xuống: hợp lực hướng xuống dốc, ma sát trượt F_mst = μN.\"\n    - paragraph: F∥ = 19,62 N · Fma sát = 8,50 N\n    - group: Giả định của mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Dốc 10°\"\n        - button \"02 Dốc 30°\"\n        - button \"03 Dốc 60°\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  }
+ ],
+ "consoleErrors": []
+}

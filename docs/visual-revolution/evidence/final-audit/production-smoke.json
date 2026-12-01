@@ -1,0 +1,188 @@
+{
+  "url": "https://physicslab-edulab.pages.dev/",
+  "urlSource": "index.html:16 og:url; Cloudflare project name in docs/AI_PROJECT_CONTEXT.md",
+  "productionCommit": "NOT VERIFIED",
+  "routes": [
+    {
+      "requested": "home",
+      "title": "Tổng quan · PhysicsLab | EduLab",
+      "heading": "Hôm nay, bạn muốn khám phá điều gì?",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "home"
+      },
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/newton",
+      "title": "Định luật Newton · PhysicsLab | EduLab",
+      "heading": "Định luật II Newton",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "newton"
+      },
+      "simulation": "newton",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/wave-on-string",
+      "title": "Sóng trên dây: truyền, dừng và giao thoa · PhysicsLab | EduLab",
+      "heading": "Sóng trên dây",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "wave-on-string"
+      },
+      "simulation": "wave-on-string",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/lens",
+      "title": "Thấu kính hội tụ · PhysicsLab | EduLab",
+      "heading": "Thấu kính hội tụ",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "lens"
+      },
+      "simulation": "lens",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/spring-oscillation",
+      "title": "Lò xo và dao động điều hòa · PhysicsLab | EduLab",
+      "heading": "Lò xo và dao động điều hòa",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "spring-oscillation"
+      },
+      "simulation": "spring-oscillation",
+      "forceHUD": "x = 0,50 m",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/projectile-motion",
+      "title": "Chuyển động ném xiên · PhysicsLab | EduLab",
+      "heading": "Chuyển động ném xiên",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "projectile-motion"
+      },
+      "simulation": "projectile-motion",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/ideal-gas",
+      "title": "Khí lí tưởng và các quá trình nhiệt · PhysicsLab | EduLab",
+      "heading": "Khí lí tưởng và các quá trình",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "ideal-gas"
+      },
+      "simulation": "ideal-gas",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/inclined-plane",
+      "title": "Mặt phẳng nghiêng · PhysicsLab | EduLab",
+      "heading": "Mặt phẳng nghiêng",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "inclined-plane"
+      },
+      "simulation": "inclined-plane",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/friction",
+      "title": "Ma sát nghỉ và ma sát trượt · PhysicsLab | EduLab",
+      "heading": "Ma sát nghỉ và ma sát trượt",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "friction"
+      },
+      "simulation": "friction",
+      "forceHUD": "F = 22,00 N · Fms = 12,26 N",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/work-energy",
+      "title": "Công và động năng · PhysicsLab | EduLab",
+      "heading": "Công và động năng",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "work-energy"
+      },
+      "simulation": "work-energy",
+      "forceHUD": "ΔEₖ = 0,00 J",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/momentum-collision",
+      "title": "Động lượng và va chạm · PhysicsLab | EduLab",
+      "heading": "Động lượng và va chạm",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "momentum-collision"
+      },
+      "simulation": "momentum-collision",
+      "forceHUD": "p = 8,00 kg·m/s",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/electric-circuits",
+      "title": "Định luật Ohm và mạch điện · PhysicsLab | EduLab",
+      "heading": "Lắp mạch điện một chiều",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "electric-circuits"
+      },
+      "simulation": "electric-circuits",
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/electric-field",
+      "title": "Điện trường và điện thế · PhysicsLab | EduLab",
+      "heading": "Điện trường của điện tích điểm",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "electric-field"
+      },
+      "overflow": 0
+    },
+    {
+      "requested": "simulation/magnetic-field",
+      "title": "Từ trường, lực Lorentz và cảm ứng điện từ · PhysicsLab | EduLab",
+      "heading": "Từ trường và cảm ứng điện từ",
+      "version": "2.5.0-RC",
+      "route": {
+        "route": "simulation",
+        "id": "magnetic-field"
+      },
+      "simulation": "magnetic-field",
+      "overflow": 0
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "requestsFailed": [],
+  "passed": true,
+  "localEntryAssets": [
+    "./assets/index-DDtd3OmV.js",
+    "./assets/index-4XhQ3_qK.css"
+  ],
+  "finalLocalEntryAssets": [
+    "./assets/index-Cx0Gp2oD.js",
+    "./assets/index-4XhQ3_qK.css"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+ "plan": "f01",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "snapshot",
+   "note": "Home accessibility tree",
+   "aria": "- main:\n  - paragraph: KHÔNG GIAN KHÁM PHÁ VẬT LÝ\n  - heading \"Hôm nay, bạn muốn khám phá điều gì?\" [level=1]\n  - paragraph: Đặt câu hỏi. Thử nghiệm. Tìm ra quy luật của riêng bạn.\n  - text: PhysicsLab v2.5.0-RC · Trải nghiệm tương tác BẮT ĐẦU TỪ MỘT CÂU HỎI\n  - heading \"Một cú ném. Vô vàn điều để hiểu.\" [level=2]\n  - paragraph: Điều gì quyết định tầm xa của một vật? Thay đổi góc ném và tự tìm câu trả lời.\n  - link \"Khám phá ném xiên\":\n    - /url: \"#/simulation/projectile-motion\"\n  - text: Lớp 10 ·Cơ học ·Mô phỏng tương tác\n  - strong: 0 / 13\n  - paragraph: Mô phỏng đã khám phá\n  - strong: \"0\"\n  - paragraph: Lượt thí nghiệm đã ghi nhận\n  - strong: 0 / 16\n  - paragraph: Bài khám phá theo chủ đề đã hoàn thành\n  - img \"Tiến độ học tập 0%\"\n  - heading \"Lộ trình đầu tiên của bạn\" [level=2]\n  - link \"Học tập\":\n    - /url: \"#/learning\"\n  - link \"BÀI HỌC · LỚP 10 Khám phá chuyển động ném xiên Dự đoán → thử nghiệm → đo lường → giải thích 0/4 bước · 0 bài học hoàn thành\":\n    - /url: \"#/learning\"\n    - text: BÀI HỌC · LỚP 10\n    - heading \"Khám phá chuyển động ném xiên\" [level=3]\n    - paragraph: Dự đoán → thử nghiệm → đo lường → giải thích\n    - text: 0/4 bước · 0 bài học hoàn thành\n  - heading \"Hoạt động gần đây\" [level=2]\n  - text: Trên thiết bị này\n  - strong: Mọi khám phá đều bắt đầu từ đây.\n  - paragraph: Mở mô phỏng để ghi lại hoạt động đầu tiên.\n  - heading \"Khám phá thế giới Vật lý\" [level=2]\n  - paragraph: Sáu lĩnh vực, một tinh thần tò mò.\n  - link \"Xem thư viện\":\n    - /url: \"#/simulations\"\n  - link \"Cơ học 7 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Cơ học\" [level=3]\n    - paragraph: 7 mô phỏng sẵn sàng\n  - link \"Dao động & Sóng 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Dao động & Sóng\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Điện học 2 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Điện học\" [level=3]\n    - paragraph: 2 mô phỏng sẵn sàng\n  - link \"Từ trường 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Từ trường\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Quang học 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Quang học\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Nhiệt học 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Nhiệt học\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - heading \"Không chỉ đọc Vật lý — hãy nhìn thấy và tương tác với nó.\" [level=3]\n  - paragraph: Thay một tham số. Quan sát một thay đổi. Hiểu thêm một quy luật.\n  - link \"Công cụ nhanh\":\n    - /url: \"#/tools\"\n  - region \"Thông tin sử dụng và câu hỏi thường gặp\":\n    - text: HỌC TẬP KHÔNG GIỚI HẠN\n    - heading \"PhysicsLab miễn phí cho mọi người\" [level=2]\n    - paragraph: Học sinh và giáo viên có thể sử dụng bài học, mô phỏng, phòng thí nghiệm ảo và công cụ đo lường mà không cần đăng ký gói sử dụng hay thanh toán.\n    - link \"Bắt đầu học miễn phí\":\n      - /url: \"#/learning\"\n    - link \"Khám phá phòng thí nghiệm\":\n      - /url: \"#/lab\"\n    - heading \"Câu hỏi thường gặp\" [level=2]\n    - group: PhysicsLab có bám chương trình Vật lí THPT Việt Nam không? +\n    - group: Thí nghiệm ảo có thay thế hoàn toàn thí nghiệm thật không? +\n    - group: Dữ liệu thí nghiệm của tôi được lưu ở đâu? +\n    - group: Tôi có cần tài khoản để sử dụng PhysicsLab không? +",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "press",
+   "note": "Open Quick Search",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "focused",
+   "note": "Check Quick Search input accessible name (R2-04)",
+   "focused": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "Tìm trang hoặc mô phỏng",
+    "id": "quick-search-input",
+    "rect": [
+     479,
+     202,
+     516,
+     52
+    ],
+    "outline": "none 0px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 6,
+   "action": "snapshot",
+   "note": "Quick Search modal snapshot",
+   "aria": "- main:\n  - paragraph: KHÔNG GIAN KHÁM PHÁ VẬT LÝ\n  - heading \"Hôm nay, bạn muốn khám phá điều gì?\" [level=1]\n  - paragraph: Đặt câu hỏi. Thử nghiệm. Tìm ra quy luật của riêng bạn.\n  - text: PhysicsLab v2.5.0-RC · Trải nghiệm tương tác BẮT ĐẦU TỪ MỘT CÂU HỎI\n  - heading \"Một cú ném. Vô vàn điều để hiểu.\" [level=2]\n  - paragraph: Điều gì quyết định tầm xa của một vật? Thay đổi góc ném và tự tìm câu trả lời.\n  - link \"Khám phá ném xiên\":\n    - /url: \"#/simulation/projectile-motion\"\n  - text: Lớp 10 ·Cơ học ·Mô phỏng tương tác\n  - strong: 0 / 13\n  - paragraph: Mô phỏng đã khám phá\n  - strong: \"0\"\n  - paragraph: Lượt thí nghiệm đã ghi nhận\n  - strong: 0 / 16\n  - paragraph: Bài khám phá theo chủ đề đã hoàn thành\n  - img \"Tiến độ học tập 0%\"\n  - heading \"Lộ trình đầu tiên của bạn\" [level=2]\n  - link \"Học tập\":\n    - /url: \"#/learning\"\n  - link \"BÀI HỌC · LỚP 10 Khám phá chuyển động ném xiên Dự đoán → thử nghiệm → đo lường → giải thích 0/4 bước · 0 bài học hoàn thành\":\n    - /url: \"#/learning\"\n    - text: BÀI HỌC · LỚP 10\n    - heading \"Khám phá chuyển động ném xiên\" [level=3]\n    - paragraph: Dự đoán → thử nghiệm → đo lường → giải thích\n    - text: 0/4 bước · 0 bài học hoàn thành\n  - heading \"Hoạt động gần đây\" [level=2]\n  - text: Trên thiết bị này\n  - strong: Mọi khám phá đều bắt đầu từ đây.\n  - paragraph: Mở mô phỏng để ghi lại hoạt động đầu tiên.\n  - heading \"Khám phá thế giới Vật lý\" [level=2]\n  - paragraph: Sáu lĩnh vực, một tinh thần tò mò.\n  - link \"Xem thư viện\":\n    - /url: \"#/simulations\"\n  - link \"Cơ học 7 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Cơ học\" [level=3]\n    - paragraph: 7 mô phỏng sẵn sàng\n  - link \"Dao động & Sóng 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Dao động & Sóng\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Điện học 2 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Điện học\" [level=3]\n    - paragraph: 2 mô phỏng sẵn sàng\n  - link \"Từ trường 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Từ trường\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Quang học 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Quang học\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - link \"Nhiệt học 1 mô phỏng sẵn sàng\":\n    - /url: \"#/simulations\"\n    - heading \"Nhiệt học\" [level=3]\n    - paragraph: 1 mô phỏng sẵn sàng\n  - heading \"Không chỉ đọc Vật lý — hãy nhìn thấy và tương tác với nó.\" [level=3]\n  - paragraph: Thay một tham số. Quan sát một thay đổi. Hiểu thêm một quy luật.\n  - link \"Công cụ nhanh\":\n    - /url: \"#/tools\"\n  - region \"Thông tin sử dụng và câu hỏi thường gặp\":\n    - text: HỌC TẬP KHÔNG GIỚI HẠN\n    - heading \"PhysicsLab miễn phí cho mọi người\" [level=2]\n    - paragraph: Học sinh và giáo viên có thể sử dụng bài học, mô phỏng, phòng thí nghiệm ảo và công cụ đo lường mà không cần đăng ký gói sử dụng hay thanh toán.\n    - link \"Bắt đầu học miễn phí\":\n      - /url: \"#/learning\"\n    - link \"Khám phá phòng thí nghiệm\":\n      - /url: \"#/lab\"\n    - heading \"Câu hỏi thường gặp\" [level=2]\n    - group: PhysicsLab có bám chương trình Vật lí THPT Việt Nam không? +\n    - group: Thí nghiệm ảo có thay thế hoàn toàn thí nghiệm thật không? +\n    - group: Dữ liệu thí nghiệm của tôi được lưu ở đâu? +\n    - group: Tôi có cần tài khoản để sử dụng PhysicsLab không? +",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f01\\01-01-quick-search.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 8,
+   "action": "press",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 10,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 12,
+   "action": "snapshot",
+   "note": "Lab page snapshot",
+   "aria": "- main:\n  - paragraph: PHÒNG THÍ NGHIỆM ẢO\n  - heading \"Khám phá và thực hành\" [level=1]\n  - paragraph: Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.\n  - group \"Chế độ phòng thí nghiệm\":\n    - button \"Có hướng dẫn\" [pressed]\n    - button \"Tự do\"\n  - text: PHYSICSLAB 2.5 · VIRTUAL LAB\n  - region \"Chọn thí nghiệm\":\n    - text: CHƯƠNG TRÌNH THPT\n    - heading \"Chọn lớp để thực hành\" [level=2]\n    - group \"Chọn chương trình thí nghiệm\":\n      - button \"Lớp 10\"\n      - button \"Lớp 11\" [pressed]\n      - button \"Lớp 12\"\n    - status: Chương trình lớp 11 · Chọn một bàn thí nghiệm bên dưới, hoặc tìm theo tên và lĩnh vực.\n    - strong: Chọn bàn thí nghiệm\n    - text: Chạm một thí nghiệm để bắt đầu Tìm thí nghiệm\n    - searchbox \"Tìm thí nghiệm\"\n    - group \"Lọc thí nghiệm theo lĩnh vực\":\n      - button \"Tất cả\" [pressed]\n      - button \"Cơ học\"\n      - button \"Điện học\"\n      - button \"Sóng\"\n      - button \"Từ trường\"\n      - button \"Quang học\"\n      - button \"Nhiệt học\"\n      - button \"Đặt lại bộ lọc\"\n    - status: 6 thí nghiệm lớp 11\n    - button \"Lắp mạch điện tương tác Lắp linh kiện · Nối dây · Đo dòng điện\" [pressed]:\n      - strong: Lắp mạch điện tương tác\n      - text: Lắp linh kiện · Nối dây · Đo dòng điện\n    - button \"Lò xo Hooke Treo quả cân · Quan sát dao động · Đo lực\":\n      - strong: Lò xo Hooke\n      - text: Treo quả cân · Quan sát dao động · Đo lực\n    - button \"Đo tốc độ truyền sóng Đo quãng đường truyền và thời gian tương ứng; xác định tốc độ từ độ dốc x–t.\":\n      - strong: Đo tốc độ truyền sóng\n      - text: Đo quãng đường truyền và thời gian tương ứng; xác định tốc độ từ độ dốc x–t.\n    - button \"Dựng ảnh qua thấu kính Thay đổi khoảng cách vật và đo khoảng cách ảnh, độ phóng đại.\":\n      - strong: Dựng ảnh qua thấu kính\n      - text: Thay đổi khoảng cách vật và đo khoảng cách ảnh, độ phóng đại.\n    - button \"Dao động điều hòa của lò xo Đo gia tốc và li độ, kiểm tra a = −ω²x và xác định chu kỳ dao động.\":\n      - strong: Dao động điều hòa của lò xo\n      - text: Đo gia tốc và li độ, kiểm tra a = −ω²x và xác định chu kỳ dao động.\n    - button \"Giao thoa hai sóng Thay đổi độ lệch pha, đo li độ tổng và tìm điều kiện giao thoa triệt tiêu.\":\n      - strong: Giao thoa hai sóng\n      - text: Thay đổi độ lệch pha, đo li độ tổng và tìm điều kiện giao thoa triệt tiêu.\n  - region \"Các bước thí nghiệm có hướng dẫn\":\n    - list:\n      - listitem:\n        - strong: Lắp nguồn và tải\n        - text: Đã hoàn thành\n      - listitem:\n        - strong: Nối kín mạch\n        - text: Đã hoàn thành\n      - listitem:\n        - strong: Ghi số đo mạch kín\n        - text: Đang làm\n      - listitem:\n        - strong: Đo ở 3 dòng điện khác nhau\n        - text: Chưa làm\n      - listitem:\n        - strong: Xuất dữ liệu\n        - text: Chưa làm\n    - status: \"Bước 3: Nhấn “＋ Ghi phép đo” khi mạch đang kín để lưu U, I, P.\"\n  - region \"Bàn lắp mạch điện tương tác\":\n    - text: VIRTUAL LAB / ĐIỆN HỌC\n    - heading \"Hãy tự lắp một mạch điện.\" [level=2]\n    - paragraph:\n      - text: Chọn linh kiện, đặt lên bàn,\n      - strong: chạm hai đầu nối\n      - text: để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n    - text: DC · Mô hình lí tưởng\n    - group \"Bài thực hành mẫu\":\n      - text: \"Bắt đầu với:\"\n      - button \"● Mạch nối tiếp\" [pressed]\n      - button \"◎ Mạch song song\"\n      - button \"＋ Bàn trống\"\n    - group \"Khay dụng cụ\":\n      - text: Khay dụng cụ Chạm để thêm · Hoặc kéo vào bàn\n      - button \"🔋 Nguồn điện\"\n      - button \"💡 Bóng đèn\"\n      - button \"▰ Điện trở\"\n      - button \"◉ Công tắc\"\n      - button \"Ⓐ Ampe kế\"\n      - button \"Ⓥ Vôn kế\"\n    - text: BÀN THỰC HÀNH\n    - button \"Ⅱ Dừng hiệu ứng\"\n    - button \"Xóa dây\"\n    - button \"Đặt lại mẫu\"\n    - group \"Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.\":\n      - 'button \"Dây nối cực 1 của Nguồn điện với cực 1 của Công tắc. Enter: chọn, Delete: xóa\"'\n      - 'button \"Dây nối cực 2 của Công tắc với cực 1 của Bóng đèn. Enter: chọn, Delete: xóa\"'\n      - 'button \"Dây nối cực 2 của Bóng đèn với cực 2 của Nguồn điện. Enter: chọn, Delete: xóa\"'\n      - text: + −\n      - 'button \"Nguồn điện 9 V. Enter: chọn để xem số đo, Delete: xóa\"'\n      - button \"Cực 1 của Nguồn điện\"\n      - button \"Cực 2 của Nguồn điện\"\n      - text: Nguồn điện 9 V\n      - 'button \"Công tắc Đã đóng. Enter: chọn để xem số đo, Space: đóng/mở, Delete: xóa\"'\n      - button \"Cực 1 của Công tắc\"\n      - button \"Cực 2 của Công tắc\"\n      - text: Công tắc Đã đóng\n      - 'button \"Bóng đèn 12 Ω. Enter: chọn để xem số đo, Delete: xóa\"'\n      - button \"Cực 1 của Bóng đèn\"\n      - button \"Cực 2 của Bóng đèn\"\n      - text: Bóng đèn 12 Ω\n    - text: Chạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n    - paragraph: \"Mũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\"\n    - status: Mạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.\n    - text: DÒNG ĐIỆN TỪ NGUỒN\n    - strong:\n      - text: 0,75\n      - emphasis: A\n    - text: CÔNG SUẤT NGUỒN CẤP\n    - strong:\n      - text: 6,75\n      - emphasis: W\n    - text: LINH KIỆN\n    - strong: \"3\"\n    - complementary:\n      - heading \"🔎 Xem & thao tác\" [level=3]\n      - text: 👆\n      - paragraph: Chọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.\n      - text: HỌC QUA KHÁM PHÁ\n      - heading \"Tự kiểm tra\" [level=3]\n      - list:\n        - listitem: \"Đóng/ngắt công tắc: bóng đèn thay đổi thế nào?\"\n        - listitem:\n          - text: Thử lắp hai bóng\n          - strong: song song\n          - text: . Dòng nguồn có tăng không?\n        - listitem:\n          - text: Thêm ampe kế\n          - strong: nối tiếp\n          - text: hoặc vôn kế\n          - strong: song song\n          - text: với bóng đèn.\n      - group: Tại sao bóng đèn sáng?\n    - heading \"📒 Sổ tay quan sát\" [level=3]\n    - paragr",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 13,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f01\\02-02-lab-home.png",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

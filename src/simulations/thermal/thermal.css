@@ -91,3 +91,8 @@
 .gas-heat[data-flow=in] .gas-heat-label { fill: #c4581a; }
 .gas-heat[data-flow=out] .gas-heat-label { fill: #2f6fb6; }
 #gas-scene .gas-thermo-unit{font-size:11px;font-weight:800;fill:var(--muted)}
+.gas-gauge-pipe{fill:#b89a5e;stroke:#5a4520;stroke-width:.6}
+#gas-scene .gas-thermo-over{font-size:10px;font-weight:900;fill:#d9534f}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+body[data-theme='light'] #gas-scene .gas-target-label{fill:#8a5200}

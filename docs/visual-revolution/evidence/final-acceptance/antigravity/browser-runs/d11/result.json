@@ -1,0 +1,258 @@
+{
+ "plan": "d11",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 4,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 5,
+   "action": "focused",
+   "note": "Wire 1 focused (not selected)",
+   "focused": {
+    "tag": "g",
+    "role": "button",
+    "name": "Dây nối cực 1 của Nguồn điện với cực 1 của Công tắc. Enter: chọn, Delete: xóa",
+    "id": "",
+    "rect": [
+     459,
+     565,
+     168,
+     102
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d11\\01-kb-circuits-wire-focus-only.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 7,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "focused",
+   "note": "Where does focus go after deleting wire 1?",
+   "focused": {
+    "tag": "BODY",
+    "role": null,
+    "name": "Đi đến nội dung\n    PhysicsLabKHÁM PHÁ QUY LUẬT TỰ NHIÊN\n    Thuộc hệ sinh thái ",
+    "id": "",
+    "rect": [
+     0,
+     -248,
+     1440,
+     2155
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d11\\02-kb-circuits-after-wire-delete.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 13,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 14,
+   "action": "focused",
+   "note": "Should be Công tắc body (svg=1, 3 wires=2..4, bat+2t=5..7, switch=8)",
+   "focused": {
+    "tag": "rect",
+    "role": "button",
+    "name": "Công tắc Đã đóng. Enter: chọn để xem số đo, Space: đóng/mở, Delete: xóa",
+    "id": "",
+    "rect": [
+     643,
+     541,
+     51,
+     56
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d11\\03-kb-circuits-switch-focus-only.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 16,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 18,
+   "action": "focused",
+   "note": "Focus after Space toggling switch",
+   "focused": {
+    "tag": "rect",
+    "role": "button",
+    "name": "Công tắc Đang mở. Enter: chọn để xem số đo, Space: đóng/mở, Delete: xóa",
+    "id": "",
+    "rect": [
+     643,
+     541,
+     51,
+     56
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d11\\04-kb-circuits-switch-opened.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 20,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 21,
+   "action": "focused",
+   "note": "Tab 3 from switch to bulb body?",
+   "focused": {
+    "tag": "rect",
+    "role": "button",
+    "name": "Bóng đèn 12 Ω. Enter: chọn để xem số đo, Delete: xóa",
+    "id": "",
+    "rect": [
+     889,
+     683,
+     56,
+     51
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 22,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 23,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 24,
+   "action": "focused",
+   "note": "Focus after deleting bulb",
+   "focused": {
+    "tag": "BODY",
+    "role": null,
+    "name": "Đi đến nội dung\n    PhysicsLabKHÁM PHÁ QUY LUẬT TỰ NHIÊN\n    Thuộc hệ sinh thái ",
+    "id": "",
+    "rect": [
+     0,
+     -248,
+     1440,
+     2155
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 25,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d11\\05-kb-circuits-after-bulb-delete.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  }
+ ],
+ "consoleErrors": []
+}

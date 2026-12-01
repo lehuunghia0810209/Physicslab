@@ -39,7 +39,7 @@ export function hookeGuideProgress({ mass = 0, rows = [], exported = false } = {
     { id: 'attach', title: 'Treo quả cân', hint: 'Kéo quả cân từ khay vào giá treo (hoặc nhấn để thêm).' },
     { id: 'measure', title: 'Ghi số đo khi cân bằng', hint: 'Chờ lò xo đứng yên rồi nhấn “Ghi phép đo”: lực kế và thước được đọc theo độ chia.' },
     { id: 'vary', title: 'Đo với 3 khối lượng khác nhau', hint: 'Thêm hoặc bớt quả cân, chờ cân bằng và ghi tiếp; cùng một lò xo.' },
-    { id: 'analyze', title: 'Phân tích độ cứng k', hint: 'Xem đồ thị F–Δx và xuất CSV để ghi kết luận về độ cứng k.' }
+    { id: 'analyze', title: 'Phân tích độ cứng k', hint: 'Xem đồ thị F–Δℓ và xuất CSV để ghi kết luận về độ cứng k.' }
   ], { attach: mass > 0 || valid.length > 0, measure: valid.length > 0, vary, analyze: vary && exported });
 }
 
@@ -51,7 +51,7 @@ export function circuitGuideProgress({ components = [], status = '', samples = [
   return rail([
     { id: 'build', title: 'Lắp nguồn và tải', hint: 'Kéo pin và ít nhất một linh kiện tiêu thụ lên bàn.' },
     { id: 'close', title: 'Nối kín mạch', hint: 'Nối các đầu tròn để dòng điện chạy trong mạch kín (không đoản mạch).' },
-    { id: 'measure', title: 'Ghi số đo mạch kín', hint: 'Nhấn “Ghi số đo” khi mạch đang kín để lưu U, I, P.' },
+    { id: 'measure', title: 'Ghi số đo mạch kín', hint: 'Nhấn “＋ Ghi phép đo” khi mạch đang kín để lưu U, I, P.' },
     { id: 'vary', title: 'Đo ở 3 dòng điện khác nhau', hint: 'Đổi điện áp nguồn hoặc điện trở rồi ghi tiếp.' },
     { id: 'analyze', title: 'Xuất dữ liệu', hint: 'Xuất CSV để vẽ I theo U và kết luận về định luật Ohm.' }
   ], { build: hasSource && components.length >= 2, close: status === 'running' || closed.length > 0, measure: closed.length > 0, vary, analyze: vary && exported });
@@ -65,6 +65,6 @@ export function gasGuideProgress({ setupChanged = false, rows = [], exported = f
     { id: 'process', title: 'Chọn quá trình và điều kiện', hint: 'Chọn quá trình nhiệt, kéo piston hoặc đổi nhiệt độ cuối.' },
     { id: 'measure', title: 'Ghi trạng thái khí', hint: 'Chạy hoặc tua quá trình, rồi nhấn “Ghi phép đo” để lưu P, V, T.' },
     { id: 'vary', title: 'Ghi 3 trạng thái khác nhau', hint: 'Tua đến các thời điểm khác nhau của quá trình và ghi tiếp.' },
-    { id: 'analyze', title: 'Xuất dữ liệu P–V', hint: 'Xuất CSV để kiểm tra PV = nRT và dấu của W, Q.' }
+    { id: 'analyze', title: 'Xuất dữ liệu p–V', hint: 'Xuất CSV để kiểm tra pV = nRT và dấu của A, Q (ΔU = A + Q).' }
   ], { process: setupChanged || valid.length > 0, measure: valid.length > 0, vary: states >= 3, analyze: states >= 3 && exported });
 }

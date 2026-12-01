@@ -12,7 +12,7 @@ function scene(experiment,setup) {
  const id=experiment.id;
  if(['newton-second-law','friction','work-energy'].includes(id)) {
    const force=Number(setup.force||0); const span=Math.min(170,44+force*1.2);
-   return `${path('M45 230H670','lab-ground')}${cart(220,160,`m = ${fmt(setup.mass)} kg`)}${path(`M320 185H${320+span}`,'lab-highlight')}${path(`M${310+span} 175l10 10-10 10`,'lab-highlight')}${text(365,157,`Lực kéo ${fmt(force)} N`)}${text(220,266,id==='friction'?'Ma sát ngược chiều lực kéo':id==='work-energy'?'Công làm biến đổi động năng':'Fnet = ma')}`;
+   return `${path('M45 230H670','lab-ground')}${cart(220,160,`m = ${fmt(setup.mass)} kg`)}${path(`M320 185H${320+span}`,'lab-highlight')}${path(`M${310+span} 175l10 10-10 10`,'lab-highlight')}${text(365,157,`Lực kéo ${fmt(force)} N`)}${text(220,266,id==='friction'?'Ma sát ngược chiều lực kéo':id==='work-energy'?'Công làm biến đổi động năng':'ΣF = ma')}`;
  }
  if(id==='momentum-collision') return `${path('M35 225H685','lab-ground')}${cart(160,158,'Vật A')}${cart(465,158,'Vật B')}${path('M275 183H365M350 172l15 11-15 11','lab-highlight')}${path('M443 183H390M405 172l-15 11 15 11','lab-highlight')}${text(245,269,'Đổi vận tốc và khối lượng để quan sát va chạm')}`;
  if(id==='inclined-plane') { const angle=Math.min(54,Math.max(10,Number(setup.angle||30))); const rise=120*Math.sin(angle*Math.PI/180);return `${path(`M95 230H620 L620 ${230-rise} Z`,'lab-ramp')}${rect(475,208-rise,69,47,'lab-object',7)}${path('M490 186H580','lab-highlight')}${text(330,274,`Mặt phẳng nghiêng · ${fmt(angle)}°`)}`; }

@@ -28,8 +28,8 @@ export function mount(main, context) {
   progress.visit(id, 'Khám phá từ trường và cảm ứng điện từ');
   main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">ĐIỆN TỪ HỌC · LỚP 11–12</p><h1>Từ trường và cảm ứng điện từ</h1><p>Khảo sát lực Lorentz lên điện tích chuyển động và suất điện động cảm ứng khi từ thông biến thiên.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
     <div class="em-layout"><section class="panel em-workbench"><div class="em-heading"><span class="tag">MÔ HÌNH ĐIỆN TỪ</span><strong id="em-mode-label"></strong></div>
-      <div class="em-primary-actions" role="group" aria-label="Các tình huống điện từ"><button type="button" data-em-preset="perpendicular">v ⟂ B</button><button type="button" data-em-preset="parallel">v ∥ B</button><button type="button" data-em-preset="reverse">Đổi dấu q</button><button type="button" data-em-preset="induction">Khảo sát cảm ứng</button></div><label class="em-direct-control" for="em-direct-value"><span id="em-direct-label">Góc giữa v và B</span><strong id="em-direct-reading">90°</strong><input id="em-direct-value" type="range" min="0" max="90" step="1" value="90" aria-label="Góc giữa vận tốc và từ trường"></label><svg id="em-scene" viewBox="0 0 620 300" role="slider" tabindex="0" aria-label="Kéo trên cảnh để tua thời gian của hiện tượng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></svg><p class="em-gesture-hint">Kéo nút trên cảnh để đổi góc vận tốc hoặc số vòng dây. Kéo trên nền để tua thời gian; số đo luôn lấy từ cùng mô hình.</p><div id="em-readouts" class="em-readouts"></div>
-      <div class="em-playback"><button class="button primary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><strong id="em-time"></strong></div>
+      <div class="em-primary-actions" role="group" aria-label="Các tình huống điện từ"><button type="button" data-em-preset="perpendicular">v ⟂ B</button><button type="button" data-em-preset="parallel">v ∥ B</button><button type="button" data-em-preset="reverse">Đổi dấu q</button><button type="button" data-em-preset="induction">Khảo sát cảm ứng</button></div><label class="em-direct-control" for="em-direct-value"><span id="em-direct-label">Góc giữa v và B</span><strong id="em-direct-reading">90°</strong><input id="em-direct-value" type="range" min="0" max="90" step="1" value="90" aria-label="Góc giữa vận tốc và từ trường"></label><svg id="em-scene" viewBox="0 0 620 300" role="slider" tabindex="0" aria-label="Kéo trên cảnh để tua thời gian của hiện tượng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></svg><p class="em-gesture-hint">Kéo nút trên cảnh để đổi góc vận tốc hoặc số vòng dây. Kéo trên nền để tua thời gian; số đo luôn lấy từ cùng mô hình.</p>
+      <div class="em-playback"><button class="button primary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><strong id="em-time"></strong></div><div id="em-readouts" class="em-readouts"></div>
       <label class="timeline-label" for="scrubber">Thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Thời điểm trong mô phỏng"></section>
       <aside class="panel em-controls"><h2>Thiết lập thí nghiệm</h2><label class="em-mode" for="em-mode"><span>Hiện tượng</span><select id="em-mode" aria-label="Hiện tượng điện từ"><option value="lorentz">Lực Lorentz</option><option value="induction">Cảm ứng điện từ</option></select></label><div id="em-parameters"></div><p id="em-equation" class="em-equation"></p><p id="em-assumption" class="em-assumption"></p></aside></div>
     <section class="em-graph"><div class="section-heading"><div><h2 id="em-graph-heading"></h2><p id="em-graph-description"></p></div></div><article id="em-graph" class="graph-card"></article></section>`;
@@ -66,8 +66,10 @@ export function mount(main, context) {
     if (modeChanged) {
       main.querySelector('#em-parameters').innerHTML = definitions.map(([key, label, min, max, step, unit, signed]) => `<label class="em-parameter" for="em-param-${key}"><span>${label}</span><strong data-em-param="${key}"></strong><input id="em-param-${key}" type="range" min="${min}" max="${max}" step="${step}" value="${params[key]}" aria-label="${label}"></label>${signed ? `<p class="em-hint">Dấu của điện tích quyết định chiều lực từ.</p>` : ''}`).join('');
     }
+    // Live value beside every slider (they were rendered empty).
+    for (const [name, , , , , unit] of definitions) { const out = main.querySelector(`[data-em-param="${name}"]`); if (out) out.textContent = `${format(params[name])} ${unit}`.trim(); }
     const key = forceMode ? 'force' : 'emf';
-    const graphLabel = forceMode ? 'Lực từ theo thời gian · F–t' : 'Suất điện động theo thời gian · ε–t';
+    const graphLabel = forceMode ? 'Lực từ theo thời gian · F–t' : 'Suất điện động cảm ứng theo thời gian · ℰ–t';
     main.querySelector('#em-graph-heading').textContent = graphLabel;
     main.querySelector('#em-graph-description').textContent = forceMode ? 'Lực từ vuông góc với vận tốc và cảm ứng từ.' : 'Suất điện động cảm ứng tuân theo định luật Faraday–Lenz.';
     if (modeChanged) {
@@ -77,8 +79,8 @@ export function mount(main, context) {
     graph.setModel(model);
     main.querySelector('#em-mode-label').textContent = forceMode ? 'LỰC LORENTZ · QUỸ ĐẠO HẠT' : 'ĐỊNH LUẬT FARADAY–LENZ';
     main.querySelector('#em-equation').textContent = forceMode
-      ? 'F = qvB sinθ · r = mv⊥ / |q|B · T = 2πm / |q|B'
-      : 'Φ = BS cos(ωt) · ε = −N dΦ/dt · I = ε/R';
+      ? 'Lực Lorentz (mở rộng ngoài SGK Vật lí 12): F = |q|vB sinα · r = mv⊥/(|q|B) · T = 2πm/(|q|B)'
+      : 'Φ = BS cos(ωt) · ℰ = −N ΔΦ/Δt (Δt → 0) · I = ℰ/R';
     main.querySelector('#em-assumption').textContent = forceMode
       ? 'Điện tích chuyển động trong từ trường đều; mũi tên F luôn hướng về tâm quỹ đạo tròn. Dấu q quyết định chiều quay; thành phần song song B không bị đổi hướng. Giá trị F trên đồ thị mang dấu q.'
       : 'Từ trường đều vuông góc cuộn dây; điện trở cuộn dây và tải được gộp thành R.';
@@ -88,7 +90,7 @@ export function mount(main, context) {
   function renderReadouts() {
     main.querySelector('#em-readouts').innerHTML = params.mode === 'lorentz'
       ? readout('force', 'Lực từ F', 'N') + readout('acceleration', 'Gia tốc a', 'm/s²') + readout('radius', 'Bán kính r', 'm') + readout('period', 'Chu kỳ T', 's')
-      : readout('flux', 'Từ thông Φ', 'Wb') + readout('emf', 'Suất điện động ε', 'V') + readout('current', 'Dòng cảm ứng I', 'A') + readout('period', 'Chu kỳ T', 's');
+      : readout('flux', 'Từ thông Φ', 'mWb') + readout('emf', 'Suất điện động cảm ứng ℰ', 'V') + readout('current', 'Dòng cảm ứng I', 'A') + readout('period', 'Chu kỳ T', 's');
   }
 
   let orbitCache = null;
@@ -98,7 +100,7 @@ export function mount(main, context) {
       if (orbitCache?.model !== model) {
         const samples = Array.from({ length: 121 }, (_, index) => model.at(model.duration * index / 120));
         const maxRadius = Math.max(1, ...samples.map(point => Math.hypot(point.x, point.y)));
-        const scale = Math.min(18, 105 / maxRadius);
+        const scale = Math.min(18, 125 / maxRadius);
         orbitCache = { model, scale, coords: samples.map(point => [300 + point.x * scale, 150 - point.y * scale]) };
       }
       const { scale, coords } = orbitCache;
@@ -109,14 +111,18 @@ export function mount(main, context) {
       const dt = model.duration / 4000, before = model.at(Math.max(0, state.time - dt)), after = model.at(Math.min(model.duration, state.time + dt));
       const vdx = after.x - before.x, vdy = after.y - before.y, vlen = Math.hypot(vdx, vdy);
       const velX = vlen ? currentX + vdx / vlen * 46 : currentX, velY = vlen ? currentY - vdy / vlen * 46 : currentY;
+      // Fixed horizontal radius (the radial F arrow already lies on the particle-centre line).
+      // Orbit centre from the model's own geometry: x = r sin φ, y = sign(q)·r(1 − cos φ) ⇒ centre (0, sign(q)·r).
+      const centreY = 150 - Math.sign(params.charge || 1) * state.radius * scale;
+      const radiusMarkup = state.radius > 0 && Number.isFinite(state.radius) ? `<circle class="em-centre" cx="300" cy="${centreY}" r="3"/><line class="em-radius" x1="300" y1="${centreY}" x2="${300 - state.radius * scale}" y2="${centreY}"/><text class="em-radius-label" x="${300 - state.radius * scale / 2}" y="${centreY - 6}" text-anchor="middle">r = ${format(state.radius)} m</text>` : '';
       const vHead = vlen ? (() => { const ux = vdx / vlen, uy = -vdy / vlen, ex = velX, ey = velY; return `<line class="em-velocity" x1="${currentX}" y1="${currentY}" x2="${ex - ux * 9}" y2="${ey - uy * 9}"/><path class="em-velocity-head" d="M${ex},${ey}L${ex - ux * 12 - uy * 5.5},${ey - uy * 12 + ux * 5.5}L${ex - ux * 12 + uy * 5.5},${ey - uy * 12 - ux * 5.5}Z"/><text class="em-velocity-label" x="${Math.min(593, Math.max(18, ex + ux * 10 + 4))}" y="${Math.min(280, Math.max(18, ey + uy * 10 + 4))}">v</text>`; })() : '';
-      const arrowX=forceDirection?currentX+forceDirection.x*53:currentX;
-      const arrowY=forceDirection?currentY-forceDirection.y*53:currentY;
+      const arrowX=forceDirection?currentX+forceDirection.x*Math.min(53,.6*state.radius*scale):currentX;
+      const arrowY=forceDirection?currentY-forceDirection.y*Math.min(53,.6*state.radius*scale):currentY;
       scene.setAttribute('aria-label', 'Điện tích trong từ trường đều chịu lực Lorentz và chuyển động cong');
       scene.innerHTML = `<g class="em-field">${Array.from({ length: 5 }, (_, row) => Array.from({ length: 9 }, (_, column) => {
         const x = 35 + column * 69, y = 30 + row * 58;
         return `<circle cx="${x}" cy="${y}" r="7"/><path d="M${x - 4} ${y - 4} L${x + 4} ${y + 4} M${x + 4} ${y - 4} L${x - 4} ${y + 4}"/>`;
-      }).join('')).join('')}</g><path class="em-trajectory" d="${path(coords)}"/>${forceDirection?`<defs><marker id="em-force-arrowhead" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" class="em-arrow"/></marker></defs><line class="em-force" x1="${currentX}" y1="${currentY}" x2="${arrowX}" y2="${arrowY}" marker-end="url(#em-force-arrowhead)"/>`:''}${vHead}<circle class="em-particle ${params.charge >= 0 ? 'is-pos' : 'is-neg'}" cx="${currentX}" cy="${currentY}" r="10"/><text class="em-particle-sign" x="${currentX}" y="${currentY + 4.5}" text-anchor="middle">${params.charge >= 0 ? '+' : '−'}</text><text x="18" y="24">B hướng vào mặt phẳng · q = ${format(params.charge)} C</text>${forceDirection?`<text x="${Math.min(593,Math.max(18,arrowX+12))}" y="${Math.min(280,Math.max(18,arrowY-7))}" class="em-vector-label">F = ${format(Math.abs(state.force))} N</text>`:''}<g data-em-gesture="pitchAngle" role="presentation" aria-label="Đổi góc vận tốc với từ trường" aria-valuemin="0" aria-valuemax="90" aria-valuenow="${params.pitchAngle}"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="385" y="210" width="213" height="73" rx="13"/><text x="402" y="231" class="em-gesture-label">KÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · ${params.pitchAngle}°</text><path class="em-gesture-track" d="M406 256H570"/><circle class="em-gesture-knob" cx="${406+params.pitchAngle/90*164}" cy="256" r="12"/></g>`;
+      }).join('')).join('')}</g><path class="em-trajectory" d="${path(coords)}"/>${forceDirection?`<defs><marker id="em-force-arrowhead" markerWidth="4" markerHeight="4" refX="5" refY="3" viewBox="0 0 6 6" orient="auto"><path d="M0 0 L6 3 L0 6Z" class="em-arrow"/></marker></defs><line class="em-force" x1="${currentX}" y1="${currentY}" x2="${arrowX}" y2="${arrowY}" marker-end="url(#em-force-arrowhead)"/>`:''}${radiusMarkup}${vHead}<circle class="em-particle ${params.charge >= 0 ? 'is-pos' : 'is-neg'}" cx="${currentX}" cy="${currentY}" r="10"/><text class="em-particle-sign" x="${currentX}" y="${currentY + 4.5}" text-anchor="middle">${params.charge >= 0 ? '+' : '−'}</text><text x="18" y="24">B hướng vào mặt phẳng · q = ${format(params.charge)} C</text>${forceDirection?`<text x="${Math.min(593,Math.max(18,arrowX+12))}" y="${Math.min(280,Math.max(18,arrowY-7))}" class="em-vector-label">F = ${format(Math.abs(state.force))} N</text>`:''}<g data-em-gesture="pitchAngle" aria-hidden="true"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="385" y="210" width="213" height="73" rx="13"/><text x="402" y="231" class="em-gesture-label">KÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · ${params.pitchAngle}°</text><path class="em-gesture-track" d="M406 256H570"/><circle class="em-gesture-knob" cx="${406+params.pitchAngle/90*164}" cy="256" r="12"/></g>`;
     } else {
       const current = state.current;
       const arrow = current >= 0 ? '→' : '←';
@@ -124,9 +130,20 @@ export function mount(main, context) {
       const ratio = state.flux / (params.magneticField * params.area), bIn = ratio >= 0, br = 3 + 5 * Math.min(1, Math.abs(ratio));
       const iMax = params.turns * params.magneticField * params.area * 2 * Math.PI * params.frequency / params.resistance; // amplitude of I = ε/R
       const needle = (Math.abs(iMax) > 1e-12 ? Math.max(-1, Math.min(1, current / iMax)) : 0) * 55 * Math.PI / 180;
-      const gx = 250, gy = 250, gr = 26;
+      const gx = 265, gy = 250, gr = 24;
       const galvanometer = `<g class="em-galvanometer"><circle cx="${gx}" cy="${gy}" r="${gr}" class="em-galv-body"/><path d="M${gx - 20} ${gy + 4} A20 20 0 0 1 ${gx + 20} ${gy + 4}" class="em-galv-scale"/><line x1="${gx}" y1="${gy + 8}" x2="${gx + Math.sin(needle) * 22}" y2="${gy + 8 - Math.cos(needle) * 22}" class="em-galv-needle"/><circle cx="${gx}" cy="${gy + 8}" r="3" class="em-galv-pivot"/><text x="${gx}" y="${gy + 21}" text-anchor="middle" class="em-galv-label">G</text></g>`;
-      scene.innerHTML = `<g class="em-field ${bIn ? 'is-in' : 'is-out'}">${Array.from({ length: 8 }, (_, index) => { const cx = 75 + index * 68, d = br * .6; return bIn ? `<circle cx="${cx}" cy="95" r="${br}"/><path d="M${cx - d} ${95 - d} L${cx + d} ${95 + d} M${cx + d} ${95 - d} L${cx - d} ${95 + d}"/>` : `<circle cx="${cx}" cy="95" r="${br}"/><circle cx="${cx}" cy="95" r="${Math.max(1.5, br * .3)}" class="em-dot"/>`; }).join('')}</g>${galvanometer}<text x="18" y="44" class="em-flux-note">${bIn ? '⊗ B hướng vào' : '⊙ B hướng ra'} · |Φ|/BS = ${format(Math.abs(ratio), 2)}</text><rect class="em-core" x="100" y="118" width="420" height="62" rx="8"/><path class="em-coil" d="M130 118 C130 75 160 75 160 118 C160 75 190 75 190 118 C190 75 220 75 220 118 C220 75 250 75 250 118 C250 75 280 75 280 118 C280 75 310 75 310 118 C310 75 340 75 340 118 C340 75 370 75 370 118 C370 75 400 75 400 118 C400 75 430 75 430 118 C430 75 460 75 460 118 C460 75 490 75 490 118"/><path class="em-wire" d="M130 118 V225 H490 V118"/><path class="em-indicator" d="M270 225 H350"/><text x="310" y="218" text-anchor="middle">I ${arrow}</text><text x="310" y="158" text-anchor="middle">N = ${params.turns} vòng · Φ = ${format(state.flux)} Wb</text><text x="18" y="24">B biến thiên vuông góc với cuộn dây</text><g data-em-gesture="turns" role="presentation" aria-label="Kéo để đổi số vòng dây" aria-valuemin="1" aria-valuemax="1000" aria-valuenow="${params.turns}"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="380" y="233" width="220" height="57" rx="12"/><text x="397" y="252" class="em-gesture-label">KÉO ĐỔI SỐ VÒNG N = ${params.turns}</text><path class="em-gesture-track" d="M400 271H576"/><circle class="em-gesture-knob" cx="${400+(params.turns-1)/999*176}" cy="271" r="10"/></g>`;
+      // Flat N-turn loop lying in the page. Φ > 0 ⇔ B into the page (⊗); with that normal, the positive
+      // circulation of ε = −N dΦ/dt is clockwise (right-hand rule), so I > 0 is drawn clockwise (Lenz).
+      const L = 90, T = 58, Rt = 430, Bt = 192, flow = Math.abs(current) < 1e-6 ? 0 : Math.sign(current);
+      const symbols = [];
+      for (let row = 0; row < 3; row++) for (let col = 0; col < 7; col++) {
+        const cx = 130 + col * 48, cy = 88 + row * 38, d = br * .6;
+        symbols.push(bIn ? `<circle cx="${cx}" cy="${cy}" r="${br}"/><path d="M${cx - d} ${cy - d} L${cx + d} ${cy + d} M${cx + d} ${cy - d} L${cx - d} ${cy + d}"/>` : `<circle cx="${cx}" cy="${cy}" r="${br}"/><circle cx="${cx}" cy="${cy}" r="${Math.max(1.5, br * .3)}" class="em-dot"/>`);
+      }
+      const head = (x, y, dx, dy) => `<path class="em-current-head" d="M${x + dx * 7},${y + dy * 7} L${x - dx * 6 - dy * 6},${y - dy * 6 + dx * 6} L${x - dx * 6 + dy * 6},${y - dy * 6 - dx * 6}Z"/>`;
+      const heads = flow ? [head((L + Rt) / 2, T, flow, 0), head(Rt, (T + Bt) / 2, 0, flow), head(L + 50, Bt, -flow, 0), head(L, (T + Bt) / 2, 0, -flow)].join('') : '';
+      const loops = [0, 5, 10].map(o => `<rect class="em-loop" x="${L + o}" y="${T + o}" width="${Rt - L - 2 * o}" height="${Bt - T - 2 * o}" rx="10"/>`).join('');
+      scene.innerHTML = `<g class="em-field ${bIn ? 'is-in' : 'is-out'}">${symbols.join('')}</g>${loops}<path class="em-wire" d="M240 ${Bt} V250 H${gx - gr} M${gx + gr} 250 H290 V${Bt}"/><rect class="em-gap" x="244" y="${Bt - 4}" width="42" height="18"/>${heads}${galvanometer}<text x="600" y="24" text-anchor="end" class="em-flux-note">${bIn ? '⊗ B hướng vào' : '⊙ B hướng ra'} · |Φ|/BS = ${format(Math.abs(ratio), 2)}</text><text x="${(L + Rt) / 2}" y="${T - 8}" text-anchor="middle" class="em-loop-label">${flow ? `I ${flow > 0 ? 'cùng' : 'ngược'} chiều kim đồng hồ` : 'I = 0'} · N = ${params.turns} vòng · Φ = ${format(state.flux * 1000, 2)} mWb</text><text x="18" y="24">B biến thiên vuông góc với mặt khung dây</text><g data-em-gesture="turns" aria-hidden="true"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="380" y="233" width="220" height="57" rx="12"/><text x="397" y="252" class="em-gesture-label">KÉO ĐỔI SỐ VÒNG N = ${params.turns}</text><path class="em-gesture-track" d="M400 271H576"/><circle class="em-gesture-knob" cx="${400+(params.turns-1)/999*176}" cy="271" r="10"/></g>`;
     }
   }
 
@@ -134,7 +151,7 @@ export function mount(main, context) {
     const state = model.at(time);
     for (const [key, value] of Object.entries(state)) {
       const element = main.querySelector(`#em-${key}`);
-      if (element && Number.isFinite(value)) element.textContent = format(value);
+      if (element && Number.isFinite(value)) element.textContent = format(key === 'flux' ? value * 1000 : value); // Φ in mWb: 2 decimals of Wb hid it
     }
     main.querySelector('#em-time').textContent = `t = ${format(time)} s`;
     main.querySelector('#duration-label').textContent = `/ ${format(model.duration)} s`;

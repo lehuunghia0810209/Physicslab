@@ -1,0 +1,86 @@
+{
+ "plan": "b02",
+ "device": "desktop 1920x1080",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Click HS button in header",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b02\\01-after-click-HS.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "click",
+   "note": "Toggle theme to dark",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b02\\02-after-theme-toggle.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 8,
+   "action": "click",
+   "note": "Open simulations library",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b02\\03-simulations-library-dark.png",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 11,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: HỌC BẰNG THỬ NGHIỆM\n  - heading \"Thư viện mô phỏng\" [level=1]\n  - paragraph: Chạm vào hiện tượng. Nhìn thấy quy luật.\n  - text: 13 mô phỏng sẵn sàng\n  - searchbox \"Tìm mô phỏng\"\n  - text: Lớp\n  - combobox \"Lọc theo lớp\":\n    - option \"Tất cả\" [selected]\n    - option \"10\"\n    - option \"11\"\n    - option \"12\"\n  - checkbox \"Chỉ mô phỏng sẵn sàng\"\n  - text: Chỉ mô phỏng sẵn sàng\n  - button \"Tất cả\" [pressed]\n  - button \"Cơ học\"\n  - button \"Dao động & Sóng\"\n  - button \"Điện học\"\n  - button \"Từ trường\"\n  - button \"Quang học\"\n  - button \"Nhiệt học\"\n  - status: 13 kết quả · 13 sẵn sàng\n  - article:\n    - img \"Minh họa cho Chuyển động ném xiên\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 10\n    - heading \"Chuyển động ném xiên\" [level=2]\n    - paragraph: Một lần phóng. Hai chuyển động. Khám phá mối liên hệ giữa góc ném, vận tốc và tầm xa.\n    - text: Chuyển động Vector vận tốc Gia tốc\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/projectile-motion\"\n  - article:\n    - img \"Minh họa cho Mặt phẳng nghiêng\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 10\n    - heading \"Mặt phẳng nghiêng\" [level=2]\n    - paragraph: Từ trọng lực và ma sát, xác định khi nào khối bắt đầu trượt và gia tốc của nó.\n    - text: Lực thành phần Ma sát Gia tốc\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/inclined-plane\"\n  - article:\n    - img \"Minh họa cho Định luật Newton\": F a\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 10\n    - heading \"Định luật Newton\" [level=2]\n    - paragraph: Mối quan hệ giữa lực, khối lượng và gia tốc trong chuyển động theo phương ngang.\n    - text: Lực Gia tốc Ma sát\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/newton\"\n  - article:\n    - img \"Minh họa cho Ma sát nghỉ và ma sát trượt\": F f\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 10\n    - heading \"Ma sát nghỉ và ma sát trượt\" [level=2]\n    - paragraph: Khám phá ngưỡng bắt đầu trượt và chuyển động khi lực ma sát đổi chiều theo chuyển động.\n    - text: Ma sát nghỉ Ma sát trượt Ngưỡng chuyển động\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/friction\"\n  - article:\n    - img \"Minh họa cho Công và động năng\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 10\n    - heading \"Công và động năng\" [level=2]\n    - paragraph: Đo công của lực và kiểm chứng định lý công – động năng trên một quãng đường.\n    - text: Công cơ học Định lý động năng Ma sát\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/work-energy\"\n  - article:\n    - img \"Minh họa cho Động lượng và va chạm\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 10\n    - heading \"Động lượng và va chạm\" [level=2]\n    - paragraph: Mô phỏng va chạm thẳng và so sánh động lượng với động năng trước và sau va chạm.\n    - text: Động lượng Bảo toàn động lượng Va chạm đàn hồi\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/momentum-collision\"\n  - article:\n    - img \"Minh họa cho Lò xo và dao động điều hòa\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Cơ học · LỚP 11\n    - heading \"Lò xo và dao động điều hòa\" [level=2]\n    - paragraph: Quan sát li độ, vận tốc và trao đổi động năng – thế năng của vật gắn lò xo.\n    - text: Định luật Hooke Dao động điều hòa Cơ năng\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/spring-oscillation\"\n  - article:\n    - 'img \"Minh họa cho Sóng trên dây: truyền, dừng và giao thoa\"'\n    - text: Sẵn sàng khám phá\n    - paragraph: Dao động & Sóng · LỚP 11\n    - 'heading \"Sóng trên dây: truyền, dừng và giao thoa\" [level=2]'\n    - paragraph: Chuyển đổi giữa sóng truyền, sóng dừng và giao thoa hai sóng kết hợp; quan sát nút, bụng và độ lệch pha.\n    - text: Sóng truyền Sóng dừng Giao thoa Biên độ Bước sóng\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/wave-on-string\"\n  - article:\n    - img \"Minh họa cho Định luật Ohm và mạch điện\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Điện học · LỚP 11\n    - heading \"Định luật Ohm và mạch điện\" [level=2]\n    - paragraph: Kéo thả linh kiện, nối dây, đóng công tắc và đặt đồng hồ để tự lắp một mạch điện một chiều.\n    - text: Định luật Ohm Nối tiếp Song song Công suất điện\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/electric-circuits\"\n  - article:\n    - img \"Minh họa cho Điện trường và điện thế\": + −\n    - text: Sẵn sàng khám phá\n    - paragraph: Điện học · LỚP 11\n    - heading \"Điện trường và điện thế\" [level=2]\n    - paragraph: Kéo các điện tích trên mặt phẳng, đo vector điện trường và điện thế từ mô hình Coulomb.\n    - text: Coulomb Chồng chất điện trường Điện thế\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/electric-field\"\n  - article:\n    - img \"Minh họa cho Từ trường, lực Lorentz và cảm ứng điện từ\": B\n    - text: Sẵn sàng khám phá\n    - paragraph: Từ trường · LỚP 12\n    - heading \"Từ trường, lực Lorentz và cảm ứng điện từ\" [level=2]\n    - paragraph: Mô phỏng lực từ lên điện tích chuyển động và dòng điện cảm ứng trong cuộn dây.\n    - text: Từ trường Lực Lorentz Quỹ đạo hạt tích điện Định luật Faraday–Lenz\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/magnetic-field\"\n  - article:\n    - img \"Minh họa cho Thấu kính hội tụ\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Quang học · LỚP 11\n    - heading \"Thấu kính hội tụ\" [level=2]\n    - paragraph: Dựng tia sáng, xác định vị trí và tính chất ảnh từ phương trình thấu kính mỏng.\n    - text: Ảnh thật Ảnh ảo Tiêu cự Độ phóng đại\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/lens\"\n  - article:\n    - img \"Minh họa cho Khí lí tưởng và các quá trình nhiệt\": p\n    - text: Sẵn sàng khám phá\n    - paragraph: Nhiệt học · LỚP 12\n    - heading \"Khí lí tưởng và các quá trình nhiệt\" [level=2]\n    - paragraph: Theo dõi piston, các trạng thái khí và trao đổi nhiệt – công trong ba quá trình cơ bản.\n    - text: Phương trình trạng thái Đẳng nhiệt Đẳng áp Đẳng tích Nguyên lí I nhiệt động lực học\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/ideal-gas\"\n  - paragraph: 13 mô phỏng tương tác đã sẵn sàng, thuộc các lĩnh vực C",
+   "ok": true,
+   "url": "/#/simulations"
+  }
+ ],
+ "consoleErrors": []
+}

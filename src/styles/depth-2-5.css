@@ -114,3 +114,6 @@ main:not(.sim-mode-explore) :is(.graphs-section, .mechanics-graphs, .physics-fir
   .simulation-card:hover, .lab-discovery-card:hover, .category-card:hover, .learning-home-cards > :hover { transform: none; }
   .loading::before { animation: none; }
 }
+
+/* 2.5: the selected category must stand out in dark theme too */
+body[data-theme='dark'] .filter-tab.selected{background:var(--primary);color:#062b26;border-color:var(--primary)}

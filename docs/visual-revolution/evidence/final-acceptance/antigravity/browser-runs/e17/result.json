@@ -1,0 +1,220 @@
+{
+ "plan": "e17",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 3,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e17\\01-proj-canvas-light.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 6,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 7,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e17\\02-proj-focus-mode.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 10,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 12,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e17\\03-friction-canvas-light.png",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 16,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 18,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 20,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 21,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 22,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e17\\04-friction-rough-energy-bar.png",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 23,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 24,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 25,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 26,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 27,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 28,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e17\\05-work-canvas-light.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 29,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 30,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 31,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e17\\06-work-0j-bar.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  }
+ ],
+ "consoleErrors": []
+}

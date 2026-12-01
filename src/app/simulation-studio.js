@@ -10,6 +10,13 @@ import { VisualScene } from '../engines/visual-engine.js';
 export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  const heading=main.querySelector('.page-heading');if(!heading)return()=>{};
  const abort=new AbortController();
+ // Time scrubbers have 1000 fine steps for dragging; arrow keys move 2 % (Page keys 10 %) so keyboard users can reach a moment.
+ main.addEventListener('keydown',event=>{
+  const s=event.target;if(!(s instanceof HTMLInputElement)||s.type!=='range'||s.id!=='scrubber')return;
+  const size={ArrowRight:.02,ArrowUp:.02,ArrowLeft:-.02,ArrowDown:-.02,PageUp:.1,PageDown:-.1}[event.key];if(!size)return;
+  event.preventDefault();const min=Number(s.min||0),max=Number(s.max||100);
+  s.value=String(Math.min(max,Math.max(min,Number(s.value)+size*(max-min))));s.dispatchEvent(new Event('input',{bubbles:true}));
+ },{signal:abort.signal});
  const hints={
   'projectile-motion':'Kéo đầu vectơ hướng phóng để thay đổi góc và tốc độ; quan sát quỹ đạo ngay.',
   'newton':'Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.',
@@ -126,6 +133,9 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
    }
    teacherStatus.textContent=`Đã khôi phục ${restored} thiết lập.`;
  },{signal:abort.signal});
+ const topPause=document.createElement('button');topPause.type='button';topPause.className='button secondary teacher-top-pause';topPause.textContent='⏸ Dừng để phân tích';
+ topPause.title='Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)';
+ toolbar.append(topPause);topPause.addEventListener('click',()=>teacher.querySelector('[data-teacher-pause]').click(),{signal:abort.signal});
  teacher.querySelector('[data-teacher-pause]').addEventListener('click',()=>{
    const state=context.activeSimulation?.()?.state;
    const circuitFlow=main.querySelector('#circuit-flow-toggle[aria-pressed="true"]') || (state?.playing ? main.querySelector('[data-play]') : null);
@@ -140,7 +150,15 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
    main.classList.toggle(`teacher-hide-${layer}`,!event.target.checked);
    const visualLayer={measurements:'measurements',vectors:'vectors'}[layer];
    if(visualLayer)context.visualScene?.setLayerVisibility(visualLayer,event.target.checked);
+   // One state for vectors: the simulation's own "show forces" box follows the teacher switch.
+   const own=layer==='vectors'&&main.querySelector('#newton-show-forces,#inclined-show-vectors');
+   if(own&&own.checked!==event.target.checked){own.checked=event.target.checked;own.dispatchEvent(new Event('change',{bubbles:true}));}
    window.dispatchEvent(new Event('resize'));
+ },{signal:abort.signal});
+ main.addEventListener('change',event=>{
+  if(!event.target.matches?.('#newton-show-forces,#inclined-show-vectors'))return;
+  const box=teacher.querySelector('[data-teacher-layer="vectors"]');
+  if(box&&box.checked!==event.target.checked){box.checked=event.target.checked;main.classList.toggle('teacher-hide-vectors',!box.checked);context.visualScene?.setLayerVisibility('vectors',box.checked);}
  },{signal:abort.signal});
  // Explore/Analyze only toggles visibility: controls stay mounted, so parameters and model state are kept.
  const MODE_KEY='physicslab.simulation-mode';
@@ -163,6 +181,8 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
   window.dispatchEvent(new Event('resize'));
  }
  focusBtn.addEventListener('click',()=>focus(!main.classList.contains('sim-studio-focus')),{signal:abort.signal});
+ // Simulations without a graph (circuit bench) do not offer a button that can only apologise.
+ if(!main.querySelector('.graphs-section,.mechanics-graphs,.wave-graphs,.gas-graph,.em-graph,.optics-graph,.generic-lab-graph,.graphs-grid,.graph-card'))bar.querySelector('[data-studio-graphs]').hidden=true;
  bar.querySelector('[data-studio-graphs]').addEventListener('click',()=>{
   focus(false);setMode('analyze');
   const target=main.querySelector('.graphs-section,.mechanics-graphs,.wave-graphs,.gas-graph,.em-graph,.optics-graph,.generic-lab-graph,.graphs-grid,.graph-card');

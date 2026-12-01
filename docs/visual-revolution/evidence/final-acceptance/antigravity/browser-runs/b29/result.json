@@ -1,0 +1,274 @@
+{
+ "plan": "b29",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test inclined-grip with ArrowRight and time scrubber step size",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 2,
+   "action": "press",
+   "note": "Reach inclined-grip",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 3,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Kéo lên hoặc xuống để đổi góc dốc",
+    "id": "inclined-grip",
+    "rect": [
+     913,
+     514,
+     190,
+     190
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 4,
+   "action": "press",
+   "note": "Try ArrowRight on inclined-grip",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 6,
+   "action": "press",
+   "note": "Reach time scrubber on inclined plane",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 7,
+   "action": "focused",
+   "focused": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "Thời gian mô phỏng",
+    "id": "scrubber",
+    "rect": [
+     315,
+     721,
+     129,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 8,
+   "action": "press",
+   "note": "Press ArrowRight 10x on time scrubber",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 9,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Mặt phẳng nghiêng\" [level=1]\n  - paragraph: Kéo góc dốc, đặt xe ở vị trí muốn thả rồi quan sát lực và chuyển động.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh THÍ NGHIỆM TƯƠNG TÁC · CƠ HỌC\"\n  - strong: t = 0,02 s\n  - group \"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\":\n    - text: \"35° m x y Px = 22,51 N Py = 32,14 N P = 39,24 N N = 32,14 N Fmst = 8,04 N Mọi vectơ lực vẽ cùng tỉ lệ: 80 đơn vị hình (SVG) ứng với P = 39,24 N\"\n    - slider \"Di chuyển xe đến vị trí thả trên máng\"\n    - slider \"Kéo lên hoặc xuống để đổi góc dốc\"\n    - text: \"θ = 35° KÉO VẬT ← · KÉO GÓC DỐC ↗ Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí\"\n  - paragraph: Kéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.\n  - button \"Dốc nhẹ 15°\"\n  - button \"Dốc 35°\"\n  - button \"Dốc 55°\"\n  - checkbox \"Hiện các lực\" [checked]\n  - text: Hiện các lực Gia tốc\n  - strong: 3,62\n  - text: m/s² Lực xuống dốc\n  - strong: 22,51\n  - text: N Phản lực\n  - strong: 32,14\n  - text: N Ma sát\n  - strong: 8,04\n  - text: N Vận tốc\n  - strong: 0,09\n  - text: m/s Đã trượt\n  - strong: 0,00\n  - text: m\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Tạm dừng\"\n  - button \"Đặt lại vị trí xe\"\n  - text: Tốc độ\n  - combobox \"Tốc độ\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 → 2,35 s\n  - slider \"Thời gian mô phỏng\": \"10\"\n  - complementary:\n    - heading \"Thiết lập mặt phẳng\" [level=2]\n    - text: SI Góc nghiêng θ\n    - slider \"Góc nghiêng θ\": \"35\"\n    - text: 35 ° Khối lượng m\n    - slider \"Khối lượng m\": \"4\"\n    - text: 4,00 kg Trọng trường g\n    - slider \"Trọng trường g\": \"9.8\"\n    - text: 9,81 m/s² Hệ số ma sát μ\n    - slider \"Hệ số ma sát μ\": \"0.25\"\n    - text: 0,25\n    - button \"Khôi phục cấu hình\"\n    - status: \"Vật bắt đầu trượt: hợp lực theo chiều xuống dốc.\"\n    - paragraph: F∥ = 22,51 N · Fma sát = 8,04 N\n    - group: Giả định của mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Dốc 10°\"\n        - button \"02 Dốc 30°\"\n        - button \"03 Dốc 60°\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 10,
+   "action": "goto",
+   "note": "Test Projectile Motion KÉO handle via keyboard",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 12,
+   "action": "press",
+   "note": "Tab to KÉO handle on Projectile Motion",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 13,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Kéo đầu mũi tên để đổi vận tốc và góc phóng",
+    "id": "",
+    "rect": [
+     342,
+     626,
+     129,
+     129
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b29\\01-kb-projectile-handle.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 15,
+   "action": "press",
+   "note": "Try ArrowUp on KÉO handle",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 16,
+   "action": "press",
+   "note": "Try ArrowRight on KÉO handle",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 18,
+   "action": "snapshot",
+   "aria": "- main:\n  - link \"← Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Chuyển động ném xiên\" [level=1]\n  - paragraph: Thay một tham số. Quan sát cả một quỹ đạo.\n  - link \"Bài khám phá\":\n    - /url: \"#/learning\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh BÀN MÔ PHỎNG 2D\"\n  - status: Sẵn sàng\n  - group \"Quỹ đạo ném xiên trên hệ tọa độ x ngang, y thẳng đứng; đơn vị mét.\":\n    - text: 0 10 20 30 40 50 0 5 10 15 x (m) y (m) MẶT ĐẤT · y = 0\n    - img \"Đường ném tham chiếu\"\n    - text: H = 15,14 m v vₓ vᵧ a = g\n    - slider \"Kéo đầu mũi tên để đổi vận tốc và góc phóng\": KÉO\n  - paragraph: \"Thử ngay: kéo nút “KÉO” trên mũi tên để đổi góc và vận tốc phóng; số liệu và quỹ đạo tự cập nhật.\"\n  - text: Quỹ đạo hiện tại Quỹ đạo tham chiếu Vận tốc v vₓ vᵧ v và a (hồng, luôn hướng xuống) dùng hai thang riêng. Trục x và y cùng tỉ lệ, tự vừa khung.\n  - button \"30°\"\n  - button \"45°\"\n  - button \"60°\"\n  - button \"Lưu quỹ đạo đối chiếu\"\n  - button \"Chạy mô phỏng\": Chạy\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: t = 0,00 s Thời gian · kéo để xem lại 0 → 3,51 s\n  - slider \"Thời điểm trong chuyển động\": \"0\"\n  - checkbox \"Quỹ đạo\" [checked]\n  - text: Quỹ đạo\n  - checkbox \"Vector v\" [checked]\n  - text: Vector v\n  - checkbox \"vₓ, vᵧ\" [checked]\n  - text: vₓ, vᵧ\n  - checkbox \"Lưới tọa độ\" [checked]\n  - text: Lưới tọa độ\n  - strong: Giao bài nhanh\n  - paragraph: Chia sẻ liên kết chứa thông số hiện tại; không chia sẻ điểm số hay tiến độ học sinh.\n  - button \"Sao chép liên kết\"\n  - text: Vị trí ngang\n  - strong: 0,00\n  - text: m Độ cao hiện tại\n  - strong: 0,00\n  - text: m Tốc độ\n  - strong: 22,50\n  - text: m/s Độ cao cực đại\n  - strong: 15,14\n  - text: m Tầm xa\n  - strong: 50,82\n  - text: m\n  - complementary:\n    - heading \"Thiết lập cú ném\" [level=2]\n    - text: SI\n    - button \"Trái Đất\" [pressed]\n    - button \"Mặt Trăng\"\n    - paragraph: Trái Đất · g = 9,81 m/s²\n    - text: Vận tốc ban đầu v₀\n    - spinbutton \"Vận tốc ban đầu, m/s\": \"22.5\"\n    - text: m/s\n    - slider \"Điều chỉnh Vận tốc ban đầu\": \"22.5\"\n    - text: 0 60 m/s Góc phóng θ\n    - spinbutton \"Góc phóng, °\": \"50\"\n    - text: °\n    - slider \"Điều chỉnh Góc phóng\": \"50\"\n    - text: 0 90 ° Độ cao ban đầu h₀\n    - spinbutton \"Độ cao ban đầu, m\": \"0\"\n    - text: m\n    - slider \"Điều chỉnh Độ cao ban đầu\": \"0\"\n    - text: 0 30 m Gia tốc trọng trường g\n    - spinbutton \"Gia tốc trọng trường, m/s²\": \"9.81\"\n    - text: m/s²\n    - slider \"Điều chỉnh Gia tốc trọng trường\": \"9.81\"\n    - text: 0.1 25 m/s²\n    - alert\n    - paragraph: Đổi tham số sẽ đặt thời gian về 0 và xóa bảng đo của lần thiết lập trước.\n    - group:\n      - text: Giả định vật lý\n      - list:\n        - listitem: Bỏ qua lực cản không khí.\n        - listitem: g không đổi, mặt đất phẳng tại y = 0.\n        - listitem: Vật là chất điểm; khối lượng không ảnh hưởng quỹ đạo.\n        - listitem: Dừng ở lần chạm đất đầu tiên, không mô phỏng nảy.\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo đầu vectơ hướng phóng để thay đổi góc và tốc độ; quan sát quỹ đạo ngay.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Góc 25°\"\n        - button \"02 Góc 45°\"\n        - button \"03 Góc 65°\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 19,
+   "action": "goto",
+   "note": "Test Explorer 3D keyboard rotation",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 20,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 21,
+   "action": "press",
+   "note": "Tab through Explorer 3D to check if 3D canvas is focusable",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 22,
+   "action": "focused",
+   "focused": {
+    "tag": "CANVAS",
+    "role": null,
+    "name": "Quỹ đạo xoắn trong từ trường. Bán kính 9,18 mét, bước xoắn 82,35 mét. Hạt ở 35% quỹ đạo.",
+    "id": "explorer3d-canvas",
+    "rect": [
+     318,
+     290,
+     640,
+     610
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "color(srgb 0.680549 0.795255 0.782314) 0px 0px 0px 1px inset"
+   },
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 23,
+   "action": "press",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 24,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "⊞ Vừa khung",
+    "id": "explorer3d-fit",
+    "rect": [
+     331,
+     525,
+     120,
+     47
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 25,
+   "action": "press",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 26,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "▶ Phát",
+    "id": "explorer3d-play",
+    "rect": [
+     461,
+     525,
+     76,
+     47
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 27,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b29\\02-kb-explorer3d-focus.png",
+   "ok": true,
+   "url": "/#/explorer3d"
+  }
+ ],
+ "consoleErrors": []
+}

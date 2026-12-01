@@ -1,0 +1,143 @@
+{
+ "plan": "f03",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 4,
+   "action": "select",
+   "note": "Switch to Rung tuần hoàn if value is harmonic",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 6,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f03\\01-01-lab-wave-harmonic.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 8,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 9,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 14,
+   "action": "fill",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 15,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 16,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f03\\02-02-notebook-before-reload.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 17,
+   "action": "reload",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 18,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 19,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 20,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 21,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f03\\03-03-notebook-after-reload.png",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

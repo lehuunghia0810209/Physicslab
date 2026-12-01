@@ -1,0 +1,187 @@
+{
+ "plan": "c26",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test touch drag on projectile KÉO handle",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 2,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 4,
+   "action": "dragBy",
+   "note": "Drag KÉO handle up-right on projectile-motion",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c26\\01-proj-after-drag.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 7,
+   "action": "goto",
+   "note": "Test touch drag on inclined-plane angle handle",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 9,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 11,
+   "action": "dragBy",
+   "note": "Drag orange + angle handle upward on inclined-plane",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 13,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c26\\02-inclined-after-drag.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 14,
+   "action": "goto",
+   "note": "Test touch drag on wave source handle",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 15,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 16,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 18,
+   "action": "dragBy",
+   "note": "Drag KÉO NGUỒN handle upward on wave-on-string",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 20,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c26\\03-wave-after-drag.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 21,
+   "action": "goto",
+   "note": "Test touch drag on ideal-gas piston",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 22,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 23,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 24,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 25,
+   "action": "dragBy",
+   "note": "Drag piston right on ideal-gas",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 26,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 27,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c26\\04-gas-after-drag.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  }
+ ],
+ "consoleErrors": []
+}

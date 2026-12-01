@@ -1,0 +1,516 @@
+{
+  "method": "Three sequential current-build runs, same machine, headless Chromium/Edge, 1440x900, 500 ms warmup, 3 s per scene at 1x/4x; no historical before comparison",
+  "rows": [
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "1×",
+      "id": "wave-on-string",
+      "fps": 60.2,
+      "busyPct": 12.9,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "1×",
+      "id": "ideal-gas",
+      "fps": 60.2,
+      "busyPct": 17.1,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "1×",
+      "id": "magnetic-field",
+      "fps": 60.2,
+      "busyPct": 17.8,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "1×",
+      "id": "projectile-motion",
+      "fps": 60.1,
+      "busyPct": 14.4,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "1×",
+      "id": "newton",
+      "fps": 60.1,
+      "busyPct": 17.2,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "1×",
+      "id": "spring-oscillation",
+      "fps": 60.1,
+      "busyPct": 14.2,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "4×",
+      "id": "wave-on-string",
+      "fps": 59.2,
+      "busyPct": 38.7,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "4×",
+      "id": "ideal-gas",
+      "fps": 58.9,
+      "busyPct": 83.7,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "4×",
+      "id": "magnetic-field",
+      "fps": 58.9,
+      "busyPct": 91.8,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "4×",
+      "id": "projectile-motion",
+      "fps": 58.3,
+      "busyPct": 83.3,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "4×",
+      "id": "newton",
+      "fps": 60.3,
+      "busyPct": 11.6,
+      "longTasks": 0
+    },
+    {
+      "run": 1,
+      "label": "final-1",
+      "throttle": "4×",
+      "id": "spring-oscillation",
+      "fps": 55.9,
+      "busyPct": 57.5,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "1×",
+      "id": "wave-on-string",
+      "fps": 60.2,
+      "busyPct": 13.1,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "1×",
+      "id": "ideal-gas",
+      "fps": 60.2,
+      "busyPct": 14.4,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "1×",
+      "id": "magnetic-field",
+      "fps": 60.1,
+      "busyPct": 17.3,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "1×",
+      "id": "projectile-motion",
+      "fps": 60.2,
+      "busyPct": 14.3,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "1×",
+      "id": "newton",
+      "fps": 60.1,
+      "busyPct": 16.6,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "1×",
+      "id": "spring-oscillation",
+      "fps": 60.1,
+      "busyPct": 13.9,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "4×",
+      "id": "wave-on-string",
+      "fps": 60.3,
+      "busyPct": 34.9,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "4×",
+      "id": "ideal-gas",
+      "fps": 57.0,
+      "busyPct": 85.8,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "4×",
+      "id": "magnetic-field",
+      "fps": 56.2,
+      "busyPct": 91.2,
+      "longTasks": 0
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "4×",
+      "id": "projectile-motion",
+      "fps": 49.0,
+      "busyPct": 90.3,
+      "longTasks": 1
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "4×",
+      "id": "newton",
+      "fps": 57.5,
+      "busyPct": 15.8,
+      "longTasks": 1
+    },
+    {
+      "run": 2,
+      "label": "final-2",
+      "throttle": "4×",
+      "id": "spring-oscillation",
+      "fps": 51.3,
+      "busyPct": 55.0,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "1×",
+      "id": "wave-on-string",
+      "fps": 60.2,
+      "busyPct": 13.7,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "1×",
+      "id": "ideal-gas",
+      "fps": 60.2,
+      "busyPct": 15.5,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "1×",
+      "id": "magnetic-field",
+      "fps": 60.1,
+      "busyPct": 16.4,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "1×",
+      "id": "projectile-motion",
+      "fps": 60.2,
+      "busyPct": 14.7,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "1×",
+      "id": "newton",
+      "fps": 60.1,
+      "busyPct": 16.5,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "1×",
+      "id": "spring-oscillation",
+      "fps": 60.2,
+      "busyPct": 14.0,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "4×",
+      "id": "wave-on-string",
+      "fps": 58.6,
+      "busyPct": 36.1,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "4×",
+      "id": "ideal-gas",
+      "fps": 59.8,
+      "busyPct": 80.4,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "4×",
+      "id": "magnetic-field",
+      "fps": 56.6,
+      "busyPct": 91.7,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "4×",
+      "id": "projectile-motion",
+      "fps": 59.0,
+      "busyPct": 80.2,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "4×",
+      "id": "newton",
+      "fps": 60.0,
+      "busyPct": 14.4,
+      "longTasks": 0
+    },
+    {
+      "run": 3,
+      "label": "final-3",
+      "throttle": "4×",
+      "id": "spring-oscillation",
+      "fps": 58.0,
+      "busyPct": 52.5,
+      "longTasks": 0
+    }
+  ],
+  "summary": [
+    {
+      "throttle": "1×",
+      "id": "ideal-gas",
+      "samples": [
+        60.2,
+        60.2,
+        60.2
+      ],
+      "median": 60.2,
+      "min": 60.2,
+      "max": 60.2,
+      "longTasks": 0
+    },
+    {
+      "throttle": "1×",
+      "id": "magnetic-field",
+      "samples": [
+        60.2,
+        60.1,
+        60.1
+      ],
+      "median": 60.1,
+      "min": 60.1,
+      "max": 60.2,
+      "longTasks": 0
+    },
+    {
+      "throttle": "1×",
+      "id": "newton",
+      "samples": [
+        60.1,
+        60.1,
+        60.1
+      ],
+      "median": 60.1,
+      "min": 60.1,
+      "max": 60.1,
+      "longTasks": 0
+    },
+    {
+      "throttle": "1×",
+      "id": "projectile-motion",
+      "samples": [
+        60.1,
+        60.2,
+        60.2
+      ],
+      "median": 60.2,
+      "min": 60.1,
+      "max": 60.2,
+      "longTasks": 0
+    },
+    {
+      "throttle": "1×",
+      "id": "spring-oscillation",
+      "samples": [
+        60.1,
+        60.1,
+        60.2
+      ],
+      "median": 60.1,
+      "min": 60.1,
+      "max": 60.2,
+      "longTasks": 0
+    },
+    {
+      "throttle": "1×",
+      "id": "wave-on-string",
+      "samples": [
+        60.2,
+        60.2,
+        60.2
+      ],
+      "median": 60.2,
+      "min": 60.2,
+      "max": 60.2,
+      "longTasks": 0
+    },
+    {
+      "throttle": "4×",
+      "id": "ideal-gas",
+      "samples": [
+        58.9,
+        57.0,
+        59.8
+      ],
+      "median": 58.9,
+      "min": 57.0,
+      "max": 59.8,
+      "longTasks": 0
+    },
+    {
+      "throttle": "4×",
+      "id": "magnetic-field",
+      "samples": [
+        58.9,
+        56.2,
+        56.6
+      ],
+      "median": 56.6,
+      "min": 56.2,
+      "max": 58.9,
+      "longTasks": 0
+    },
+    {
+      "throttle": "4×",
+      "id": "newton",
+      "samples": [
+        60.3,
+        57.5,
+        60.0
+      ],
+      "median": 60.0,
+      "min": 57.5,
+      "max": 60.3,
+      "longTasks": 1
+    },
+    {
+      "throttle": "4×",
+      "id": "projectile-motion",
+      "samples": [
+        58.3,
+        49.0,
+        59.0
+      ],
+      "median": 58.3,
+      "min": 49.0,
+      "max": 59.0,
+      "longTasks": 1
+    },
+    {
+      "throttle": "4×",
+      "id": "spring-oscillation",
+      "samples": [
+        55.9,
+        51.3,
+        58.0
+      ],
+      "median": 55.9,
+      "min": 51.3,
+      "max": 58.0,
+      "longTasks": 0
+    },
+    {
+      "throttle": "4×",
+      "id": "wave-on-string",
+      "samples": [
+        59.2,
+        60.3,
+        58.6
+      ],
+      "median": 59.2,
+      "min": 58.6,
+      "max": 60.3,
+      "longTasks": 0
+    }
+  ],
+  "heaps": [
+    {
+      "label": "final-1",
+      "heapStartMB": 1.29,
+      "heapAfter180RoutesMB": 4.21,
+      "heapAfter360RoutesMB": 4.3,
+      "listeners": {
+        "domNodes": 354
+      }
+    },
+    {
+      "label": "final-2",
+      "heapStartMB": 1.29,
+      "heapAfter180RoutesMB": 4.21,
+      "heapAfter360RoutesMB": 4.31,
+      "listeners": {
+        "domNodes": 354
+      }
+    },
+    {
+      "label": "final-3",
+      "heapStartMB": 1.29,
+      "heapAfter180RoutesMB": 4.21,
+      "heapAfter360RoutesMB": 4.3,
+      "listeners": {
+        "domNodes": 354
+      }
+    }
+  ]
+}

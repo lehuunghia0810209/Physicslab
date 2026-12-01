@@ -1,0 +1,121 @@
+{
+ "plan": "c17",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test Momentum & Collision on mobile (dark mode)",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 2,
+   "action": "tap",
+   "note": "Switch to dark mode",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 4,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 5,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Động lượng và va chạm\" [level=1]\n  - paragraph: Quan sát va chạm một chiều và so sánh động lượng, động năng trước và sau va chạm.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: VA CHẠM MỘT CHIỀU\n  - strong: t = 0,00 s\n  - group \"VA CHẠM MỘT CHIỀU. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\":\n    - slider \"Kéo để đặt khoảng cách ban đầu\": ↔ khoảng cách\n    - slider \"Kéo để đặt vận tốc đầu xe số 1\": 2,00 kg\n    - slider \"Kéo để đặt vận tốc đầu xe số 2\": 3,00 kg\n    - status: Hai vật đang tiến lại gần nhau\n  - button \"Đàn hồi hoàn toàn\"\n  - button \"Dính vào nhau\"\n  - button \"Đối đầu\"\n  - paragraph: Kéo xe để điều chỉnh vận tốc xuất phát. Hai xe chỉ va chạm khi đang tiến lại gần nhau. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 4,50 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - text: \"ĐỘNG NĂNG: 16,00 J\"\n  - progressbar\n  - text: \"ĐỘNG NĂNG TRƯỚC: 16,00 J\"\n  - progressbar\n  - text: Động lượng trước\n  - strong: 8,00 kg·m/s\n  - text: Động lượng sau\n  - strong: 8,00 kg·m/s\n  - text: Động năng trước\n  - strong: 16,00 J\n  - text: Động năng sau\n  - strong: 12,54 J\n  - text: Vận tốc vật 1\n  - strong: 4,00\n  - text: m/s Vận tốc vật 2\n  - strong: 0,00\n  - text: m/s Động lượng hệ\n  - strong: 8,00\n  - text: kg·m/s Động năng hệ\n  - strong: 16,00\n  - text: J Vị trí vật 1\n  - strong: 0,00\n  - text: m Vị trí vật 2\n  - strong: 6,00\n  - text: m\n  - complementary:\n    - heading \"Thiết lập\" [level=2]\n    - text: SI Khối lượng vật 1\n    - slider \"Khối lượng vật 1\": \"2\"\n    - text: 2,00 kg Khối lượng vật 2\n    - slider \"Khối lượng vật 2\": \"3\"\n    - text: 3,00 kg Vận tốc vật 1\n    - slider \"Vận tốc vật 1\": \"4\"\n    - text: 4,00 m/s Vận tốc vật 2\n    - slider \"Vận tốc vật 2\": \"0\"\n    - text: 0,00 m/s Hệ số đàn hồi e\n    - slider \"Hệ số đàn hồi e\": \"0.8\"\n    - text: 0,80 Khoảng cách ban đầu\n    - slider \"Khoảng cách ban đầu\": \"6\"\n    - text: 6,00 m\n    - paragraph: Va chạm tại t = 1.5 s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1.\n    - group: Giả định vật lý\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo từng xe để thay vận tốc đầu, rồi quan sát trước và sau va chạm.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Va chạm mềm\"\n        - button \"02 Đàn hồi một phần\"\n        - button \"03 Đàn hồi hoàn toàn\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 6,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 7,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 8,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c17\\01-mom-canvas.png",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 9,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c17\\02-mom-controls.png",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 12,
+   "action": "tap",
+   "note": "Run momentum collision",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 14,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 15,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 16,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c17\\03-mom-running.png",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  }
+ ],
+ "consoleErrors": []
+}

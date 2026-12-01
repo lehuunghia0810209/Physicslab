@@ -1,0 +1,98 @@
+{
+ "plan": "b14",
+ "device": "desktop 1280x720",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Ideal Gas at 1280x720",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Switch to Teacher GV mode",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 4,
+   "action": "click",
+   "note": "Enter Presentation mode",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b14\\01-gas-1280-light-present.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 7,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: NHIỆT HỌC · LỚP 12\n  - heading \"Khí lí tưởng và các quá trình\" [level=1]\n  - paragraph: Điều khiển piston và quan sát mối liên hệ giữa áp suất, thể tích, nhiệt độ cùng trao đổi năng lượng.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh MÔ HÌNH KHÍ LÍ TƯỞNG ĐƠN NGUYÊN TỬ\"\n  - strong: t = 0,00 s\n  - group \"Tình huống thí nghiệm khí\":\n    - button \"Giãn nở\"\n    - button \"Nén khí\"\n    - 'button \"Đẳng tích: gia nhiệt\"'\n  - group \"Thao tác trực tiếp với bình khí\":\n    - button \"➕ Bơm khí\"\n    - button \"➖ Xả khí\"\n    - button \"♨️ Gia nhiệt\"\n    - button \"❄️ Làm lạnh\"\n  - group \"Bình khí có piston kéo được, các phân tử khí minh họa chuyển động nhiệt\":\n    - img \"Nhiệt kế thang Kelvin\": 0 250 500 750 1000 K 300 K\n    - slider \"Kéo piston để điều chỉnh thể tích cuối\"\n    - text: V hiện tại = 0,020 m³ V đích = 0,040 m³\n    - img \"Đồng hồ áp suất khí\": ÁP SUẤT 124,72 kPa\n    - text: KHÍ LÍ TƯỞNG · MÔ HÌNH VI MÔ KÉO PISTON ↔\n  - text: \"│ Nét đứt: thể tích đích, nét liền: piston thực Phân tử khí đang chuyển động Chuyển động minh họa · số đo lấy từ PV = nRT\"\n  - paragraph: Kéo piston sang trái hoặc phải để thay đổi thể tích cuối. Khi chọn đẳng tích, piston được cố định. Vị trí piston dùng thang logarit để dễ thấy cả thể tích nhỏ; số đo và công thức luôn sử dụng thể tích thực.\n  - text: Áp suất P\n  - strong: 124.716,94\n  - text: Pa Thể tích V\n  - strong: 0,02\n  - text: m³ Nhiệt độ T\n  - strong: 300,00\n  - text: K Nội năng U\n  - strong: 3.741,51\n  - text: J Công W\n  - strong: 0,00\n  - text: J Nhiệt lượng Q\n  - strong: 0,00\n  - text: J\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tiến trình / 10,00 s\n  - slider \"Tiến trình quá trình nhiệt\": \"0\"\n  - complementary:\n    - heading \"Điều kiện ban đầu và quá trình\" [level=2]\n    - text: Quá trình nhiệt\n    - combobox \"Chọn quá trình nhiệt\":\n      - option \"Đẳng nhiệt\" [selected]\n      - option \"Đẳng áp\"\n      - option \"Đẳng tích\"\n    - text: Lượng chất n\n    - strong: 1,00 mol\n    - slider \"Lượng chất n\": \"1\"\n    - text: Thể tích đầu V₀\n    - strong: 0,02 m³\n    - slider \"Thể tích đầu V₀\": \"0.02\"\n    - text: Thể tích cuối V₁\n    - strong: 0,04 m³\n    - slider \"Thể tích cuối V₁\": \"0.04\"\n    - text: Nhiệt độ đầu T₀\n    - strong: 300,00 K\n    - slider \"Nhiệt độ đầu T₀\": \"300\"\n    - paragraph: PV = nRT · P = 124.716,94 Pa · W = 0,00 J · ΔU = 0,00 J · Q = ΔU + W\n    - paragraph: \"PV = nRT, khí lí tưởng đơn nguyên tử: U = 3nRT/2. Quy ước W dương khi khí sinh công, Q = ΔU + W.\"\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo piston để thay đổi thể tích; theo dõi va chạm của phân tử.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đẳng nhiệt\"\n        - button \"02 Đẳng áp\"\n        - button \"03 Đẳng tích\"\n      - group: 💡 Dự đoán trước khi thử\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 8,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1280,
+    "viewport": 1280,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 9,
+   "action": "click",
+   "note": "Switch to Dark theme",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b14\\02-gas-1280-dark-present.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b14\\03-gas-1280-dark-full.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  }
+ ],
+ "consoleErrors": []
+}

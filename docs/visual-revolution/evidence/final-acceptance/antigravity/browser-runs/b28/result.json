@@ -1,0 +1,318 @@
+{
+ "plan": "b28",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Keyboard-only: check if point charges q1/q2 on Electric Field are keyboard-reachable",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 2,
+   "action": "press",
+   "note": "Tab into Electric Field canvas/controls",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 3,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Vị trí điện tích 1",
+    "id": "",
+    "rect": [
+     544,
+     584,
+     58,
+     66
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 4,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 5,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Vị trí điện tích 2",
+    "id": "",
+    "rect": [
+     717,
+     584,
+     62,
+     66
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 6,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 7,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Vị trí đầu dò điện trường",
+    "id": "",
+    "rect": [
+     636,
+     514,
+     48,
+     48
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 8,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 9,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Lưỡng cực +/−",
+    "id": "",
+    "rect": [
+     318,
+     838,
+     115,
+     44
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b28\\01-kb-efield-focus.png",
+   "ok": true,
+   "url": "/#/simulation/electric-field"
+  },
+  {
+   "i": 11,
+   "action": "goto",
+   "note": "Keyboard-only: test Wave on String handles",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 13,
+   "action": "press",
+   "note": "Tab to Wave probe handle",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 14,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Vị trí đầu dò",
+    "id": "wave-probe-control",
+    "rect": [
+     516,
+     379,
+     197,
+     197
+    ],
+    "outline": "solid 3px rgb(18, 111, 189)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b28\\02-kb-wave-handle1.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 16,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 17,
+   "action": "press",
+   "note": "Tab to Wave source handle",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 18,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Biên độ nguồn",
+    "id": "wave-source-control",
+    "rect": [
+     286,
+     492,
+     265,
+     238
+    ],
+    "outline": "solid 3px rgb(18, 111, 189)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b28\\03-kb-wave-handle2.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 20,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 21,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 22,
+   "action": "goto",
+   "note": "Keyboard-only: test vector arrow handles on Tools page",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 23,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 24,
+   "action": "press",
+   "note": "Tab 1 in Tools",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 25,
+   "action": "focused",
+   "focused": {
+    "tag": "svg",
+    "role": "group",
+    "name": "Bàn tổng hợp hai lực bằng vectơ; có thể kéo đầu mũi tên F1 và F2",
+    "id": "vector-workspace-svg",
+    "rect": [
+     311,
+     484,
+     723,
+     407
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 26,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b28\\04-kb-tools-vec1.png",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 27,
+   "action": "press",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 28,
+   "action": "press",
+   "note": "Tab 2 in Tools",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 29,
+   "action": "focused",
+   "focused": {
+    "tag": "circle",
+    "role": "slider",
+    "name": "Kéo đầu lực F1",
+    "id": "vector-handle-a",
+    "rect": [
+     660,
+     593,
+     127,
+     127
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 30,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b28\\05-kb-tools-vec2.png",
+   "ok": true,
+   "url": "/#/tools"
+  }
+ ],
+ "consoleErrors": []
+}

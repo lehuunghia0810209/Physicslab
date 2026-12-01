@@ -60,3 +60,13 @@ body[data-theme='dark'] .secondary:hover { background: rgba(114, 215, 199, 0.08)
   .mobile-break { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms; } }
+
+/* 2.5: in dark theme --ink is light, so the skip link needs its own dark ink */
+body[data-theme='dark'] .skip-link{background:#e9f6f3;color:#0d262b}
+
+/* Vector notation drawn by CSS (see src/app/vector-notation.js): Segoe UI lacks U+20D7. */
+.vec{position:relative;display:inline-block;padding-top:.32em;line-height:1}
+.vec::before{content:'→';position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:.62em;line-height:1;font-weight:700;pointer-events:none}
+
+/* The hidden attribute always wins (several component rules set display:flex/grid and leaked hidden panels). */
+[hidden]{display:none!important}

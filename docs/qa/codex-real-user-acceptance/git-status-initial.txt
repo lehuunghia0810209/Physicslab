@@ -1,0 +1,118 @@
+﻿ D PhysicsLab_1.2_Roadmap.md
+ M browser-check.cjs
+ M docs/AI_PROJECT_CONTEXT.md
+ M docs/visual-revolution/CHECKPOINT.md
+ M docs/visual-revolution/VISUAL_QA.md
+ M scripts/browser-check.cjs
+ M src/app/learning-overview.js
+ M src/app/quick-search.js
+ M src/app/router.js
+ M src/app/shell.js
+ M src/app/simulation-studio.js
+ M src/core/circuit-workbench.js
+ M src/core/electric-field-lines.js
+ M src/core/incline-release.js
+ M src/core/lab-16-physics.js
+ M src/core/lab-experiments.js
+ M src/core/lab-guide.js
+ M src/core/lab-workbench-model.js
+ M src/core/newton.js
+ M src/core/notebook-report.js
+ M src/core/optics.js
+ M src/core/projectile.js
+ M src/data/curriculum.js
+ M src/data/experiment-guides.js
+ M src/data/exploration-missions.js
+ M src/data/learning/advanced-builder.js
+ M src/data/learning/grade10-mechanics.js
+ M src/data/learning/grade10.js
+ M src/data/learning/grade11.js
+ M src/data/learning/grade12.js
+ M src/data/learning/lesson-content.js
+ M src/data/registry.js
+ M src/engines/graph-series.js
+ M src/engines/graph.js
+ M src/main.js
+ M src/pages/advanced-labs.js
+ M src/pages/circuit-workbench.js
+ M src/pages/explorer3d.js
+ M src/pages/home.js
+ M src/pages/hooke-workbench.js
+ M src/pages/lab-16-scenes.js
+ M src/pages/lab-16-workbench.js
+ M src/pages/lab-discovery.js
+ M src/pages/lab-live-stage.js
+ M src/pages/lab-notebook.js
+ M src/pages/lab-scenes.js
+ M src/pages/lab.js
+ M src/pages/library.js
+ M src/pages/tools.js
+ M src/simulations/field/field.css
+ M src/simulations/field/index.js
+ M src/simulations/friction/index.js
+ M src/simulations/inclined/inclined.css
+ M src/simulations/inclined/index.js
+ M src/simulations/magnetism/index.js
+ M src/simulations/magnetism/magnetism.css
+ M src/simulations/mechanics-apparatus.js
+ M src/simulations/mechanics-view.js
+ M src/simulations/momentum/index.js
+ M src/simulations/newton/index.js
+ M src/simulations/newton/newton.css
+ M src/simulations/optics/index.js
+ M src/simulations/optics/optics.css
+ M src/simulations/projectile/index.js
+ M src/simulations/projectile/projectile.css
+ M src/simulations/projectile/scene.js
+ M src/simulations/simulation-first-half.css
+ M src/simulations/thermal/index.js
+ M src/simulations/thermal/thermal.css
+ M src/simulations/waves/index.js
+ M src/simulations/waves/waves.css
+ M src/simulations/work-energy/index.js
+ M src/styles/base.css
+ M src/styles/circuit-workbench.css
+ M src/styles/depth-2-5.css
+ M src/styles/exploration-studio.css
+ M src/styles/lab.css
+ M src/styles/polish.css
+ M src/styles/remake-studio.css
+ M src/styles/simulation-experience.css
+ M src/styles/tokens.css
+ M tests/graph-series.test.js
+ M tests/incline-release.test.js
+ M tests/lab-15-live-workbench.test.js
+ M tests/lab-experiments.test.js
+ M tests/learning-content.test.js
+ M tests/notebook-report.test.js
+ M tests/optics.test.js
+?? .claude/
+?? .planning/
+?? .playwright-cli/
+?? PhysicsLab-PWA-Stale-Chunks-Fix.patch
+?? browser-smoke.cjs
+?? circuit-smoke.html
+?? create-preview.py
+?? docs/PHYSICSLAB_2_5_DOC_PROPOSALS.md
+?? docs/PHYSICSLAB_PWA_FREE_HOTFIX.md
+?? docs/REPO_CLEANUP_REPORT.md
+?? docs/standards/
+?? docs/visual-revolution/CLAUDE_INDEPENDENT_FINAL_REVIEW.md
+?? docs/visual-revolution/CODEX_TO_CLAUDE_HANDOFF.md
+?? docs/visual-revolution/FINAL_ACCEPTANCE.md
+?? docs/visual-revolution/FINAL_STANDARDIZATION_AND_PACKAGING.md
+?? docs/visual-revolution/evidence/claude-final/
+?? docs/visual-revolution/evidence/final-acceptance/
+?? docs/visual-revolution/evidence/final-audit/
+?? physics_extracted/
+?? scripts/scientific-audit.cjs
+?? src/app/vector-notation.js
+?? src/simulations/thermal/pressure-gauge.js
+?? tests/circuit-kirchhoff-oracles.test.js
+?? tests/claude-independent-oracles.test.js
+?? tests/field-lines-oracles.test.js
+?? tests/newton-continuation.test.js
+?? tests/no-dev-host.test.js
+?? tests/pressure-gauge.test.js
+?? tests/scientific-oracles.test.js
+?? tests/vector-notation.test.js

@@ -127,8 +127,17 @@ export function solveBench(input) {
   }
   let invalid = false;
   for (const island of islands.values()) {
-    const batteries = sources.filter(p => island.has(endpoints.get(p.id)[0]));
-    if (batteries.length === 0) continue;
+    const cells = sources.filter(p => island.has(endpoints.get(p.id)[0]));
+    if (cells.length === 0) continue;
+    // Identical ideal cells on the same node pair with the same polarity form one parallel bank (E_b = E);
+    // they share its current equally. Different EMFs or opposed poles in parallel stay unsolvable.
+    const banks = [];
+    for (const cell of cells) {
+      const [a, b] = endpoints.get(cell.id);
+      const bank = banks.find(item => item.a === a && item.b === b && Math.abs(item.cells[0].value - cell.value) < 1e-9);
+      if (bank) bank.cells.push(cell); else banks.push({ a, b, cells: [cell] });
+    }
+    const batteries = banks.map(bank => bank.cells[0]);
     const base = endpoints.get(batteries[0].id)[1];
     const unknownNodes = [...island].filter(n => n !== base);
     const m = unknownNodes.length + batteries.length;
@@ -166,10 +175,12 @@ export function solveBench(input) {
         powers[part.id] = currents[part.id] * currents[part.id] * part.value;
       }
     }
-    batteries.forEach((part, i) => {
+    banks.forEach((bank, i) => {
       const c = unknownNodes.length + i;
-      currents[part.id] = solution[c];
-      powers[part.id] = voltages[part.id] * currents[part.id]; // negative means delivered power
+      for (const part of bank.cells) {
+        currents[part.id] = solution[c] / bank.cells.length;
+        powers[part.id] = voltages[part.id] * currents[part.id]; // negative means delivered power
+      }
     });
   }
   if (invalid) {
@@ -204,11 +215,20 @@ export function solveBench(input) {
     return outflow;
   }
   for (const name of portNames) if (!seen.has(name)) traverse(name);
-  const totalCurrent = sources.reduce((sum, part) => sum + Math.max(0, -currents[part.id]), 0);
+  // Cells sharing the same node pair are in parallel (their currents add); separate groups are taken as a
+  // series string carrying one common current. Summing every cell would double the current of series cells.
+  const groups = new Map();
+  for (const part of sources) {
+    const key = [...endpoints.get(part.id)].sort().join('|');
+    const group = groups.get(key) || { current: 0, emf: Math.abs(voltages[part.id]) };
+    group.current += Math.max(0, -currents[part.id]); groups.set(key, group);
+  }
+  const totalCurrent = groups.size ? Math.max(...[...groups.values()].map(group => group.current)) : 0;
+  const sourceVoltage = [...groups.values()].filter(group => group.current > 1e-12).reduce((sum, group) => sum + group.emf, 0);
   const totalPower = sources.reduce((sum, part) => sum + Math.max(0, -powers[part.id]), 0);
   const status = sources.length === 0 ? 'no-source' : totalCurrent < 1e-7 ? 'open' : 'running';
   const message = status === 'no-source' ? 'Hãy thêm nguồn điện và nối thành mạch kín.'
     : status === 'open' ? 'Mạch chưa kín. Hãy kiểm tra dây nối hoặc đóng công tắc.'
       : 'Mạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.';
-  return { status, message, bench, currents, voltages, powers, wireCurrents, totalCurrent, totalPower };
+  return { status, message, bench, currents, voltages, powers, wireCurrents, totalCurrent, totalPower, sourceVoltage };
 }

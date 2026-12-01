@@ -1,0 +1,237 @@
+{
+ "plan": "e03",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e03\\01-hooke-table-light.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 7,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 9,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: PHÒNG THÍ NGHIỆM ẢO\n  - heading \"Khám phá và thực hành\" [level=1]\n  - paragraph: Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.\n  - group \"Chế độ phòng thí nghiệm\":\n    - button \"Có hướng dẫn\" [pressed]\n    - button \"Tự do\"\n  - text: PHYSICSLAB 2.5 · VIRTUAL LAB\n  - region \"Chọn thí nghiệm\":\n    - text: CHƯƠNG TRÌNH THPT\n    - heading \"Chọn lớp để thực hành\" [level=2]\n    - group \"Chọn chương trình thí nghiệm\":\n      - button \"Lớp 10\"\n      - button \"Lớp 11\" [pressed]\n      - button \"Lớp 12\"\n    - status: Chương trình lớp 11 · Chọn một bàn thí nghiệm bên dưới, hoặc tìm theo tên và lĩnh vực.\n    - strong: Chọn bàn thí nghiệm\n    - text: Chạm một thí nghiệm để bắt đầu Tìm thí nghiệm\n    - searchbox \"Tìm thí nghiệm\"\n    - group \"Lọc thí nghiệm theo lĩnh vực\":\n      - button \"Tất cả\" [pressed]\n      - button \"Cơ học\"\n      - button \"Điện học\"\n      - button \"Sóng\"\n      - button \"Từ trường\"\n      - button \"Quang học\"\n      - button \"Nhiệt học\"\n      - button \"Đặt lại bộ lọc\"\n    - status: 6 thí nghiệm lớp 11\n    - button \"Lắp mạch điện tương tác Lắp linh kiện · Nối dây · Đo dòng điện\":\n      - strong: Lắp mạch điện tương tác\n      - text: Lắp linh kiện · Nối dây · Đo dòng điện\n    - button \"Lò xo Hooke Treo quả cân · Quan sát dao động · Đo lực\":\n      - strong: Lò xo Hooke\n      - text: Treo quả cân · Quan sát dao động · Đo lực\n    - button \"Đo tốc độ truyền sóng Đo quãng đường truyền và thời gian tương ứng; xác định tốc độ từ độ dốc x–t.\" [pressed]:\n      - strong: Đo tốc độ truyền sóng\n      - text: Đo quãng đường truyền và thời gian tương ứng; xác định tốc độ từ độ dốc x–t.\n    - button \"Dựng ảnh qua thấu kính Thay đổi khoảng cách vật và đo khoảng cách ảnh, độ phóng đại.\":\n      - strong: Dựng ảnh qua thấu kính\n      - text: Thay đổi khoảng cách vật và đo khoảng cách ảnh, độ phóng đại.\n    - button \"Dao động điều hòa của lò xo Đo gia tốc và li độ, kiểm tra a = −ω²x và xác định chu kỳ dao động.\":\n      - strong: Dao động điều hòa của lò xo\n      - text: Đo gia tốc và li độ, kiểm tra a = −ω²x và xác định chu kỳ dao động.\n    - button \"Giao thoa hai sóng Thay đổi độ lệch pha, đo li độ tổng và tìm điều kiện giao thoa triệt tiêu.\":\n      - strong: Giao thoa hai sóng\n      - text: Thay đổi độ lệch pha, đo li độ tổng và tìm điều kiện giao thoa triệt tiêu.\n  - region \"Bàn thí nghiệm Vật lý\":\n    - text: THÍ NGHIỆM THEO CHỦ ĐỀ\n    - heading \"Bàn thí nghiệm Vật lý\" [level=2]\n    - paragraph: Quan sát hình bố trí, điều chỉnh điều kiện, ghi số đo theo độ chia dụng cụ và rút kết luận.\n    - region \"Các bước thí nghiệm có hướng dẫn\":\n      - list:\n        - listitem:\n          - strong: Chuẩn bị dụng cụ\n          - text: Đang làm\n        - listitem:\n          - strong: Điều chỉnh điều kiện\n          - text: Chưa làm\n        - listitem:\n          - strong: Ghi phép đo đầu tiên\n          - text: Chưa làm\n        - listitem:\n          - strong: Đo ở ít nhất 3 giá trị khác nhau\n          - text: Chưa làm\n        - listitem:\n          - strong: Phân tích và lưu kết quả\n          - text: Chưa làm\n      - status: \"Bước 1: Mở “Danh mục dụng cụ” hoặc phần độ chia để biết mỗi đại lượng được đo bằng gì.\"\n    - text: Thí nghiệm\n    - combobox \"Thí nghiệm\":\n      - option \"Định luật II Newton\"\n      - option \"Đo tốc độ truyền sóng\" [selected]\n      - option \"Dựng ảnh qua thấu kính\"\n      - option \"Khảo sát lực ma sát\"\n      - option \"Công và định lý công–động năng\"\n      - option \"Bảo toàn động lượng khi va chạm\"\n      - option \"Dao động điều hòa của lò xo\"\n      - option \"Giao thoa hai sóng\"\n      - option \"Lực Lorentz lên hạt tích điện\"\n      - option \"Suất điện động cảm ứng\"\n      - option \"Tầm xa theo góc phóng\"\n      - option \"Gia tốc trên mặt phẳng nghiêng\"\n    - heading \"Đo tốc độ truyền sóng\" [level=3]\n    - paragraph: Đo quãng đường truyền và thời gian tương ứng; xác định tốc độ từ độ dốc x–t.\n    - text: 🖱️ Kéo dụng cụ trên bàn · ⌨️ Dùng Tab để chọn điều khiển · Ghi số đo vào sổ phía dưới PHYSICSLAB 1.7 · BÀN THỰC HÀNH\n    - heading \"DÂY SÓNG & ĐỒNG HỒ ĐO\" [level=3]\n    - paragraph: Đo quãng đường truyền và thời gian tương ứng; xác định tốc độ từ độ dốc x–t.\n    - text: TỰ KHÁM PHÁ Nguồn\n    - combobox \"Nguồn\":\n      - option \"Phát xung\" [selected]\n      - option \"Rung tuần hoàn\"\n    - text: Đầu dây\n    - combobox \"Đầu dây\":\n      - option \"Cố định\" [selected]\n      - option \"Tự do\"\n    - button \"▶ Phát sóng\"\n    - button \"↺ Thử lại\"\n    - button \"½× Chậm\"\n    - group \"Đo tốc độ truyền sóng. Kéo các tay nắm phát sáng. Dùng Tab đến nút điều khiển, dùng mũi tên khi chọn canvas.\"\n    - text: ● Sẵn sàng · Kéo vật thể để bắt đầu\n    - paragraph: ↔ Vuốt vùng trống trên bàn để xem toàn bộ thiết bị. Kéo tay nắm xanh để thao tác.\n    - text: VẬN TỐC\n    - strong: 6.00 m/s\n    - text: VỊ TRÍ ĐẦU DÒ\n    - strong: 4.00 m\n    - text: LI ĐỘ TẠI ĐẦU DÒ\n    - strong: 0.00 m\n    - heading \"Thử → Quan sát → Giải thích\" [level=4]\n    - list:\n      - listitem: Chọn Phát xung rồi quan sát xung đi qua đầu dò.\n      - listitem: Di chuyển đầu dò đến vị trí mới để đo thời gian truyền.\n      - listitem: Thử đổi đầu cố định/tự do; quan sát xung phản xạ.\n    - status: Kéo tay nắm màu xanh hoặc dùng các nút gợi ý phía trên.\n    - heading \"Dụng cụ đo & số liệu\" [level=4]\n    - paragraph:\n      - text: Số đọc hiển thị trên bàn thay đổi cùng thí nghiệm. Dùng\n      - strong: Ghi phép đo\n      - text: để lưu giá trị mô hình vào sổ và đồ thị ở phía dưới.\n    - paragraph: \"Thời gian: 0 s\"\n    - button \"＋ Ghi phép đo\"\n    - group: Giải thích mô hình Vật lý và giới hạn\n    - paragraph: \"Hỗ trợ bàn phím: khi chọn vùng thí nghiệm, phím ← → thay đổi vị trí đầu dò. Space phát/dừng khi có đồng hồ.\"\n    - group: Danh mục dụng cụ thực hành\n    - group: ⚙ Điều chỉnh thông số & chọn độ chia dụng cụ (nâng cao)\n    - status: Dữ liệu thí nghiệm được lưu tự động trên thiết bị này.\n    - button \"Ghi phép đo\"\n    - button \"Xuất CSV\" [disabled]\n    - button \"Tải báo cáo\" [disabled]\n  ",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 10,
+   "action": "scroll",
+   "ok": false,
+   "error": "locator.scrollIntoViewIfNeeded: Timeout 29991.645ms exceeded.",
+   "url": "/#/lab"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e03\\02-lab-wave-speed.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 13,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 15,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 16,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 17,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e03\\03-lab-circuit-notebook-before.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 18,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 20,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 21,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 22,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 23,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 24,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 25,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 26,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e03\\04-lab-circuit-obs-recorded.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 27,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 28,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 29,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 30,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 31,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e03\\05-lab-notebook-after-sync.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 32,
+   "action": "reload",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 33,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 34,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 35,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 36,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e03\\06-lab-notebook-after-reload.png",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

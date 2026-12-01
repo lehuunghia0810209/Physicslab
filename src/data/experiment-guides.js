@@ -12,6 +12,6 @@ export const experimentGuides = Object.freeze({
   'electric-field': ['Kéo điện tích dương/âm và đầu dò trên bản đồ điện trường.', 'Đọc hướng véc-tơ điện trường và điện thế tại điểm khảo sát.', 'Điểm nào điện trường triệt tiêu khi hai điện tích cùng độ lớn?'],
   'magnetic-field': ['Thay dấu điện tích và góc giữa vận tốc với từ trường.', 'Quan sát sự đổi chiều lực Lorentz và suất điện động cảm ứng.', 'Khi vận tốc song song với B, lực từ tác dụng lên hạt bằng bao nhiêu?'],
   lens: ['Kéo vật lại gần và ra xa thấu kính.', 'Quan sát tia sáng, vị trí và chiều cao ảnh ở hai phía tiêu điểm.', 'Vì sao khi vật nằm trong tiêu cự, ảnh trở thành ảnh ảo?'],
-  'ideal-gas': ['Kéo piston và chọn quá trình đẳng nhiệt/đẳng áp/đẳng tích.', 'So sánh áp suất, thể tích và nhiệt độ khi trạng thái thay đổi.', 'Kiểm tra PV = nRT và quan hệ nhiệt – công – nội năng.']
+  'ideal-gas': ['Kéo piston và chọn quá trình đẳng nhiệt/đẳng áp/đẳng tích.', 'So sánh áp suất, thể tích và nhiệt độ khi trạng thái thay đổi.', 'Kiểm tra pV = nRT và quan hệ nhiệt – công – nội năng.']
 });
 export function guideForSimulation(id) { return experimentGuides[id] || null; }

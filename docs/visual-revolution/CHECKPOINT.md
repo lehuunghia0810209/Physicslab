@@ -1,6 +1,6 @@
 # Visual Revolution — Checkpoint
 
-Cập nhật: 2026-11-27. Tài liệu điều phối duy nhất của đợt nâng cấp đồ họa; kiến trúc engine vẫn ở `docs/PHYSICSLAB_VISUAL_ENGINE_ARCHITECTURE.md` và `docs/CLAUDE_SIMULATION_VISUAL_HANDOFF.md`.
+Cập nhật: 2026-11-30. Các mục đợt 1/2 ghi lại lịch sử ngày 27/11; vòng scientific audit hiện tại được tổng hợp ở `CODEX_TO_CLAUDE_HANDOFF.md`. Kiến trúc engine vẫn ở `docs/PHYSICSLAB_VISUAL_ENGINE_ARCHITECTURE.md` và `docs/CLAUDE_SIMULATION_VISUAL_HANDOFF.md`.
 
 ## Nguyên tắc đã áp dụng
 
@@ -74,7 +74,19 @@ Lỗi tự phát hiện: id `gas-heat` của nhóm SVG mới trùng id ô "Nhi�
 
 ## Bước tiếp theo
 
+### Scientific audit — 2026-11-30
+
+Vòng audit cục bộ trên HEAD `7d55211` có sửa renderer/nhãn khoa học chưa commit: điểm đặt lực, tỉ lệ lực, ma sát/hợp lực, chuyển động bị chặn bởi viewport, chấm hoạt nghiệm và trạng thái so sánh ném xiên. Không đổi công thức core, storage hay SW. Regression khoa học bổ sung và evidence ở `evidence/final-audit/`; trạng thái bàn giao đầy đủ ở `CODEX_TO_CLAUDE_HANDOFF.md`. Các số đo/nghiệm thu ngày 27 ở trên là lịch sử, không thay thế kiểm tra hiện tại. Antigravity CLI bị từ chối quyền đọc trong chế độ headless, nên chưa có retest độc lập.
+
+### Các bước từng ghi ngày 27/11 (lịch sử)
+
+Người dùng xác nhận trong phiên 30/11: bỏ Anti khi không khả dụng, Codex tự thực hiện QA; Anti không còn là điều kiện nghiệm thu của vòng này.
+
 1. Nâng cấp `mechanics-view.js` một lần cho Friction / Work-energy / Momentum (khối, xe, ray, vectơ lực).
 2. Inclined, Electric field, Magnetic field, Circuit.
 3. Chạy `node scripts/perf-audit.cjs dist <label>` để so sánh với số đo trong handoff mục 10.
 4. Antigravity review vòng 2 có screenshot (cần cung cấp tên file cụ thể trong prompt vì agy không liệt kê được thư mục).
+
+## Đợt Claude độc lập (2026-12-01)
+
+Báo cáo: `CLAUDE_INDEPENDENT_FINAL_REVIEW.md`; bằng chứng: `evidence/claude-final/`. Trạng thái: **RELEASE CANDIDATE — REMAINING VALIDATION REQUIRED**. Release gate 328/328 + 71/71, audit khoa học 19/19, axe 0 vi phạm (144 incomplete), Firefox/WebKit 26/26. Chưa commit/push/deploy.

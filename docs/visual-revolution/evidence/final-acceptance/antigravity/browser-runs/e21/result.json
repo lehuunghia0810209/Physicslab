@@ -1,0 +1,123 @@
+{
+ "plan": "e21",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 5,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 7,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e21\\01-lab-circuit-notebook-rows.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 10,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 13,
+   "action": "click",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 15,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 16,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 18,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e21\\02-hooke-table-with-row.png",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

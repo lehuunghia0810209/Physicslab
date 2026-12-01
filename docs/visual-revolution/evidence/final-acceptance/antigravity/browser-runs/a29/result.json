@@ -1,0 +1,60 @@
+{
+ "plan": "a29",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Lab and switch to Free Lab (Tự do) mode",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Switch to Free Lab mode",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 4,
+   "action": "click",
+   "note": "Explore Grade 10 Free Lab experiments",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a29\\01-lab-free-grade10.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 7,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: PHÒNG THÍ NGHIỆM ẢO\n  - heading \"Khám phá và thực hành\" [level=1]\n  - paragraph: Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.\n  - group \"Chế độ phòng thí nghiệm\":\n    - button \"Có hướng dẫn\"\n    - button \"Tự do\" [pressed]\n  - text: PHYSICSLAB 2.5 · VIRTUAL LAB\n  - region \"Chọn thí nghiệm\":\n    - text: CHƯƠNG TRÌNH THPT\n    - heading \"Chọn lớp để thực hành\" [level=2]\n    - group \"Chọn chương trình thí nghiệm\":\n      - button \"Lớp 10\" [pressed]\n      - button \"Lớp 11\"\n      - button \"Lớp 12\"\n    - status: Chương trình lớp 10 · Chọn một bàn thí nghiệm bên dưới, hoặc tìm theo tên và lĩnh vực.\n    - strong: Chọn bàn thí nghiệm\n    - text: Chạm một thí nghiệm để bắt đầu Tìm thí nghiệm\n    - searchbox \"Tìm thí nghiệm\"\n    - group \"Lọc thí nghiệm theo lĩnh vực\":\n      - button \"Tất cả\" [pressed]\n      - button \"Cơ học\"\n      - button \"Điện học\"\n      - button \"Sóng\"\n      - button \"Từ trường\"\n      - button \"Quang học\"\n      - button \"Nhiệt học\"\n      - button \"Đặt lại bộ lọc\"\n    - status: 7 thí nghiệm lớp 10\n    - button \"Lò xo Hooke Treo quả cân · Quan sát dao động · Đo lực\" [pressed]:\n      - strong: Lò xo Hooke\n      - text: Treo quả cân · Quan sát dao động · Đo lực\n    - button \"Định luật II Newton Thay đổi lực kéo, đo gia tốc và kiểm tra a = Fnet/m.\":\n      - strong: Định luật II Newton\n      - text: Thay đổi lực kéo, đo gia tốc và kiểm tra a = Fnet/m.\n    - button \"Khảo sát lực ma sát Thay đổi lực kéo, đo lực ma sát và xác định ngưỡng trượt.\":\n      - strong: Khảo sát lực ma sát\n      - text: Thay đổi lực kéo, đo lực ma sát và xác định ngưỡng trượt.\n    - button \"Công và định lý công–động năng Thay đổi quãng đường, đo tổng công và đối chiếu độ biến thiên động năng.\":\n      - strong: Công và định lý công–động năng\n      - text: Thay đổi quãng đường, đo tổng công và đối chiếu độ biến thiên động năng.\n    - button \"Bảo toàn động lượng khi va chạm Thay đổi khối lượng và vận tốc, so sánh tổng động lượng trước và sau va chạm.\":\n      - strong: Bảo toàn động lượng khi va chạm\n      - text: Thay đổi khối lượng và vận tốc, so sánh tổng động lượng trước và sau va chạm.\n    - button \"Tầm xa theo góc phóng Thay đổi góc phóng, đo tầm xa và đối chiếu quỹ đạo ném xiên.\":\n      - strong: Tầm xa theo góc phóng\n      - text: Thay đổi góc phóng, đo tầm xa và đối chiếu quỹ đạo ném xiên.\n    - button \"Gia tốc trên mặt phẳng nghiêng Thay đổi góc nghiêng, đo gia tốc của vật dọc theo mặt phẳng.\":\n      - strong: Gia tốc trên mặt phẳng nghiêng\n      - text: Thay đổi góc nghiêng, đo gia tốc của vật dọc theo mặt phẳng.\n  - region \"Bàn thí nghiệm lò xo Hooke\":\n    - paragraph: CƠ HỌC · LỚP 10/12 · PHÒNG THÍ NGHIỆM TƯƠNG TÁC\n    - heading \"Lò xo & định luật Hooke\" [level=2]\n    - paragraph: Tự treo quả cân, kéo lò xo rồi thả. Quan sát lực, dao động và đọc thước ngay trên bàn thực nghiệm.\n    - text: Bàn thực nghiệm 01 Gắn quả cân vào lò xo 02 Kéo vật xuống và thả 03 Đọc thước · Ghi kết quả\n    - region \"Bàn treo lò xo\":\n      - strong: GIÁ TREO LÒ XO\n      - text: k = 25 N/m · g = 9,81 m/s²\n      - button \"⏸ Tạm dừng\"\n      - button \"⊙ Về cân bằng\"\n      - checkbox \"Vectơ lực\"\n      - text: Vectơ lực\n      - img \"Bàn thí nghiệm. Kéo quả cân dọc theo lò xo để làm vật dao động. Dùng các nút quả cân phía dưới để thêm khối lượng.\":\n        - text: Vị trí tự nhiên 0,0 m 0,2 m 0,4 m 0,6 m 0,8 m 1,0 m 1,2 m 1,4 m 1,6 m THƯỚC ĐỘ DÃN\n        - 'slider \"Quả cân: kéo lên xuống để kích thích dao động\"': 0,50 kg\n        - text: Kéo quả cân ↕ · Khi thả, lò xo dao động rồi dần ổn định\n      - strong: KHAY QUẢ CÂN\n      - paragraph: Kéo quả cân vào giá treo hoặc nhấn để thêm. Tối đa 1 kg.\n      - button \"Thêm quả cân 0,10 kilôgam\": 100 g + 0,10 kg\n      - button \"Thêm quả cân 0,20 kilôgam\": 200 g + 0,20 kg\n      - button \"Thêm quả cân 0,50 kilôgam\": 500 g + 0,50 kg\n      - button \"↶ Tháo hết\"\n    - complementary:\n      - strong: ĐỒNG HỒ ĐO\n      - text: Cân bằng Khối lượng\n      - strong: 0,50 kg\n      - text: Trọng lực P\n      - strong: 4,905 N\n      - text: Độ dãn hiện thời\n      - strong: 0,196 m\n      - text: Lực đàn hồi\n      - strong: 4,905 N\n      - text: Vị trí so với cân bằng v = 0,000 m/s\n      - paragraph: Chỉ ghi phép đo khi vật đứng yên ở vị trí cân bằng. Các mũi tên thể hiện lực tức thời khi dao động.\n      - strong: THỰC HÀNH & ĐO ĐẠC\n      - text: F = kΔx\n      - button \"◉ Ghi một phép đo\"\n      - status: Lò xo đã treo quả cân. Hãy kéo quả cân rồi thả để quan sát dao động.\n      - button \"↓ Xuất CSV\" [disabled]\n      - button \"Xóa phép đo\" [disabled]\n      - group:\n        - strong: ⚙ Cấu hình lò xo & dụng cụ\n        - text: Đổi lò xo, trọng trường, độ chia\n      - group: ❔ Vì sao vật dao động?\n    - paragraph: SỔ THÍ NGHIỆM\n    - heading \"Đo nhiều quả cân để tìm độ cứng k\" [level=3]\n    - paragraph: Chỉ kết nối những điểm đo của cùng một lò xo. Thay quả cân, chờ cân bằng rồi ghi lại.\n    - text: 0 phép đo\n    - img \"Đồ thị lực và độ dãn lò xo, 0 điểm đo\": 0 Độ dãn Δx (m) Lực F (N) 0,40 6,0\n    - paragraph: Ghi ít nhất hai phép đo có độ dãn khác nhau với cùng một lò xo để tìm độ cứng từ độ dốc F–Δx.\n    - table:\n      - rowgroup:\n        - row \"Lần Lò xo m (kg) F (N) Δx (m) k (N/m) u(k)\":\n          - columnheader \"Lần\"\n          - columnheader \"Lò xo\"\n          - columnheader \"m (kg)\"\n          - columnheader \"F (N)\"\n          - columnheader \"Δx (m)\"\n          - columnheader \"k (N/m)\"\n          - columnheader \"u(k)\"\n      - rowgroup:\n        - row \"Chưa có phép đo. Hãy treo quả cân và ghi kết quả khi lò xo đứng yên.\":\n          - cell \"Chưa có phép đo. Hãy treo quả cân và ghi kết quả khi lò xo đứng yên.\"\n  - region \"Phòng thí nghiệm nâng cao\":\n    - text: VIRTUAL LAB 3.0 · PHYSICSLAB 2.4\n    - heading \"Trạm thực hành chuyên sâu\" [level=2]\n    - paragraph: Tương tác trực tiếp với thiết bị. Mọi số đo tính từ mô hình Vật lí và có đơn vị SI.\n    - text: Lớp 11–12\n    - group \"Chọn thí nghiệm nâng cao\":\n      - button \"Lớp 12 · Cảm ứng điện từ\" [",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

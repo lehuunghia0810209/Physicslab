@@ -1,7 +1,7 @@
 export const OPTICS_DEFAULTS = Object.freeze({
   focalLength: 0.1,
   objectDistance: 0.3,
-  objectHeight: 0.02
+  objectHeight: 0.05
 });
 
 export function createThinLens(input) {

@@ -50,6 +50,36 @@ Các page và mô phỏng đều dùng dynamic `import()`. Mỗi module export `
 
 Model nhận đầu vào đã validate, tính state SI hữu hạn; UI chỉ ánh xạ control/gesture và render state. Đồ thị, readout và phép đo phải lấy từ cùng model, không hard-code kết quả. Khi thêm/sửa mô phỏng, kiểm tra registry, core model, simulation view, experiment guide, Learning/Lab links, lifecycle cleanup và tests.
 
+### Quy ước vật lí đã chốt ở đợt nghiệm thu cuối (2026-12-01)
+
+- **Mặt phẳng nghiêng** (`src/core/incline-release.js`): cuối dốc có chặn, va chạm mềm. Tại `t_impact` vận tốc là √(2as); sau đó 0,8 s vật nằm yên: v = 0, a = 0, ΣF = 0. Trên chặn F_msn + Q = P·sinθ là bài toán không xác định tĩnh (F_msn ≤ μN); hình vẽ trường hợp F_msn = μN (Q nhỏ nhất) và ghi rõ dấu ≤/≥.
+- **Sóng trên dây**: tốc độ truyền c do dây quy định; điều khiển là c và f, λ = c/f được suy ra. Model vẫn nhận (frequency, wavelength). Chế độ xung ẩn f/λ, hiện độ rộng xung. Bàn Lab `wave-speed` dùng tham số `speed`; `normalize()` trong `lab-experiments.js` giữ c = fλ cho setup cũ.
+- **Newton** (`continueNewtonMotion` trong `src/core/newton.js`): đổi điều kiện khi vật đang chạy thì nối tiếp chuyển động (x, v, lịch sử giữ nguyên, ma sát trượt ngược chiều v rồi xét lại ma sát nghỉ khi v = 0). Lịch sử thay đổi lưu trong session `newton` (`initial`, `changes`). Hình vẽ lực theo F(t) của đoạn đang hiển thị.
+- **Mạch điện** (`solveBench`): các pin cùng cặp nút, cùng chiều, cùng E gộp thành một bộ nguồn song song (E_b = E, chia đều dòng); khác E hoặc ngược cực → `conflict`. Dòng nguồn hiển thị lấy theo nhóm cặp nút (nối tiếp không cộng dòng).
+- **Cảm ứng**: pháp tuyến hướng vào trang; Φ > 0 ⇔ ⊗; I > 0 ⇔ cùng chiều kim đồng hồ; ε = −N dΦ/dt. Từ thông hiển thị theo mWb.
+- **Oracle độc lập**: `tests/claude-independent-oracles.test.js`, `circuit-kirchhoff-oracles.test.js`, `field-lines-oracles.test.js`, `newton-continuation.test.js`, `incline-release.test.js`. Kỳ vọng tính từ công thức, không đọc từ model.
+
+### Chuẩn ký hiệu SGK Kết nối tri thức (2026-12-01)
+
+Bảng chuẩn: `docs/standards/PHYSICSLAB_KNTT_NOTATION_MATRIX.md`; kiểm toán công thức và các điểm cần giáo viên xác nhận: `docs/standards/PHYSICSLAB_KNTT_FORMULA_AUDIT.md`. Khi thêm chữ hiển thị, dùng đúng các ký hiệu sau:
+
+- Thấu kính: d, d′, f, h, h′, h′/h (KHTN 9); 1/f = 1/d + 1/d′ chỉ là mở rộng.
+- Sóng: v, λ = v/f, li độ u.
+- Khí: p, pV = nRT, ΔU = A + Q (A > 0 khi khí nhận công; mô hình vẫn lưu `work` = công khí sinh ra W, giao diện hiện A = −W).
+- Ma sát: Fₘₛₙ, Fₘₛₜ, μₙ, μₜ, ΣF.
+- Năng lượng: A, Wđ, Wt, W.
+- Góc: α.
+- Điện: E đo bằng V/m; ℰ; 𝒫; Δℓ; Fđh.
+- Lực Lorentz và hệ số phục hồi e: ghi là mở rộng.
+- Quy tắc chữ: chỉ số dưới viết bằng Unicode, không dùng dấu gạch dưới trong chữ hiển thị; phẩy trên dùng ′ (U+2032).
+- Không đổi giá trị có dấu trong mô hình/CSV khi chỉ chuẩn hóa hiển thị.
+
+### Hiển thị dùng chung
+
+- `src/engines/graph.js` dùng `niceTicks` (`graph-series.js`): mốc tròn, không nhãn âm cho dữ liệu không âm, không phóng đại sai số làm tròn; dòng đọc số dùng tên đại lượng tiếng Việt.
+- `src/app/vector-notation.js`: Segoe UI không có U+20D7, nên "X⃗" trong text HTML được bọc `<span class="vec">` khi hiển thị (nội dung bài học giữ nguyên Unicode).
+- `src/styles/base.css` có `[hidden]{display:none!important}`: thuộc tính `hidden` luôn thắng các quy tắc `display:flex/grid` của component.
+
 ## 5. Learning architecture
 
 - `src/data/thpt-program.js`: bản đồ chương trình/coverage, không phải toàn bộ nội dung.
@@ -58,6 +88,10 @@ Model nhận đầu vào đã validate, tính state SI hữu hạn; UI chỉ án
 - `src/core/question-engine.js`, `revision-engine.js`, `lesson-filter.js`: validation, grading, ôn tập và lọc.
 - `src/core/learning-store.js` + `learning-session.js`: attempts/notes local-first.
 - `src/pages/learning.js` và `src/app/learning-*.js`: catalog, reader và flow tương tác.
+- `src/data/learning/advanced-builder.js` dựng bài lớp 11–12 từ seed.
+  - Mặc định, tiêu đề "Ví dụ n" lấy từ `sections[n]`.
+  - Nếu nội dung ví dụ không khớp mục lí thuyết, khai báo `exampleTopics` thay vì đổi `sections`.
+  - Ký hiệu trong bài phải theo `docs/standards/PHYSICSLAB_KNTT_NOTATION_MATRIX.md`; `tests/learning-content.test.js` chặn các ký hiệu cũ.
 
 Một lesson chỉ được quảng bá khi đạt content contract và mapping hợp lệ. Không biến học liệu chưa có simulation/lab định lượng thành chức năng tương tác giả. Progress Learning và điểm tương thích cũ phải được giữ khi sửa schema hoặc workflow.
 
@@ -154,13 +188,15 @@ PVE hardening checkpoint ngày 2026-11-23 tại workspace: `npm run check:releas
 ## 12. Known risks và roadmap
 
 - Nội dung 49 bài cần phản biện học thuật độc lập của giáo viên; automated tests không chứng minh chất lượng sư phạm.
-- Firefox, screen reader và thiết bị cảm ứng thật chưa được xác minh trong baseline này.
+- Firefox và WebKit chỉ được kiểm bằng smoke Playwright (26/26 mỗi engine, 2026-12-01); WebKit không tương đương Safari thật. Screen reader, thiết bị cảm ứng thật và máy chiếu chưa được xác minh.
 - Chưa có profiling CPU/FPS/heap dài hạn; browser gate chỉ chứng minh frame chạy và active rAF về 0 sau navigation. Learning (~237.67 kB raw/~67.90 kB gzip) và Lab (~131.33 kB raw/~44.21 kB gzip) là hai JS chunks lớn nhất.
 - 3D Explorer còn giới hạn bởi phép chiếu Canvas 2D; không tuyên bố lighting/occlusion/scene graph thật.
 - UI/workbench giữa các simulation chưa đồng đều; chỉ hợp nhất khi giảm lỗi/lặp có bằng chứng, không refactor toàn bộ.
 - `README.md`, `KNOWN_ISSUES.md` và nhiều release report chứa checkpoint lịch sử. Dùng tài liệu này cho trạng thái kiến trúc hiện tại.
 
 Ưu tiên tiếp theo: review học thuật; QA Firefox/touch/screen reader; profiling thực tế; sau đó mới quyết định tối ưu hai bundle lớn hoặc chuyển 3D sang WebGL.
+
+Trạng thái nghiệm thu cuối và checklist thủ công còn lại: `docs/visual-revolution/FINAL_ACCEPTANCE.md` (2026-12-01). Vòng chuẩn hóa học thuật và gói Release Candidate local: `docs/visual-revolution/FINAL_STANDARDIZATION_AND_PACKAGING.md` (gói ở `work/release/`, không commit).
 
 ## 13. AI onboarding workflow
 

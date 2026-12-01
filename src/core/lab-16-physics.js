@@ -56,10 +56,20 @@ export function opticalBench(setup, screenDistance = 0.15) {
     screenFocused: result.imageType === 'real' && Math.abs(di - screenDistance) <= 0.015 });
 }
 
+/** Speed of the string: given directly (c, set by the medium) or, for (f, λ) setups, c = fλ. */
 export function waveSpeed(setup) {
+  const c = Number(setup.speed);
+  if (setup.speed !== undefined) { if (!Number.isFinite(c) || c <= 0) throw new RangeError('Tốc độ truyền phải dương.'); return c; }
   const f = Number(setup.frequency), lambda = Number(setup.wavelength);
   if (!Number.isFinite(f) || f <= 0 || !Number.isFinite(lambda) || lambda <= 0) throw new RangeError('Tần số và bước sóng phải dương.');
   return f * lambda;
+}
+
+/** λ = c/f, consistent with waveSpeed for either kind of setup. */
+export function waveLength(setup) {
+  const f = Number(setup.frequency);
+  if (!Number.isFinite(f) || f <= 0) throw new RangeError('Tần số phải dương.');
+  return waveSpeed(setup) / f;
 }
 
 /** Idealized one-dimensional wave and reflection at the far boundary.

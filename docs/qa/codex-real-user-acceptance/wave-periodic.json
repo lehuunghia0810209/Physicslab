@@ -1,0 +1,124 @@
+{
+  "sels": [
+    {
+      "name": "Tốc độ phát",
+      "value": "1",
+      "options": [
+        {
+          "text": "0,5×",
+          "value": "0.5"
+        },
+        {
+          "text": "1×",
+          "value": "1"
+        },
+        {
+          "text": "2×",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "Kiểu khám phá sóng",
+      "value": "pulse",
+      "options": [
+        {
+          "text": "Xung và phản xạ",
+          "value": "pulse"
+        },
+        {
+          "text": "Nguồn rung tuần hoàn",
+          "value": "harmonic"
+        },
+        {
+          "text": "Sóng truyền lý tưởng",
+          "value": "traveling"
+        },
+        {
+          "text": "Sóng dừng",
+          "value": "standing"
+        },
+        {
+          "text": "Giao thoa hai sóng",
+          "value": "interference"
+        }
+      ]
+    },
+    {
+      "name": "Điều kiện biên",
+      "value": "fixed",
+      "options": [
+        {
+          "text": "Đầu cố định · đảo dấu",
+          "value": "fixed"
+        },
+        {
+          "text": "Đầu tự do · không đảo dấu",
+          "value": "free"
+        }
+      ]
+    }
+  ],
+  "info": [
+    {
+      "name": "Thời điểm trong mô phỏng",
+      "value": "0",
+      "min": "0",
+      "max": "1000",
+      "visible": true
+    },
+    {
+      "name": "Biên độ",
+      "value": "0.5",
+      "min": "0.1",
+      "max": "2",
+      "visible": true
+    },
+    {
+      "name": "Tần số nguồn f",
+      "value": "1.5",
+      "min": "0.5",
+      "max": "5",
+      "visible": true
+    },
+    {
+      "name": "Tốc độ truyền sóng v (do dây quy định)",
+      "value": "6",
+      "min": "1",
+      "max": "10",
+      "visible": true
+    },
+    {
+      "name": "Pha ban đầu",
+      "value": "0",
+      "min": "-180",
+      "max": "180",
+      "visible": false
+    },
+    {
+      "name": "Độ lệch pha hai nguồn",
+      "value": "0",
+      "min": "-180",
+      "max": "180",
+      "visible": false
+    }
+  ],
+  "periodic": [
+    "Bước sóng λ = v/f",
+    "Tốc độ truyền sóng",
+    "Kéo dây lên xuống; quan sát nút, bụng và bước sóng.",
+    "Tốc độ truyền sóng v (do dây quy định)",
+    "u(x,t) = A sin[2πf(t − x/v)] sau khi mặt sóng tới · v = 6,00 m/s (do dây) · λ = v/f = 4,00 m · k = 2π/λ = 1,57 rad/m",
+    "Dây 1D lý tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần số nguồn thì λ = v/f đổi theo còn v giữ nguyên. Đầu cố định có li độ bằng 0 và xung phản xạ đảo dấu. Chuyển động phần tử vuông góc với hướng truyền năng lượng."
+  ],
+  "frequencyAfterEnd": "5",
+  "postChange": [
+    "Bước sóng λ = v/f",
+    "Tốc độ truyền sóng",
+    "Kéo dây lên xuống; quan sát nút, bụng và bước sóng.",
+    "Tốc độ truyền sóng v (do dây quy định)",
+    "u(x,t) = A sin[2πf(t − x/v)] sau khi mặt sóng tới · v = 6,00 m/s (do dây) · λ = v/f = 1,20 m · k = 2π/λ = 5,24 rad/m",
+    "Dây 1D lý tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần số nguồn thì λ = v/f đổi theo còn v giữ nguyên. Đầu cố định có li độ bằng 0 và xung phản xạ đảo dấu. Chuyển động phần tử vuông góc với hướng truyền năng lượng."
+  ],
+  "errors": []
+}

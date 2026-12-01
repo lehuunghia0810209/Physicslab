@@ -58,3 +58,9 @@ test('Printable notebook includes a full evidence table and full-text mirror for
   assert.match(css, /white-space:pre-wrap/);
   assert.match(css, /max-height:none;overflow:visible/);
 });
+
+test('Circuit bench rows reach the notebook as I–U pairs; invalid rows are skipped', () => {
+  const rows = notebookMeasurementRows({}, 'ohms-law', { circuitSamples: [{ current: 0.75, voltage: 9 }, { current: NaN, voltage: 1 }, { current: 1.5, voltage: 18 }] });
+  assert.deepEqual(rows, [{ x: 0.75, y: 9, dx: null, dy: null }, { x: 1.5, y: 18, dx: null, dy: null }]);
+  assert.deepEqual(notebookMeasurementRows({}, 'ohms-law'), []);
+});

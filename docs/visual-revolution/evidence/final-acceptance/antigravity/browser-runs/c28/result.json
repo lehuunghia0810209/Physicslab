@@ -1,0 +1,145 @@
+{
+ "plan": "c28",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Navigate to 3D via bottom nav and test 3D touch drag",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "tap",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 6,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c28\\01-3d-canvas-before.png",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 8,
+   "action": "dragBy",
+   "note": "Drag 3D viewport to rotate",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c28\\02-3d-canvas-after.png",
+   "ok": true,
+   "url": "/#/explorer3d"
+  },
+  {
+   "i": 11,
+   "action": "tap",
+   "note": "Navigate to Tools and test vector drag",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 15,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 16,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c28\\03-tools-vectors-before.png",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 17,
+   "action": "dragBy",
+   "note": "Try dragging F1 vector handle",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 18,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/tools"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c28\\04-tools-vectors-after.png",
+   "ok": true,
+   "url": "/#/tools"
+  }
+ ],
+ "consoleErrors": []
+}

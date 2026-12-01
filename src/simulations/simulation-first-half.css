@@ -86,9 +86,9 @@ body[data-theme=light] .physics-first-projectile-stage .scene-grid text{fill:#b9
 .mechanics-scene--oscillation .oscillator-rail{position:absolute;left:14%;right:8%;top:calc(50% + 33px);height:7px;border-radius:4px;background:linear-gradient(#c9d8da,#7d989c);box-shadow:0 6px 14px #0006}
 .oscillator-force{position:absolute;z-index:4;top:calc(50% - 4px);height:4px;background:var(--pve-force);pointer-events:none}
 .oscillator-force[data-direction=left]{transform:translateX(-100%)}
-.oscillator-force::after{content:'';position:absolute;top:-6px;border:8px solid transparent}
-.oscillator-force[data-direction=right]::after{right:-12px;border-left:13px solid var(--pve-force);border-right:0}
-.oscillator-force[data-direction=left]::after{left:-12px;border-right:13px solid var(--pve-force);border-left:0}
+.oscillator-force::after{content:'';position:absolute;top:50%;width:min(13px,45%);aspect-ratio:13/16;background:var(--pve-force);transform:translateY(-50%)}
+.oscillator-force[data-direction=right]::after{right:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+.oscillator-force[data-direction=left]::after{left:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
 .oscillator-force b{position:absolute;bottom:8px;white-space:nowrap;color:var(--pve-force);font-size:13px;font-style:italic;text-shadow:0 1px 2px #000a}
 .oscillator-force[data-direction=right] b{right:0}.oscillator-force[data-direction=left] b{left:0}
 .teacher-hide-vectors .oscillator-force{display:none!important}
@@ -104,6 +104,9 @@ body[data-theme=light] .physics-first-projectile-stage .scene-grid text{fill:#b9
 .ma-vec.ma-friction.is-static{stroke-dasharray:6 4}
 .ma-weight{stroke:var(--ma-weight);fill:var(--ma-weight)}.mech-apparatus text.ma-weight{fill:var(--ma-weight)}
 .ma-normal{stroke:var(--ma-normal);fill:var(--ma-normal)}.mech-apparatus text.ma-normal{fill:var(--ma-normal)}
+.ma-resultant{stroke:#ffd080;fill:#ffd080;stroke-dasharray:6 4}.ma-head.ma-resultant{stroke:none}.mech-apparatus text.ma-resultant{fill:#ffd080}
+.ma-acceleration{stroke:#ff9fc0;fill:#ff9fc0}.mech-apparatus text.ma-acceleration{fill:#ff9fc0}
+.oscillator-force.is-truncated::before{content:'//';position:absolute;left:45%;top:-13px;color:#fff;background:#12323b;font-weight:900}
 .ma-head{stroke:none}
 .ma-cg{fill:#fff;stroke:#0c2934;stroke-width:2}
 .ma-rope{stroke:#e9d7b5;stroke-width:2.2}
@@ -140,3 +143,15 @@ body[data-theme=light] .physics-first-projectile-stage .scene-grid text{fill:#b9
 .mechanics-scene--friction .motion-block,.mechanics-scene--work .motion-block{place-items:start;padding:4px 6px;font-size:11px}
 .mechanics-scene--collision #body-one{transform:translateX(-100%)}
 .mechanics-scene::after{content:none!important}
+@media(max-width:620px){.mechanics-scene.mechanics-scene--friction{min-height:420px!important}}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+body[data-theme='light'] .mechanics-scene .force-arrow{color:#8a4b00!important}
+.mechanics-energy-bars[hidden]{display:none} /* friction/newton have no energy bars: [hidden] must win over display:flex */
+/* Own track/fill: with a light accent-color Chromium paints a dark track, so 0 J looked like a full bar. */
+.mechanics-energy-bars progress{-webkit-appearance:none;appearance:none;border:0;border-radius:7px;background:color-mix(in srgb,var(--muted) 22%,transparent);overflow:hidden}
+.mechanics-energy-bars progress::-webkit-progress-bar{background:transparent}
+.mechanics-energy-bars progress::-webkit-progress-value{background:var(--primary);border-radius:7px}
+.mechanics-energy-bars progress::-moz-progress-bar{background:var(--primary);border-radius:7px}
+.mechanics-energy-bars .energy-item:nth-child(2) progress::-webkit-progress-value{background:#e39a3f}
+.mechanics-energy-bars .energy-item:nth-child(2) progress::-moz-progress-bar{background:#e39a3f}

@@ -1,0 +1,130 @@
+{
+  "errors": [],
+  "focusBeforeSearch": {
+    "tag": "A",
+    "role": null,
+    "text": "Đi đến nội dung",
+    "aria": null,
+    "href": "#main",
+    "type": "",
+    "outline": "solid",
+    "tabIndex": 0
+  },
+  "dialogOpened": {
+    "w": 626.6396484375,
+    "h": 537.1196899414062,
+    "aria": "true"
+  },
+  "dialogAfterEscape": {
+    "w": 0,
+    "h": 0,
+    "aria": "true"
+  },
+  "focusAfterEscape": {
+    "tag": "A",
+    "role": null,
+    "text": "Đi đến nội dung",
+    "aria": null,
+    "href": "#main",
+    "type": "",
+    "outline": "solid",
+    "tabIndex": 0
+  },
+  "circuitResults": "ĐIỀU HƯỚNG NHANH\n\nBạn muốn khám phá gì?\n✕\nTìm trang hoặc mô phỏng\nĐịnh luật Ohm và mạch điện\nMÔ PHỎNG · LỚP 11 · Kéo thả linh kiện, nối dây, đóng công tắc và đặt đồng hồ để tự lắp một mạch điện một chiều.\n\n↑ ↓ Di chuyển · Enter Mở · Esc Đóng · Ctrl K Tìm nhanh",
+  "searchNav": "http://localhost:5198/#/simulation/electric-circuits",
+  "searchHeading": "Lắp mạch điện một chiều",
+  "componentButton": {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "🔋\nNguồn điện\n+",
+    "aria": null,
+    "href": null,
+    "type": "button",
+    "outline": "solid",
+    "tabIndex": 0
+  },
+  "componentsBefore": "LINH KIỆN\n3",
+  "componentsAfter": "LINH KIỆN\n4",
+  "keyboardPath": [
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Quay lại thư viện",
+      "aria": null,
+      "href": "#/simulations",
+      "type": "",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Khám phá",
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Phân tích",
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Nhãn gợi ý",
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "● Mạch nối tiếp",
+      "aria": null,
+      "href": null,
+      "type": "submit",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "◎ Mạch song song",
+      "aria": null,
+      "href": null,
+      "type": "submit",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "＋ Bàn trống",
+      "aria": null,
+      "href": null,
+      "type": "submit",
+      "outline": "solid",
+      "tabIndex": 0
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "🔋\nNguồn điện\n+",
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "outline": "solid",
+      "tabIndex": 0
+    }
+  ]
+}

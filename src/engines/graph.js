@@ -1,6 +1,6 @@
 import { svg, path } from './svg.js';
 import { format } from '../core/units.js';
-import { sampleSeries, seriesBounds, nearestSeriesPoint } from './graph-series.js';
+import { sampleSeries, seriesBounds, nearestSeriesPoint, niceTicks } from './graph-series.js';
 import { zoomBounds, scientificCsv } from './graph-tools.js';
 
 // Arbitrary time series: pass a model with at(t), duration, and sample().
@@ -8,6 +8,7 @@ export class GraphRenderer {
   static clipId = 0;
   constructor(container, { key, label, unit, role = 'teal', xKey = 't', xLabel = 't (s)' }) {
     this.key = key; this.unit = unit; this.xKey = xKey; this.xLabel = xLabel;
+    this.name = String(label || key).split(' · ')[0]; // readable quantity name for the live readout, not the data key
     this.zoomScale = 1; this.zoomCenter = null;
     container.innerHTML = '<div class="graph-title"><h3></h3><span></span></div>';
     container.querySelector('h3').textContent = label;
@@ -76,6 +77,15 @@ export class GraphRenderer {
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  // Round-number ticks: no negative labels for non-negative data and enough decimals for small ranges (0,020–0,040 m³).
+  drawTicks() {
+    const y = niceTicks(this.low, this.high), x = niceTicks(this.xMin, this.xMax);
+    this.xDecimals = Math.max(2, x.decimals + 1);
+    for (const value of y.ticks) this.svg.append(
+      svg('line', { class: 'graph-grid', x1: 48, x2: 378, y1: this.y(value), y2: this.y(value) }),
+      svg('text', { x: 42, y: this.y(value) + 3, 'text-anchor': 'end' }, format(value, y.decimals)));
+    for (const value of x.ticks) this.svg.append(svg('text', { x: this.x(value), y: 155, 'text-anchor': 'middle' }, format(value, x.decimals)));
+  }
   setModel(model) {
     this.model = model;
     this.currentTime = Math.min(this.currentTime ?? 0, model.duration ?? Infinity);
@@ -90,7 +100,9 @@ export class GraphRenderer {
     const bounds = seriesBounds([data,...(comparison?[comparison]:[]),...extra], this.xKey, this.key);
     // Zoom only affects the view; sampled data and all physical calculations remain unchanged.
     this.fullXMin = bounds.xMin; this.fullXMax = bounds.xMax;
-    const normalizedMax = bounds.xMax > bounds.xMin ? bounds.xMax : bounds.xMin + 1;
+    // A constant x (isochoric V) gets a window around its value, not [x, x + 1], so the line is not pinned to the axis.
+    if (!(bounds.xMax > bounds.xMin)) { const pad = Math.abs(bounds.xMin) * 0.5 || 1; bounds.xMin -= pad; bounds.xMax += pad; }
+    const normalizedMax = bounds.xMax;
     const view = zoomBounds(bounds.xMin, normalizedMax, this.zoomScale, this.zoomCenter ?? (bounds.xMin + normalizedMax) / 2);
     Object.assign(this, bounds, { xMin: view.min, xMax: view.max });
     this.syncTools();
@@ -101,15 +113,7 @@ export class GraphRenderer {
     const clip = svg('clipPath', { id: clipId });
     clip.append(svg('rect', { x: 48, y: 15, width: 330, height: 120 }));
     const defs = svg('defs'); defs.append(clip); this.svg.append(defs);
-    for (let i = 0; i <= 4; i++) {
-      const xValue = this.xMin + (this.xMax - this.xMin) * i / 4;
-      const yValue = this.low + (this.high - this.low) * i / 4;
-      this.svg.append(
-        svg('line', { class: 'graph-grid', x1: 48, x2: 378, y1: this.y(yValue), y2: this.y(yValue) }),
-        svg('text', { x: 42, y: this.y(yValue) + 3, 'text-anchor': 'end' }, format(yValue, 1)),
-        svg('text', { x: this.x(xValue), y: 155, 'text-anchor': 'middle' }, format(xValue, 1))
-      );
-    }
+    this.drawTicks();
     this.svg.append(svg('line', { class: 'graph-zero', x1: 48, x2: 378, y1: this.y(0), y2: this.y(0) }));
     if (comparison) {
       this.svg.append(svg('path', { class: 'graph-comparison-line', fill: 'none', 'clip-path': `url(#${clipId})`, d: path(comparison.map(p => [this.x(p[this.xKey]), this.y(p[this.key])])) }));
@@ -153,7 +157,7 @@ export class GraphRenderer {
     this.inspectionDot?.setAttribute('cx', cx);
     this.inspectionDot?.setAttribute('cy', cy);
     this.inspectionDot?.setAttribute('visibility', 'visible');
-    this.live.textContent = `${this.xLabel} = ${format(point[this.xKey])} · ${this.key} = ${format(point[this.key])} ${this.unit}`;
+    this.live.textContent = `${this.xLabel} = ${format(point[this.xKey], this.xDecimals ?? 2)} · ${this.name} = ${format(point[this.key])} ${this.unit}`;
     this.onInspect?.(point[this.xKey]);
   }
   clearInspection() {
@@ -199,15 +203,7 @@ export class GraphRenderer {
     this.x = value => 48 + (value - this.xMin) / (this.xMax - this.xMin || 1) * 330;
     this.y = value => 135 - (value - this.low) / (this.high - this.low || 1) * 115;
     this.svg.replaceChildren();
-    for (let index = 0; index <= 4; index++) {
-      const xValue = this.xMin + (this.xMax - this.xMin) * index / 4;
-      const yValue = this.low + (this.high - this.low) * index / 4;
-      this.svg.append(
-        svg('line', { class: 'graph-grid', x1: 48, x2: 378, y1: this.y(yValue), y2: this.y(yValue) }),
-        svg('text', { x: 42, y: this.y(yValue) + 3, 'text-anchor': 'end' }, format(yValue, 2)),
-        svg('text', { x: this.x(xValue), y: 155, 'text-anchor': 'middle' }, format(xValue, 2))
-      );
-    }
+    this.drawTicks();
     this.svg.append(
       svg('line', { class: 'graph-zero', x1: 48, x2: 378, y1: this.y(0), y2: this.y(0) }),
       svg('text', { x: 378, y: 169, 'text-anchor': 'end' }, xLabel),
@@ -258,7 +254,7 @@ export class GraphRenderer {
     const visible = x >= 48 && x <= 378 && Number.isFinite(y);
     this.cursor.setAttribute('visibility', visible ? 'visible' : 'hidden');
     this.dot.setAttribute('visibility', visible ? 'visible' : 'hidden');
-    const xValue = this.xKey === 't' ? `t = ${format(p.t)} s` : `${this.xLabel} = ${format(p[this.xKey])}`;
-    if (this.inspectionIndex === null) this.live.textContent = `${xValue} · ${this.key} = ${format(p[this.key])} ${this.unit}`;
+    const xValue = this.xKey === 't' ? `t = ${format(p.t)} s` : `${this.xLabel} = ${format(p[this.xKey], this.xDecimals ?? 2)}`;
+    if (this.inspectionIndex === null) this.live.textContent = `${xValue} · ${this.name} = ${format(p[this.key])} ${this.unit}`;
   }
 }

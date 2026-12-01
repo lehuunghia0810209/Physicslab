@@ -1,0 +1,100 @@
+{
+ "plan": "a13",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Electric Circuits",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Load parallel circuit preset",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a13\\01-circuits-parallel.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 6,
+   "action": "click",
+   "note": "Try selecting a bulb to edit its resistance",
+   "ok": false,
+   "error": "locator.click: Timeout 5000ms exceeded.",
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 7,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 8,
+   "action": "click",
+   "note": "Add a voltmeter to the board",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a13\\02-circuits-add-voltmeter.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "note": "Record a measurement in observation log",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 13,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: ĐIỆN HỌC · LỚP 11\n  - heading \"Lắp mạch điện một chiều\" [level=1]\n  - paragraph: Kéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\"\n    - button \"Phân tích\" [pressed]\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - region \"Bàn lắp mạch điện tương tác\":\n    - text: VIRTUAL LAB / ĐIỆN HỌC\n    - heading \"Hãy tự lắp một mạch điện.\" [level=2]\n    - paragraph:\n      - text: Chọn linh kiện, đặt lên bàn,\n      - strong: chạm hai đầu nối\n      - text: để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n    - text: DC · Mô hình lí tưởng\n    - group \"Bài thực hành mẫu\":\n      - text: \"Bắt đầu với:\"\n      - button \"● Mạch nối tiếp\"\n      - button \"◎ Mạch song song\" [pressed]\n      - button \"＋ Bàn trống\"\n    - text: Khay dụng cụ Chạm để thêm · Hoặc kéo vào bàn\n    - button \"🔋 Nguồn điện\"\n    - button \"💡 Bóng đèn\"\n    - button \"▰ Điện trở\"\n    - button \"◉ Công tắc\"\n    - button \"Ⓐ Ampe kế\"\n    - button \"Ⓥ Vôn kế\"\n    - text: BÀN THỰC HÀNH\n    - button \"Ⅱ Dừng hiệu ứng\"\n    - button \"Xóa dây\"\n    - button \"Đặt lại mẫu\"\n    - group \"Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.\":\n      - text: + −\n      - button \"Cực 1 của Nguồn điện\"\n      - button \"Cực 2 của Nguồn điện\"\n      - text: Nguồn điện 9 V\n      - button \"Cực 1 của Công tắc\"\n      - button \"Cực 2 của Công tắc\"\n      - text: Công tắc Đã đóng\n      - button \"Cực 1 của Bóng đèn\"\n      - button \"Cực 2 của Bóng đèn\"\n      - text: Bóng đèn 12 Ω\n      - button \"Cực 1 của Bóng đèn\"\n      - button \"Cực 2 của Bóng đèn\"\n      - text: Bóng đèn 12 Ω V\n      - button \"Cực 1 của Vôn kế\"\n      - button \"Cực 2 của Vôn kế\"\n      - text: Vôn kế 0 V\n    - text: Chạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n    - paragraph: \"Mũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\"\n    - status: Mạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.\n    - text: DÒNG ĐIỆN TỪ NGUỒN\n    - strong:\n      - text: 1,5\n      - emphasis: A\n    - text: CÔNG SUẤT NGUỒN CẤP\n    - strong:\n      - text: 13,5\n      - emphasis: W\n    - text: LINH KIỆN\n    - strong: \"5\"\n    - complementary:\n      - heading \"🔎 Xem & thao tác\" [level=3]\n      - text: Ⓥ LINH KIỆN ĐANG CHỌN\n      - heading \"Vôn kế\" [level=4]\n      - text: ĐIỆN ÁP\n      - strong: 0 V\n      - text: DÒNG ĐIỆN\n      - strong: 0 A\n      - button \"↻ Xoay 90°\"\n      - button \"✕ Bỏ linh kiện\"\n      - text: Đặt đồng hồ đúng vị trí trong mạch để đo. Đồng hồ chưa nối dây không có giá trị đo. HỌC QUA KHÁM PHÁ\n      - heading \"Tự kiểm tra\" [level=3]\n      - list:\n        - listitem: \"Đóng/ngắt công tắc: bóng đèn thay đổi thế nào?\"\n        - listitem:\n          - text: Thử lắp hai bóng\n          - strong: song song\n          - text: . Dòng nguồn có tăng không?\n        - listitem:\n          - text: Thêm ampe kế\n          - strong: nối tiếp\n          - text: hoặc vôn kế\n          - strong: song song\n          - text: với bóng đèn.\n      - group: Tại sao bóng đèn sáng?\n    - heading \"📒 Sổ tay quan sát\" [level=3]\n    - paragraph: Ghi dòng điện, điện áp và công suất của mạch bạn tự lắp. Các phép đo không tự ghi.\n    - button \"＋ Ghi phép đo\"\n    - button \"Xuất CSV\"\n    - button \"Xóa sổ\"\n    - region \"Bảng số đo mạch điện, cuộn ngang để xem\":\n      - table:\n        - rowgroup:\n          - row \"STT Thời điểm Trạng thái U nguồn (V) I nguồn (A) P nguồn (W)\":\n            - columnheader \"STT\"\n            - columnheader \"Thời điểm\"\n            - columnheader \"Trạng thái\"\n            - columnheader \"U nguồn (V)\"\n            - columnheader \"I nguồn (A)\"\n            - columnheader \"P nguồn (W)\"\n        - rowgroup:\n          - row \"1 12:05:27 Kín 9 1,5 13,5\":\n            - cell \"1\"\n            - cell \"12:05:27\"\n            - cell \"Kín\"\n            - cell \"9\"\n            - cell \"1,5\"\n            - cell \"13,5\"\n    - paragraph: Mô hình mạch điện một chiều dùng định luật Ohm và Kirchhoff, dây dẫn/công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω; vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Chọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Nối tiếp\"\n        - button \"02 Song song\"\n        - button \"03 Bàn trống\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  }
+ ],
+ "consoleErrors": []
+}

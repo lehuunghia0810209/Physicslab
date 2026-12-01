@@ -27,7 +27,7 @@ export function buildAdvancedGrade(grade, seeds) {
    warmup:{scenario:s.scenario,question:p.question},
    theory:[{id:`${s.id}-t1`,title:s.sections[0],paragraphs:[first],misconceptions:[s.mistakes[0]]},
            {id:`${s.id}-t2`,title:s.sections[1],paragraphs:[second],formula:{expression:s.formula,conditions:s.conditions},misconceptions:[s.mistakes[1]]}],
-   examples:s.examples.map((e,i)=>makeExample(e,s.sections[i],i)),
+   examples:s.examples.map((e,i)=>makeExample(e,(s.exampleTopics||s.sections)[i],i)),
    experiment,exercises:[1,2,3,4,5].map(n=>`${s.id}-q${n}`),
    summary:{points:summary,formulas:[s.formula],mistakes:s.mistakes,nextProgramId:s.next||undefined}});
   const common=(n,type,prompt,explanation,review)=>({id:`${s.id}-q${n}`,lessonId:s.id,grade,

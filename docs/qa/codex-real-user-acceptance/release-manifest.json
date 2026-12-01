@@ -1,0 +1,368 @@
+{
+  "product": "PhysicsLab (EduLab)",
+  "version": "2.5.0-RC",
+  "channel": "release-candidate (local, not deployed)",
+  "builtAt": "2026-12-01T11:54:24.723Z",
+  "node": "v24.21.0",
+  "source": {
+    "branch": "main",
+    "baseCommit": "7d5521127704a6b6898043400c7cc92bac2b0f06",
+    "uncommittedChanges": true,
+    "trackedDiffSha256": "2f38bb1bbbdf6a54aaa3a8351f9c731ff60f3fd0e9e62212ea01d43cac104696",
+    "trackedFilesChanged": 87,
+    "untrackedSourceFiles": [
+      "scripts/scientific-audit.cjs",
+      "src/app/vector-notation.js",
+      "src/simulations/thermal/pressure-gauge.js",
+      "tests/circuit-kirchhoff-oracles.test.js",
+      "tests/claude-independent-oracles.test.js",
+      "tests/field-lines-oracles.test.js",
+      "tests/newton-continuation.test.js",
+      "tests/no-dev-host.test.js",
+      "tests/pressure-gauge.test.js",
+      "tests/scientific-oracles.test.js",
+      "tests/vector-notation.test.js"
+    ],
+    "untrackedSourceSha256": "302ad0b5a546f96aae0b63246671b64248e2c537a3c84eb7c027edabe0cda359"
+  },
+  "deployTarget": "Cloudflare Pages project physicslab-edulab: build `npm run build`, output `dist` (push to main = production)",
+  "verification": "see docs/visual-revolution/FINAL_STANDARDIZATION_AND_PACKAGING.md",
+  "files": [
+    {
+      "path": "dist/assets/circuit-workbench-BuHDUTot.css",
+      "bytes": 13370,
+      "sha256": "151b87ac12e2a0b8b4a58396b01a1fb12363ec88bb5be27183186d1fca494502"
+    },
+    {
+      "path": "dist/assets/circuit-workbench-gZT1O_eV.js",
+      "bytes": 29546,
+      "sha256": "603b3448e3984f6ba710da0703b3113fdfa58cb1e9768b65db5cf86a388d69ec"
+    },
+    {
+      "path": "dist/assets/curriculum-bbPbAE3g.js",
+      "bytes": 16776,
+      "sha256": "a88672a5e5b1dad546ee7f99927c4a5cb0d4a8e67d938d7e9a89dea98290038f"
+    },
+    {
+      "path": "dist/assets/electricity-BScw_eBC.js",
+      "bytes": 1085,
+      "sha256": "f7237b666f4cb80a54cfc287997fb23a576eea48b14d78693113f84d68d1c800"
+    },
+    {
+      "path": "dist/assets/electricity-Cr30lk-Q.css",
+      "bytes": 289,
+      "sha256": "42aa07079f828a152890260026f75949abb4611a7ab37ef11023f3c18192901e"
+    },
+    {
+      "path": "dist/assets/electromagnetism-Mv_wbcxO.js",
+      "bytes": 2954,
+      "sha256": "e3d84fb68aa92f48feb448adbb2597ab854b46ec6b29fc35855f57a0349d620b"
+    },
+    {
+      "path": "dist/assets/experiment-session-CdMtOVkT.js",
+      "bytes": 324,
+      "sha256": "0014989caea820b9127118953028a3ebb93f9c1cd5025d5e18cee933729e4157"
+    },
+    {
+      "path": "dist/assets/experiment-store-DJX_GXA8.js",
+      "bytes": 5216,
+      "sha256": "d176a2fbd0472133044dc337e5278e808b919c6d773dd032c1ba7570465abf93"
+    },
+    {
+      "path": "dist/assets/explorer3d-CYan-8-X.js",
+      "bytes": 30527,
+      "sha256": "8ec04dca652f60d6a796060004e5715b83e0c5fd824821ac55cc5d70a4d10e09"
+    },
+    {
+      "path": "dist/assets/explorer3d-DpVJ0_mY.css",
+      "bytes": 8414,
+      "sha256": "6b319da52b7b110176c63d004626d22c2590db963f9e80f91515e0fa72822c97"
+    },
+    {
+      "path": "dist/assets/field-CVCcEjbh.css",
+      "bytes": 4485,
+      "sha256": "1d25d801d0159043aa5b91a0d7a4a033f2290ab4924e7d0c72d91f24b7eebdd7"
+    },
+    {
+      "path": "dist/assets/field-CugXVi2R.js",
+      "bytes": 16068,
+      "sha256": "03ff1c53b5b4897830fdf2ec7aaa6886600fffae54b183d6f62be5e65f824171"
+    },
+    {
+      "path": "dist/assets/friction-CUwCCa9Y.js",
+      "bytes": 2147,
+      "sha256": "87e4f3ea1dae57a4a2a78d4db91e7eb65767339c51d1f5397c7a92a3e0fe5678"
+    },
+    {
+      "path": "dist/assets/graph-Bb_9OzgE.js",
+      "bytes": 14038,
+      "sha256": "e8b23a7d3d01fe97e1a371599f71b4f147ee3a5221acbb3d6409cf56ad6777c0"
+    },
+    {
+      "path": "dist/assets/home-B6KDINnB.js",
+      "bytes": 8783,
+      "sha256": "a1408b957229dea0824ee520f60abe987f88bc39059ca2a7c272e2baccc6742d"
+    },
+    {
+      "path": "dist/assets/inclined-4c_-hXWL.js",
+      "bytes": 1247,
+      "sha256": "164fad89722157f5348bfc136fe876236ea6693309297418f90115133760d62f"
+    },
+    {
+      "path": "dist/assets/inclined-DW9III6h.js",
+      "bytes": 17124,
+      "sha256": "38ae6b1586a7350a6cab89c3c189d93785f72236e2c8e866eb39c3fb367614fe"
+    },
+    {
+      "path": "dist/assets/inclined-dBiepYIR.css",
+      "bytes": 4666,
+      "sha256": "032eeec6055dc55efcdde184c8bba963989ceca703f35daa2da84f2d7d49500b"
+    },
+    {
+      "path": "dist/assets/index-BdlCgmqw.js",
+      "bytes": 74294,
+      "sha256": "618aca267cc66c554ef1b409e12f4f2af68a143f60f682edf2aee9535bca462c"
+    },
+    {
+      "path": "dist/assets/index-pxyFq0jm.css",
+      "bytes": 108295,
+      "sha256": "8d11eb2ed22bb5bd6603be2acc0ee80072e355b50101b3346492de04335f5d1a"
+    },
+    {
+      "path": "dist/assets/lab-CeJOlSH4.js",
+      "bytes": 131993,
+      "sha256": "1d58f8fe6dc63f609c51b9130a76b31f7dea286de32251e63da2e407a9dba96d"
+    },
+    {
+      "path": "dist/assets/lab-Dna9CDLY.css",
+      "bytes": 36212,
+      "sha256": "7c9abe2594d1e21930924949ef2bbf958e5f98b6e10a4f9d45c5e2768a18b40c"
+    },
+    {
+      "path": "dist/assets/learning-D48ckQtP.js",
+      "bytes": 240361,
+      "sha256": "1639ee34e804483ca4d553a3675e73e2f27ba90292e3d3719e3cac5071ca467e"
+    },
+    {
+      "path": "dist/assets/learning-session-BfMJZYhS.js",
+      "bytes": 156,
+      "sha256": "c4083c48f2569ade11ca91e3fdc74b7225519ac7516670a9223ffceca2b17c1b"
+    },
+    {
+      "path": "dist/assets/learning-store-c93H3V8E.js",
+      "bytes": 2694,
+      "sha256": "4c66d78c7e45cefc2eae0981a2a92a9b6824f3197d00b0b5437960cd5ebee328"
+    },
+    {
+      "path": "dist/assets/library-CvlvM9Eq.js",
+      "bytes": 9169,
+      "sha256": "03e0dcdde1339cab5cc358da906211827ce9cf3ae4b4a080a27ded66387bf054"
+    },
+    {
+      "path": "dist/assets/magnetism-DSR6irGG.js",
+      "bytes": 17291,
+      "sha256": "a184cbc5fc2c3584a96b09efba095462579828826c075ca5576c790a5340c348"
+    },
+    {
+      "path": "dist/assets/magnetism-qnPYHwUy.css",
+      "bytes": 6213,
+      "sha256": "cb772caf0206ce7482086ca323b7949b1a945f840cd8cc02488d02f7284db126"
+    },
+    {
+      "path": "dist/assets/measurement-panel-CQwWX63x.js",
+      "bytes": 61236,
+      "sha256": "ed3ea5fcf3fde4ed53f9ecde7932e8879bf5a3e75ede28c4dca3c1d94d322f1b"
+    },
+    {
+      "path": "dist/assets/measurement-panel-G5EPgaKw.css",
+      "bytes": 7725,
+      "sha256": "7ccc0255c2fe72b8f01912495c995090d2de138cbe800eb295204565924a9448"
+    },
+    {
+      "path": "dist/assets/measurements-lCEyUUvB.js",
+      "bytes": 793,
+      "sha256": "333cf5651793d5d8c1cbe8f33c816d42c9f9d2a1662dc2bebf18f4c080226d5d"
+    },
+    {
+      "path": "dist/assets/mechanics-view-CEla3Msm.css",
+      "bytes": 7426,
+      "sha256": "e80886105f40e35e79634adc1bf2c799126252370fa782986105142ebced5bdd"
+    },
+    {
+      "path": "dist/assets/mechanics-view-tfCtLql2.js",
+      "bytes": 32418,
+      "sha256": "f192f16145ce1244720c4ee20e2be69a25708e2349812f70c0e94d17d20ce4bf"
+    },
+    {
+      "path": "dist/assets/momentum-DBA15ziO.js",
+      "bytes": 2066,
+      "sha256": "20cc87f1d95988d0a99b8851d72477aba798a37403bd94b383cc17fd680fad35"
+    },
+    {
+      "path": "dist/assets/newton-BuutvtJd.js",
+      "bytes": 21389,
+      "sha256": "2f0a0831b4e884e94aeccada26db6aeb1b9d1dc9c0133e06350bab233ec0d907"
+    },
+    {
+      "path": "dist/assets/newton-DCwQn2W6.css",
+      "bytes": 4592,
+      "sha256": "4c572e6c495abfdb2594694902a27c952c3be06793883470166998dd506acf4c"
+    },
+    {
+      "path": "dist/assets/notebook-report-BYefCtqI.js",
+      "bytes": 1578,
+      "sha256": "d19565ef49675275e4178f3a904778fc9437ebcd6961430253ce70945c591b3f"
+    },
+    {
+      "path": "dist/assets/optics-B5LgljkA.js",
+      "bytes": 20636,
+      "sha256": "2889a256caaf9fe6c52385bdac81a05d2cfbe4706c5880bdcad974db8752b303"
+    },
+    {
+      "path": "dist/assets/optics-BM1Yunlg.css",
+      "bytes": 8175,
+      "sha256": "e18ab6c8058b8b4481d97a832d98d764398a38c9923e0e1eb959672774cec04a"
+    },
+    {
+      "path": "dist/assets/oscillation-D-1hlQ7g.js",
+      "bytes": 1671,
+      "sha256": "dcc8c43fa162d9e8ecbc7907c80e4c12cd51abb31b04a7d6795a02e4df2893de"
+    },
+    {
+      "path": "dist/assets/projectile-B-3QhBnm.css",
+      "bytes": 8922,
+      "sha256": "0c6ce4062b52386c109b4a74bf4e7610319d164cff81b55a8abae9536617e5e5"
+    },
+    {
+      "path": "dist/assets/projectile-Caq5NGe3.js",
+      "bytes": 26140,
+      "sha256": "4567345fecfdcb298f7e41251feecaee59c5da3e6f47c66f24b843a74dd85ac2"
+    },
+    {
+      "path": "dist/assets/projectile-yxMscxRL.js",
+      "bytes": 1419,
+      "sha256": "b013009731d54c02d69d64a94147a0f578dea8ee9dc269ec93a670f4febc9ff8"
+    },
+    {
+      "path": "dist/assets/simulation-first-half-BrGIBv2M.css",
+      "bytes": 15095,
+      "sha256": "c2469e661e2abaa4718e96749d413bfffdfa95751b37aed622e21b31bee099a0"
+    },
+    {
+      "path": "dist/assets/svg-touch-target-BN0ig-MZ.js",
+      "bytes": 254,
+      "sha256": "8869b764f6aada200a6a77a8aa4f1ec3428289e7aad55f5472600293b323a2ad"
+    },
+    {
+      "path": "dist/assets/thermal-DdlbEgxh.css",
+      "bytes": 7249,
+      "sha256": "a0f339a2c40bc63e7318138dd0e6a8e80ba0c4d757ab55b8232cf0cfd4d504c5"
+    },
+    {
+      "path": "dist/assets/thermal-GrTlOsLp.js",
+      "bytes": 21820,
+      "sha256": "7466c83f9a5b67a76f8a6745771efd1ccf781031c7fc8ed3847ef4d2b50909e4"
+    },
+    {
+      "path": "dist/assets/thpt-learning-BjzyBWye.css",
+      "bytes": 16119,
+      "sha256": "6ee5de304442378d7a26166713f1675c4ee5b5f0470d4f84e65d418044fd1053"
+    },
+    {
+      "path": "dist/assets/thpt-program-gh5Kvpio.js",
+      "bytes": 15567,
+      "sha256": "f5247a06f9af5a2fcb7c378bb2e0db88e9d5823cb01a09a22e7fb8da821a1b7d"
+    },
+    {
+      "path": "dist/assets/timeline-69_7bCA0.js",
+      "bytes": 1835,
+      "sha256": "8fe2bc55ce824115ff4e3c9545da20a68f611c9c1359e7e38696761879ed4d93"
+    },
+    {
+      "path": "dist/assets/tools-BGYo9EF2.css",
+      "bytes": 3455,
+      "sha256": "4d53cc16c21d150241b97cd2bb47118a7ab00a2d78ad869a4728be6846f8c199"
+    },
+    {
+      "path": "dist/assets/tools-DviagL_L.js",
+      "bytes": 28538,
+      "sha256": "0d3d8002b46623b84291a370e24efcf99cb59f73ba63a51bc378fe2e9953676d"
+    },
+    {
+      "path": "dist/assets/unified-backup-DLPDVWQl.js",
+      "bytes": 2989,
+      "sha256": "e0b14e14fd5ac214afe94a37fb949c8295462edafce27b740dc25d26520f2375"
+    },
+    {
+      "path": "dist/assets/units-D0ypMx7m.js",
+      "bytes": 663,
+      "sha256": "1c06bab941737ff6b4d3219c2dc4bf8b1f8cc8372dea467aae261843ace961ef"
+    },
+    {
+      "path": "dist/assets/waves-B85BBx6i.js",
+      "bytes": 9868,
+      "sha256": "5a93f15c73bc452748787dd8bddf662574f9c0d86bdb8362c26277f14f2fbc78"
+    },
+    {
+      "path": "dist/assets/waves-C8av6WmI.css",
+      "bytes": 7628,
+      "sha256": "7edde9b4921faeaccb88affd17251df0fa13ee4171c9301678141fb05da5fac2"
+    },
+    {
+      "path": "dist/assets/waves-H32wSyZZ.js",
+      "bytes": 23230,
+      "sha256": "08ab98dcddbc2ea18ee151316fe13a34fb0decd2ebd020294877ffd5917ed220"
+    },
+    {
+      "path": "dist/assets/work-energy-ClihhC9A.js",
+      "bytes": 1960,
+      "sha256": "f17b577b35f4315d51007efa3de638bb008b32a32e8236102ab3db8690bf22c7"
+    },
+    {
+      "path": "dist/brand/edulab-logo-96.png",
+      "bytes": 9521,
+      "sha256": "ccfdf48c87201def5a12bc77e1d80d2e8de17ca7c1dbc3b037cef0466f91f57a"
+    },
+    {
+      "path": "dist/brand/edulab-logo.png",
+      "bytes": 1188957,
+      "sha256": "2143f07b7d4265e79094ed952571aecb8948083d33699418eb40ff50e4fb88fb"
+    },
+    {
+      "path": "dist/brand/physicslab-apple-touch-icon.png",
+      "bytes": 26825,
+      "sha256": "241bf98e71b923df09c33265e7644e68895ed7deb78815941d3d35dd01d81427"
+    },
+    {
+      "path": "dist/brand/physicslab-icon-32.png",
+      "bytes": 1915,
+      "sha256": "a6b8387969f4f092b9ca6d6dbab56d8d9ed7671870589e228e744f456df47eaf"
+    },
+    {
+      "path": "dist/brand/physicslab-icon-48.png",
+      "bytes": 3567,
+      "sha256": "8ab1fcde908839fdd22271df711daa0451566d572203490d7577539f801c7e6b"
+    },
+    {
+      "path": "dist/brand/physicslab-og.png",
+      "bytes": 180638,
+      "sha256": "0f72675a9e69db8468426c21e40a25e6beb97b66292ece1816ac2c6e9ffd61a4"
+    },
+    {
+      "path": "dist/favicon.svg",
+      "bytes": 264,
+      "sha256": "35113ec8d5276607bf7c743f5f40169d66e4de975065bfba0eaec924c30cc142"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 2311,
+      "sha256": "3e0736cac1665c6ee4e96f419df691884640fef9dc01a505c9efe851787abf55"
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 966,
+      "sha256": "a63da528617eaae2d1d27d582d2049c4bc82b5e8bf618573a1ec5c87cd3a6f74"
+    }
+  ],
+  "totalBytes": 2581157
+}

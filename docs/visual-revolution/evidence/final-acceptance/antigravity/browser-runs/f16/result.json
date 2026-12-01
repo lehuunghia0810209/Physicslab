@@ -1,0 +1,170 @@
+{
+ "plan": "f16",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 2,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 3,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f16\\01-01-mob-incline-play-vs-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 4,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 6,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f16\\02-02-mob-wave-play-vs-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 8,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 10,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f16\\03-03-mob-magnetic-play-vs-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 12,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 14,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f16\\04-04-mob-idealgas-play-vs-kpi.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 16,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 18,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f16\\05-05-mob-circuits-toolbar-and-board.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 20,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 21,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 22,
+   "action": "tap",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 23,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 24,
+   "action": "scroll",
+   "ok": false,
+   "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.",
+   "url": "/#/lab"
+  },
+  {
+   "i": 25,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f16\\06-06-mob-lab-hooke.png",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

@@ -34,3 +34,8 @@ body[data-role=teacher] .teacher-studio{display:block;}
 .teacher-hide-graphs :is(.graphs-section,.mechanics-graphs,.circuit-graphs,.inclined-graph-section,.wave-graphs,.gas-graph,.em-graph,.optics-graph){display:none!important;}
 .teacher-hide-explanations :is(.experiment-guide,.studio-discovery,.assumptions,.mechanics-note,.circuit-assumptions,.cwb-challenge,.cwb-disclaimer,.field-assumption,.em-assumption,.wave-assumption,.gas-assumption,.optics-assumption,.equations-panel){display:none!important;}
 @media(max-width:680px){.teacher-studio{padding:14px}.teacher-studio-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.teacher-studio-actions [data-teacher-pause]{grid-column:1/-1}.teacher-visibility{display:grid;grid-template-columns:1fr 1fr;}}
+
+/* 2.5: layer switches also cover the physics-first layouts (Newton, inclined, mechanics) */
+.teacher-hide-graphs :is(.graph-card,.physics-first-graphs){display:none!important;}
+.teacher-hide-explanations :is(.physics-first-feedback,#result-state,#result-threshold,.physics-first-caption){display:none!important;}
+.teacher-top-pause{display:none;min-height:44px}body[data-role='teacher'] .teacher-top-pause{display:inline-flex;align-items:center}

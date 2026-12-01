@@ -1,0 +1,151 @@
+{
+ "plan": "c30",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test Hooke's Law weight drag & custom circuit reload persistence",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 2,
+   "action": "tap",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 5,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c30\\01-hooke-before-drag.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 8,
+   "action": "dragBy",
+   "note": "Pull 0.50 kg mass downward on mobile",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c30\\02-hooke-after-drag.png",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 11,
+   "action": "goto",
+   "note": "Open a lesson on Learning page",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 15,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 16,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c30\\03-learning-lessons.png",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 17,
+   "action": "tap",
+   "note": "Try opening a lesson",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  },
+  {
+   "i": 18,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  },
+  {
+   "i": 19,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  },
+  {
+   "i": 20,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c30\\04-learning-lesson-open.png",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  }
+ ],
+ "consoleErrors": []
+}

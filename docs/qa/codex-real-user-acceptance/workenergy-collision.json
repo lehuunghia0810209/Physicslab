@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "id": "WE-01",
+      "initialNoFriction": [
+        "Tốc độ\n0,5×\n1×\n2×\nThời gia",
+        "Công lực kéo\n288,00\nJ\nCông ma sát\n0,00\nJ\nC",
+        "Động năng\n296,00\nJ\nTốc độ\n12,17\nm/",
+        "Tốc độ ban đầu\n2,00 m/s\n\nA"
+      ],
+      "afterNinetyDegrees": [
+        "Công lực kéo\n0,00\nJ\nCông ma sát\n0,00\nJ\nCôn",
+        "A hợp lực = ΔWđ = 0 J. Lực song song chuyển dời bằng F cos α; công ma sát âm."
+      ],
+      "angle": "90"
+    },
+    {
+      "id": "COL-01",
+      "elastic": [
+        "p1 = -1,60 kg·m/s",
+        "p hệ = 8,00 kg·m/s",
+        "e = 1 · đàn hồi hoàn toàn",
+        "p2 = 9,60 kg·m/s",
+        "Động lượng trước",
+        "Động lượng sau",
+        "Động năng trước",
+        "Động năng sau",
+        "Vận tốc vật 1",
+        "Vận tốc vật 2",
+        "Vận tốc vật 1",
+        "Vận tốc vật 2",
+        "Va chạm tại t = 1.5 s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1."
+      ],
+      "sticky": [
+        "p1 = 3,20 kg·m/s",
+        "p hệ = 8,00 kg·m/s",
+        "e = 0 · va chạm mềm (dính nhau)",
+        "p2 = 4,80 kg·m/s",
+        "Động lượng trước",
+        "Động lượng sau",
+        "Động năng trước",
+        "Động năng sau",
+        "Vận tốc vật 1",
+        "Vận tốc vật 2",
+        "Vận tốc vật 1",
+        "Vận tốc vật 2",
+        "Va chạm tại t = 1.5 s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1."
+      ]
+    }
+  ],
+  "errors": []
+}

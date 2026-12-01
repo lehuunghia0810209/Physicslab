@@ -37,6 +37,7 @@
 .nw-legend{position:absolute;z-index:3;right:12px;top:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;max-width:58%;font-size:11.5px;font-weight:750;color:var(--nw-ink);background:#082c32b3;border:1px solid #427b7a;border-radius:9px;padding:6px 10px;pointer-events:none}
 .nw-legend span::before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:currentColor}
 .nw-legend .k-force{color:var(--pve-force)}.nw-legend .k-friction{color:var(--pve-friction)}.nw-legend .k-weight{color:var(--nw-weight)}.nw-legend .k-normal{color:var(--nw-normal)}.nw-legend .k-velocity{color:#7de0cc}.nw-legend .k-accel{color:var(--nw-accel)}
+.nw-vec--resultant line{stroke:#ffd080;stroke-dasharray:6 4}.nw-vec--resultant path{fill:#ffd080}.newton-svg .nw-vec--resultant text{fill:#ffd080}
 .newton-svg .nw-strobe{font-size:12.5px;font-weight:700;fill:#bfeee6;opacity:1}
 .newton-direction{position:absolute;z-index:3;bottom:3%;left:12px;background:#173d42ee;color:#b6f2e6;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:800;white-space:nowrap}
 .newton-quick{margin:12px 0 2px}
@@ -45,3 +46,6 @@
 @media(max-width:640px){.newton-scene{height:340px}.nw-legend{display:none}}
 .newton-scene .physics-stage-tip{max-width:42%}
 .newton-svg .nw-ruler text{paint-order:stroke;stroke:#c9ad80;stroke-width:4px}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+#newton-svg .nw-mu-label{fill:#2a1d0c}

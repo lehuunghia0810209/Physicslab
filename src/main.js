@@ -14,6 +14,7 @@ import './styles/remake-r4-ux.css';
 import './styles/depth-2-5.css';
 import { shell } from './app/shell.js';
 import { installQuickSearch } from './app/quick-search.js';
+import { installVectorNotation } from './app/vector-notation.js';
 import { createRouter } from './app/router.js';
 import { createProgress, browserStorage } from './core/progress.js';
 import { SimulationRegistry } from './data/registry.js';
@@ -56,7 +57,7 @@ function applyRole(role) {
   toggle.textContent = teacher ? 'GV' : 'HS';
   toggle.title = teacher ? 'Chế độ giáo viên · chuyển sang học sinh' : 'Chế độ học sinh · chuyển sang giáo viên';
   toggle.setAttribute('aria-pressed', String(teacher));
-  toggle.setAttribute('aria-label', teacher ? 'Đang ở chế độ giáo viên. Chuyển sang học sinh' : 'Đang ở chế độ học sinh. Chuyển sang giáo viên');
+  toggle.setAttribute('aria-label', teacher ? 'GV · Đang ở chế độ giáo viên. Chuyển sang học sinh' : 'HS · Đang ở chế độ học sinh. Chuyển sang giáo viên');
   document.querySelector('.avatar').textContent = teacher ? 'GV' : 'HS';
   document.querySelector('.avatar').setAttribute('aria-label', teacher ? 'Giáo viên' : 'Học sinh');
   document.querySelector('#presentation-toggle').hidden = !teacher;
@@ -143,6 +144,7 @@ importFile.addEventListener('change', async () => {
   } finally { importFile.value = ''; }
 });
 
+installVectorNotation(main);
 const router = createRouter(main, context);
 installQuickSearch({ registry: SimulationRegistry, navigate: route => router.navigate(route) });
 context.interactions = { ...(progress.get().sessions['simulation-interactions']?.parameters || {}) };

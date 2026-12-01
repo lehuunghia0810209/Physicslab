@@ -1,0 +1,94 @@
+{
+ "plan": "a17",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Ideal Gas",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 3,
+   "action": "setRange",
+   "note": "Scrub isothermal expansion forward",
+   "value": "20",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a17\\01-gas-isothermal-mid.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 6,
+   "action": "click",
+   "note": "Switch to Isobaric process",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 7,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 8,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a17\\02-gas-isobaric-full.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 9,
+   "action": "click",
+   "note": "Switch to Isochoric process",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a17\\03-gas-isochoric-full.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 12,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: NHIỆT HỌC · LỚP 12\n  - heading \"Khí lí tưởng và các quá trình\" [level=1]\n  - paragraph: Điều khiển piston và quan sát mối liên hệ giữa áp suất, thể tích, nhiệt độ cùng trao đổi năng lượng.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\"\n    - button \"Phân tích\" [pressed]\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh MÔ HÌNH KHÍ LÍ TƯỞNG ĐƠN NGUYÊN TỬ\"\n  - strong: t = 0,67 s\n  - group \"Tình huống thí nghiệm khí\":\n    - button \"Giãn nở\"\n    - button \"Nén khí\"\n    - 'button \"Đẳng tích: gia nhiệt\"'\n  - group \"Thao tác trực tiếp với bình khí\":\n    - button \"➕ Bơm khí\"\n    - button \"➖ Xả khí\"\n    - button \"♨️ Gia nhiệt\"\n    - button \"❄️ Làm lạnh\"\n  - group \"Bình khí có piston kéo được, các phân tử khí minh họa chuyển động nhiệt\":\n    - img \"Nhiệt kế thang Kelvin\": 0 250 500 750 1000 K 310 K\n    - slider \"Kéo piston để điều chỉnh thể tích cuối\"\n    - text: V hiện tại = 0,020 m³ Piston cố định\n    - img \"Đồng hồ áp suất khí\": ÁP SUẤT 128,87 kPa\n    - text: KHÍ LÍ TƯỞNG · MÔ HÌNH VI MÔ KÉO PISTON ↔\n  - text: \"│ Nét đứt: thể tích đích, nét liền: piston thực Phân tử khí đang chuyển động Chuyển động minh họa · số đo lấy từ PV = nRT\"\n  - paragraph: Kéo piston sang trái hoặc phải để thay đổi thể tích cuối. Khi chọn đẳng tích, piston được cố định. Vị trí piston dùng thang logarit để dễ thấy cả thể tích nhỏ; số đo và công thức luôn sử dụng thể tích thực.\n  - text: Áp suất P\n  - strong: 128.873,75\n  - text: Pa Thể tích V\n  - strong: 0,02\n  - text: m³ Nhiệt độ T\n  - strong: 310,00\n  - text: K Nội năng U\n  - strong: 3.866,21\n  - text: J Công W\n  - strong: 0,00\n  - text: J Nhiệt lượng Q\n  - strong: 124,70\n  - text: J\n  - button \"Tạm dừng\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tiến trình / 10,00 s\n  - slider \"Tiến trình quá trình nhiệt\": \"67\"\n  - complementary:\n    - heading \"Điều kiện ban đầu và quá trình\" [level=2]\n    - text: Quá trình nhiệt\n    - combobox \"Chọn quá trình nhiệt\":\n      - option \"Đẳng nhiệt\"\n      - option \"Đẳng áp\"\n      - option \"Đẳng tích\" [selected]\n    - text: Lượng chất n\n    - strong: 1,00 mol\n    - slider \"Lượng chất n\": \"1\"\n    - text: Thể tích đầu V₀\n    - strong: 0,02 m³\n    - slider \"Thể tích đầu V₀\": \"0.02\"\n    - text: Nhiệt độ đầu T₀\n    - strong: 300,00 K\n    - slider \"Nhiệt độ đầu T₀\": \"300\"\n    - text: Nhiệt độ cuối T₁\n    - strong: 450,00 K\n    - slider \"Nhiệt độ cuối T₁\": \"450\"\n    - paragraph: PV = nRT · P = 128.873,75 Pa · W = 0,00 J · ΔU = 124,70 J · Q = ΔU + W\n    - paragraph: \"PV = nRT, khí lí tưởng đơn nguyên tử: U = 3nRT/2. Quy ước W dương khi khí sinh công, Q = ΔU + W.\"\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo piston để thay đổi thể tích; theo dõi va chạm của phân tử.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đẳng nhiệt\"\n        - button \"02 Đẳng áp\"\n        - button \"03 Đẳng tích\" [pressed]\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - heading \"Đồ thị trạng thái P–V\" [level=2]\n  - paragraph: Đường đi nhiệt động lực học ứng với quá trình đã chọn.\n  - article:\n    - heading \"Áp suất theo thể tích · P–V\" [level=3]\n    - text: Pa\n    - img \"Đồ thị Áp suất theo thể tích · P–V, đơn vị Pa\": \"-22.449,0 0,0 35.544,3 0,3 93.537,7 0,5 151.531,1 0,8 209.524,5 1,0 V (m³)\"\n    - paragraph: V (m³) = 0,02 · pressure = 128.873,75 Pa\n    - text: Chạm vào đường để đọc số liệu\n    - group \"Tùy chọn đồ thị\":\n      - button \"Phóng to trục thời gian\": ＋\n      - button \"Thu nhỏ trục thời gian\" [disabled]: −\n      - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n      - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n      - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n      - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n  - text: EXPERIMENT STUDIO · 2.2\n  - heading \"Thực nghiệm và sổ đo\" [level=2]\n  - paragraph: Giả thuyết → Thiết lập → Đo lường → Phân tích → Kết luận. Số đo lấy từ mô hình lý tưởng.\n  - text: Tên lần chạy\n  - textbox \"Tên lần chạy\": Khí lí tưởng · 12:09:51\n  - group: Thiết lập và giới hạn mô hình\n  - button \"＋ Ghi phép đo\"\n  - button \"Lưu lần chạy\" [disabled]\n  - button \"Thí nghiệm mới\"\n  - button \"Xuất CSV\" [disabled]\n  - button \"Xóa bảng\" [disabled]\n  - status: Bắt đầu bằng mục tiêu và giả thuyết trong Notebook bên dưới.\n  - group:\n    - text: Bảng đo · chọn hàng đưa vào Notebook\n    - table \"Số đo mô hình và lựa chọn bằng chứng\":\n      - caption: Số đo mô hình và lựa chọn bằng chứng\n      - rowgroup:\n        - row \"Notebook Thời gian (s) Áp suất P (Pa) Thể tích V (m³) Nhiệt độ T (K) Nội năng U (J) Công W (J) Nhiệt lượng Q (J)\":\n          - columnheader \"Notebook\"\n          - columnheader \"Thời gian (s)\"\n          - columnheader \"Áp suất P (Pa)\"\n          - columnheader \"Thể tích V (m³)\"\n          - columnheader \"Nhiệt độ T (K)\"\n          - columnheader \"Nội năng U (J)\"\n          - columnheader \"Công W (J)\"\n          - columnheader \"Nhiệt lượng Q (J)\"\n      - rowgroup:\n        - row \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\":\n          - cell \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\"\n  - group: Các lần chạy đã lưu (0)\n  - group: So sánh 2–3 lần chạy\n  - group: Student Notebook · giả thuyết, nhận xét và kết luận",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  }
+ ],
+ "consoleErrors": []
+}

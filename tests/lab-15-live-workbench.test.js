@@ -55,7 +55,7 @@ test('Live stage readout uses scientific models for each experiment', () => {
 test('Wave probe is local and obeys superposition; projectile probe uses the ballistic trajectory',()=>{
   const speed=defaultLabSetup('wave-speed');
   const atZero=benchLocalObservation('wave-speed',speed,{x:128},0);
-  const atQuarter=benchLocalObservation('wave-speed',speed,{x:128+42*speed.wavelength/4},0);
+  const atQuarter=benchLocalObservation('wave-speed',speed,{x:128+42*(speed.speed/speed.frequency)/4},0);
   assert.ok(Math.abs(atZero.value)<1e-10);
   assert.ok(Math.abs(atQuarter.value-.5)<1e-10);
   const interference=defaultLabSetup('wave-interference');

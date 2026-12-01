@@ -1,0 +1,191 @@
+{
+ "plan": "e09",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 4,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 5,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: DAO ĐỘNG & SÓNG · LỚP 11\n  - heading \"Sóng trên dây\" [level=1]\n  - paragraph: Kéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: XUNG SÓNG · ĐẦU CỐ ĐỊNH\n  - strong: t = 0,00 s\n  - group \"Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được\":\n    - slider \"Vị trí đầu dò\": ĐẦU DÒ\n    - slider \"Biên độ nguồn\": KÉO NGUỒN\n    - text: 0 m 8,00 m x\n  - paragraph: Kéo nút NGUỒN lên hoặc xuống rồi thả để phát sóng. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.\n  - text: Biên độ thành phần A\n  - strong: 0,50\n  - text: m Độ rộng xung (nửa cực đại)\n  - strong: 1,25\n  - text: m Tốc độ truyền sóng\n  - strong: 6,00\n  - text: m/s Li độ tại đầu dò\n  - strong: 0,00\n  - text: m Vận tốc dao động\n  - strong: 0,00\n  - text: m/s\n  - button \"Phát xung\"\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 4,00 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo dây lên xuống; quan sát nút, bụng và bước sóng.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Sóng truyền\"\n        - button \"02 Sóng dừng\"\n        - button \"03 Giao thoa\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - complementary:\n    - heading \"Thông số sóng\" [level=2]\n    - text: Kiểu khám phá\n    - combobox \"Kiểu khám phá sóng\":\n      - option \"Xung và phản xạ\" [selected]\n      - option \"Nguồn rung tuần hoàn\"\n      - option \"Sóng truyền lý tưởng\"\n      - option \"Sóng dừng\"\n      - option \"Giao thoa hai sóng\"\n    - text: Điều kiện biên\n    - combobox \"Điều kiện biên\":\n      - option \"Đầu cố định · đảo dấu\" [selected]\n      - option \"Đầu tự do · không đảo dấu\"\n    - text: Biên độ\n    - strong: 0,50 m\n    - slider \"Biên độ\": \"0.5\"\n    - text: Tốc độ truyền c (do dây quy định)\n    - strong: 6,00 m/s\n    - slider \"Tốc độ truyền c (do dây quy định)\": \"6\"\n    - paragraph: Xung truyền với c = 6,00 m/s (do dây quy định) · kích thích ≈ 0,21 s → độ rộng xung ≈ c·Δt = 1,25 m · phản xạ đảo dấu\n    - paragraph: \"Dây 1D lý tưởng, không tán sắc: tốc độ truyền c chỉ do dây quy định, đổi tần số nguồn thì λ = c/f đổi theo còn c giữ nguyên. Đầu cố định có li độ bằng 0 và xung phản xạ đảo dấu. Chuyển động phần tử vuông góc với hướng truyền năng lượng.\"",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e09\\01-wave-pulse-top-dark.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 7,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e09\\02-wave-pulse-controls.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 10,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e09\\03-wave-pulse-sliders.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 13,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 15,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: DAO ĐỘNG & SÓNG · LỚP 11\n  - heading \"Sóng trên dây\" [level=1]\n  - paragraph: Kéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: SÓNG DỪNG\n  - strong: t = 0,50 s\n  - group \"Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được\":\n    - slider \"Vị trí đầu dò\": ĐẦU DÒ\n    - slider \"Biên độ nguồn\": KÉO NGUỒN\n    - text: 0 m 10,00 m x\n  - paragraph: Kéo nút NGUỒN để đổi biên độ. Kéo ĐẦU DÒ dọc theo dây để quan sát một phần tử khác.\n  - text: Biên độ thành phần A\n  - strong: 0,50\n  - text: m Tần số f\n  - strong: 1,50\n  - text: Hz Bước sóng λ = c/f\n  - strong: 4,00\n  - text: m Tốc độ truyền sóng\n  - strong: 6,00\n  - text: m/s Li độ tại đầu dò\n  - strong: 0,00\n  - text: m Vận tốc dao động\n  - strong: 0,00\n  - text: m/s\n  - button \"Tạm dừng\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 2,00 s\n  - slider \"Thời điểm trong mô phỏng\": \"250\"\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo dây lên xuống; quan sát nút, bụng và bước sóng.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Sóng truyền\"\n        - button \"02 Sóng dừng\" [pressed]\n        - button \"03 Giao thoa\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - complementary:\n    - heading \"Thông số sóng\" [level=2]\n    - text: Kiểu khám phá\n    - combobox \"Kiểu khám phá sóng\":\n      - option \"Xung và phản xạ\"\n      - option \"Nguồn rung tuần hoàn\"\n      - option \"Sóng truyền lý tưởng\"\n      - option \"Sóng dừng\" [selected]\n      - option \"Giao thoa hai sóng\"\n    - text: Biên độ\n    - strong: 0,50 m\n    - slider \"Biên độ\": \"0.5\"\n    - text: Tần số nguồn f\n    - strong: 1,50 Hz\n    - slider \"Tần số nguồn f\": \"1.5\"\n    - text: Tốc độ truyền c (do dây quy định)\n    - strong: 6,00 m/s\n    - slider \"Tốc độ truyền c (do dây quy định)\": \"6\"\n    - text: Pha ban đầu\n    - strong: 0,00 °\n    - slider \"Pha ban đầu\": \"0\"\n    - paragraph: y = 2A sin(kx) cos(ωt + φ) · Nút sóng cách nhau λ/2 · c = 6,00 m/s (do dây) · λ = c/f = 4,00 m · k = 2π/λ = 1,57 rad/m\n    - paragraph: Sóng dừng là chồng chất hai sóng cùng tần số, biên độ truyền ngược chiều; nút cố định và bụng dao động mạnh nhất.",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 16,
+   "action": "scroll",
+   "ok": false,
+   "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.",
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 18,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e09\\04-wave-standing-sliders-before.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 19,
+   "action": "setRange",
+   "value": "2",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 20,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 21,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: DAO ĐỘNG & SÓNG · LỚP 11\n  - heading \"Sóng trên dây\" [level=1]\n  - paragraph: Kéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: SÓNG DỪNG\n  - strong: t = 0,00 s\n  - group \"Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được\":\n    - slider \"Vị trí đầu dò\": ĐẦU DÒ\n    - slider \"Biên độ nguồn\": KÉO NGUỒN\n    - text: 0 m 10,00 m x\n  - paragraph: Kéo nút NGUỒN để đổi biên độ. Kéo ĐẦU DÒ dọc theo dây để quan sát một phần tử khác.\n  - text: Biên độ thành phần A\n  - strong: 0,50\n  - text: m Tần số f\n  - strong: 2,00\n  - text: Hz Bước sóng λ = c/f\n  - strong: 3,00\n  - text: m Tốc độ truyền sóng\n  - strong: 6,00\n  - text: m/s Li độ tại đầu dò\n  - strong: \"-0,87\"\n  - text: m Vận tốc dao động\n  - strong: 0,00\n  - text: m/s\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 1,50 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo dây lên xuống; quan sát nút, bụng và bước sóng.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Sóng truyền\"\n        - button \"02 Sóng dừng\" [pressed]\n        - button \"03 Giao thoa\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - complementary:\n    - heading \"Thông số sóng\" [level=2]\n    - text: Kiểu khám phá\n    - combobox \"Kiểu khám phá sóng\":\n      - option \"Xung và phản xạ\"\n      - option \"Nguồn rung tuần hoàn\"\n      - option \"Sóng truyền lý tưởng\"\n      - option \"Sóng dừng\" [selected]\n      - option \"Giao thoa hai sóng\"\n    - text: Biên độ\n    - strong: 0,50 m\n    - slider \"Biên độ\": \"0.5\"\n    - text: Tần số nguồn f\n    - strong: 2,00 Hz\n    - slider \"Tần số nguồn f\": \"2\"\n    - text: Tốc độ truyền c (do dây quy định)\n    - strong: 6,00 m/s\n    - slider \"Tốc độ truyền c (do dây quy định)\": \"6\"\n    - text: Pha ban đầu\n    - strong: 0,00 °\n    - slider \"Pha ban đầu\": \"0\"\n    - paragraph: y = 2A sin(kx) cos(ωt + φ) · Nút sóng cách nhau λ/2 · c = 6,00 m/s (do dây) · λ = c/f = 3,00 m · k = 2π/λ = 2,09 rad/m\n    - paragraph: Sóng dừng là chồng chất hai sóng cùng tần số, biên độ truyền ngược chiều; nút cố định và bụng dao động mạnh nhất.",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 22,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e09\\05-wave-standing-after-f-change.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 23,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 24,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 25,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 26,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  },
+  {
+   "i": 27,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\e09\\06-wave-analysis-graphs.png",
+   "ok": true,
+   "url": "/#/simulation/wave-on-string"
+  }
+ ],
+ "consoleErrors": []
+}

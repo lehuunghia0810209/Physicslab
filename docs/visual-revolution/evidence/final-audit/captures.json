@@ -1,0 +1,95 @@
+{
+  "captures": [
+    {
+      "id": "friction",
+      "width": 1440,
+      "theme": "light",
+      "file": "docs/visual-revolution/evidence/final-audit/friction-1440-light.png",
+      "overflow": 0
+    },
+    {
+      "id": "friction",
+      "width": 1440,
+      "theme": "dark",
+      "file": "docs/visual-revolution/evidence/final-audit/friction-1440-dark.png",
+      "overflow": 0
+    },
+    {
+      "id": "friction",
+      "width": 390,
+      "theme": "light",
+      "file": "docs/visual-revolution/evidence/final-audit/friction-390-light.png",
+      "overflow": 0
+    },
+    {
+      "id": "friction",
+      "width": 390,
+      "theme": "dark",
+      "file": "docs/visual-revolution/evidence/final-audit/friction-390-dark.png",
+      "overflow": 0
+    },
+    {
+      "id": "projectile-motion",
+      "width": 1440,
+      "theme": "light",
+      "file": "docs/visual-revolution/evidence/final-audit/projectile-motion-1440-light.png",
+      "overflow": 0
+    },
+    {
+      "id": "projectile-motion",
+      "width": 1440,
+      "theme": "dark",
+      "file": "docs/visual-revolution/evidence/final-audit/projectile-motion-1440-dark.png",
+      "overflow": 0
+    },
+    {
+      "id": "projectile-motion",
+      "width": 390,
+      "theme": "light",
+      "file": "docs/visual-revolution/evidence/final-audit/projectile-motion-390-light.png",
+      "overflow": 0
+    },
+    {
+      "id": "projectile-motion",
+      "width": 390,
+      "theme": "dark",
+      "file": "docs/visual-revolution/evidence/final-audit/projectile-motion-390-dark.png",
+      "overflow": 0
+    },
+    {
+      "id": "newton",
+      "width": 1440,
+      "theme": "light",
+      "file": "docs/visual-revolution/evidence/final-audit/newton-1440-light.png",
+      "overflow": 0
+    },
+    {
+      "id": "newton",
+      "width": 1440,
+      "theme": "dark",
+      "file": "docs/visual-revolution/evidence/final-audit/newton-1440-dark.png",
+      "overflow": 0
+    },
+    {
+      "id": "newton",
+      "width": 390,
+      "theme": "light",
+      "file": "docs/visual-revolution/evidence/final-audit/newton-390-light.png",
+      "overflow": 0
+    },
+    {
+      "id": "newton",
+      "width": 390,
+      "theme": "dark",
+      "file": "docs/visual-revolution/evidence/final-audit/newton-390-dark.png",
+      "overflow": 0
+    }
+  ],
+  "keyboard": [
+    {
+      "id": "friction",
+      "force": "39"
+    }
+  ],
+  "errors": []
+}

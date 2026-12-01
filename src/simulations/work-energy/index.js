@@ -28,11 +28,11 @@ const config = {
   ],
   graphs: [
     { key: 'appliedWork', label: 'Công lực kéo · W–t', unit: 'J', role: 'teal' },
-    { key: 'kineticEnergy', label: 'Động năng · Eₖ–t', unit: 'J', role: 'blue' }
+    { key: 'kineticEnergy', label: 'Động năng · Wđ–t', unit: 'J', role: 'blue' }
   ],
   graphHeading: 'Công và biến đổi năng lượng',
-  explain: model => `Wnet = ΔEₖ = ${Number(model.at(model.duration).energyChange.toFixed(2))} J. Lực song song chuyển dời bằng F cos θ; công ma sát âm.`,
-  assumptions: ['Lực kéo hợp với chuyển dời góc θ không đổi.', 'Mặt phẳng ngang, lực kéo hướng lên góc θ; N = mg − F sinθ và lực ma sát trượt có độ lớn μN.', 'Tốc độ không âm; mô hình dùng cùng hệ số cho ngưỡng ma sát nghỉ và ma sát trượt. Nếu lực kéo làm vật rời mặt phẳng, cấu hình không hợp lệ.']
+  explain: model => `A hợp lực = ΔWđ = ${Number(model.at(model.duration).energyChange.toFixed(2))} J. Lực song song chuyển dời bằng F cos α; công ma sát âm.`,
+  assumptions: ['Lực kéo hợp với chuyển dời góc α không đổi.', 'Mặt phẳng ngang, lực kéo hướng lên góc α; N = mg − F sinα và lực ma sát trượt có độ lớn μN.', 'Tốc độ không âm; mô hình dùng cùng hệ số cho ngưỡng ma sát nghỉ và ma sát trượt. Nếu lực kéo làm vật rời mặt phẳng, cấu hình không hợp lệ.']
 };
 
 export function mount(main, context) {

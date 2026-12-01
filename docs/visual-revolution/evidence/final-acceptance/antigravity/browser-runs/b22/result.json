@@ -1,0 +1,505 @@
+{
+ "plan": "b22",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Keyboard-only: open homepage at 1440x900",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "press",
+   "note": "Tab 1: check skip link",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Khám phá ném xiên",
+    "id": "",
+    "rect": [
+     344,
+     541,
+     201,
+     47
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b22\\01-kb-home-tab1-skiplink.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "press",
+   "note": "Tab 2",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 6,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Học tập",
+    "id": "",
+    "rect": [
+     831,
+     827,
+     71,
+     44
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 7,
+   "action": "press",
+   "note": "Tab 3",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 8,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "BÀI HỌC · LỚP 10Khám phá chuyển động ném xiênDự đoán → thử nghiệm → đo lường → g",
+    "id": "",
+    "rect": [
+     291,
+     719,
+     611,
+     181
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(17, 58, 68, 0.043) 0px 12px 34px 0px, rgba(17, 58, 68, 0.027) 0px 2px 6px 0"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 9,
+   "action": "press",
+   "note": "Tab 4",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 10,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Xem thư viện",
+    "id": "",
+    "rect": [
+     1293,
+     428,
+     103,
+     44
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 11,
+   "action": "press",
+   "note": "Tab 5",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 12,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Cơ học7 mô phỏng sẵn sàng",
+    "id": "",
+    "rect": [
+     291,
+     496,
+     174,
+     141
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(18, 59, 66, 0.08) 0px 1px 2px 0px, rgba(18, 59, 66, 0.06) 0px 2px 6px 0px"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 13,
+   "action": "press",
+   "note": "Tab 6",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 14,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Dao động & Sóng1 mô phỏng sẵn sàng",
+    "id": "",
+    "rect": [
+     477,
+     496,
+     174,
+     141
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(18, 59, 66, 0.08) 0px 1px 2px 0px, rgba(18, 59, 66, 0.06) 0px 2px 6px 0px"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 15,
+   "action": "press",
+   "note": "Tab 7",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 16,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Điện học2 mô phỏng sẵn sàng",
+    "id": "",
+    "rect": [
+     664,
+     496,
+     174,
+     141
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(18, 59, 66, 0.08) 0px 1px 2px 0px, rgba(18, 59, 66, 0.06) 0px 2px 6px 0px"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 17,
+   "action": "press",
+   "note": "Tab 8",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 18,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Từ trường1 mô phỏng sẵn sàng",
+    "id": "",
+    "rect": [
+     850,
+     496,
+     174,
+     141
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(18, 59, 66, 0.08) 0px 1px 2px 0px, rgba(18, 59, 66, 0.06) 0px 2px 6px 0px"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 19,
+   "action": "press",
+   "note": "Tab 9",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 20,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Quang học1 mô phỏng sẵn sàng",
+    "id": "",
+    "rect": [
+     1036,
+     496,
+     174,
+     141
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(18, 59, 66, 0.08) 0px 1px 2px 0px, rgba(18, 59, 66, 0.06) 0px 2px 6px 0px"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 21,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b22\\02-kb-home-tab9-header.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 22,
+   "action": "press",
+   "note": "Tab 10",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 23,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Nhiệt học1 mô phỏng sẵn sàng",
+    "id": "",
+    "rect": [
+     1223,
+     496,
+     174,
+     141
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "rgba(18, 59, 66, 0.08) 0px 1px 2px 0px, rgba(18, 59, 66, 0.06) 0px 2px 6px 0px"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 24,
+   "action": "press",
+   "note": "Tab 11",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 25,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Công cụ nhanh",
+    "id": "",
+    "rect": [
+     1215,
+     687,
+     155,
+     46
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 26,
+   "action": "press",
+   "note": "Tab 12",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 27,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Bắt đầu học miễn phí",
+    "id": "",
+    "rect": [
+     322,
+     427,
+     178,
+     47
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 28,
+   "action": "press",
+   "note": "Open Quick Search via Ctrl+K",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 29,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 30,
+   "action": "focused",
+   "focused": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "",
+    "id": "quick-search-input",
+    "rect": [
+     479,
+     202,
+     516,
+     52
+    ],
+    "outline": "none 0px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 31,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b22\\03-kb-quick-search-open.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 32,
+   "action": "type",
+   "note": "Type newton in quick search",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 33,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 34,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b22\\04-kb-quick-search-typed.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 35,
+   "action": "press",
+   "note": "Try navigating results with ArrowDown",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 36,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Định luật NewtonMÔ PHỎNG · LỚP 10 · Mối quan hệ giữa lực, khối lượng và gia tốc ",
+    "id": "",
+    "rect": [
+     420,
+     275,
+     600,
+     68
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 37,
+   "action": "press",
+   "note": "Try Tab in search modal",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 38,
+   "action": "focused",
+   "focused": {
+    "tag": "BODY",
+    "role": null,
+    "name": "Đi đến nội dung\n    PhysicsLabKHÁM PHÁ QUY LUẬT TỰ NHIÊN\n    Thuộc hệ sinh thái ",
+    "id": "",
+    "rect": [
+     0,
+     -1227,
+     1440,
+     2266
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 39,
+   "action": "press",
+   "note": "Close search modal with Escape",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 40,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 41,
+   "action": "focused",
+   "focused": {
+    "tag": "BODY",
+    "role": null,
+    "name": "Đi đến nội dung\n    PhysicsLabKHÁM PHÁ QUY LUẬT TỰ NHIÊN\n    Thuộc hệ sinh thái ",
+    "id": "",
+    "rect": [
+     0,
+     -1227,
+     1440,
+     2266
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  }
+ ],
+ "consoleErrors": []
+}

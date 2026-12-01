@@ -42,3 +42,6 @@
 .field-line-head{fill:var(--primary);opacity:.85;pointer-events:none}
 .field-flow-line{stroke-width:1.9;opacity:.75}
 .field-live-head{fill:#f0bc65;pointer-events:none}.field-live-caption{paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+body[data-theme='light'] .field-live-caption,body[data-theme='light'] .field-live-head{fill:#8a5200}

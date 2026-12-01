@@ -1,0 +1,134 @@
+{
+ "plan": "b20",
+ "device": "desktop 1920x1080",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Save a Teacher Studio preset and test reload persistence",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Switch to GV mode",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 4,
+   "action": "setRange",
+   "note": "Set mass to 8 kg",
+   "value": "8",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 5,
+   "action": "click",
+   "note": "Save Teacher Studio config",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 7,
+   "action": "reload",
+   "note": "Reload page to simulate returning to class",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b20\\01-newton-after-reload-gv.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 10,
+   "action": "click",
+   "note": "Click Restore after reload",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 12,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n  - heading \"Định luật II Newton\" [level=1]\n  - paragraph: Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n  - link \"Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\"\n    - button \"Phân tích\" [pressed]\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh SÂN THÍ NGHIỆM LỰC t = 0,00 s\"\n  - group \"Mô phỏng khối chịu lực trên mặt bàn nằm ngang\":\n    - text: KÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\n    - img:\n      - slider \"Kéo khối để xem các thời điểm chuyển động\": 8 kg\n      - slider \"Kéo tay nắm để thay đổi lực tác dụng\": 0,00 N\n    - status: ĐỨNG YÊN · MA SÁT NGHỈ\n  - paragraph: \"Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\"\n  - button \"Cân bằng\"\n  - button \"Đẩy phải\"\n  - button \"Đẩy trái\"\n  - checkbox \"Hiện vectơ\" [checked]\n  - text: Hiện vectơ\n  - button \"▶ Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"↺ Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 – 2,50 s\n  - slider \"Thời điểm mô phỏng\": \"0\"\n  - text: Gia tốc\n  - strong: 0,00\n  - text: m/s² Hợp lực\n  - strong: 0,00\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m Ma sát\n  - strong: 0,00\n  - text: \"N\"\n  - status: Ma sát nghỉ cân bằng lực 0,00 N. Chưa có gia tốc.\n  - complementary:\n    - heading \"Tùy chỉnh điều kiện\" [level=2]\n    - text: SI\n    - paragraph: Thử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n    - text: Khối lượng\n    - status: 8,00 kg\n    - slider \"Khối lượng\": \"8\"\n    - text: Lực tác dụng\n    - status: 0,00 N\n    - slider \"Lực tác dụng\": \"0\"\n    - text: Hệ số ma sát\n    - status: 0,15\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: Trọng trường\n    - status: 9,80 m/s²\n    - slider \"Trọng trường\": \"9.8\"\n    - group: Giả thiết và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đứng yên\"\n        - button \"02 Lực 20 N\"\n        - button \"03 Lực 60 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Đã khôi phục 6 thiết lập.\n  - group:\n    - strong: Đồ thị x–t và v–t\n    - text: Theo cùng thời gian với vật\n    - article:\n      - heading \"Độ dời · x–t\" [level=3]\n      - text: m\n      - img \"Đồ thị Độ dời · x–t, đơn vị m\": \"-0,1 0,0 -0,1 0,6 0,0 1,3 0,1 1,9 0,1 2,5 t (s)\"\n      - paragraph: t = 0,00 s · position = 0,00 m\n      - text: Chạm vào đường để đọc số liệu\n      - group \"Tùy chọn đồ thị\":\n        - button \"Phóng to trục thời gian\": ＋\n        - button \"Thu nhỏ trục thời gian\" [disabled]: −\n        - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n        - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n        - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n        - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n    - article:\n      - heading \"Vận tốc · v–t\" [level=3]\n      - text: m/s\n      - img \"Đồ thị Vận tốc · v–t, đơn vị m/s\": \"-0,1 0,0 -0,1 0,6 0,0 1,3 0,1 1,9 0,1 2,5 t (s)\"\n      - paragraph: t = 0,00 s · velocity = 0,00 m/s\n      - text: Chạm vào đường để đọc số liệu\n      - group \"Tùy chọn đồ thị\":\n        - button \"Phóng to trục thời gian\": ＋\n        - button \"Thu nhỏ trục thời gian\" [disabled]: −\n        - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n        - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n        - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n        - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n  - text: EXPERIMENT STUDIO · 2.2\n  - heading \"Thực nghiệm và sổ đo\" [level=2]\n  - paragraph: Giả thuyết → Thiết lập → Đo lường → Phân tích → Kết luận. Số đo lấy từ mô hình lý tưởng.\n  - text: Tên lần chạy\n  - textbox \"Tên lần chạy\": Định luật II Newton · 12:04:11\n  - group: Thiết lập và giới hạn mô hình\n  - button \"＋ Ghi phép đo\"\n  - button \"Lưu lần chạy\" [disabled]\n  - button \"Thí nghiệm mới\"\n  - button \"Xuất CSV\" [disabled]\n  - button \"Xóa bảng\" [disabled]\n  - status: Bắt đầu bằng mục tiêu và giả thuyết trong Notebook bên dưới.\n  - group:\n    - text: Bảng đo · chọn hàng đưa vào Notebook\n    - table \"Số đo mô hình và lựa chọn bằng chứng\":\n      - caption: Số đo mô hình và lựa chọn bằng chứng\n      - rowgroup:\n        - row \"Notebook Thời gian (s) Độ dời (m) Vận tốc (m/s) Gia tốc (m/s²) Hợp lực (N) Ma sát (N)\":\n          - columnheader \"Notebook\"\n          - columnheader \"Thời gian (s)\"\n          - columnheader \"Độ dời (m)\"\n          - columnheader \"Vận tốc (m/s)\"\n          - columnheader \"Gia tốc (m/s²)\"\n          - columnheader \"Hợp lực (N)\"\n          - columnheader \"Ma sát (N)\"\n      - rowgroup:\n        - row \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\":\n          - cell \"Chạy hoặc tua t",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 13,
+   "action": "goto",
+   "note": "Check lesson prep in Học tập",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/learning"
+  },
+  {
+   "i": 15,
+   "action": "click",
+   "note": "Open a Grade 10 lesson",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  },
+  {
+   "i": 16,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  },
+  {
+   "i": 17,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b20\\02-learning-lesson-gv.png",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  },
+  {
+   "i": 18,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: LEARNING 3.0 · LỚP 10\n  - heading \"Chuyển động ném xiên\" [level=1]\n  - paragraph: 7/17 bài · Động học. Lí thuyết, ví dụ và thực nghiệm đi kèm.\n  - navigation \"Điều hướng bài học\":\n    - link \"← Chương trình học\":\n      - /url: \"#/learning\"\n    - link \"Ôn tập lớp 10\":\n      - /url: \"#/learning/revision\"\n    - link \"← Bài trước\":\n      - /url: \"#/learning/10-kinematics\"\n    - link \"Bài tiếp theo →\":\n      - /url: \"#/learning/newton-discovery\"\n  - article:\n    - text: BÀI HỌC VẬT LÍ · LỚP 10\n    - heading \"Chuyển động ném xiên\" [level=2]\n    - paragraph: Động học · khoảng 45 phút\n    - navigation \"Mục lục bài học\":\n      - button \"Mục tiêu\"\n      - button \"Kiến thức\"\n      - button \"Ví dụ\"\n      - button \"Thực nghiệm\"\n      - button \"Luyện tập\"\n      - button \"Tổng kết\"\n    - heading \"Mục tiêu và chuẩn bị\" [level=3]\n    - list:\n      - listitem: Phân tích vận tốc đầu theo phương ngang và đứng.\n      - listitem: Tính thời gian bay, độ cao và tầm xa trong mô hình.\n      - listitem: Nêu điều kiện để góc 45° cho tầm xa lớn nhất.\n    - heading \"Kiến thức cần có\" [level=4]\n    - list:\n      - listitem: Ném ngang và rơi tự do.\n      - listitem: Hàm lượng giác góc nhọn.\n    - text: v₀ vận tốc đầu · m/s θ góc phóng · ° R tầm xa · m\n    - complementary:\n      - strong: Khởi động\n      - paragraph: Cùng tốc độ, hai quả bóng được phóng ở 30° và 60° từ mặt đất.\n      - paragraph: Vì sao chúng có thể đi xa bằng nhau dù quỹ đạo khác nhau?\n    - heading \"Kiến thức trọng tâm\" [level=3]\n    - heading \"Hai thành phần độc lập\" [level=4]\n    - paragraph: Phân tích v₀ thành v₀x = v₀cosθ và v₀y = v₀sinθ. Theo x, vận tốc không đổi; theo y, gia tốc bằng −g. Hai chuyển động dùng chung thời gian.\n    - paragraph: Tại đỉnh, vᵧ = 0 nhưng vₓ còn khác 0 và gia tốc vẫn là −g. Quỹ đạo là parabol trong mô hình không cản.\n    - strong: x=v₀cosθ·t; y=h₀+v₀sinθ·t−½gt²\n    - text: \"Điều kiện: Bỏ qua cản; g không đổi; mặt đất phẳng.\"\n    - group: Sai lầm thường gặp\n    - heading \"Thời gian và tầm xa\" [level=4]\n    - paragraph: Khi điểm phóng và rơi cùng độ cao, T = 2v₀sinθ/g và R = v₀²sin2θ/g. R lớn nhất ở 45° vì sin2θ đạt 1.\n    - paragraph: Các góc phụ nhau cho cùng tầm xa chỉ khi cùng v₀, cùng độ cao đầu–cuối và cùng g. Nếu h₀ khác 0 hoặc có lực cản, kết luận này không còn nguyên dạng.\n    - strong: R = v₀²sin(2θ)/g\n    - text: \"Điều kiện: Điểm phóng và rơi cùng độ cao; bỏ qua cản; g không đổi.\"\n    - group: Sai lầm thường gặp\n    - heading \"Ví dụ giải mẫu\" [level=3]\n    - group:\n      - text: 1. Tầm xa ở 45°\n      - paragraph: \"Đề: Ném từ mặt đất với v₀ = 20 m/s, θ = 45°, g = 10 m/s². Tính R.\"\n      - paragraph: \"Phân tích: Điểm đầu và cuối cùng độ cao nên dùng công thức tầm xa.\"\n      - list:\n        - listitem: Tính sin(2θ) = sin90° = 1.\n        - listitem: R = 20²×1/10.\n        - listitem: R = 40 m.\n      - paragraph: \"Đáp số: R = 40 m.\"\n      - paragraph: Đây là tầm lớn nhất với v₀ và g đã cho trong mô hình.\n    - group: 2. Độ cao cực đại\n    - heading \"Thí nghiệm và quan sát\" [level=3]\n    - paragraph: \"Mục tiêu: Kiểm tra tầm xa theo góc và điều kiện của cặp góc phụ.\"\n    - paragraph: \"Dự đoán: Dự đoán góc cho R lớn nhất khi h₀ = 0.\"\n    - paragraph: \"Thiết lập: Giữ v₀, g và h₀ = 0; lần lượt dùng 30°, 45°, 60°.\"\n    - list:\n      - listitem: Ghi T, H và R cho từng góc.\n      - listitem: So sánh R30 với R60.\n      - listitem: Kiểm tra R45 với v₀²/g.\n      - listitem: Tăng h₀ rồi xem tính đối xứng 30°–60° còn đúng không.\n    - paragraph: \"Số đo: θ (°) · T (s) · H (m) · R (m)\"\n    - list:\n      - listitem: Tại đỉnh, thành phần nào bằng 0?\n      - listitem: Điều kiện nào cần để hai góc phụ có cùng R?\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/projectile-motion\"\n    - link \"Mở bàn thí nghiệm\":\n      - /url: \"#/lab/projectile-motion\"\n    - paragraph: \"Kết luận cần kiểm chứng: Chỉ kết luận 45° tối ưu trong mô hình cùng độ cao đầu–cuối và không có lực cản.\"\n    - text: LUYỆN TẬP CÓ PHẢN HỒI\n    - heading \"Kiểm tra kiến thức bằng 5 câu khác dạng\" [level=3]\n    - group \"Chế độ làm bài\":\n      - button \"Luyện tập\" [pressed]\n      - button \"Kiểm tra\"\n    - group \"Câu 1 · nhận biết Tại đỉnh quỹ đạo ném xiên, điều nào đúng?\":\n      - text: Câu 1 · nhận biết Tại đỉnh quỹ đạo ném xiên, điều nào đúng?\n      - radio \"vₓ=0 và vᵧ=0\"\n      - text: vₓ=0 và vᵧ=0\n      - radio \"vᵧ=0 nhưng aᵧ=−g\"\n      - text: vᵧ=0 nhưng aᵧ=−g\n      - radio \"Gia tốc bằng 0\"\n      - text: Gia tốc bằng 0\n      - button \"Kiểm tra câu này\"\n      - status\n    - group \"Câu 2 · thông hiểu Đánh giá công thức tầm xa.\":\n      - text: Câu 2 · thông hiểu Đánh giá công thức tầm xa. Hai góc phụ nhau cho cùng R khi cùng độ cao đầu–cuối.\n      - combobox \"Hai góc phụ nhau cho cùng R khi cùng độ cao đầu–cuối.\":\n        - option \"Chọn\" [selected]\n        - option \"Đúng\"\n        - option \"Sai\"\n      - text: 45° luôn tối ưu kể cả có lực cản mạnh.\n      - combobox \"45° luôn tối ưu kể cả có lực cản mạnh.\":\n        - option \"Chọn\" [selected]\n        - option \"Đúng\"\n        - option \"Sai\"\n      - button \"Kiểm tra câu này\"\n      - status\n    - group \"Câu 3 · vận dụng Ném từ mặt đất với v₀=20 m/s, θ=45°, g=10 m/s². Tầm xa bằng bao nhiêu?\":\n      - text: Câu 3 · vận dụng Ném từ mặt đất với v₀=20 m/s, θ=45°, g=10 m/s². Tầm xa bằng bao nhiêu? Đáp án (m)\n      - textbox \"Đáp án (m)\"\n      - button \"Kiểm tra câu này\"\n      - status\n    - group \"Câu 4 · vận dụng cao Dạng quỹ đạo ném xiên khi bỏ qua lực cản là gì?\":\n      - text: Câu 4 · vận dụng cao Dạng quỹ đạo ném xiên khi bỏ qua lực cản là gì? Câu trả lời ngắn\n      - textbox \"Câu trả lời ngắn\"\n      - button \"Kiểm tra câu này\"\n      - status\n    - group \"Câu 5 · vận dụng Góc 30° và 60° cùng v₀, h₀=0. Đại lượng nào bằng nhau?\":\n      - text: Câu 5 · vận dụng Góc 30° và 60° cùng v₀, h₀=0. Đại lượng nào bằng nhau?\n      - radio \"Độ cao cực đại\"\n      - text: Độ cao cực đại\n      - radio \"Thời gian bay\"\n      - text: Thời gian bay\n      - radio \"Tầm xa\"\n      - text: Tầm xa\n      - button \"Kiểm tra câu này\"\n ",
+   "ok": true,
+   "url": "/#/learning/10-projectile"
+  }
+ ],
+ "consoleErrors": []
+}

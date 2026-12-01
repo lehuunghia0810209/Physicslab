@@ -1,0 +1,5687 @@
+[
+  {
+    "id": "10-intro-q1",
+    "lessonId": "10-intro",
+    "lessonTitle": "Đối tượng và phương pháp nghiên cứu Vật lí",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Thành phần nào phải được chủ động thay đổi trong một khảo sát công bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Biến độc lập"
+      },
+      {
+        "id": "b",
+        "text": "Biến phụ thuộc"
+      },
+      {
+        "id": "c",
+        "text": "Mọi biến cùng lúc"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Biến độc lập được chủ động thay đổi; biến phụ thuộc được đo."
+  },
+  {
+    "id": "10-intro-q2",
+    "lessonId": "10-intro",
+    "lessonTitle": "Đối tượng và phương pháp nghiên cứu Vật lí",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá cách làm thực nghiệm.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Lặp phép đo giúp nhận ra độ phân tán."
+      },
+      {
+        "id": "b",
+        "text": "Có thể bỏ mọi số liệu không hợp dự đoán."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Dữ liệu phải được xử lí minh bạch."
+  },
+  {
+    "id": "10-intro-q3",
+    "lessonId": "10-intro",
+    "lessonTitle": "Đối tượng và phương pháp nghiên cứu Vật lí",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Ba số đo là 2 s, 4 s và 6 s. Giá trị trung bình bằng bao nhiêu?",
+    "appAnswer": 4,
+    "unit": "s",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "x̄=(x₁+x₂+x₃)/3",
+    "explanation": "x̄ = (2 + 4 + 6)/3 = 4 s.",
+    "verification": {
+      "op": "mean",
+      "values": [
+        2,
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "id": "10-intro-q4",
+    "lessonId": "10-intro",
+    "lessonTitle": "Đối tượng và phương pháp nghiên cứu Vật lí",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng được quan sát để xem nó phản ứng với biến chủ động gọi là gì?",
+    "accepted": [
+      "biến phụ thuộc"
+    ],
+    "explanation": "Đó là biến phụ thuộc."
+  },
+  {
+    "id": "10-intro-q5",
+    "lessonId": "10-intro",
+    "lessonTitle": "Đối tượng và phương pháp nghiên cứu Vật lí",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Kết luận khoa học phù hợp nhất sau ba mức đo là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quy luật đúng trong mọi hoàn cảnh."
+      },
+      {
+        "id": "b",
+        "text": "Dữ liệu ủng hộ dự đoán trong miền đã khảo sát."
+      },
+      {
+        "id": "c",
+        "text": "Không cần nêu điều kiện đo."
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Bằng chứng luôn gắn với phạm vi và điều kiện khảo sát."
+  },
+  {
+    "id": "10-measure-q1",
+    "lessonId": "10-measure",
+    "lessonTitle": "Phép đo và sai số",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Lặp phép đo chủ yếu giúp đánh giá loại ảnh hưởng nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Độ phân tán ngẫu nhiên"
+      },
+      {
+        "id": "b",
+        "text": "Lệch điểm 0 cố định"
+      },
+      {
+        "id": "c",
+        "text": "Đơn vị đo"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Các lần lặp cho thấy độ phân tán ngẫu nhiên."
+  },
+  {
+    "id": "10-measure-q2",
+    "lessonId": "10-measure",
+    "lessonTitle": "Phép đo và sai số",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về dụng cụ.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Lệch điểm 0 là một nguồn sai số hệ thống."
+      },
+      {
+        "id": "b",
+        "text": "Lấy trung bình luôn loại bỏ lệch điểm 0."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Cần hiệu chuẩn riêng sai số hệ thống."
+  },
+  {
+    "id": "10-measure-q3",
+    "lessonId": "10-measure",
+    "lessonTitle": "Phép đo và sai số",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Thước có độ chia 0,10 cm. Nếu lấy u bằng nửa độ chia thì u bằng bao nhiêu?",
+    "appAnswer": 0.05,
+    "unit": "cm",
+    "tolerance": {
+      "absolute": 0.001
+    },
+    "formula": "u=d/2",
+    "explanation": "u = 0,10/2 = 0,05 cm.",
+    "verification": {
+      "op": "half",
+      "values": [
+        0.1
+      ]
+    }
+  },
+  {
+    "id": "10-measure-q4",
+    "lessonId": "10-measure",
+    "lessonTitle": "Phép đo và sai số",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Độ lệch làm nhiều phép đo cùng cao hơn giá trị thực gọi là sai số gì?",
+    "accepted": [
+      "sai số hệ thống",
+      "sai số hệ thống cố định"
+    ],
+    "explanation": "Đó là sai số hệ thống."
+  },
+  {
+    "id": "10-measure-q5",
+    "lessonId": "10-measure",
+    "lessonTitle": "Phép đo và sai số",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Cách ghi nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12,345678 cm bằng thước mm"
+      },
+      {
+        "id": "b",
+        "text": "(12,40 ± 0,05) cm"
+      },
+      {
+        "id": "c",
+        "text": "12 cm không kèm độ không đảm bảo"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Giá trị và u cùng bậc thập phân, có đơn vị."
+  },
+  {
+    "id": "10-speed-q1",
+    "lessonId": "10-speed",
+    "lessonTitle": "Độ dịch chuyển và tốc độ",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Vật trở lại đúng vị trí xuất phát. Độ dịch chuyển bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bằng quãng đường"
+      },
+      {
+        "id": "b",
+        "text": "Bằng 0"
+      },
+      {
+        "id": "c",
+        "text": "Luôn âm"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Điểm cuối trùng điểm đầu nên Δx = 0."
+  },
+  {
+    "id": "10-speed-q2",
+    "lessonId": "10-speed",
+    "lessonTitle": "Độ dịch chuyển và tốc độ",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá quãng đường và độ dịch chuyển.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Quãng đường không âm."
+      },
+      {
+        "id": "b",
+        "text": "Độ dịch chuyển luôn bằng quãng đường."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Hai đại lượng mô tả hai khía cạnh khác nhau."
+  },
+  {
+    "id": "10-speed-q3",
+    "lessonId": "10-speed",
+    "lessonTitle": "Độ dịch chuyển và tốc độ",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vật đi đều 120 m trong 20 s. Tốc độ trung bình bằng bao nhiêu?",
+    "appAnswer": 6,
+    "unit": "m/s",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "v=s/t",
+    "explanation": "v = 120/20 = 6 m/s.",
+    "verification": {
+      "op": "divide",
+      "values": [
+        120,
+        20
+      ]
+    }
+  },
+  {
+    "id": "10-speed-q4",
+    "lessonId": "10-speed",
+    "lessonTitle": "Độ dịch chuyển và tốc độ",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng bằng vị trí cuối trừ vị trí đầu gọi là gì?",
+    "accepted": [
+      "độ dịch chuyển",
+      "dịch chuyển"
+    ],
+    "explanation": "Đó là độ dịch chuyển."
+  },
+  {
+    "id": "10-speed-q5",
+    "lessonId": "10-speed",
+    "lessonTitle": "Độ dịch chuyển và tốc độ",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Hai chặng có tốc độ khác nhau và thời gian khác nhau. Cách tính tốc độ trung bình đúng là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cộng hai tốc độ rồi chia hai"
+      },
+      {
+        "id": "b",
+        "text": "Tổng quãng đường chia tổng thời gian"
+      },
+      {
+        "id": "c",
+        "text": "Độ dịch chuyển chia quãng đường"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Tốc độ trung bình dựa trên tổng quãng đường và tổng thời gian."
+  },
+  {
+    "id": "10-acceleration-q1",
+    "lessonId": "10-acceleration",
+    "lessonTitle": "Gia tốc và biến đổi vận tốc",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Vật có v > 0 và a < 0. Trong lúc chưa đổi chiều, vật thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhanh dần"
+      },
+      {
+        "id": "b",
+        "text": "Chậm dần"
+      },
+      {
+        "id": "c",
+        "text": "Đứng yên"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Vận tốc và gia tốc trái dấu nên độ lớn vận tốc giảm."
+  },
+  {
+    "id": "10-acceleration-q2",
+    "lessonId": "10-acceleration",
+    "lessonTitle": "Gia tốc và biến đổi vận tốc",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá về đồ thị v–t.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Độ dốc đồ thị v–t là gia tốc."
+      },
+      {
+        "id": "b",
+        "text": "Vận tốc bằng 0 thì gia tốc luôn bằng 0."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Cần phân biệt giá trị và độ dốc."
+  },
+  {
+    "id": "10-acceleration-q3",
+    "lessonId": "10-acceleration",
+    "lessonTitle": "Gia tốc và biến đổi vận tốc",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vận tốc tăng từ 2 m/s lên 14 m/s trong 4 s. Gia tốc bằng bao nhiêu?",
+    "appAnswer": 3,
+    "unit": "m/s²",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "a=(v₂−v₁)/Δt",
+    "explanation": "a = (14 − 2)/4 = 3 m/s².",
+    "verification": {
+      "op": "differenceDivide",
+      "values": [
+        14,
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "id": "10-acceleration-q4",
+    "lessonId": "10-acceleration",
+    "lessonTitle": "Gia tốc và biến đổi vận tốc",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng bằng độ dốc của đồ thị vận tốc–thời gian là gì?",
+    "accepted": [
+      "gia tốc"
+    ],
+    "explanation": "Đó là gia tốc."
+  },
+  {
+    "id": "10-acceleration-q5",
+    "lessonId": "10-acceleration",
+    "lessonTitle": "Gia tốc và biến đổi vận tốc",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Diện tích đại số dưới đồ thị v–t biểu diễn gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gia tốc"
+      },
+      {
+        "id": "b",
+        "text": "Độ dịch chuyển"
+      },
+      {
+        "id": "c",
+        "text": "Lực"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Tích phân vận tốc theo thời gian cho độ dịch chuyển."
+  },
+  {
+    "id": "10-freefall-q1",
+    "lessonId": "10-freefall",
+    "lessonTitle": "Sự rơi tự do và ném ngang",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Trong mô hình ném ngang, tăng v₀ nhưng giữ h và g làm thời gian rơi thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng"
+      },
+      {
+        "id": "b",
+        "text": "Giảm"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "c",
+    "explanation": "Thời gian rơi do chuyển động đứng quyết định."
+  },
+  {
+    "id": "10-freefall-q2",
+    "lessonId": "10-freefall",
+    "lessonTitle": "Sự rơi tự do và ném ngang",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá mô hình rơi tự do.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Gia tốc luôn hướng xuống trong suốt chuyển động."
+      },
+      {
+        "id": "b",
+        "text": "Khối lượng làm g lớn hơn trong cùng điều kiện."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Mô hình bỏ qua lực cản không khí."
+  },
+  {
+    "id": "10-freefall-q3",
+    "lessonId": "10-freefall",
+    "lessonTitle": "Sự rơi tự do và ném ngang",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Thả vật từ nghỉ trong 2 s, lấy g = 10 m/s². Vật rơi được bao nhiêu?",
+    "appAnswer": 20,
+    "unit": "m",
+    "tolerance": {
+      "absolute": 0.05
+    },
+    "formula": "h=gt²/2",
+    "explanation": "h = 10 × 2²/2 = 20 m.",
+    "verification": {
+      "op": "halfProductSquare",
+      "values": [
+        10,
+        2
+      ]
+    }
+  },
+  {
+    "id": "10-freefall-q4",
+    "lessonId": "10-freefall",
+    "lessonTitle": "Sự rơi tự do và ném ngang",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Chuyển động chỉ dưới tác dụng trọng lực, bỏ qua lực cản gọi là gì?",
+    "accepted": [
+      "rơi tự do",
+      "sự rơi tự do"
+    ],
+    "explanation": "Đó là rơi tự do."
+  },
+  {
+    "id": "10-freefall-q5",
+    "lessonId": "10-freefall",
+    "lessonTitle": "Sự rơi tự do và ném ngang",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Hai bóng cùng độ cao, một thả và một ném ngang đồng thời. Kết luận mô hình là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bóng thả chạm trước"
+      },
+      {
+        "id": "b",
+        "text": "Bóng ném chạm trước"
+      },
+      {
+        "id": "c",
+        "text": "Chạm đồng thời"
+      }
+    ],
+    "appAnswer": "c",
+    "explanation": "Hai vật có cùng chuyển động ban đầu theo phương đứng."
+  },
+  {
+    "id": "10-kinematics-q1",
+    "lessonId": "10-kinematics",
+    "lessonTitle": "Chuyển động thẳng và đồ thị",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Độ dốc của đồ thị x–t cho đại lượng nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vận tốc"
+      },
+      {
+        "id": "b",
+        "text": "Gia tốc"
+      },
+      {
+        "id": "c",
+        "text": "Lực"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Theo định nghĩa, độ dốc Δx/Δt là vận tốc."
+  },
+  {
+    "id": "10-kinematics-q2",
+    "lessonId": "10-kinematics",
+    "lessonTitle": "Chuyển động thẳng và đồ thị",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá đồ thị chuyển động.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Diện tích dưới v–t là độ dịch chuyển."
+      },
+      {
+        "id": "b",
+        "text": "Đường x–t cong chứng tỏ quỹ đạo cong."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Đồ thị biểu diễn quan hệ đại lượng với thời gian."
+  },
+  {
+    "id": "10-kinematics-q3",
+    "lessonId": "10-kinematics",
+    "lessonTitle": "Chuyển động thẳng và đồ thị",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vật có v₀ = 4 m/s, a = 2 m/s². Sau 3 s vận tốc bằng bao nhiêu?",
+    "appAnswer": 10,
+    "unit": "m/s",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "v=v₀+at",
+    "explanation": "v = 4 + 2×3 = 10 m/s.",
+    "verification": {
+      "op": "linear",
+      "values": [
+        4,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "10-kinematics-q4",
+    "lessonId": "10-kinematics",
+    "lessonTitle": "Chuyển động thẳng và đồ thị",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Diện tích đại số dưới đồ thị vận tốc–thời gian gọi là đại lượng gì?",
+    "accepted": [
+      "độ dịch chuyển",
+      "dịch chuyển"
+    ],
+    "explanation": "Đó là độ dịch chuyển."
+  },
+  {
+    "id": "10-kinematics-q5",
+    "lessonId": "10-kinematics",
+    "lessonTitle": "Chuyển động thẳng và đồ thị",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Công thức x=x₀+v₀t+at²/2 dùng khi nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gia tốc không đổi"
+      },
+      {
+        "id": "b",
+        "text": "Mọi chuyển động"
+      },
+      {
+        "id": "c",
+        "text": "Chỉ khi v₀=0"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Công thức được suy ra cho gia tốc không đổi."
+  },
+  {
+    "id": "10-projectile-q1",
+    "lessonId": "10-projectile",
+    "lessonTitle": "Chuyển động ném xiên",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Tại đỉnh quỹ đạo ném xiên, điều nào đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "vₓ=0 và vᵧ=0"
+      },
+      {
+        "id": "b",
+        "text": "vᵧ=0 nhưng aᵧ=−g"
+      },
+      {
+        "id": "c",
+        "text": "Gia tốc bằng 0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Chỉ thành phần vận tốc đứng tức thời bằng 0."
+  },
+  {
+    "id": "10-projectile-q2",
+    "lessonId": "10-projectile",
+    "lessonTitle": "Chuyển động ném xiên",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá công thức tầm xa.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Hai góc phụ nhau cho cùng L khi cùng độ cao đầu–cuối."
+      },
+      {
+        "id": "b",
+        "text": "45° luôn tối ưu kể cả có lực cản mạnh."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Điều kiện mô hình quyết định kết luận."
+  },
+  {
+    "id": "10-projectile-q3",
+    "lessonId": "10-projectile",
+    "lessonTitle": "Chuyển động ném xiên",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Ném từ mặt đất với v₀=20 m/s, α=45°, g=10 m/s². Tầm xa bằng bao nhiêu?",
+    "appAnswer": 40,
+    "unit": "m",
+    "tolerance": {
+      "absolute": 0.05
+    },
+    "formula": "L=v₀²/g tại 45°",
+    "explanation": "L = 20²/10 = 40 m.",
+    "verification": {
+      "op": "squareDivide",
+      "values": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "id": "10-projectile-q4",
+    "lessonId": "10-projectile",
+    "lessonTitle": "Chuyển động ném xiên",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Dạng quỹ đạo ném xiên khi bỏ qua lực cản là gì?",
+    "accepted": [
+      "parabol",
+      "đường parabol"
+    ],
+    "explanation": "Quỹ đạo là một nhánh parabol."
+  },
+  {
+    "id": "10-projectile-q5",
+    "lessonId": "10-projectile",
+    "lessonTitle": "Chuyển động ném xiên",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Góc 30° và 60° cùng v₀, h₀=0. Đại lượng nào bằng nhau?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Độ cao cực đại"
+      },
+      {
+        "id": "b",
+        "text": "Thời gian bay"
+      },
+      {
+        "id": "c",
+        "text": "Tầm xa"
+      }
+    ],
+    "appAnswer": "c",
+    "explanation": "Hai góc phụ cho cùng sin2α nên cùng tầm xa."
+  },
+  {
+    "id": "10-forces-q1",
+    "lessonId": "10-forces",
+    "lessonTitle": "Tổng hợp và phân tích lực",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Hai lực cùng phương ngược chiều có hợp lực thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bằng tổng độ lớn"
+      },
+      {
+        "id": "b",
+        "text": "Bằng hiệu có hướng"
+      },
+      {
+        "id": "c",
+        "text": "Luôn bằng 0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Phải cộng đại số theo chiều chọn."
+  },
+  {
+    "id": "10-forces-q2",
+    "lessonId": "10-forces",
+    "lessonTitle": "Tổng hợp và phân tích lực",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá phép tổng hợp lực.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Chỉ cộng các lực cùng tác dụng lên vật đang xét."
+      },
+      {
+        "id": "b",
+        "text": "Hai lực vuông góc 6 N và 8 N có hợp lực 14 N."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Hướng lực quyết định phép cộng."
+  },
+  {
+    "id": "10-forces-q3",
+    "lessonId": "10-forces",
+    "lessonTitle": "Tổng hợp và phân tích lực",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Hai lực vuông góc 6 N và 8 N có hợp lực bằng bao nhiêu?",
+    "appAnswer": 10,
+    "unit": "N",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "F=√(F₁²+F₂²)",
+    "explanation": "F=√(36+64)=10 N.",
+    "verification": {
+      "op": "hypot",
+      "values": [
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "id": "10-forces-q4",
+    "lessonId": "10-forces",
+    "lessonTitle": "Tổng hợp và phân tích lực",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tổng vectơ mọi lực ngoài trên một vật gọi là gì?",
+    "accepted": [
+      "hợp lực",
+      "lực tổng hợp"
+    ],
+    "explanation": "Đó là hợp lực."
+  },
+  {
+    "id": "10-forces-q5",
+    "lessonId": "10-forces",
+    "lessonTitle": "Tổng hợp và phân tích lực",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Lực F hợp Ox góc α có thành phần theo Ox là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fsinα"
+      },
+      {
+        "id": "b",
+        "text": "Fcosα"
+      },
+      {
+        "id": "c",
+        "text": "Ftanα"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Khi α đo từ Ox, hình chiếu lên Ox là Fcosα."
+  },
+  {
+    "id": "10-equilibrium-q1",
+    "lessonId": "10-equilibrium",
+    "lessonTitle": "Điều kiện cân bằng của chất điểm",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Vật cân bằng luôn có đại lượng nào bằng 0?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vận tốc"
+      },
+      {
+        "id": "b",
+        "text": "Gia tốc"
+      },
+      {
+        "id": "c",
+        "text": "Khối lượng"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "ΣF=0 nên a=0."
+  },
+  {
+    "id": "10-equilibrium-q2",
+    "lessonId": "10-equilibrium",
+    "lessonTitle": "Điều kiện cân bằng của chất điểm",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá trạng thái cân bằng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Vật chuyển động thẳng đều có thể cân bằng."
+      },
+      {
+        "id": "b",
+        "text": "Cân bằng nghĩa là vật không chịu lực nào."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Cân bằng là hợp lực bằng 0."
+  },
+  {
+    "id": "10-equilibrium-q3",
+    "lessonId": "10-equilibrium",
+    "lessonTitle": "Điều kiện cân bằng của chất điểm",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Có 18 N sang phải và 7 N sang trái. Lực cân bằng thêm có độ lớn bao nhiêu?",
+    "appAnswer": 11,
+    "unit": "N",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "F=18−7",
+    "explanation": "Hợp lực hiện tại 11 N sang phải nên cần 11 N sang trái.",
+    "verification": {
+      "op": "subtract",
+      "values": [
+        18,
+        7
+      ]
+    }
+  },
+  {
+    "id": "10-equilibrium-q4",
+    "lessonId": "10-equilibrium",
+    "lessonTitle": "Điều kiện cân bằng của chất điểm",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Hình vẽ tách vật và biểu diễn mọi lực tác dụng lên nó gọi là gì?",
+    "accepted": [
+      "sơ đồ lực",
+      "giản đồ lực"
+    ],
+    "explanation": "Đó là sơ đồ lực."
+  },
+  {
+    "id": "10-equilibrium-q5",
+    "lessonId": "10-equilibrium",
+    "lessonTitle": "Điều kiện cân bằng của chất điểm",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Cặp lực–phản lực có triệt tiêu trên sơ đồ một vật không?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Có, vì bằng nhau"
+      },
+      {
+        "id": "b",
+        "text": "Không, vì tác dụng lên hai vật"
+      },
+      {
+        "id": "c",
+        "text": "Chỉ khi đứng yên"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Hai lực của cặp tác dụng lên hai vật khác nhau."
+  },
+  {
+    "id": "10-friction-q1",
+    "lessonId": "10-friction",
+    "lessonTitle": "Lực ma sát và mặt phẳng nghiêng",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Khi vật đứng yên và lực kéo còn nhỏ, ma sát nghỉ thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Luôn bằng μₙN"
+      },
+      {
+        "id": "b",
+        "text": "Cân bằng lực kéo đến ngưỡng"
+      },
+      {
+        "id": "c",
+        "text": "Bằng 0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Ma sát nghỉ tự điều chỉnh."
+  },
+  {
+    "id": "10-friction-q2",
+    "lessonId": "10-friction",
+    "lessonTitle": "Lực ma sát và mặt phẳng nghiêng",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá lực ma sát.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Ma sát trượt ngược vận tốc tương đối."
+      },
+      {
+        "id": "b",
+        "text": "Ma sát nghỉ luôn đạt cực đại."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phải xác định trạng thái trước khi dùng công thức."
+  },
+  {
+    "id": "10-friction-q3",
+    "lessonId": "10-friction",
+    "lessonTitle": "Lực ma sát và mặt phẳng nghiêng",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vật 5 kg trên bàn, μₙ=0,3, g=10 m/s². Ngưỡng ma sát bằng bao nhiêu?",
+    "appAnswer": 15,
+    "unit": "N",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "Fₘₛₙ,max=μₙmg",
+    "explanation": "Fₘₛₙ,max=0,3×5×10=15 N.",
+    "verification": {
+      "op": "product3",
+      "values": [
+        0.3,
+        5,
+        10
+      ]
+    }
+  },
+  {
+    "id": "10-friction-q4",
+    "lessonId": "10-friction",
+    "lessonTitle": "Lực ma sát và mặt phẳng nghiêng",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Lực ma sát khi hai mặt chưa trượt tương đối gọi là gì?",
+    "accepted": [
+      "ma sát nghỉ",
+      "lực ma sát nghỉ"
+    ],
+    "explanation": "Đó là ma sát nghỉ."
+  },
+  {
+    "id": "10-friction-q5",
+    "lessonId": "10-friction",
+    "lessonTitle": "Lực ma sát và mặt phẳng nghiêng",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Vật trượt sang phải thì ma sát trượt trên vật hướng nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sang phải"
+      },
+      {
+        "id": "b",
+        "text": "Sang trái"
+      },
+      {
+        "id": "c",
+        "text": "Thẳng đứng"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Ma sát trượt ngược vận tốc tương đối."
+  },
+  {
+    "id": "10-energy-q1",
+    "lessonId": "10-energy",
+    "lessonTitle": "Công và định lí động năng",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Lực vuông góc độ dịch chuyển sinh công bao nhiêu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fs"
+      },
+      {
+        "id": "b",
+        "text": "0"
+      },
+      {
+        "id": "c",
+        "text": "−Fs"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "cos90°=0."
+  },
+  {
+    "id": "10-energy-q2",
+    "lessonId": "10-energy",
+    "lessonTitle": "Công và định lí động năng",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá định lí động năng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Tổng công bằng độ biến thiên động năng."
+      },
+      {
+        "id": "b",
+        "text": "Công ma sát trượt luôn dương."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Dấu công theo hướng lực và độ dịch chuyển."
+  },
+  {
+    "id": "10-energy-q3",
+    "lessonId": "10-energy",
+    "lessonTitle": "Công và định lí động năng",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Lực 12 N cùng hướng kéo vật đi 3 m. Công bằng bao nhiêu?",
+    "appAnswer": 36,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "A=Fd",
+    "explanation": "A=12×3=36 J.",
+    "verification": {
+      "op": "multiply",
+      "values": [
+        12,
+        3
+      ]
+    }
+  },
+  {
+    "id": "10-energy-q4",
+    "lessonId": "10-energy",
+    "lessonTitle": "Công và định lí động năng",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng bằng mv²/2 gọi là gì?",
+    "accepted": [
+      "động năng"
+    ],
+    "explanation": "Đó là động năng."
+  },
+  {
+    "id": "10-energy-q5",
+    "lessonId": "10-energy",
+    "lessonTitle": "Công và định lí động năng",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Tổng công âm làm động năng thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng"
+      },
+      {
+        "id": "b",
+        "text": "Giảm"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "ΔWđ=A<0 nên động năng giảm."
+  },
+  {
+    "id": "10-power-q1",
+    "lessonId": "10-power",
+    "lessonTitle": "Công suất và tốc độ thực hiện công",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Đơn vị watt tương đương gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "J·s"
+      },
+      {
+        "id": "b",
+        "text": "J/s"
+      },
+      {
+        "id": "c",
+        "text": "N/s"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Một watt bằng một joule mỗi giây."
+  },
+  {
+    "id": "10-power-q2",
+    "lessonId": "10-power",
+    "lessonTitle": "Công suất và tốc độ thực hiện công",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá công và công suất.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Cùng công, thời gian ngắn hơn cho công suất lớn hơn."
+      },
+      {
+        "id": "b",
+        "text": "Công suất và công có cùng đơn vị."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Hai đại lượng có ý nghĩa khác nhau."
+  },
+  {
+    "id": "10-power-q3",
+    "lessonId": "10-power",
+    "lessonTitle": "Công suất và tốc độ thực hiện công",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Thực hiện 600 J trong 20 s. Công suất bằng bao nhiêu?",
+    "appAnswer": 30,
+    "unit": "W",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "𝒫=A/t",
+    "explanation": "𝒫=600/20=30 W.",
+    "verification": {
+      "op": "divide",
+      "values": [
+        600,
+        20
+      ]
+    }
+  },
+  {
+    "id": "10-power-q4",
+    "lessonId": "10-power",
+    "lessonTitle": "Công suất và tốc độ thực hiện công",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng đo tốc độ thực hiện công gọi là gì?",
+    "accepted": [
+      "công suất"
+    ],
+    "explanation": "Đó là công suất."
+  },
+  {
+    "id": "10-power-q5",
+    "lessonId": "10-power",
+    "lessonTitle": "Công suất và tốc độ thực hiện công",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Lực cùng hướng vận tốc, tăng v gấp đôi và giữ F thì 𝒫 thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giảm nửa"
+      },
+      {
+        "id": "b",
+        "text": "Không đổi"
+      },
+      {
+        "id": "c",
+        "text": "Tăng gấp đôi"
+      }
+    ],
+    "appAnswer": "c",
+    "explanation": "𝒫=Fv khi cùng hướng."
+  },
+  {
+    "id": "10-kinetic-q1",
+    "lessonId": "10-kinetic",
+    "lessonTitle": "Động năng, thế năng và cơ năng",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Tăng tốc độ gấp đôi làm động năng thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Gấp bốn"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Wđ tỉ lệ v²."
+  },
+  {
+    "id": "10-kinetic-q2",
+    "lessonId": "10-kinetic",
+    "lessonTitle": "Động năng, thế năng và cơ năng",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá cơ năng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Mốc thế năng có thể chọn."
+      },
+      {
+        "id": "b",
+        "text": "Có ma sát thì Wđ+Wt vẫn luôn không đổi."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phải kiểm tra lực không thế."
+  },
+  {
+    "id": "10-kinetic-q3",
+    "lessonId": "10-kinetic",
+    "lessonTitle": "Động năng, thế năng và cơ năng",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vật 2 kg chuyển động 6 m/s có động năng bao nhiêu?",
+    "appAnswer": 36,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "Wđ=mv²/2",
+    "explanation": "Wđ=2×6²/2=36 J.",
+    "verification": {
+      "op": "kinetic",
+      "values": [
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "id": "10-kinetic-q4",
+    "lessonId": "10-kinetic",
+    "lessonTitle": "Động năng, thế năng và cơ năng",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tổng động năng và thế năng gọi là gì?",
+    "accepted": [
+      "cơ năng"
+    ],
+    "explanation": "Đó là cơ năng."
+  },
+  {
+    "id": "10-kinetic-q5",
+    "lessonId": "10-kinetic",
+    "lessonTitle": "Động năng, thế năng và cơ năng",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Trong rơi không cản, khi Wt giảm thì Wđ thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giảm cùng lượng"
+      },
+      {
+        "id": "b",
+        "text": "Tăng cùng lượng"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Cơ năng bảo toàn nên ΔWđ=−ΔWt."
+  },
+  {
+    "id": "10-momentum-q1",
+    "lessonId": "10-momentum",
+    "lessonTitle": "Bảo toàn động lượng và va chạm",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Va chạm mềm trong hệ kín bảo toàn đại lượng nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Động năng"
+      },
+      {
+        "id": "b",
+        "text": "Động lượng"
+      },
+      {
+        "id": "c",
+        "text": "Vận tốc từng vật"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Nội lực không đổi tổng động lượng hệ."
+  },
+  {
+    "id": "10-momentum-q2",
+    "lessonId": "10-momentum",
+    "lessonTitle": "Bảo toàn động lượng và va chạm",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá va chạm.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Động lượng là vectơ."
+      },
+      {
+        "id": "b",
+        "text": "Va chạm không đàn hồi bảo toàn động năng."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt hai định luật bảo toàn."
+  },
+  {
+    "id": "10-momentum-q3",
+    "lessonId": "10-momentum",
+    "lessonTitle": "Bảo toàn động lượng và va chạm",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "m₁=2 kg, v₁=3 m/s; m₂=1 kg, v₂=−1 m/s. Tổng động lượng bằng bao nhiêu?",
+    "appAnswer": 5,
+    "unit": "kg·m/s",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "p=m₁v₁+m₂v₂",
+    "explanation": "p=2×3+1×(−1)=5 kg·m/s.",
+    "verification": {
+      "op": "momentum",
+      "values": [
+        2,
+        3,
+        1,
+        -1
+      ]
+    }
+  },
+  {
+    "id": "10-momentum-q4",
+    "lessonId": "10-momentum",
+    "lessonTitle": "Bảo toàn động lượng và va chạm",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tích của lực và khoảng thời gian tác dụng gọi là gì?",
+    "accepted": [
+      "xung lượng",
+      "xung lượng của lực"
+    ],
+    "explanation": "Đó là xung lượng."
+  },
+  {
+    "id": "10-momentum-q5",
+    "lessonId": "10-momentum",
+    "lessonTitle": "Bảo toàn động lượng và va chạm",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Muốn dùng bảo toàn động lượng cần điều kiện nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hệ có xung lượng ngoại lực không đáng kể"
+      },
+      {
+        "id": "b",
+        "text": "Động năng bằng 0"
+      },
+      {
+        "id": "c",
+        "text": "Hai vật cùng khối lượng"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Điều kiện là hệ cô lập trong khoảng xét."
+  },
+  {
+    "id": "10-circular-q1",
+    "lessonId": "10-circular",
+    "lessonTitle": "Chuyển động tròn đều",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Hướng của vận tốc trong chuyển động tròn đều là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hướng vào tâm"
+      },
+      {
+        "id": "b",
+        "text": "Tiếp tuyến quỹ đạo"
+      },
+      {
+        "id": "c",
+        "text": "Hướng ra tâm"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Vận tốc tức thời tiếp tuyến với đường tròn."
+  },
+  {
+    "id": "10-circular-q2",
+    "lessonId": "10-circular",
+    "lessonTitle": "Chuyển động tròn đều",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá chuyển động tròn đều.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Gia tốc hướng vào tâm."
+      },
+      {
+        "id": "b",
+        "text": "Tốc độ không đổi nên gia tốc bằng 0."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Gia tốc mô tả thay đổi vectơ vận tốc."
+  },
+  {
+    "id": "10-circular-q3",
+    "lessonId": "10-circular",
+    "lessonTitle": "Chuyển động tròn đều",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vật đi tròn v=4 m/s, r=2 m. Gia tốc hướng tâm bằng bao nhiêu?",
+    "appAnswer": 8,
+    "unit": "m/s²",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "aₕₜ=v²/r",
+    "explanation": "aₕₜ=4²/2=8 m/s².",
+    "verification": {
+      "op": "squareDivide",
+      "values": [
+        4,
+        2
+      ]
+    }
+  },
+  {
+    "id": "10-circular-q4",
+    "lessonId": "10-circular",
+    "lessonTitle": "Chuyển động tròn đều",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Thời gian vật đi hết một vòng gọi là gì?",
+    "accepted": [
+      "chu kì",
+      "chu kỳ"
+    ],
+    "explanation": "Đó là chu kì."
+  },
+  {
+    "id": "10-circular-q5",
+    "lessonId": "10-circular",
+    "lessonTitle": "Chuyển động tròn đều",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "“Lực hướng tâm” được hiểu đúng là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Một lực mới luôn xuất hiện"
+      },
+      {
+        "id": "b",
+        "text": "Hợp lực theo phương bán kính"
+      },
+      {
+        "id": "c",
+        "text": "Lực quán tính trong mọi hệ"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Đó là vai trò của hợp lực hướng tâm."
+  },
+  {
+    "id": "10-deformation-q1",
+    "lessonId": "10-deformation",
+    "lessonTitle": "Định luật Hooke và đàn hồi",
+    "grade": 10,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Độ dốc đồ thị F theo Δℓ trong miền Hooke bằng gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Khối lượng"
+      },
+      {
+        "id": "b",
+        "text": "Độ cứng k"
+      },
+      {
+        "id": "c",
+        "text": "Gia tốc g"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "F=kΔℓ nên độ dốc bằng k."
+  },
+  {
+    "id": "10-deformation-q2",
+    "lessonId": "10-deformation",
+    "lessonTitle": "Định luật Hooke và đàn hồi",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá biến dạng đàn hồi.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Định luật Hooke chỉ dùng trong miền tuyến tính đàn hồi."
+      },
+      {
+        "id": "b",
+        "text": "Mọi vật trở lại hình dạng cũ sau mọi lực."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Mô hình có phạm vi áp dụng."
+  },
+  {
+    "id": "10-deformation-q3",
+    "lessonId": "10-deformation",
+    "lessonTitle": "Định luật Hooke và đàn hồi",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Lò xo k=30 N/m chịu lực 6 N. Độ dãn bằng bao nhiêu?",
+    "appAnswer": 0.2,
+    "unit": "m",
+    "tolerance": {
+      "absolute": 0.001
+    },
+    "formula": "Δℓ=F/k",
+    "explanation": "Δℓ=6/30=0,20 m.",
+    "verification": {
+      "op": "divide",
+      "values": [
+        6,
+        30
+      ]
+    }
+  },
+  {
+    "id": "10-deformation-q4",
+    "lessonId": "10-deformation",
+    "lessonTitle": "Định luật Hooke và đàn hồi",
+    "grade": 10,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng k của lò xo gọi là gì?",
+    "accepted": [
+      "độ cứng",
+      "hệ số đàn hồi"
+    ],
+    "explanation": "k là độ cứng của lò xo."
+  },
+  {
+    "id": "10-deformation-q5",
+    "lessonId": "10-deformation",
+    "lessonTitle": "Định luật Hooke và đàn hồi",
+    "grade": 10,
+    "type": "single",
+    "level": "vận dụng",
+    "prompt": "Dấu trừ trong Fđh=−kΔℓ biểu thị gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lực luôn âm"
+      },
+      {
+        "id": "b",
+        "text": "Lực ngược chiều biến dạng"
+      },
+      {
+        "id": "c",
+        "text": "k âm"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Lực đàn hồi có xu hướng đưa vật về cân bằng."
+  },
+  {
+    "id": "11-osc-q1",
+    "lessonId": "11-osc",
+    "lessonTitle": "Dao động điều hòa",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Biên độ của x=0,03cos(5t) m là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0,03 m"
+      },
+      {
+        "id": "b",
+        "text": "5 m"
+      },
+      {
+        "id": "c",
+        "text": "5 rad/s"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Hệ số đứng trước cos chính là biên độ."
+  },
+  {
+    "id": "11-osc-q2",
+    "lessonId": "11-osc",
+    "lessonTitle": "Dao động điều hòa",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về dao động điều hòa.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Vật dao động điều hòa có gia tốc hướng về vị trí cân bằng."
+      },
+      {
+        "id": "b",
+        "text": "Vận tốc lớn nhất tại hai biên."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Gia tốc và vận tốc biến thiên khác pha."
+  },
+  {
+    "id": "11-osc-q3",
+    "lessonId": "11-osc",
+    "lessonTitle": "Dao động điều hòa",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Lò xo m=1 kg, k=4π² N/m. Chu kì bằng bao nhiêu?",
+    "appAnswer": 1,
+    "unit": "s",
+    "tolerance": {
+      "absolute": 0.002
+    },
+    "formula": "T = 2π√(m/k)",
+    "explanation": "T=2π√(1/(4π²))=1 s.",
+    "verification": {
+      "op": "springPeriod",
+      "values": [
+        1,
+        39.47841760435743
+      ]
+    }
+  },
+  {
+    "id": "11-osc-q4",
+    "lessonId": "11-osc",
+    "lessonTitle": "Dao động điều hòa",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tên đại lượng biểu thị độ lệch lớn nhất khỏi vị trí cân bằng là gì?",
+    "accepted": [
+      "biên độ"
+    ],
+    "explanation": "Đó là biên độ."
+  },
+  {
+    "id": "11-osc-q5",
+    "lessonId": "11-osc",
+    "lessonTitle": "Dao động điều hòa",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Tăng k lên 4 lần với m giữ nguyên thì chu kì ra sao?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Giảm một nửa"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "T tỉ lệ nghịch √k."
+  },
+  {
+    "id": "11-osc-energy-q1",
+    "lessonId": "11-osc-energy",
+    "lessonTitle": "Năng lượng trong dao động điều hòa",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Tại vị trí biên, động năng của vật dao động điều hòa bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "Cơ năng"
+      },
+      {
+        "id": "c",
+        "text": "Hai lần cơ năng"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Vận tốc tại biên bằng 0."
+  },
+  {
+    "id": "11-osc-energy-q2",
+    "lessonId": "11-osc-energy",
+    "lessonTitle": "Năng lượng trong dao động điều hòa",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về năng lượng trong dao động điều hòa.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Cơ năng lí tưởng không phụ thuộc thời điểm."
+      },
+      {
+        "id": "b",
+        "text": "Thế năng đàn hồi lớn nhất tại x=0."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Thế năng phụ thuộc bình phương li độ."
+  },
+  {
+    "id": "11-osc-energy-q3",
+    "lessonId": "11-osc-energy",
+    "lessonTitle": "Năng lượng trong dao động điều hòa",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Lò xo k=200 N/m và A=0,10 m. Cơ năng bằng bao nhiêu?",
+    "appAnswer": 1,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 0.001
+    },
+    "formula": "W = 1/2 kA² = 1/2 mv² + 1/2 kx²",
+    "explanation": "W=200×0,1²/2=1 J.",
+    "verification": {
+      "op": "springEnergy",
+      "values": [
+        200,
+        0.1
+      ]
+    }
+  },
+  {
+    "id": "11-osc-energy-q4",
+    "lessonId": "11-osc-energy",
+    "lessonTitle": "Năng lượng trong dao động điều hòa",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Năng lượng gắn với chuyển động của vật gọi là gì?",
+    "accepted": [
+      "động năng"
+    ],
+    "explanation": "Đó là động năng."
+  },
+  {
+    "id": "11-osc-energy-q5",
+    "lessonId": "11-osc-energy",
+    "lessonTitle": "Năng lượng trong dao động điều hòa",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Nếu biên độ tăng hai lần (k giữ nguyên), cơ năng thay đổi thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp hai"
+      },
+      {
+        "id": "b",
+        "text": "Gấp bốn"
+      },
+      {
+        "id": "c",
+        "text": "Còn một nửa"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "W tỉ lệ với A²."
+  },
+  {
+    "id": "11-damping-q1",
+    "lessonId": "11-damping",
+    "lessonTitle": "Dao động tắt dần và cộng hưởng",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Khi có lực cản, biên độ dao động tự do thường thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng mãi"
+      },
+      {
+        "id": "b",
+        "text": "Giảm dần"
+      },
+      {
+        "id": "c",
+        "text": "Giữ mãi không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Lực cản tiêu hao cơ năng."
+  },
+  {
+    "id": "11-damping-q2",
+    "lessonId": "11-damping",
+    "lessonTitle": "Dao động tắt dần và cộng hưởng",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về dao động tắt dần và cộng hưởng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Cộng hưởng cần có kích thích tuần hoàn."
+      },
+      {
+        "id": "b",
+        "text": "Bàn Hooke tắt dần chứng minh trực tiếp đường cong cộng hưởng."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt mô hình hiện có và hiện tượng lí thuyết."
+  },
+  {
+    "id": "11-damping-q3",
+    "lessonId": "11-damping",
+    "lessonTitle": "Dao động tắt dần và cộng hưởng",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Biên độ giảm từ 8 cm xuống 4 cm. Phần trăm cơ năng còn lại là bao nhiêu?",
+    "appAnswer": 25,
+    "unit": "%",
+    "tolerance": {
+      "absolute": 0.1
+    },
+    "formula": "W ∝ A² (cùng k)",
+    "explanation": "(4/8)²×100%=25%.",
+    "verification": {
+      "op": "energyRatioPct",
+      "values": [
+        8,
+        4
+      ]
+    }
+  },
+  {
+    "id": "11-damping-q4",
+    "lessonId": "11-damping",
+    "lessonTitle": "Dao động tắt dần và cộng hưởng",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Hiện tượng biên độ giảm dần vì tiêu hao năng lượng gọi là gì?",
+    "accepted": [
+      "dao động tắt dần"
+    ],
+    "explanation": "Đó là dao động tắt dần."
+  },
+  {
+    "id": "11-damping-q5",
+    "lessonId": "11-damping",
+    "lessonTitle": "Dao động tắt dần và cộng hưởng",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Điều kiện thường làm cộng hưởng rõ hơn là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lực cản rất lớn"
+      },
+      {
+        "id": "b",
+        "text": "Lực cản nhỏ"
+      },
+      {
+        "id": "c",
+        "text": "Không có kích thích"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Độ cản nhỏ cho đỉnh cộng hưởng rõ hơn."
+  },
+  {
+    "id": "11-wavelength-q1",
+    "lessonId": "11-wavelength",
+    "lessonTitle": "Bước sóng, tần số, chu kì",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Khoảng cách đỉnh–đáy liên tiếp bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "λ"
+      },
+      {
+        "id": "b",
+        "text": "λ/2"
+      },
+      {
+        "id": "c",
+        "text": "2λ"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Hai điểm lệch pha π nên cách nửa bước sóng."
+  },
+  {
+    "id": "11-wavelength-q2",
+    "lessonId": "11-wavelength",
+    "lessonTitle": "Bước sóng, tần số, chu kì",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về bước sóng, tần số, chu kì.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Nếu tốc độ truyền không đổi, f tăng thì λ giảm."
+      },
+      {
+        "id": "b",
+        "text": "Nếu f tăng gấp đôi, T cũng gấp đôi."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Các đại lượng tần số–chu kì là nghịch đảo."
+  },
+  {
+    "id": "11-wavelength-q3",
+    "lessonId": "11-wavelength",
+    "lessonTitle": "Bước sóng, tần số, chu kì",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Sóng có v=12 m/s, f=4 Hz. Bước sóng?",
+    "appAnswer": 3,
+    "unit": "m",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "λ = v/f; T = 1/f",
+    "explanation": "λ=12/4=3 m.",
+    "verification": {
+      "op": "div",
+      "values": [
+        12,
+        4
+      ]
+    }
+  },
+  {
+    "id": "11-wavelength-q4",
+    "lessonId": "11-wavelength",
+    "lessonTitle": "Bước sóng, tần số, chu kì",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Thời gian thực hiện một dao động đầy đủ là gì?",
+    "accepted": [
+      "chu kì",
+      "chu kỳ"
+    ],
+    "explanation": "Đó là chu kì."
+  },
+  {
+    "id": "11-wavelength-q5",
+    "lessonId": "11-wavelength",
+    "lessonTitle": "Bước sóng, tần số, chu kì",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Nguồn f=5 Hz có chu kì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0,2 s"
+      },
+      {
+        "id": "b",
+        "text": "5 s"
+      },
+      {
+        "id": "c",
+        "text": "2 s"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "T=1/5=0,2 s."
+  },
+  {
+    "id": "11-standing-q1",
+    "lessonId": "11-standing",
+    "lessonTitle": "Sóng dừng và phản xạ",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Điểm nút trong sóng dừng có biên độ bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "Amax"
+      },
+      {
+        "id": "c",
+        "text": "Không xác định"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Sóng tới và phản xạ triệt tiêu tại nút."
+  },
+  {
+    "id": "11-standing-q2",
+    "lessonId": "11-standing",
+    "lessonTitle": "Sóng dừng và phản xạ",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về sóng dừng và phản xạ.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Hai nút kế tiếp cách nhau λ/2."
+      },
+      {
+        "id": "b",
+        "text": "Mọi dây có một đầu tự do cũng dùng L=nλ/2."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Công thức mode phụ thuộc biên."
+  },
+  {
+    "id": "11-standing-q3",
+    "lessonId": "11-standing",
+    "lessonTitle": "Sóng dừng và phản xạ",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Dây cố định hai đầu dài 1,5 m có ba bó. Tính λ.",
+    "appAnswer": 1,
+    "unit": "m",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "L = nλ/2 (hai đầu cố định)",
+    "explanation": "λ=2L/n=2×1,5/3=1 m.",
+    "verification": {
+      "op": "twoTimesDiv",
+      "values": [
+        1.5,
+        3
+      ]
+    }
+  },
+  {
+    "id": "11-standing-q4",
+    "lessonId": "11-standing",
+    "lessonTitle": "Sóng dừng và phản xạ",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Điểm có biên độ bằng 0 cố định trong sóng dừng gọi là gì?",
+    "accepted": [
+      "nút sóng",
+      "nút"
+    ],
+    "explanation": "Đó là nút."
+  },
+  {
+    "id": "11-standing-q5",
+    "lessonId": "11-standing",
+    "lessonTitle": "Sóng dừng và phản xạ",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Nếu L không đổi, n tăng thì λ thay đổi thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng"
+      },
+      {
+        "id": "b",
+        "text": "Giảm"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "λ=2L/n."
+  },
+  {
+    "id": "11-interf-q1",
+    "lessonId": "11-interf",
+    "lessonTitle": "Giao thoa và sóng dừng",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Hai nguồn cùng pha, trên trung trực thường có gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cực đại"
+      },
+      {
+        "id": "b",
+        "text": "Cực tiểu"
+      },
+      {
+        "id": "c",
+        "text": "Không có sóng"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Hiệu đường đi bằng 0 nên hai dao động đến cùng pha."
+  },
+  {
+    "id": "11-interf-q2",
+    "lessonId": "11-interf",
+    "lessonTitle": "Giao thoa và sóng dừng",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về giao thoa và sóng dừng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Hai nguồn ngược pha có thể đảo vị trí cực đại và cực tiểu."
+      },
+      {
+        "id": "b",
+        "text": "Hai nguồn khác tần số ổn định tạo vân đứng yên mãi."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Nguồn phải kết hợp."
+  },
+  {
+    "id": "11-interf-q3",
+    "lessonId": "11-interf",
+    "lessonTitle": "Giao thoa và sóng dừng",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Nguồn cùng pha có λ=4 cm; Δd=8 cm. Hiệu đường đi bằng bao nhiêu bước sóng?",
+    "appAnswer": 2,
+    "unit": "λ",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "|d₂−d₁| = kλ (cực đại khi nguồn cùng pha)",
+    "explanation": "Δd/λ=8/4=2.",
+    "verification": {
+      "op": "div",
+      "values": [
+        8,
+        4
+      ]
+    }
+  },
+  {
+    "id": "11-interf-q4",
+    "lessonId": "11-interf",
+    "lessonTitle": "Giao thoa và sóng dừng",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Hai sóng có cùng tần số và hiệu pha ổn định gọi là gì?",
+    "accepted": [
+      "sóng kết hợp",
+      "hai sóng kết hợp"
+    ],
+    "explanation": "Đó là hai sóng kết hợp."
+  },
+  {
+    "id": "11-interf-q5",
+    "lessonId": "11-interf",
+    "lessonTitle": "Giao thoa và sóng dừng",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Nguồn cùng pha, Δd=λ/2, hai biên độ đến bằng nhau:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cực đại"
+      },
+      {
+        "id": "b",
+        "text": "Cực tiểu"
+      },
+      {
+        "id": "c",
+        "text": "Không xác định"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Lệch pha π nên triệt tiêu."
+  },
+  {
+    "id": "11-field-q1",
+    "lessonId": "11-field",
+    "lessonTitle": "Điện tích, điện trường, điện thế",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Hướng E do điện tích nguồn dương là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ra xa nguồn"
+      },
+      {
+        "id": "b",
+        "text": "Về phía nguồn"
+      },
+      {
+        "id": "c",
+        "text": "Luôn hướng lên"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Điện tích thử dương bị đẩy ra xa."
+  },
+  {
+    "id": "11-field-q2",
+    "lessonId": "11-field",
+    "lessonTitle": "Điện tích, điện trường, điện thế",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về điện tích, điện trường, điện thế.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Điện trường tổng tuân theo nguyên lí chồng chất vectơ."
+      },
+      {
+        "id": "b",
+        "text": "Thay điện tích thử dương bằng âm sẽ làm E của nguồn đổi chiều."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Không nhầm lực và trường."
+  },
+  {
+    "id": "11-field-q3",
+    "lessonId": "11-field",
+    "lessonTitle": "Điện tích, điện trường, điện thế",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Q=+2 nC, r=1 m, k=9×10⁹. Độ lớn E bằng bao nhiêu?",
+    "appAnswer": 18,
+    "unit": "V/m",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "E = k|Q|/r² (điện tích điểm)",
+    "explanation": "E=9×10⁹×2×10⁻⁹=18 V/m.",
+    "verification": {
+      "op": "field",
+      "values": [
+        9000000000,
+        2e-9,
+        1
+      ]
+    }
+  },
+  {
+    "id": "11-field-q4",
+    "lessonId": "11-field",
+    "lessonTitle": "Điện tích, điện trường, điện thế",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng vectơ đặc trưng tác dụng lực của điện trường là gì?",
+    "accepted": [
+      "cường độ điện trường",
+      "điện trường"
+    ],
+    "explanation": "Đó là cường độ điện trường."
+  },
+  {
+    "id": "11-field-q5",
+    "lessonId": "11-field",
+    "lessonTitle": "Điện tích, điện trường, điện thế",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Tăng r lên 2 lần với Q không đổi thì E bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Một nửa"
+      },
+      {
+        "id": "b",
+        "text": "Một phần tư"
+      },
+      {
+        "id": "c",
+        "text": "Gấp đôi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "E∝1/r²."
+  },
+  {
+    "id": "11-potential-q1",
+    "lessonId": "11-potential",
+    "lessonTitle": "Điện thế và hiệu điện thế",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Điện thế là đại lượng gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vectơ"
+      },
+      {
+        "id": "b",
+        "text": "Vô hướng có dấu"
+      },
+      {
+        "id": "c",
+        "text": "Chỉ có giá trị dương"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Điện thế là vô hướng đại số."
+  },
+  {
+    "id": "11-potential-q2",
+    "lessonId": "11-potential",
+    "lessonTitle": "Điện thế và hiệu điện thế",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về điện thế và hiệu điện thế.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Hiệu điện thế UAB đổi dấu khi đảo điểm A và B."
+      },
+      {
+        "id": "b",
+        "text": "V=0 luôn đồng nghĩa E=0."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt điện thế và trường."
+  },
+  {
+    "id": "11-potential-q3",
+    "lessonId": "11-potential",
+    "lessonTitle": "Điện thế và hiệu điện thế",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "q=2 μC, UAB=50 V. Công lực điện bằng bao nhiêu?",
+    "appAnswer": 0.0001,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 1e-8
+    },
+    "formula": "AAB = q(VA − VB)",
+    "explanation": "A=qU=2×10⁻⁶×50=10⁻⁴ J.",
+    "verification": {
+      "op": "mul",
+      "values": [
+        0.000002,
+        50
+      ]
+    }
+  },
+  {
+    "id": "11-potential-q4",
+    "lessonId": "11-potential",
+    "lessonTitle": "Điện thế và hiệu điện thế",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng bằng VA−VB gọi là gì?",
+    "accepted": [
+      "hiệu điện thế"
+    ],
+    "explanation": "Đó là hiệu điện thế UAB."
+  },
+  {
+    "id": "11-potential-q5",
+    "lessonId": "11-potential",
+    "lessonTitle": "Điện thế và hiệu điện thế",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Hai nguồn có điện thế +10 V và −10 V tại điểm. Tổng điện thế là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 V"
+      },
+      {
+        "id": "b",
+        "text": "20 V"
+      },
+      {
+        "id": "c",
+        "text": "Không thể cộng"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Điện thế cộng đại số."
+  },
+  {
+    "id": "11-capacitor-q1",
+    "lessonId": "11-capacitor",
+    "lessonTitle": "Tụ điện và điện dung",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Điện dung của tụ tuyến tính phụ thuộc chủ yếu vào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hình học và điện môi"
+      },
+      {
+        "id": "b",
+        "text": "Lượng điện tích đang nạp"
+      },
+      {
+        "id": "c",
+        "text": "Dòng điện tức thời"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "C là đặc trưng cấu tạo trong mô hình."
+  },
+  {
+    "id": "11-capacitor-q2",
+    "lessonId": "11-capacitor",
+    "lessonTitle": "Tụ điện và điện dung",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về tụ điện và điện dung.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Năng lượng tụ tỉ lệ với bình phương điện áp khi C cố định."
+      },
+      {
+        "id": "b",
+        "text": "Ngắt nguồn là tụ luôn hết điện ngay lập tức."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "An toàn tụ điện."
+  },
+  {
+    "id": "11-capacitor-q3",
+    "lessonId": "11-capacitor",
+    "lessonTitle": "Tụ điện và điện dung",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Tụ C=200 μF, U=10 V. Năng lượng bằng bao nhiêu?",
+    "appAnswer": 0.01,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 0.00001
+    },
+    "formula": "W = 1/2 C U²",
+    "explanation": "W=0,5×200×10⁻⁶×100=0,01 J.",
+    "verification": {
+      "op": "capacitorEnergy",
+      "values": [
+        0.0002,
+        10
+      ]
+    }
+  },
+  {
+    "id": "11-capacitor-q4",
+    "lessonId": "11-capacitor",
+    "lessonTitle": "Tụ điện và điện dung",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng đặc trưng khả năng tích điện trên một volt của tụ là gì?",
+    "accepted": [
+      "điện dung"
+    ],
+    "explanation": "Đó là điện dung."
+  },
+  {
+    "id": "11-capacitor-q5",
+    "lessonId": "11-capacitor",
+    "lessonTitle": "Tụ điện và điện dung",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Tăng U từ 5 lên 10 V thì W thay đổi thế nào (C cố định)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp hai"
+      },
+      {
+        "id": "b",
+        "text": "Gấp bốn"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "W∝U²."
+  },
+  {
+    "id": "11-current-q1",
+    "lessonId": "11-current",
+    "lessonTitle": "Dòng điện, định luật Ohm",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Để đo dòng qua điện trở, ampe kế mắc?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nối tiếp"
+      },
+      {
+        "id": "b",
+        "text": "Song song trực tiếp nguồn"
+      },
+      {
+        "id": "c",
+        "text": "Tùy ý"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Ampe kế có điện trở trong nhỏ, mắc nối tiếp nhánh đo."
+  },
+  {
+    "id": "11-current-q2",
+    "lessonId": "11-current",
+    "lessonTitle": "Dòng điện, định luật Ohm",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về dòng điện, định luật ohm.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Với R không đổi, I tỉ lệ thuận U."
+      },
+      {
+        "id": "b",
+        "text": "Mắc ampe kế trực tiếp hai đầu pin luôn an toàn."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Quy tắc đấu dụng cụ."
+  },
+  {
+    "id": "11-current-q3",
+    "lessonId": "11-current",
+    "lessonTitle": "Dòng điện, định luật Ohm",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "U=12 V và R=6 Ω. Dòng điện bằng bao nhiêu?",
+    "appAnswer": 2,
+    "unit": "A",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "I = U/R",
+    "explanation": "I=12/6=2 A.",
+    "verification": {
+      "op": "div",
+      "values": [
+        12,
+        6
+      ]
+    }
+  },
+  {
+    "id": "11-current-q4",
+    "lessonId": "11-current",
+    "lessonTitle": "Dòng điện, định luật Ohm",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Dụng cụ đo hiệu điện thế là gì?",
+    "accepted": [
+      "vôn kế",
+      "von ke"
+    ],
+    "explanation": "Đó là vôn kế."
+  },
+  {
+    "id": "11-current-q5",
+    "lessonId": "11-current",
+    "lessonTitle": "Dòng điện, định luật Ohm",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Giữ U, tăng R gấp đôi thì I?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Còn một nửa"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "I tỉ lệ nghịch R."
+  },
+  {
+    "id": "11-electric-power-q1",
+    "lessonId": "11-electric-power",
+    "lessonTitle": "Năng lượng và công suất điện",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Đơn vị SI của công suất điện là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "W"
+      },
+      {
+        "id": "b",
+        "text": "J"
+      },
+      {
+        "id": "c",
+        "text": "kWh"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "1 W = 1 J/s."
+  },
+  {
+    "id": "11-electric-power-q2",
+    "lessonId": "11-electric-power",
+    "lessonTitle": "Năng lượng và công suất điện",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về năng lượng và công suất điện.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Với điện trở thuần, 𝒫=U²/R."
+      },
+      {
+        "id": "b",
+        "text": "kWh là đơn vị công suất."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt công suất và điện năng."
+  },
+  {
+    "id": "11-electric-power-q3",
+    "lessonId": "11-electric-power",
+    "lessonTitle": "Năng lượng và công suất điện",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Thiết bị có U=12 V và I=2 A. Công suất bằng bao nhiêu?",
+    "appAnswer": 24,
+    "unit": "W",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "𝒫 = UI; A = 𝒫t",
+    "explanation": "𝒫=12×2=24 W.",
+    "verification": {
+      "op": "mul",
+      "values": [
+        12,
+        2
+      ]
+    }
+  },
+  {
+    "id": "11-electric-power-q4",
+    "lessonId": "11-electric-power",
+    "lessonTitle": "Năng lượng và công suất điện",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đơn vị năng lượng thường ghi trên hóa đơn điện là gì?",
+    "accepted": [
+      "kilowatt giờ",
+      "kwh",
+      "ki lô oát giờ"
+    ],
+    "explanation": "Đơn vị thường dùng là kWh."
+  },
+  {
+    "id": "11-electric-power-q5",
+    "lessonId": "11-electric-power",
+    "lessonTitle": "Năng lượng và công suất điện",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Giữ U, tăng R gấp đôi thì công suất điện trở thuần?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Còn một nửa"
+      },
+      {
+        "id": "c",
+        "text": "Gấp bốn"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "𝒫=U²/R."
+  },
+  {
+    "id": "11-source-q1",
+    "lessonId": "11-source",
+    "lessonTitle": "Nguồn điện và điện trở trong",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Khi nguồn có r đang cấp dòng, U thường?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lớn hơn ℰ"
+      },
+      {
+        "id": "b",
+        "text": "Nhỏ hơn ℰ"
+      },
+      {
+        "id": "c",
+        "text": "Luôn bằng 0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "U=ℰ−Ir."
+  },
+  {
+    "id": "11-source-q2",
+    "lessonId": "11-source",
+    "lessonTitle": "Nguồn điện và điện trở trong",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về nguồn điện và điện trở trong.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Khi I=0, mô hình cho U=ℰ."
+      },
+      {
+        "id": "b",
+        "text": "Điện trở trong không bao giờ gây hao phí năng lượng."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt nguồn lí tưởng và thực."
+  },
+  {
+    "id": "11-source-q3",
+    "lessonId": "11-source",
+    "lessonTitle": "Nguồn điện và điện trở trong",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Nguồn ℰ=12 V, r=1 Ω, I=2 A. Điện áp tải bằng bao nhiêu?",
+    "appAnswer": 10,
+    "unit": "V",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "U = ℰ − Ir; I = ℰ/(R+r)",
+    "explanation": "U=12−2×1=10 V.",
+    "verification": {
+      "op": "minusProduct",
+      "values": [
+        12,
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "11-source-q4",
+    "lessonId": "11-source",
+    "lessonTitle": "Nguồn điện và điện trở trong",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng kí hiệu ℰ đo bằng volt của nguồn gọi là gì?",
+    "accepted": [
+      "suất điện động"
+    ],
+    "explanation": "Đó là suất điện động."
+  },
+  {
+    "id": "11-source-q5",
+    "lessonId": "11-source",
+    "lessonTitle": "Nguồn điện và điện trở trong",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Đường U(I) của nguồn r cố định có độ dốc bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "+r"
+      },
+      {
+        "id": "b",
+        "text": "−r"
+      },
+      {
+        "id": "c",
+        "text": "0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "U=ℰ−rI."
+  },
+  {
+    "id": "11-circuit-q1",
+    "lessonId": "11-circuit",
+    "lessonTitle": "Mạch nối tiếp, song song và định luật Kirchhoff",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Trong mạch nối tiếp, đại lượng nào như nhau qua các điện trở?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dòng điện"
+      },
+      {
+        "id": "b",
+        "text": "Điện áp mỗi điện trở"
+      },
+      {
+        "id": "c",
+        "text": "Công suất"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Dòng chỉ có một đường đi."
+  },
+  {
+    "id": "11-circuit-q2",
+    "lessonId": "11-circuit",
+    "lessonTitle": "Mạch nối tiếp, song song và định luật Kirchhoff",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về mạch nối tiếp, song song và định luật kirchhoff.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Tổng dòng đi vào nút bằng tổng dòng đi ra ở trạng thái ổn định."
+      },
+      {
+        "id": "b",
+        "text": "Rtđ mạch song song luôn lớn hơn điện trở nhánh lớn nhất."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt hai cách mắc."
+  },
+  {
+    "id": "11-circuit-q3",
+    "lessonId": "11-circuit",
+    "lessonTitle": "Mạch nối tiếp, song song và định luật Kirchhoff",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "R₁=4 Ω, R₂=6 Ω nối tiếp. Rtđ bao nhiêu?",
+    "appAnswer": 10,
+    "unit": "Ω",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "Rtđ = R₁+R₂ (nối tiếp); 1/Rtđ=1/R₁+1/R₂ (song song)",
+    "explanation": "Rtđ=4+6=10 Ω.",
+    "verification": {
+      "op": "sum",
+      "values": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "id": "11-circuit-q4",
+    "lessonId": "11-circuit",
+    "lessonTitle": "Mạch nối tiếp, song song và định luật Kirchhoff",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Định luật bảo toàn dòng điện tại nút mang tên nhà vật lí nào?",
+    "accepted": [
+      "kirchhoff",
+      "định luật kirchhoff"
+    ],
+    "explanation": "Đó là định luật Kirchhoff."
+  },
+  {
+    "id": "11-circuit-q5",
+    "lessonId": "11-circuit",
+    "lessonTitle": "Mạch nối tiếp, song song và định luật Kirchhoff",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Hai điện trở cùng R mắc song song có Rtđ bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2R"
+      },
+      {
+        "id": "b",
+        "text": "R/2"
+      },
+      {
+        "id": "c",
+        "text": "R"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "1/Rtđ=2/R."
+  },
+  {
+    "id": "11-lens-extension-q1",
+    "lessonId": "11-lens-extension",
+    "lessonTitle": "Ảnh qua thấu kính hội tụ",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Vật đặt trong tiêu cự thấu kính hội tụ tạo ảnh gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ảnh thật ngược chiều"
+      },
+      {
+        "id": "b",
+        "text": "Ảnh ảo cùng chiều"
+      },
+      {
+        "id": "c",
+        "text": "Không có ảnh"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "d<f nên d′<0: ảnh ảo."
+  },
+  {
+    "id": "11-lens-extension-q2",
+    "lessonId": "11-lens-extension",
+    "lessonTitle": "Ảnh qua thấu kính hội tụ",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về ảnh qua thấu kính hội tụ.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Ảnh thật có thể hứng bằng màn đặt đúng vị trí."
+      },
+      {
+        "id": "b",
+        "text": "Ảnh ảo của kính hội tụ nằm phía đối diện vật và hứng được."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt hai kiểu ảnh."
+  },
+  {
+    "id": "11-lens-extension-q3",
+    "lessonId": "11-lens-extension",
+    "lessonTitle": "Ảnh qua thấu kính hội tụ",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Kính hội tụ f=10 cm, d=30 cm. d′ bằng bao nhiêu?",
+    "appAnswer": 15,
+    "unit": "cm",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "1/f = 1/d + 1/d′",
+    "explanation": "d′=fd/(d−f)=300/20=15 cm.",
+    "verification": {
+      "op": "lens",
+      "values": [
+        10,
+        30
+      ]
+    }
+  },
+  {
+    "id": "11-lens-extension-q4",
+    "lessonId": "11-lens-extension",
+    "lessonTitle": "Ảnh qua thấu kính hội tụ",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Điểm hội tụ của chùm tia tới song song trục chính gọi là gì?",
+    "accepted": [
+      "tiêu điểm",
+      "tiêu điểm ảnh"
+    ],
+    "explanation": "Đó là tiêu điểm ảnh."
+  },
+  {
+    "id": "11-lens-extension-q5",
+    "lessonId": "11-lens-extension",
+    "lessonTitle": "Ảnh qua thấu kính hội tụ",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Khi d=f, ảnh ở đâu trong mô hình lí tưởng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tại tiêu điểm"
+      },
+      {
+        "id": "b",
+        "text": "Ở vô cực"
+      },
+      {
+        "id": "c",
+        "text": "Trùng vật"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Các tia ló song song."
+  },
+  {
+    "id": "11-gravity-elective-q1",
+    "lessonId": "11-gravity-elective",
+    "lessonTitle": "Trường hấp dẫn",
+    "grade": 11,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Lực hấp dẫn giữa hai chất điểm có phương nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dọc đường nối hai vật"
+      },
+      {
+        "id": "b",
+        "text": "Vuông góc đường nối"
+      },
+      {
+        "id": "c",
+        "text": "Tùy vận tốc"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Lực hướng theo đường nối tâm."
+  },
+  {
+    "id": "11-gravity-elective-q2",
+    "lessonId": "11-gravity-elective",
+    "lessonTitle": "Trường hấp dẫn",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về trường hấp dẫn.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Tăng r hai lần, F giảm bốn lần khi m không đổi."
+      },
+      {
+        "id": "b",
+        "text": "Hai vật hút nhau bằng lực có độ lớn khác nhau."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Tương tác hai vật."
+  },
+  {
+    "id": "11-gravity-elective-q3",
+    "lessonId": "11-gravity-elective",
+    "lessonTitle": "Trường hấp dẫn",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "m₁=2 kg, m₂=3 kg, r=1 m, G=6,67×10⁻¹¹. F bằng bao nhiêu?",
+    "appAnswer": 4.002e-10,
+    "unit": "N",
+    "tolerance": {
+      "absolute": 1e-13
+    },
+    "formula": "F = Gm₁m₂/r²",
+    "explanation": "F=6,67×10⁻¹¹×2×3=4,002×10⁻¹⁰ N.",
+    "verification": {
+      "op": "gravity",
+      "values": [
+        6.67e-11,
+        2,
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "id": "11-gravity-elective-q4",
+    "lessonId": "11-gravity-elective",
+    "lessonTitle": "Trường hấp dẫn",
+    "grade": 11,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tương tác hút giữa mọi vật có khối lượng gọi là gì?",
+    "accepted": [
+      "hấp dẫn",
+      "lực hấp dẫn"
+    ],
+    "explanation": "Đó là lực hấp dẫn."
+  },
+  {
+    "id": "11-gravity-elective-q5",
+    "lessonId": "11-gravity-elective",
+    "lessonTitle": "Trường hấp dẫn",
+    "grade": 11,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Khi r tăng ba lần, lực hấp dẫn giảm còn?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/3"
+      },
+      {
+        "id": "b",
+        "text": "1/9"
+      },
+      {
+        "id": "c",
+        "text": "1/6"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "F∝1/r²."
+  },
+  {
+    "id": "12-thermal-q1",
+    "lessonId": "12-thermal",
+    "lessonTitle": "Nội năng và nguyên lí I nhiệt động lực học",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Theo SGK, độ biến thiên nội năng của khí được tính bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ΔU = A + Q"
+      },
+      {
+        "id": "b",
+        "text": "ΔU = Q − A"
+      },
+      {
+        "id": "c",
+        "text": "ΔU = A − Q"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Định luật I: ΔU = A + Q, A và Q là công và nhiệt lượng khí nhận được."
+  },
+  {
+    "id": "12-thermal-q2",
+    "lessonId": "12-thermal",
+    "lessonTitle": "Nội năng và nguyên lí I nhiệt động lực học",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về nội năng và nguyên lí i nhiệt động lực học.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Nén đoạn nhiệt có thể làm nội năng khí tăng."
+      },
+      {
+        "id": "b",
+        "text": "Q là lượng nhiệt chứa sẵn trong khí."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt quá trình và trạng thái."
+  },
+  {
+    "id": "12-thermal-q3",
+    "lessonId": "12-thermal",
+    "lessonTitle": "Nội năng và nguyên lí I nhiệt động lực học",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Khí nhận nhiệt lượng 500 J và thực hiện công 200 J. ΔU là bao nhiêu?",
+    "appAnswer": 300,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "ΔU = A + Q (A, Q là công và nhiệt lượng khí nhận được)",
+    "explanation": "A=−200 J; ΔU=A+Q=−200+500=300 J.",
+    "verification": {
+      "op": "sub",
+      "values": [
+        500,
+        200
+      ]
+    }
+  },
+  {
+    "id": "12-thermal-q4",
+    "lessonId": "12-thermal",
+    "lessonTitle": "Nội năng và nguyên lí I nhiệt động lực học",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tổng năng lượng vi mô của hệ gọi là gì?",
+    "accepted": [
+      "nội năng"
+    ],
+    "explanation": "Đó là nội năng."
+  },
+  {
+    "id": "12-thermal-q5",
+    "lessonId": "12-thermal",
+    "lessonTitle": "Nội năng và nguyên lí I nhiệt động lực học",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Khí giãn nở đoạn nhiệt (thực hiện công), ΔU có xu hướng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng"
+      },
+      {
+        "id": "b",
+        "text": "Giảm"
+      },
+      {
+        "id": "c",
+        "text": "Giữ nguyên"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Q=0 và A<0 nên ΔU=A<0."
+  },
+  {
+    "id": "12-temperature-q1",
+    "lessonId": "12-temperature",
+    "lessonTitle": "Thang nhiệt độ và nhiệt kế",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "0 °C bằng bao nhiêu K?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 K"
+      },
+      {
+        "id": "b",
+        "text": "273,15 K"
+      },
+      {
+        "id": "c",
+        "text": "100 K"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "T=0+273,15 K."
+  },
+  {
+    "id": "12-temperature-q2",
+    "lessonId": "12-temperature",
+    "lessonTitle": "Thang nhiệt độ và nhiệt kế",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về thang nhiệt độ và nhiệt kế.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Tăng 5 °C tương ứng tăng 5 K."
+      },
+      {
+        "id": "b",
+        "text": "Có thể dùng °C trực tiếp trong tỉ số nhiệt độ của định luật khí."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Dùng đúng thang."
+  },
+  {
+    "id": "12-temperature-q3",
+    "lessonId": "12-temperature",
+    "lessonTitle": "Thang nhiệt độ và nhiệt kế",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Đổi 27 °C sang kelvin.",
+    "appAnswer": 300.15,
+    "unit": "K",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "T(K) = t(°C) + 273,15",
+    "explanation": "T=27+273,15=300,15 K.",
+    "verification": {
+      "op": "sum",
+      "values": [
+        27,
+        273.15
+      ]
+    }
+  },
+  {
+    "id": "12-temperature-q4",
+    "lessonId": "12-temperature",
+    "lessonTitle": "Thang nhiệt độ và nhiệt kế",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đơn vị SI của nhiệt độ nhiệt động là gì?",
+    "accepted": [
+      "kelvin",
+      "k"
+    ],
+    "explanation": "Đơn vị là kelvin."
+  },
+  {
+    "id": "12-temperature-q5",
+    "lessonId": "12-temperature",
+    "lessonTitle": "Thang nhiệt độ và nhiệt kế",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "−273,15 °C ứng với?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 K"
+      },
+      {
+        "id": "b",
+        "text": "−273,15 K"
+      },
+      {
+        "id": "c",
+        "text": "273,15 K"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Đây là mốc không tuyệt đối."
+  },
+  {
+    "id": "12-phase-q1",
+    "lessonId": "12-phase",
+    "lessonTitle": "Chuyển thể và nhiệt nóng chảy",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Trong nóng chảy lý tưởng ở nhiệt độ chuyển thể, Q nhận dùng để?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Chuyển pha"
+      },
+      {
+        "id": "b",
+        "text": "Luôn tăng T nhanh"
+      },
+      {
+        "id": "c",
+        "text": "Luôn giảm áp suất"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Năng lượng dùng thay đổi cấu trúc pha."
+  },
+  {
+    "id": "12-phase-q2",
+    "lessonId": "12-phase",
+    "lessonTitle": "Chuyển thể và nhiệt nóng chảy",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về chuyển thể và nhiệt nóng chảy.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Đun băng đã ở 0 °C có thể tăng phần khối lượng đã tan mà T không đổi."
+      },
+      {
+        "id": "b",
+        "text": "Vì ΔT=0 nên năng lượng làm tan băng bằng 0."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt nhiệt ẩn."
+  },
+  {
+    "id": "12-phase-q3",
+    "lessonId": "12-phase",
+    "lessonTitle": "Chuyển thể và nhiệt nóng chảy",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Nóng chảy 0,20 kg băng, λ=334000 J/kg. Q bằng bao nhiêu?",
+    "appAnswer": 66800,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 1
+    },
+    "formula": "Q = λm (nóng chảy đẳng nhiệt)",
+    "explanation": "Q=334000×0,20=66800 J.",
+    "verification": {
+      "op": "mul",
+      "values": [
+        334000,
+        0.2
+      ]
+    }
+  },
+  {
+    "id": "12-phase-q4",
+    "lessonId": "12-phase",
+    "lessonTitle": "Chuyển thể và nhiệt nóng chảy",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Quá trình chất rắn chuyển thành chất lỏng gọi là gì?",
+    "accepted": [
+      "nóng chảy"
+    ],
+    "explanation": "Đó là nóng chảy."
+  },
+  {
+    "id": "12-phase-q5",
+    "lessonId": "12-phase",
+    "lessonTitle": "Chuyển thể và nhiệt nóng chảy",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Sau khi băng tan hết, cấp nhiệt tiếp trong điều kiện thường thì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhiệt độ nước có thể tăng"
+      },
+      {
+        "id": "b",
+        "text": "Nhiệt độ luôn giữ 0 °C"
+      },
+      {
+        "id": "c",
+        "text": "Nước lập tức thành khí"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Khi hết chuyển pha, nhiệt mới làm tăng nhiệt độ nếu không có quá trình khác."
+  },
+  {
+    "id": "12-specific-heat-q1",
+    "lessonId": "12-specific-heat",
+    "lessonTitle": "Nhiệt dung riêng",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Nhiệt dung riêng đo bằng đơn vị nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "J/(kg·K)"
+      },
+      {
+        "id": "b",
+        "text": "J/kg"
+      },
+      {
+        "id": "c",
+        "text": "W/K"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Từ Q=mcΔT suy ra đơn vị."
+  },
+  {
+    "id": "12-specific-heat-q2",
+    "lessonId": "12-specific-heat",
+    "lessonTitle": "Nhiệt dung riêng",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về nhiệt dung riêng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Với cùng m và ΔT, c lớn hơn cần Q lớn hơn."
+      },
+      {
+        "id": "b",
+        "text": "Tăng 10 °C tương ứng tăng 283,15 K."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Không nhầm giá trị T với ΔT."
+  },
+  {
+    "id": "12-specific-heat-q3",
+    "lessonId": "12-specific-heat",
+    "lessonTitle": "Nhiệt dung riêng",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "0,5 kg nước, c=4200, tăng 10 K. Q bằng bao nhiêu?",
+    "appAnswer": 21000,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 1
+    },
+    "formula": "Q = mcΔT",
+    "explanation": "Q=0,5×4200×10=21000 J.",
+    "verification": {
+      "op": "prod",
+      "values": [
+        0.5,
+        4200,
+        10
+      ]
+    }
+  },
+  {
+    "id": "12-specific-heat-q4",
+    "lessonId": "12-specific-heat",
+    "lessonTitle": "Nhiệt dung riêng",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng c đặc trưng của chất trong Q=mcΔT là gì?",
+    "accepted": [
+      "nhiệt dung riêng"
+    ],
+    "explanation": "Đó là nhiệt dung riêng."
+  },
+  {
+    "id": "12-specific-heat-q5",
+    "lessonId": "12-specific-heat",
+    "lessonTitle": "Nhiệt dung riêng",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Giữ Q và m, vật có c gấp đôi thì ΔT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Còn một nửa"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "ΔT=Q/(mc)."
+  },
+  {
+    "id": "12-calorimetry-q1",
+    "lessonId": "12-calorimetry",
+    "lessonTitle": "Truyền nhiệt và cân bằng nhiệt",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Khi hai vật trao đổi nhiệt trong hệ cách nhiệt, điều gì đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Q vật nóng tỏa bằng Q vật lạnh thu về độ lớn"
+      },
+      {
+        "id": "b",
+        "text": "Cả hai đều tăng T"
+      },
+      {
+        "id": "c",
+        "text": "tcb luôn là trung bình cộng"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Bảo toàn năng lượng của hệ kín."
+  },
+  {
+    "id": "12-calorimetry-q2",
+    "lessonId": "12-calorimetry",
+    "lessonTitle": "Truyền nhiệt và cân bằng nhiệt",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về truyền nhiệt và cân bằng nhiệt.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "tcb nằm giữa hai nhiệt độ ban đầu khi không có chuyển pha hay nguồn khác."
+      },
+      {
+        "id": "b",
+        "text": "Pha các lượng nước bất kì luôn cho trung bình số học T."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Dùng trung bình có trọng số."
+  },
+  {
+    "id": "12-calorimetry-q3",
+    "lessonId": "12-calorimetry",
+    "lessonTitle": "Truyền nhiệt và cân bằng nhiệt",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Pha nước 0,2 kg ở 80 °C với 0,3 kg ở 20 °C. tcb là?",
+    "appAnswer": 44,
+    "unit": "°C",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "m₁c₁(t₁−tcb) = m₂c₂(tcb−t₂)",
+    "explanation": "tcb=(0,2×80+0,3×20)/0,5=44 °C.",
+    "verification": {
+      "op": "weightedT",
+      "values": [
+        0.2,
+        80,
+        0.3,
+        20
+      ]
+    }
+  },
+  {
+    "id": "12-calorimetry-q4",
+    "lessonId": "12-calorimetry",
+    "lessonTitle": "Truyền nhiệt và cân bằng nhiệt",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Nhiệt độ chung cuối của hai vật trao đổi nhiệt gọi là gì?",
+    "accepted": [
+      "nhiệt độ cân bằng"
+    ],
+    "explanation": "Đó là nhiệt độ cân bằng."
+  },
+  {
+    "id": "12-calorimetry-q5",
+    "lessonId": "12-calorimetry",
+    "lessonTitle": "Truyền nhiệt và cân bằng nhiệt",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Nếu cùng chất và m nóng tăng trong khi các yếu tố khác giữ nguyên thì tcb?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dịch về T nóng"
+      },
+      {
+        "id": "b",
+        "text": "Dịch về T lạnh"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Trọng số nhiệt dung của vật nóng lớn hơn."
+  },
+  {
+    "id": "12-isothermal-q1",
+    "lessonId": "12-isothermal",
+    "lessonTitle": "Định luật Boyle – quá trình đẳng nhiệt",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Nén khí đẳng nhiệt còn nửa thể tích, p thay đổi thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp hai"
+      },
+      {
+        "id": "b",
+        "text": "Còn nửa"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "pV không đổi."
+  },
+  {
+    "id": "12-isothermal-q2",
+    "lessonId": "12-isothermal",
+    "lessonTitle": "Định luật Boyle – quá trình đẳng nhiệt",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về định luật boyle – quá trình đẳng nhiệt.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Đồ thị p(V) đẳng nhiệt là hyperbol trong mô hình khí lí tưởng."
+      },
+      {
+        "id": "b",
+        "text": "Boyle dùng được khi n thay đổi trong quá trình."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Giữ lượng chất cố định."
+  },
+  {
+    "id": "12-isothermal-q3",
+    "lessonId": "12-isothermal",
+    "lessonTitle": "Định luật Boyle – quá trình đẳng nhiệt",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "p₁=100 kPa,V₁=4 L,V₂=2 L đẳng nhiệt. p₂?",
+    "appAnswer": 200,
+    "unit": "kPa",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "p₁V₁ = p₂V₂",
+    "explanation": "p₂=100×4/2=200 kPa.",
+    "verification": {
+      "op": "ratio",
+      "values": [
+        100,
+        4,
+        2
+      ]
+    }
+  },
+  {
+    "id": "12-isothermal-q4",
+    "lessonId": "12-isothermal",
+    "lessonTitle": "Định luật Boyle – quá trình đẳng nhiệt",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Quá trình khí có nhiệt độ không đổi gọi là gì?",
+    "accepted": [
+      "đẳng nhiệt",
+      "quá trình đẳng nhiệt"
+    ],
+    "explanation": "Đó là đẳng nhiệt."
+  },
+  {
+    "id": "12-isothermal-q5",
+    "lessonId": "12-isothermal",
+    "lessonTitle": "Định luật Boyle – quá trình đẳng nhiệt",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng nào không đổi trong quá trình đẳng nhiệt khí lí tưởng n cố định?",
+    "options": [
+      {
+        "id": "a",
+        "text": "p/V"
+      },
+      {
+        "id": "b",
+        "text": "pV"
+      },
+      {
+        "id": "c",
+        "text": "p+V"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "pV=nRT hằng số."
+  },
+  {
+    "id": "12-isochoric-q1",
+    "lessonId": "12-isochoric",
+    "lessonTitle": "Quá trình đẳng tích và đẳng áp",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Quá trình nào có V không đổi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đẳng áp"
+      },
+      {
+        "id": "b",
+        "text": "Đẳng tích"
+      },
+      {
+        "id": "c",
+        "text": "Đẳng nhiệt"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Đẳng tích là thể tích cố định."
+  },
+  {
+    "id": "12-isochoric-q2",
+    "lessonId": "12-isochoric",
+    "lessonTitle": "Quá trình đẳng tích và đẳng áp",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về quá trình đẳng tích và đẳng áp.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Đẳng áp với n không đổi có V/T không đổi."
+      },
+      {
+        "id": "b",
+        "text": "Tính p₂/p₁ bằng t₂(°C)/t₁(°C) luôn đúng."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Đúng thang nhiệt độ."
+  },
+  {
+    "id": "12-isochoric-q3",
+    "lessonId": "12-isochoric",
+    "lessonTitle": "Quá trình đẳng tích và đẳng áp",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Bình cứng p₁=150 kPa,T₁=300 K,T₂=400 K. p₂?",
+    "appAnswer": 200,
+    "unit": "kPa",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "p₁/T₁=p₂/T₂ (đẳng tích); V₁/T₁=V₂/T₂ (đẳng áp)",
+    "explanation": "p₂=150×400/300=200 kPa.",
+    "verification": {
+      "op": "ratio",
+      "values": [
+        150,
+        400,
+        300
+      ]
+    }
+  },
+  {
+    "id": "12-isochoric-q4",
+    "lessonId": "12-isochoric",
+    "lessonTitle": "Quá trình đẳng tích và đẳng áp",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Quá trình không đổi áp suất gọi là gì?",
+    "accepted": [
+      "đẳng áp",
+      "quá trình đẳng áp"
+    ],
+    "explanation": "Đó là đẳng áp."
+  },
+  {
+    "id": "12-isochoric-q5",
+    "lessonId": "12-isochoric",
+    "lessonTitle": "Quá trình đẳng tích và đẳng áp",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Giữ p, n và tăng T tuyệt đối gấp đôi thì V?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Còn một nửa"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "V∝T trong quá trình đẳng áp."
+  },
+  {
+    "id": "12-magnet-q1",
+    "lessonId": "12-magnet",
+    "lessonTitle": "Từ trường và lực Lorentz",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Khi v song song B, lực từ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bằng 0"
+      },
+      {
+        "id": "b",
+        "text": "Lớn nhất"
+      },
+      {
+        "id": "c",
+        "text": "Cùng chiều v"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "sin0=0."
+  },
+  {
+    "id": "12-magnet-q2",
+    "lessonId": "12-magnet",
+    "lessonTitle": "Từ trường và lực Lorentz",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về từ trường và lực lorentz.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Đổi dấu q sẽ đổi chiều lực từ ở cùng v,B."
+      },
+      {
+        "id": "b",
+        "text": "Lực từ của B đều luôn làm tăng tốc độ hạt."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Hướng lực từ."
+  },
+  {
+    "id": "12-magnet-q3",
+    "lessonId": "12-magnet",
+    "lessonTitle": "Từ trường và lực Lorentz",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "|q|=2 μC,v=1000 m/s,B=0,5 T, góc 90°. F?",
+    "appAnswer": 0.001,
+    "unit": "N",
+    "tolerance": {
+      "absolute": 0.000001
+    },
+    "formula": "F = |q|vB|sinα|",
+    "explanation": "F=2×10⁻⁶×1000×0,5=0,001 N.",
+    "verification": {
+      "op": "prod",
+      "values": [
+        0.000002,
+        1000,
+        0.5
+      ]
+    }
+  },
+  {
+    "id": "12-magnet-q4",
+    "lessonId": "12-magnet",
+    "lessonTitle": "Từ trường và lực Lorentz",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đơn vị SI của cảm ứng từ B là gì?",
+    "accepted": [
+      "tesla",
+      "t"
+    ],
+    "explanation": "Đơn vị tesla."
+  },
+  {
+    "id": "12-magnet-q5",
+    "lessonId": "12-magnet",
+    "lessonTitle": "Từ trường và lực Lorentz",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Đổi q từ dương sang âm, với v,B không đổi, hướng F?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giữ nguyên"
+      },
+      {
+        "id": "b",
+        "text": "Đảo chiều"
+      },
+      {
+        "id": "c",
+        "text": "Luôn bằng 0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "F⃗=q(v⃗×B⃗)."
+  },
+  {
+    "id": "12-induction-q1",
+    "lessonId": "12-induction",
+    "lessonTitle": "Cảm ứng điện từ và định luật Faraday–Lenz",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Nếu từ thông qua cuộn không đổi, suất điện động cảm ứng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bằng 0"
+      },
+      {
+        "id": "b",
+        "text": "Luôn lớn nhất"
+      },
+      {
+        "id": "c",
+        "text": "Phụ thuộc N nhưng khác 0"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "dΦ/dt=0."
+  },
+  {
+    "id": "12-induction-q2",
+    "lessonId": "12-induction",
+    "lessonTitle": "Cảm ứng điện từ và định luật Faraday–Lenz",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về cảm ứng điện từ và định luật faraday–lenz.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Tăng tốc độ biến thiên từ thông có thể tăng độ lớn suất điện động."
+      },
+      {
+        "id": "b",
+        "text": "Giữ nam châm đứng yên trước cuộn kín luôn tạo suất điện động liên tục."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Không nhầm từ thông với biến thiên từ thông."
+  },
+  {
+    "id": "12-induction-q3",
+    "lessonId": "12-induction",
+    "lessonTitle": "Cảm ứng điện từ và định luật Faraday–Lenz",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "N=100 vòng, |ΔΦ|=0,02 Wb trong 0,5 s. |ℰ|?",
+    "appAnswer": 4,
+    "unit": "V",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "ℰ = −N ΔΦ/Δt (trung bình)",
+    "explanation": "100×0,02/0,5=4 V.",
+    "verification": {
+      "op": "ratioProduct",
+      "values": [
+        100,
+        0.02,
+        0.5
+      ]
+    }
+  },
+  {
+    "id": "12-induction-q4",
+    "lessonId": "12-induction",
+    "lessonTitle": "Cảm ứng điện từ và định luật Faraday–Lenz",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Định luật xác định chiều dòng cảm ứng chống biến thiên từ thông mang tên gì?",
+    "accepted": [
+      "lenz",
+      "định luật lenz"
+    ],
+    "explanation": "Đó là định luật Lenz."
+  },
+  {
+    "id": "12-induction-q5",
+    "lessonId": "12-induction",
+    "lessonTitle": "Cảm ứng điện từ và định luật Faraday–Lenz",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Đưa nam châm ra xa thay vì đến gần cuộn, cùng định hướng:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Suất điện động đổi dấu"
+      },
+      {
+        "id": "b",
+        "text": "Suất điện động luôn bằng 0"
+      },
+      {
+        "id": "c",
+        "text": "Suất điện động không thể đo"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Dấu ΔΦ/Δt đảo khi đổi chiều chuyển động."
+  },
+  {
+    "id": "12-magnetic-force-q1",
+    "lessonId": "12-magnetic-force",
+    "lessonTitle": "Lực từ và dòng điện trong từ trường",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Dây song song B có lực từ bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "BIl"
+      },
+      {
+        "id": "c",
+        "text": "2BIl"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "sin0=0."
+  },
+  {
+    "id": "12-magnetic-force-q2",
+    "lessonId": "12-magnetic-force",
+    "lessonTitle": "Lực từ và dòng điện trong từ trường",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về lực từ và dòng điện trong từ trường.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Đổi chiều dòng làm lực từ đổi chiều."
+      },
+      {
+        "id": "b",
+        "text": "Lực từ lớn nhất khi dây song song B."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Xác định góc chính xác."
+  },
+  {
+    "id": "12-magnetic-force-q3",
+    "lessonId": "12-magnetic-force",
+    "lessonTitle": "Lực từ và dòng điện trong từ trường",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "B=0,5 T,I=3 A,l=0,2 m, α=90°. F?",
+    "appAnswer": 0.3,
+    "unit": "N",
+    "tolerance": {
+      "absolute": 0.001
+    },
+    "formula": "F = B I l |sinα|",
+    "explanation": "F=0,5×3×0,2=0,3 N.",
+    "verification": {
+      "op": "prod",
+      "values": [
+        0.5,
+        3,
+        0.2
+      ]
+    }
+  },
+  {
+    "id": "12-magnetic-force-q4",
+    "lessonId": "12-magnetic-force",
+    "lessonTitle": "Lực từ và dòng điện trong từ trường",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng kí hiệu B có đơn vị tesla gọi là gì?",
+    "accepted": [
+      "cảm ứng từ"
+    ],
+    "explanation": "Đó là cảm ứng từ."
+  },
+  {
+    "id": "12-magnetic-force-q5",
+    "lessonId": "12-magnetic-force",
+    "lessonTitle": "Lực từ và dòng điện trong từ trường",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Giữ các yếu tố, tăng I gấp đôi, lực F sẽ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gấp đôi"
+      },
+      {
+        "id": "b",
+        "text": "Còn một nửa"
+      },
+      {
+        "id": "c",
+        "text": "Không đổi"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "F∝I."
+  },
+  {
+    "id": "12-atom-q1",
+    "lessonId": "12-atom",
+    "lessonTitle": "Cấu tạo và năng lượng liên kết hạt nhân",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Đồng vị có đặc điểm nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cùng Z, khác N"
+      },
+      {
+        "id": "b",
+        "text": "Cùng N, khác Z"
+      },
+      {
+        "id": "c",
+        "text": "Cùng A, khác Z"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Nguyên tố được xác định bởi Z."
+  },
+  {
+    "id": "12-atom-q2",
+    "lessonId": "12-atom",
+    "lessonTitle": "Cấu tạo và năng lượng liên kết hạt nhân",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về cấu tạo và năng lượng liên kết hạt nhân.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Số khối A bằng số proton cộng số neutron."
+      },
+      {
+        "id": "b",
+        "text": "Đồng vị khác nhau phải có số proton khác nhau."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt nguyên tố và đồng vị."
+  },
+  {
+    "id": "12-atom-q3",
+    "lessonId": "12-atom",
+    "lessonTitle": "Cấu tạo và năng lượng liên kết hạt nhân",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Hạt nhân carbon-14 có Z=6. Số neutron?",
+    "appAnswer": 8,
+    "unit": "neutron",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "A = Z + N; Wlk = Δm·c²",
+    "explanation": "N=A−Z=14−6=8.",
+    "verification": {
+      "op": "sub",
+      "values": [
+        14,
+        6
+      ]
+    }
+  },
+  {
+    "id": "12-atom-q4",
+    "lessonId": "12-atom",
+    "lessonTitle": "Cấu tạo và năng lượng liên kết hạt nhân",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tên các hạt trong hạt nhân gồm proton và neutron gọi chung là gì?",
+    "accepted": [
+      "nucleon",
+      "nuclon"
+    ],
+    "explanation": "Đó là các nucleon."
+  },
+  {
+    "id": "12-atom-q5",
+    "lessonId": "12-atom",
+    "lessonTitle": "Cấu tạo và năng lượng liên kết hạt nhân",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Trong Δmc², c biểu thị gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tốc độ ánh sáng chân không"
+      },
+      {
+        "id": "b",
+        "text": "Tốc độ electron"
+      },
+      {
+        "id": "c",
+        "text": "Nhiệt dung riêng"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "c là tốc độ ánh sáng trong chân không."
+  },
+  {
+    "id": "12-half-life-q1",
+    "lessonId": "12-half-life",
+    "lessonTitle": "Chu kì bán rã",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Sau hai chu kì bán rã, phần chưa phân rã trung bình là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/2"
+      },
+      {
+        "id": "b",
+        "text": "1/4"
+      },
+      {
+        "id": "c",
+        "text": "0"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "(1/2)²=1/4."
+  },
+  {
+    "id": "12-half-life-q2",
+    "lessonId": "12-half-life",
+    "lessonTitle": "Chu kì bán rã",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về chu kì bán rã.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Sau 3 chu kì, tỉ lệ chưa phân rã kì vọng bằng 1/8."
+      },
+      {
+        "id": "b",
+        "text": "Sau 2 chu kì mọi hạt bắt buộc phân rã xong."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Nhận biết quy luật mũ."
+  },
+  {
+    "id": "12-half-life-q3",
+    "lessonId": "12-half-life",
+    "lessonTitle": "Chu kì bán rã",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "N₀=8000 hạt, sau 3 chu kì bán rã N kì vọng?",
+    "appAnswer": 1000,
+    "unit": "hạt",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "N(t) = N₀·2^(−t/T₁/₂)",
+    "explanation": "N=8000/2³=1000.",
+    "verification": {
+      "op": "decay",
+      "values": [
+        8000,
+        3
+      ]
+    }
+  },
+  {
+    "id": "12-half-life-q4",
+    "lessonId": "12-half-life",
+    "lessonTitle": "Chu kì bán rã",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Thời gian để số hạt chưa phân rã giảm trung bình còn một nửa gọi là gì?",
+    "accepted": [
+      "chu kì bán rã",
+      "chu kỳ bán rã"
+    ],
+    "explanation": "Đó là chu kì bán rã."
+  },
+  {
+    "id": "12-half-life-q5",
+    "lessonId": "12-half-life",
+    "lessonTitle": "Chu kì bán rã",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Chu kì bán rã của đồng vị lí tưởng phụ thuộc vào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lượng mẫu ban đầu"
+      },
+      {
+        "id": "b",
+        "text": "Đặc trưng đồng vị"
+      },
+      {
+        "id": "c",
+        "text": "Kích cỡ bình chứa"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Hằng số phân rã là đặc trưng đồng vị."
+  },
+  {
+    "id": "12-nuclear-q1",
+    "lessonId": "12-nuclear",
+    "lessonTitle": "Hạt nhân, phóng xạ và an toàn bức xạ",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Đơn vị của hoạt độ là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bq"
+      },
+      {
+        "id": "b",
+        "text": "J"
+      },
+      {
+        "id": "c",
+        "text": "T"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "1 Bq = 1 phân rã/s."
+  },
+  {
+    "id": "12-nuclear-q2",
+    "lessonId": "12-nuclear",
+    "lessonTitle": "Hạt nhân, phóng xạ và an toàn bức xạ",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về hạt nhân, phóng xạ và an toàn bức xạ.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Bq đặc trưng số phân rã mỗi giây."
+      },
+      {
+        "id": "b",
+        "text": "Mọi bức xạ ion hóa đều cần cùng một loại tấm chắn."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phân biệt hoạt độ với liều."
+  },
+  {
+    "id": "12-nuclear-q3",
+    "lessonId": "12-nuclear",
+    "lessonTitle": "Hạt nhân, phóng xạ và an toàn bức xạ",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "λ=0,002 s⁻¹,N=5000 hạt. Hoạt độ?",
+    "appAnswer": 10,
+    "unit": "Bq",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "H = λN (hoạt độ trung bình)",
+    "explanation": "H=0,002×5000=10 Bq.",
+    "verification": {
+      "op": "mul",
+      "values": [
+        0.002,
+        5000
+      ]
+    }
+  },
+  {
+    "id": "12-nuclear-q4",
+    "lessonId": "12-nuclear",
+    "lessonTitle": "Hạt nhân, phóng xạ và an toàn bức xạ",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Tên đơn vị của hoạt độ phóng xạ viết tắt Bq là gì?",
+    "accepted": [
+      "becquerel",
+      "bécquerel"
+    ],
+    "explanation": "Đó là becquerel."
+  },
+  {
+    "id": "12-nuclear-q5",
+    "lessonId": "12-nuclear",
+    "lessonTitle": "Hạt nhân, phóng xạ và an toàn bức xạ",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Biện pháp bảo vệ phù hợp là?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng thời gian ở gần nguồn"
+      },
+      {
+        "id": "b",
+        "text": "Tăng khoảng cách thích hợp"
+      },
+      {
+        "id": "c",
+        "text": "Bỏ che chắn"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Tăng khoảng cách có thể giảm phơi nhiễm khi phù hợp nguồn."
+  },
+  {
+    "id": "12-ac-elective-q1",
+    "lessonId": "12-ac-elective",
+    "lessonTitle": "Dòng điện xoay chiều",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Giá trị hiệu dụng điện áp sin bằng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "U₀"
+      },
+      {
+        "id": "b",
+        "text": "U₀/√2"
+      },
+      {
+        "id": "c",
+        "text": "2U₀"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Từ bình phương trung bình trên chu kì."
+  },
+  {
+    "id": "12-ac-elective-q2",
+    "lessonId": "12-ac-elective",
+    "lessonTitle": "Dòng điện xoay chiều",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về dòng điện xoay chiều.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Điện áp hiệu dụng U của sóng sin luôn nhỏ hơn U₀."
+      },
+      {
+        "id": "b",
+        "text": "Mọi dạng sóng đều có điện áp hiệu dụng U=U₀/√2."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Giới hạn công thức."
+  },
+  {
+    "id": "12-ac-elective-q3",
+    "lessonId": "12-ac-elective",
+    "lessonTitle": "Dòng điện xoay chiều",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Sóng sin U₀=100√2 V. Điện áp hiệu dụng U bao nhiêu?",
+    "appAnswer": 100,
+    "unit": "V",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "U = U₀/√2 (hình sin)",
+    "explanation": "U=(100√2)/√2=100 V.",
+    "verification": {
+      "op": "sinRms",
+      "values": [
+        141.4213562373095
+      ]
+    }
+  },
+  {
+    "id": "12-ac-elective-q4",
+    "lessonId": "12-ac-elective",
+    "lessonTitle": "Dòng điện xoay chiều",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Đại lượng mô tả cường độ xoay chiều tương đương DC về tác dụng nhiệt gọi là gì?",
+    "accepted": [
+      "giá trị hiệu dụng",
+      "hiệu dụng"
+    ],
+    "explanation": "Đó là giá trị hiệu dụng."
+  },
+  {
+    "id": "12-ac-elective-q5",
+    "lessonId": "12-ac-elective",
+    "lessonTitle": "Dòng điện xoay chiều",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Tần số 50 Hz tương ứng chu kì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "50 s"
+      },
+      {
+        "id": "b",
+        "text": "0,02 s"
+      },
+      {
+        "id": "c",
+        "text": "2 s"
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "T=1/50 s."
+  },
+  {
+    "id": "12-quantum-elective-q1",
+    "lessonId": "12-quantum-elective",
+    "lessonTitle": "Vật lí lượng tử",
+    "grade": 12,
+    "type": "single",
+    "level": "nhận biết",
+    "prompt": "Năng lượng photon phụ thuộc đại lượng nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tần số ánh sáng"
+      },
+      {
+        "id": "b",
+        "text": "Chỉ cường độ chùm sáng"
+      },
+      {
+        "id": "c",
+        "text": "Diện tích chiếu"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "E=hf."
+  },
+  {
+    "id": "12-quantum-elective-q2",
+    "lessonId": "12-quantum-elective",
+    "lessonTitle": "Vật lí lượng tử",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các phát biểu về vật lí lượng tử.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Nếu f tăng gấp đôi, E mỗi photon tăng gấp đôi."
+      },
+      {
+        "id": "b",
+        "text": "Ánh sáng dưới ngưỡng vẫn bật electron nhờ tăng cường độ không giới hạn trong mô hình một photon."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Điều kiện năng lượng photon."
+  },
+  {
+    "id": "12-quantum-elective-q3",
+    "lessonId": "12-quantum-elective",
+    "lessonTitle": "Vật lí lượng tử",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "h=6,626×10⁻³⁴ J·s và f=5×10¹⁴ Hz. E bao nhiêu?",
+    "appAnswer": 3.313e-19,
+    "unit": "J",
+    "tolerance": {
+      "absolute": 1e-22
+    },
+    "formula": "E = hf; Wđmax = hf − A (khi hf ≥ A)",
+    "explanation": "E=6,626×10⁻³⁴×5×10¹⁴=3,313×10⁻¹⁹ J.",
+    "verification": {
+      "op": "mul",
+      "values": [
+        6.626e-34,
+        500000000000000
+      ]
+    }
+  },
+  {
+    "id": "12-quantum-elective-q4",
+    "lessonId": "12-quantum-elective",
+    "lessonTitle": "Vật lí lượng tử",
+    "grade": 12,
+    "type": "short",
+    "level": "vận dụng cao",
+    "prompt": "Hạt ánh sáng theo mô hình lượng tử được gọi là gì?",
+    "accepted": [
+      "photon",
+      "phôtôn"
+    ],
+    "explanation": "Đó là photon."
+  },
+  {
+    "id": "12-quantum-elective-q5",
+    "lessonId": "12-quantum-elective",
+    "lessonTitle": "Vật lí lượng tử",
+    "grade": 12,
+    "type": "single",
+    "level": "vận dụng cao",
+    "prompt": "Điều kiện để xảy ra quang điện ngoài trong mô hình một photon?",
+    "options": [
+      {
+        "id": "a",
+        "text": "hf≥A"
+      },
+      {
+        "id": "b",
+        "text": "hf<0"
+      },
+      {
+        "id": "c",
+        "text": "Cường độ bất kì cũng được"
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Photon phải có đủ năng lượng vượt công thoát."
+  },
+  {
+    "id": "n3-single-inertia",
+    "lessonId": "newton-discovery",
+    "lessonTitle": "Ba định luật Newton và hợp lực",
+    "grade": 10,
+    "type": "single",
+    "level": "thông hiểu",
+    "prompt": "Khi hợp lực lên vật bằng 0, kết luận nào luôn đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vật luôn đứng yên."
+      },
+      {
+        "id": "b",
+        "text": "Vận tốc của vật không đổi."
+      },
+      {
+        "id": "c",
+        "text": "Vật luôn chuyển động nhanh dần."
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Theo định luật I, gia tốc bằng 0 nên vận tốc không đổi; vận tốc có thể bằng 0 hoặc khác 0."
+  },
+  {
+    "id": "n3-tf-forces",
+    "lessonId": "newton-discovery",
+    "lessonTitle": "Ba định luật Newton và hợp lực",
+    "grade": 10,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các nhận định về lực.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Lực và phản lực tác dụng lên hai vật khác nhau."
+      },
+      {
+        "id": "b",
+        "text": "Vật chuyển động theo chiều dương thì hợp lực luôn dương."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Phải lập phương trình cho từng vật và cộng các lực cùng tác dụng lên vật đó."
+  },
+  {
+    "id": "n3-num-basic",
+    "lessonId": "newton-discovery",
+    "lessonTitle": "Ba định luật Newton và hợp lực",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Hợp lực 18 N tác dụng lên vật 6 kg. Tính gia tốc.",
+    "appAnswer": 3,
+    "unit": "m/s²",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "a=ΣF/m",
+    "explanation": "a = ΣF/m = 18/6 = 3 m/s²."
+  },
+  {
+    "id": "n3-num-friction",
+    "lessonId": "newton-discovery",
+    "lessonTitle": "Ba định luật Newton và hợp lực",
+    "grade": 10,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Vật 4 kg chịu lực kéo 20 N và ma sát 8 N ngược chiều. Tính gia tốc.",
+    "appAnswer": 3,
+    "unit": "m/s²",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "a=(F-f)/m",
+    "explanation": "ΣF = 20 − 8 = 12 N; a = 12/4 = 3 m/s²."
+  },
+  {
+    "id": "n3-short-resultant",
+    "lessonId": "newton-discovery",
+    "lessonTitle": "Ba định luật Newton và hợp lực",
+    "grade": 10,
+    "type": "short",
+    "level": "nhận biết",
+    "prompt": "Đại lượng vectơ bằng tổng tất cả lực ngoài tác dụng lên vật gọi là gì?",
+    "accepted": [
+      "hợp lực",
+      "lực tổng hợp"
+    ],
+    "explanation": "Đó là hợp lực (hay lực tổng hợp)."
+  },
+  {
+    "id": "w3-single-medium",
+    "lessonId": "wave-discovery",
+    "lessonTitle": "Sóng cơ và tốc độ truyền sóng",
+    "grade": 11,
+    "type": "single",
+    "level": "thông hiểu",
+    "prompt": "Trong sóng cơ trên dây, đại lượng nào truyền dọc dây?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Toàn bộ vật chất của dây."
+      },
+      {
+        "id": "b",
+        "text": "Pha dao động và năng lượng."
+      },
+      {
+        "id": "c",
+        "text": "Khối lượng từ nguồn đến đầu dây."
+      }
+    ],
+    "appAnswer": "b",
+    "explanation": "Các phần tử dây dao động quanh vị trí cân bằng; trạng thái dao động và năng lượng lan truyền."
+  },
+  {
+    "id": "w3-num-speed",
+    "lessonId": "wave-discovery",
+    "lessonTitle": "Sóng cơ và tốc độ truyền sóng",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Sóng có f = 2 Hz và λ = 3 m. Tính tốc độ truyền.",
+    "appAnswer": 6,
+    "unit": "m/s",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "v=fλ",
+    "explanation": "v = fλ = 2 × 3 = 6 m/s."
+  },
+  {
+    "id": "w3-tf-phase",
+    "lessonId": "wave-discovery",
+    "lessonTitle": "Sóng cơ và tốc độ truyền sóng",
+    "grade": 11,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá các nhận định về bước sóng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Hai đỉnh liên tiếp cách nhau một bước sóng."
+      },
+      {
+        "id": "b",
+        "text": "Một đỉnh và đáy kề nhau cách một bước sóng."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Bước sóng gắn với độ lệch pha và quãng đường pha truyền trong một chu kì."
+  },
+  {
+    "id": "w3-num-wavelength",
+    "lessonId": "wave-discovery",
+    "lessonTitle": "Sóng cơ và tốc độ truyền sóng",
+    "grade": 11,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Sóng truyền với v = 4 m/s và f = 8 Hz. Tính bước sóng.",
+    "appAnswer": 0.5,
+    "unit": "m",
+    "tolerance": {
+      "absolute": 0.005
+    },
+    "formula": "λ=v/f",
+    "explanation": "λ = v/f = 4/8 = 0,5 m."
+  },
+  {
+    "id": "w3-short-node",
+    "lessonId": "wave-discovery",
+    "lessonTitle": "Sóng cơ và tốc độ truyền sóng",
+    "grade": 11,
+    "type": "short",
+    "level": "nhận biết",
+    "prompt": "Điểm luôn có biên độ bằng 0 trong sóng dừng gọi là gì?",
+    "accepted": [
+      "nút sóng",
+      "nút"
+    ],
+    "explanation": "Đó là nút sóng."
+  },
+  {
+    "id": "g3-single-kelvin",
+    "lessonId": "ideal-gas-discovery",
+    "lessonTitle": "Khí lí tưởng và phương trình trạng thái",
+    "grade": 12,
+    "type": "single",
+    "level": "thông hiểu",
+    "prompt": "Vì sao tỉ số nhiệt độ trong định luật khí phải dùng kelvin?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì kelvin không có giá trị âm trong miền mô hình."
+      },
+      {
+        "id": "b",
+        "text": "Vì mọi nhiệt kế chỉ đo kelvin."
+      },
+      {
+        "id": "c",
+        "text": "Vì độ C luôn bằng kelvin."
+      }
+    ],
+    "appAnswer": "a",
+    "explanation": "Kelvin có mốc 0 tuyệt đối nên tỉ lệ nhiệt độ có ý nghĩa vật lí trong phương trình trạng thái."
+  },
+  {
+    "id": "g3-num-isochoric",
+    "lessonId": "ideal-gas-discovery",
+    "lessonTitle": "Khí lí tưởng và phương trình trạng thái",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Khí ở bình cứng có p₁ = 100 kPa, T₁ = 300 K. Tăng đến T₂ = 600 K. Tính p₂.",
+    "appAnswer": 200,
+    "unit": "kPa",
+    "tolerance": {
+      "absolute": 0.5
+    },
+    "formula": "p₂=p₁T₂/T₁",
+    "explanation": "Đẳng tích: p₂ = p₁T₂/T₁ = 200 kPa."
+  },
+  {
+    "id": "g3-tf-model",
+    "lessonId": "ideal-gas-discovery",
+    "lessonTitle": "Khí lí tưởng và phương trình trạng thái",
+    "grade": 12,
+    "type": "true-false",
+    "level": "thông hiểu",
+    "prompt": "Đánh giá giới hạn mô hình khí lí tưởng.",
+    "statements": [
+      {
+        "id": "a",
+        "text": "Mô hình bỏ qua kích thước phân tử so với khoảng cách giữa chúng."
+      },
+      {
+        "id": "b",
+        "text": "Có thể dùng trực tiếp °C thay K trong p/T."
+      }
+    ],
+    "appAnswer": [
+      {
+        "id": "a",
+        "answer": true
+      },
+      {
+        "id": "b",
+        "answer": false
+      }
+    ],
+    "explanation": "Khí lí tưởng là mô hình gần đúng và phương trình trạng thái dùng nhiệt độ tuyệt đối."
+  },
+  {
+    "id": "g3-num-boyle",
+    "lessonId": "ideal-gas-discovery",
+    "lessonTitle": "Khí lí tưởng và phương trình trạng thái",
+    "grade": 12,
+    "type": "numeric",
+    "level": "vận dụng",
+    "prompt": "Khí đẳng nhiệt có p₁ = 100 kPa, V₁ = 3 L; nén đến p₂ = 150 kPa. Tính V₂.",
+    "appAnswer": 2,
+    "unit": "L",
+    "tolerance": {
+      "absolute": 0.01
+    },
+    "formula": "V₂=p₁V₁/p₂",
+    "explanation": "V₂ = p₁V₁/p₂ = 100×3/150 = 2 L."
+  },
+  {
+    "id": "g3-short-temperature",
+    "lessonId": "ideal-gas-discovery",
+    "lessonTitle": "Khí lí tưởng và phương trình trạng thái",
+    "grade": 12,
+    "type": "short",
+    "level": "nhận biết",
+    "prompt": "Nhiệt độ đo từ mốc 0 tuyệt đối gọi là gì?",
+    "accepted": [
+      "nhiệt độ tuyệt đối"
+    ],
+    "explanation": "Đó là nhiệt độ tuyệt đối, đơn vị kelvin."
+  }
+]

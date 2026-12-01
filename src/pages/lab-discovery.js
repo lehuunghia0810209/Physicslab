@@ -23,7 +23,7 @@ export function installLabDiscovery(section,experiments,signal,initialGrade=11){
  buttons.forEach(button=>{
    const id=button.id==='lab-open-circuit'?'circuit-first':button.id==='lab-open-gas'?'gas-first':button.dataset.openLab||'hooke-first'; const card=mapping.get(id);
    button.dataset.topic=labTopic(id==='hooke-first'?'hooke-law':id==='circuit-first'?'ohms-law':id);
-   button.setAttribute('aria-label',`Mở thí nghiệm ${card?.title||id}`);
+   button.title=`Mở thí nghiệm ${card?.title||id}`;
  });
  section.querySelector('.lab-discovery-head')?.insertAdjacentHTML('afterend', `<div class="lab-directory-tools"><label class="lab-directory-search">Tìm thí nghiệm<input id="lab-directory-query" type="search" placeholder="Ví dụ: điện, lực, sóng..." aria-label="Tìm thí nghiệm"/></label><div class="lab-topic-filters" role="group" aria-label="Lọc thí nghiệm theo lĩnh vực">${labels.map(([key,name])=>`<button type="button" class="lab-topic-chip" data-lab-topic="${key}" aria-pressed="${key==='all'}">${name}</button>`).join('')}<button type="button" class="lab-topic-chip" data-lab-reset>Đặt lại bộ lọc</button></div><span id="lab-directory-count" role="status"></span></div>`);
  let filter='all';let query='';

@@ -17,6 +17,7 @@
 .vector line, .vector path { stroke: currentColor; fill: none; stroke-width: 2; }
 .vector text { fill: currentColor; font-size: 16px; font-weight: 600; }
 .vector--velocity { color: #b7792c; } .vector--horizontal { color: var(--blue); } .vector--vertical { color: var(--purple); }
+.vector--acceleration { color: #ec719d; }
 .scene-legend { display: flex; flex-wrap: wrap; gap: 9px 16px; font-size: 12px; color: var(--muted); }
 .scene-legend > span { display: flex; align-items: center; gap: 6px; } .scene-legend small { flex-basis: 100%; font-size: 12px; margin: 0 0 14px; }
 .legend-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; } .teal { background: var(--primary); } .amber { background: var(--amber); } .blue { background: var(--blue); } .purple { background: var(--purple); }
@@ -74,3 +75,7 @@ table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: rig
 .projectile-scene .landing-marker text { fill: #ffd2cc; font-size: 12px; font-weight: 800; }
 .projectile-ball { r: 8; fill: #f0b84f; stroke: #fff6dd; stroke-width: 2.5; }
 .projectile-scene .vector text{font-size:14px;font-weight:800;paint-order:stroke;stroke:#0c2934;stroke-width:3px}
+.launcher-mound{fill:#3d2f20;stroke:#8a6b45;stroke-width:1.2;stroke-dasharray:4 3}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+.projectile-scene .vector--horizontal text{fill:#8cc0ff}.projectile-scene .vector--vertical text{fill:#d4b0ff}.projectile-scene .vector--velocity text{fill:#f3b96c}.apex-marker text{fill:#9fd0b9}

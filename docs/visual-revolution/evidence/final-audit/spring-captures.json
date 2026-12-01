@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1440,
+    "theme": "light",
+    "file": "docs/visual-revolution/evidence/final-audit/spring-1440-light.png"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "file": "docs/visual-revolution/evidence/final-audit/spring-1440-dark.png"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "file": "docs/visual-revolution/evidence/final-audit/spring-390-light.png"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "file": "docs/visual-revolution/evidence/final-audit/spring-390-dark.png"
+  }
+]

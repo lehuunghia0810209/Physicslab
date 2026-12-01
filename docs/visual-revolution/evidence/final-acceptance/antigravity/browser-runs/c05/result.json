@@ -1,0 +1,83 @@
+{
+ "plan": "c05",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open electric-circuits simulation on mobile",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 3,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: ĐIỆN HỌC · LỚP 11\n  - heading \"Lắp mạch điện một chiều\" [level=1]\n  - paragraph: Kéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - region \"Bàn lắp mạch điện tương tác\":\n    - text: VIRTUAL LAB / ĐIỆN HỌC\n    - heading \"Hãy tự lắp một mạch điện.\" [level=2]\n    - paragraph:\n      - text: Chọn linh kiện, đặt lên bàn,\n      - strong: chạm hai đầu nối\n      - text: để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n    - text: DC · Mô hình lí tưởng\n    - group \"Bài thực hành mẫu\":\n      - text: \"Bắt đầu với:\"\n      - button \"● Mạch nối tiếp\" [pressed]\n      - button \"◎ Mạch song song\"\n      - button \"＋ Bàn trống\"\n    - text: Khay dụng cụ Chạm để thêm · Hoặc kéo vào bàn\n    - button \"🔋 Nguồn điện\"\n    - button \"💡 Bóng đèn\"\n    - button \"▰ Điện trở\"\n    - button \"◉ Công tắc\"\n    - button \"Ⓐ Ampe kế\"\n    - button \"Ⓥ Vôn kế\"\n    - text: BÀN THỰC HÀNH\n    - button \"Ⅱ Dừng hiệu ứng\"\n    - button \"Xóa dây\"\n    - button \"Đặt lại mẫu\"\n    - group \"Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.\":\n      - text: + −\n      - button \"Cực 1 của Nguồn điện\"\n      - button \"Cực 2 của Nguồn điện\"\n      - text: Nguồn điện 9 V\n      - button \"Cực 1 của Công tắc\"\n      - button \"Cực 2 của Công tắc\"\n      - text: Công tắc Đã đóng\n      - button \"Cực 1 của Bóng đèn\"\n      - button \"Cực 2 của Bóng đèn\"\n      - text: Bóng đèn 12 Ω\n    - text: Chạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n    - paragraph: \"Mũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\"\n    - status: Mạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.\n    - text: DÒNG ĐIỆN TỪ NGUỒN\n    - strong:\n      - text: 0,75\n      - emphasis: A\n    - text: CÔNG SUẤT NGUỒN CẤP\n    - strong:\n      - text: 6,75\n      - emphasis: W\n    - text: LINH KIỆN\n    - strong: \"3\"\n    - complementary:\n      - heading \"🔎 Xem & thao tác\" [level=3]\n      - text: 👆\n      - paragraph: Chọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.\n      - text: HỌC QUA KHÁM PHÁ\n      - heading \"Tự kiểm tra\" [level=3]\n      - list:\n        - listitem: \"Đóng/ngắt công tắc: bóng đèn thay đổi thế nào?\"\n        - listitem:\n          - text: Thử lắp hai bóng\n          - strong: song song\n          - text: . Dòng nguồn có tăng không?\n        - listitem:\n          - text: Thêm ampe kế\n          - strong: nối tiếp\n          - text: hoặc vôn kế\n          - strong: song song\n          - text: với bóng đèn.\n      - group: Tại sao bóng đèn sáng?\n    - heading \"📒 Sổ tay quan sát\" [level=3]\n    - paragraph: Ghi dòng điện, điện áp và công suất của mạch bạn tự lắp. Các phép đo không tự ghi.\n    - button \"＋ Ghi phép đo\"\n    - button \"Xuất CSV\" [disabled]\n    - button \"Xóa sổ\" [disabled]\n    - region \"Bảng số đo mạch điện, cuộn ngang để xem\":\n      - table:\n        - rowgroup:\n          - row \"STT Thời điểm Trạng thái U nguồn (V) I nguồn (A) P nguồn (W)\":\n            - columnheader \"STT\"\n            - columnheader \"Thời điểm\"\n            - columnheader \"Trạng thái\"\n            - columnheader \"U nguồn (V)\"\n            - columnheader \"I nguồn (A)\"\n            - columnheader \"P nguồn (W)\"\n        - rowgroup:\n          - row \"Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!\":\n            - cell \"Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!\"\n    - paragraph: Mô hình mạch điện một chiều dùng định luật Ohm và Kirchhoff, dây dẫn/công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω; vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Chọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Nối tiếp\"\n        - button \"02 Song song\"\n        - button \"03 Bàn trống\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c05\\01-sim-circuits-top.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 5,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c05\\02-sim-circuits-board.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 8,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c05\\03-sim-circuits-below.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  }
+ ],
+ "consoleErrors": []
+}

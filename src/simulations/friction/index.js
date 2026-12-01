@@ -33,8 +33,8 @@ const config = {
   graphHeading: 'Chuyển động khi có ma sát',
   explain: model => model.threshold
     ? `Lực kéo ${model.parameters.force} N chưa vượt ngưỡng ma sát nghỉ ${Number(model.staticFrictionLimit.toFixed(2))} N. Ma sát cân bằng lực kéo nên vật đứng yên.`
-    : `Vật trượt; lực ma sát ${Number(Math.abs(model.frictionForce).toFixed(2))} N hướng ngược chuyển động. Gia tốc tính từ hợp lực chia khối lượng.`,
-  assumptions: ['Mặt phẳng ngang, lực kéo song song mặt phẳng.', 'Ma sát nghỉ tự điều chỉnh đến giới hạn μₛN; khi trượt dùng μₖN.', 'Bỏ qua lực cản không khí.']
+    : `Vật trượt; Fₘₛₜ = μₜN = ${Number(Math.abs(model.frictionForce).toFixed(2))} N, ngược chiều chuyển động. Giữ μₜ và N không đổi thì ma sát trượt không đổi khi tăng lực kéo. ΣF là tổng các lực, a = ΣF/m.`,
+  assumptions: ['Mặt phẳng ngang, lực kéo song song mặt phẳng.', 'Ma sát nghỉ tự điều chỉnh đến giới hạn μₙN; khi trượt dùng μₜN.', 'Bỏ qua lực cản không khí.']
 };
 
 export function mount(main, context) {

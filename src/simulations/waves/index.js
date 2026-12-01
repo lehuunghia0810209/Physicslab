@@ -1,5 +1,6 @@
 import './waves.css';
 import { createWaveExperiment, WAVE_DEFAULTS } from '../../core/waves.js';
+import { ROPE_LENGTH } from '../../core/lab-16-physics.js';
 import { format } from '../../core/units.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { Timeline } from '../../engines/timeline.js';
@@ -10,6 +11,11 @@ import { VisualScene } from '../../engines/visual-engine.js';
 
 // SVG units per metre of transverse displacement; string, probe and source knob share it.
 const WAVE_Y_SCALE = 20;
+// The string fixes the propagation speed c; the source fixes f; λ = c/f follows. Model inputs stay (f, λ).
+const SLIDERS = ['amplitude', 'frequency', 'speed', 'phase', 'phaseDifference'];
+const sliderId = key => key === 'speed' ? 'wave-medium-speed' : `wave-${key}`; // #wave-speed is the readout
+const UNITS = { amplitude: 'm', frequency: 'Hz', speed: 'm/s', phase: '°', phaseDifference: '°' };
+const PULSE_FWHM_S = 2 * 0.125 * Math.sqrt(Math.LN2); // time width of the Gaussian pulse in ropeDisplacement
 
 export function mount(main, context) {
   const { progress } = context;
@@ -46,22 +52,22 @@ export function mount(main, context) {
       </svg>
       <p class="wave-legend" aria-hidden="true"><span class="lg-bead">Phần tử dây: chỉ dao động lên – xuống</span><span class="lg-mark">Phần tử đánh dấu</span><span class="lg-dir">Sóng truyền dọc theo dây →</span></p>
       <p class="wave-gesture-hint" id="wave-gesture-hint">Kéo nút NGUỒN lên hoặc xuống rồi thả để phát xung. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.</p>
-      <div class="wave-readouts"><div><span>Biên độ thành phần A</span><strong id="wave-amplitude-value"></strong><small>m</small></div><div><span>Tần số f</span><strong id="wave-frequency-value"></strong><small>Hz</small></div><div><span>Bước sóng λ</span><strong id="wave-wavelength-value"></strong><small>m</small></div><div><span>Tốc độ truyền sóng</span><strong id="wave-speed"></strong><small>m/s</small></div><div><span>Li độ tại đầu dò</span><strong id="wave-displacement"></strong><small>m</small></div><div><span>Vận tốc dao động</span><strong id="wave-particle-velocity"></strong><small>m/s</small></div></div>
       <div class="wave-playback"><button class="button primary" id="wave-launch">Phát xung</button><button class="button secondary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+      <div class="wave-readouts"><div><span>Biên độ thành phần A</span><strong id="wave-amplitude-value"></strong><small>m</small></div><div id="wave-frequency-cell"><span>Tần số f</span><strong id="wave-frequency-value"></strong><small>Hz</small></div><div id="wave-wavelength-cell"><span>Bước sóng λ = v/f</span><strong id="wave-wavelength-value"></strong><small>m</small></div><div id="wave-pulse-cell"><span>Độ rộng xung (nửa cực đại)</span><strong id="wave-pulse-width"></strong><small>m</small></div><div><span>Tốc độ truyền sóng</span><strong id="wave-speed"></strong><small>m/s</small></div><div><span>Li độ tại đầu dò</span><strong id="wave-displacement"></strong><small>m</small></div><div><span>Vận tốc dao động</span><strong id="wave-particle-velocity"></strong><small>m/s</small></div></div>
       <label class="timeline-label" for="scrubber">Thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Thời điểm trong mô phỏng"></section>
     <aside class="panel wave-parameters"><h2>Thông số sóng</h2><label class="wave-mode" for="wave-mode"><span>Kiểu khám phá</span><select id="wave-mode" aria-label="Kiểu khám phá sóng"><option value="pulse">Xung và phản xạ</option><option value="harmonic">Nguồn rung tuần hoàn</option><option value="traveling">Sóng truyền lý tưởng</option><option value="standing">Sóng dừng</option><option value="interference">Giao thoa hai sóng</option></select></label><label class="wave-mode" id="wave-boundary-field" for="wave-boundary"><span>Điều kiện biên</span><select id="wave-boundary" aria-label="Điều kiện biên"><option value="fixed">Đầu cố định · đảo dấu</option><option value="free">Đầu tự do · không đảo dấu</option></select></label>${[
       ['amplitude', 'Biên độ', 0.1, 2, 0.1, 'm'],
-      ['frequency', 'Tần số', 0.2, 5, 0.1, 'Hz'],
-      ['wavelength', 'Bước sóng', 0.2, 8, 0.1, 'm'],
+      ['frequency', 'Tần số nguồn f', 0.5, 5, 0.1, 'Hz'],
+      ['speed', 'Tốc độ truyền sóng v (do dây quy định)', 1, 10, 0.1, 'm/s'],
       ['phase', 'Pha ban đầu', -180, 180, 5, '°'],
       ['phaseDifference', 'Độ lệch pha hai nguồn', -180, 180, 5, '°']
-    ].map(([key, label, min, max, step, unit]) => `<label class="wave-parameter" for="wave-${key}"><span>${label}</span><strong data-wave-param="${key}"></strong><input id="wave-${key}" type="range" min="${min}" max="${max}" step="${step}" value="${params[key]}" aria-label="${label}"></label>`).join('')}
+    ].map(([key, label, min, max, step, unit]) => `<label class="wave-parameter" for="${sliderId(key)}"><span>${label}</span><strong data-wave-param="${key}"></strong><input id="${sliderId(key)}" type="range" min="${min}" max="${max}" step="${step}" value="${key === 'speed' ? params.frequency * params.wavelength : params[key]}" aria-label="${label}"></label>`).join('')}
       <p id="wave-equation" class="wave-equation"></p><p id="wave-assumption" class="wave-assumption"></p></aside>
     <section class="wave-graphs"><div class="section-heading"><div><h2 id="wave-graph-title">Dao động tại đầu dò</h2><p>Đồ thị theo thời gian của li độ và vận tốc phần tử dây tại vị trí đầu dò.</p></div></div><div class="graphs-grid"><article class="graph-card" id="graph-displacement"></article><article class="graph-card" id="graph-particleVelocity"></article></div></section>`;
 
   const graphs = [
-    new GraphRenderer(main.querySelector('#graph-displacement'), { key: 'displacement', label: 'Li độ đầu dò · y–t', unit: 'm', role: 'teal' }),
-    new GraphRenderer(main.querySelector('#graph-particleVelocity'), { key: 'particleVelocity', label: 'Vận tốc phần tử · u–t', unit: 'm/s', role: 'blue' })
+    new GraphRenderer(main.querySelector('#graph-displacement'), { key: 'displacement', label: 'Li độ đầu dò · u–t', unit: 'm', role: 'teal' }),
+    new GraphRenderer(main.querySelector('#graph-particleVelocity'), { key: 'particleVelocity', label: 'Vận tốc dao động của phần tử · theo t', unit: 'm/s', role: 'blue' })
   ];
   const play = main.querySelector('#play');
   const scrubber = main.querySelector('#scrubber');
@@ -75,23 +81,31 @@ export function mount(main, context) {
 
   function persist() { progress.session(id, { parameters: { ...params }, time: timeline.state.get().time }); }
   function equation() {
-    if (params.mode === 'pulse') return `xung y(x,t) truyền với c = fλ = ${format(model.speed)} m/s · phản xạ ${params.boundary === 'fixed' ? 'đảo dấu' : 'không đảo dấu'}`;
-    if (params.mode === 'harmonic') return `y(x,t) = A sin[2πf(t − x/c)] sau khi mặt sóng tới · c = fλ = ${format(model.speed)} m/s`;
-    if (params.mode === 'standing') return `y = 2A sin(kx) cos(ωt + φ) · Nút sóng cách nhau λ/2 · c = fλ = ${format(model.speed)} m/s`;
-    if (params.mode === 'interference') return `y = y₁ + y₂ · Aᵣ = 2A|cos(Δφ/2)| · c = fλ = ${format(model.speed)} m/s`;
-    return `y = A sin(kx − ωt + φ) · c = fλ = ${format(model.speed)} m/s · T = 1/f = ${format(model.period)} s`;
+    const medium = `v = ${format(model.speed)} m/s (do dây) · λ = v/f = ${format(params.wavelength)} m`;
+    if (params.mode === 'pulse') return `Xung truyền với v = ${format(model.speed)} m/s (do dây quy định) · kích thích ≈ ${format(PULSE_FWHM_S)} s → độ rộng xung ≈ v·Δt = ${format(model.speed * PULSE_FWHM_S)} m · phản xạ ${params.boundary === 'fixed' ? 'đảo dấu' : 'không đảo dấu'}`;
+    if (params.mode === 'harmonic') return `u(x,t) = A sin[2πf(t − x/v)] sau khi mặt sóng tới · ${medium}`;
+    if (params.mode === 'standing') return `u = 2A sin(kx) cos(ωt + φ) · Nút sóng cách nhau λ/2 · ${medium}`;
+    if (params.mode === 'interference') return `u = u₁ + u₂ · Aᵣ = 2A|cos(Δφ/2)| · ${medium}`;
+    return `u = A sin(kx − ωt + φ) · ${medium} · T = 1/f = ${format(model.period)} s`;
   }
   function renderEquation() {
-    main.querySelector('#wave-equation').textContent = `${equation()} · k = 2π/λ = ${format(model.waveNumber)} rad/m`;
+    main.querySelector('#wave-equation').textContent = params.mode === 'pulse' ? equation() : `${equation()} · k = 2π/λ = ${format(model.waveNumber)} rad/m`;
     main.querySelector('#wave-assumption').textContent = isRopeMode()
-      ? `Dây 1D lý tưởng, không tán sắc. Đầu ${params.boundary === 'fixed' ? 'cố định có li độ bằng 0 và xung phản xạ đảo dấu' : 'tự do phản xạ không đảo dấu'}. Chuyển động phần tử vuông góc với hướng truyền năng lượng.`
+      ? `Dây 1D lý tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần số nguồn thì λ = v/f đổi theo còn v giữ nguyên. Đầu ${params.boundary === 'fixed' ? 'cố định có li độ bằng 0 và xung phản xạ đảo dấu' : 'tự do phản xạ không đảo dấu'}. Chuyển động phần tử vuông góc với hướng truyền năng lượng.`
       : params.mode === 'standing'
-      ? 'Sóng dừng là chồng chất hai sóng cùng tần số, biên độ truyền ngược chiều; nút cố định và bụng dao động mạnh nhất.'
+      ? 'Sóng dừng là chồng chất hai sóng cùng tần số, biên độ truyền ngược chiều; nút cố định và bụng dao động mạnh nhất. Trên dây dài L có hai đầu cố định, sóng dừng chỉ hình thành khi L = nλ/2 (n = 1, 2, 3…); ở đây biểu diễn dạng lí tưởng u = 2A sin kx cos ωt.'
       : params.mode === 'interference'
         ? `Hai nguồn kết hợp cùng biên độ, tần số, truyền cùng chiều; độ lệch pha Δφ = ${format(params.phaseDifference)}°.`
         : 'Các phần tử môi trường dao động quanh vị trí cân bằng; sóng truyền mang năng lượng, không mang vật chất đi theo.';
     main.querySelector('#wave-phaseDifference').parentElement.hidden = params.mode !== 'interference';
     main.querySelector('#wave-phase').parentElement.hidden = isRopeMode();
+    // A single pulse has no frequency or wavelength: hide them and show the pulse width instead.
+    const pulse = params.mode === 'pulse';
+    main.querySelector('#wave-frequency').parentElement.hidden = pulse;
+    main.querySelector('#wave-frequency-cell').hidden = pulse;
+    main.querySelector('#wave-wavelength-cell').hidden = pulse;
+    main.querySelector('#wave-pulse-cell').hidden = !pulse;
+    main.querySelector('#wave-pulse-width').textContent = format(model.speed * PULSE_FWHM_S);
     main.querySelector('#wave-boundary-field').hidden = !isRopeMode();
     main.querySelector('#wave-launch').hidden = !isRopeMode();
     main.querySelector('#wave-launch').textContent = params.mode === 'pulse' ? 'Phát xung' : 'Khởi động nguồn';
@@ -225,12 +239,11 @@ export function mount(main, context) {
     try {
       const previousTime = timeline.state.get().time;
       const candidate = { ...defaults, ...params, ...next };
+      // The rope bench is 8 m long; keep a probe placed on the 10 m ideal string inside it when switching modes.
+      if (['pulse', 'harmonic'].includes(candidate.mode)) candidate.probePosition = Math.min(candidate.probePosition, ROPE_LENGTH);
       model = createWaveExperiment(candidate);
       params = { ...candidate, ...model.parameters };
-      for (const key of ['amplitude', 'frequency', 'wavelength', 'phase', 'phaseDifference']) {
-        main.querySelector(`#wave-${key}`).value = params[key];
-        main.querySelector(`[data-wave-param="${key}"]`).textContent = `${format(params[key])} ${key === 'amplitude' || key === 'wavelength' ? 'm' : key === 'frequency' ? 'Hz' : '°'}`;
-      }
+      syncSliders();
       main.querySelector('#wave-amplitude-value').textContent = format(params.amplitude);
       main.querySelector('#wave-frequency-value').textContent = format(params.frequency);
       main.querySelector('#wave-wavelength-value').textContent = format(params.wavelength);
@@ -245,16 +258,28 @@ export function mount(main, context) {
     }
   }
 
+  function syncSliders() {
+    for (const key of SLIDERS) {
+      const value = key === 'speed' ? params.frequency * params.wavelength : params[key];
+      main.querySelector(`#${sliderId(key)}`).value = value;
+      main.querySelector(`[data-wave-param="${key}"]`).textContent = `${format(value)} ${UNITS[key]}`;
+    }
+  }
   main.querySelector('#wave-amplitude-value').textContent = format(params.amplitude);
   main.querySelector('#wave-frequency-value').textContent = format(params.frequency);
   main.querySelector('#wave-wavelength-value').textContent = format(params.wavelength);
   main.querySelector('#wave-mode').value = params.mode;
   main.querySelector('#wave-boundary').value = params.boundary;
   renderEquation();
-  for (const key of ['amplitude', 'frequency', 'wavelength', 'phase', 'phaseDifference']) {
-    const unit = key === 'amplitude' || key === 'wavelength' ? 'm' : key === 'frequency' ? 'Hz' : '°';
-    main.querySelector(`[data-wave-param="${key}"]`).textContent = `${format(params[key])} ${unit}`;
-    bind(`#wave-${key}`, 'input', event => updateModel({ ...params, [key]: Number(event.target.value) }));
+  syncSliders();
+  for (const key of SLIDERS) {
+    bind(`#${sliderId(key)}`, 'input', event => {
+      const value = Number(event.target.value), speed = params.frequency * params.wavelength;
+      // Changing the source frequency keeps the string (and so c); λ follows. Changing c means a different string.
+      if (key === 'frequency') updateModel({ ...params, frequency: value, wavelength: speed / value });
+      else if (key === 'speed') updateModel({ ...params, wavelength: value / params.frequency });
+      else updateModel({ ...params, [key]: value });
+    });
   }
   bind('#wave-mode', 'change', event => updateModel({ ...params, mode: event.target.value }));
   bind('#wave-boundary', 'change', event => updateModel({ ...params, boundary: event.target.value }));

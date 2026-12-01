@@ -52,6 +52,10 @@ Quy tắc vẽ:
 
 ## Review độc lập (Antigravity)
 
+Người dùng đã cho phép bỏ Anti trong vòng 30/11 nếu không khả dụng. Các kiểm tra mới là QA do Codex thực hiện; kết quả review Anti ngày 27 dưới đây vẫn chỉ là lịch sử.
+
+**Bổ sung 2026-11-30:** các ảnh `evidence/final-audit/` và `scientific-current.json` ghi nhận vòng audit/sửa lỗi sau review dưới đây. Xem `CODEX_TO_CLAUDE_HANDOFF.md` để phân biệt kết quả hiện tại với lịch sử; ảnh mới và kiểm thử Codex không được coi là retest độc lập của Anti.
+
 - **Vòng 1** (claude-opus-5-5-high): chỉ đọc code và diff, không mở được ảnh. 12 phát hiện, xem `CHECKPOINT.md`.
 - **Vòng 2** (claude-opus-5-5-high): mở thật 31 file, gồm 13 ảnh hiện tại, 13 baseline và 5 model. Đối chiếu số liệu với model.
   - Điểm tự đánh giá của agy (chưa phải đánh giá của giáo viên thật):

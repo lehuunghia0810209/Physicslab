@@ -294,3 +294,19 @@ body.presentation-mode #breadcrumb { font-weight: 700; }
   .presentation-toggle { min-width: 44px; }
   #breadcrumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* 2.5 presentation: give the projector the apparatus, not the page chrome (title stays in the breadcrumb). */
+body.presentation-mode .page-heading :is(p,.eyebrow,.button),body.presentation-mode .cwb-heading{display:none}
+body.presentation-mode .page-heading{margin-bottom:8px;padding:0}
+body.presentation-mode .page-heading h1{font-size:clamp(20px,2vw,28px);margin:0}
+body.presentation-mode .newton-scene{height:clamp(260px,calc(100vh - 380px),455px)}
+body.presentation-mode :is(#inclined-scene,#gas-scene,#optics-scene,#wave-scene,#em-scene,#field-scene){max-height:calc(100vh - 300px)}
+
+/* 2.5: say what HS/GV means where there is room (generated text keeps the HS/GV textContent and aria-label) */
+@media (min-width:1100px){.role-toggle::after{content:' · Học sinh';font-weight:600}body[data-role='teacher'] .role-toggle::after{content:' · Giáo viên'}}
+
+/* 2.5: every time scrubber spans its card (three layouts left it at the 129 px default) */
+main input#scrubber[type=range]{width:100%}
+body.presentation-mode .cwb-templates{display:none}
+body.presentation-mode #cwb-stage{max-height:calc(100vh - 420px);min-width:0}
+body.presentation-mode #gas-scene{max-height:calc(100vh - 440px)}

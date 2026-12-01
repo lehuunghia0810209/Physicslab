@@ -1,0 +1,108 @@
+{
+ "plan": "c16",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test Work & Energy simulation on mobile",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 3,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Công và động năng\" [level=1]\n  - paragraph: Theo dõi công của lực kéo, công của ma sát và sự biến đổi động năng.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: CÔNG CỦA LỰC TRÊN MẶT PHẲNG\n  - strong: t = 0,00 s\n  - group \"CÔNG CỦA LỰC TRÊN MẶT PHẲNG. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\":\n    - text: F cos θ\n    - slider \"Kéo ngang để thay đổi lực tác dụng\": ⟶\n    - slider \"Kéo khối để thiết lập thí nghiệm\": 4 kg\n    - status: \"Quãng đường: 0,00 m\"\n  - button \"Không ma sát\"\n  - button \"Có ma sát\"\n  - button \"Kéo chếch 30°\"\n  - paragraph: Kéo khối trên bàn để thiết lập quãng đường khảo sát. Quan sát công và động năng khi thả. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 1,90 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - text: \"ĐỘNG NĂNG: 8,00 J\"\n  - progressbar\n  - text: \"|CÔNG TỔNG|: 0,00 J\"\n  - progressbar\n  - text: Công lực kéo\n  - strong: 0,00\n  - text: J Công ma sát\n  - strong: 0,00\n  - text: J Công tổng\n  - strong: 0,00\n  - text: J Động năng\n  - strong: 8,00\n  - text: J Tốc độ\n  - strong: 2,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m\n  - complementary:\n    - heading \"Thiết lập\" [level=2]\n    - text: SI Khối lượng\n    - slider \"Khối lượng\": \"4\"\n    - text: 4,00 kg Độ lớn lực kéo\n    - slider \"Độ lớn lực kéo\": \"24\"\n    - text: 24,00 N Quãng đường khảo sát\n    - slider \"Quãng đường khảo sát\": \"12\"\n    - text: 12,00 m Góc với chuyển dời\n    - slider \"Góc với chuyển dời\": \"0\"\n    - text: 0,00 ° Hệ số ma sát\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: 0,15 Tốc độ ban đầu\n    - slider \"Tốc độ ban đầu\": \"2\"\n    - text: 2,00 m/s\n    - paragraph: A hợp lực = ΔWđ = 217.37 J. Lực song song chuyển dời bằng F cos θ; công ma sát âm.\n    - group: Giả định vật lý\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo vật trên đường để chọn quãng đường thí nghiệm; chạy để quan sát công và động năng.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Lực 5 N\"\n        - button \"02 Lực 25 N\"\n        - button \"03 Lực 50 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c16\\01-work-canvas.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 7,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c16\\02-work-controls.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 10,
+   "action": "tap",
+   "note": "Run work-energy simulation",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 12,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c16\\03-work-running.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  }
+ ],
+ "consoleErrors": []
+}

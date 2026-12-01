@@ -1,0 +1,223 @@
+{
+ "plan": "b27",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Keyboard-only: test Lens SVG handles",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 2,
+   "action": "press",
+   "note": "Tab to first Lens SVG handle (Kéo màn hứng)",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 3,
+   "action": "focused",
+   "focused": {
+    "tag": "svg",
+    "role": "group",
+    "name": "Bàn quang học: kéo tay nắm VẬT và MÀN; phím mũi tên để dịch chuyển dụng cụ",
+    "id": "optics-scene",
+    "rect": [
+     310,
+     445,
+     705,
+     361
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b27\\01-kb-lens-handle1.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 5,
+   "action": "press",
+   "note": "Move screen handle with ArrowRight",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 6,
+   "action": "press",
+   "note": "Tab to object handle (Kéo vật sáng)",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 7,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Kéo màn hứng",
+    "id": "optics-screen",
+    "rect": [
+     749,
+     532,
+     49,
+     206
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 8,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b27\\02-kb-lens-handle2.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 9,
+   "action": "press",
+   "note": "Move object handle with ArrowRight",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 10,
+   "action": "press",
+   "note": "Tab to focal point handle (Kéo tiêu điểm ảnh F′)",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 11,
+   "action": "focused",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Kéo vật sáng",
+    "id": "optics-object-handle",
+    "rect": [
+     453,
+     597,
+     49,
+     141
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b27\\03-kb-lens-handle3.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 13,
+   "action": "press",
+   "note": "Move focal point handle with ArrowRight",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 15,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: QUANG HỌC · LỚP 11\n  - heading \"Thấu kính hội tụ\" [level=1]\n  - paragraph: Kéo vật sáng, di chuyển màn hứng và quan sát tia sáng ngay trên bàn quang học.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh KHÁM PHÁ TRỰC TIẾP\"\n  - status: ✓ Ảnh thật đã hội tụ trên màn\n  - button \"Ảnh thật\"\n  - button \"Ảnh ảo\"\n  - button \"Vật tại F\"\n  - button \"Đưa màn vào nét\"\n  - button \"Vừa khung\"\n  - checkbox \"Hiện tia sáng\" [checked]\n  - text: Hiện tia sáng\n  - 'group \"Bàn quang học: kéo tay nắm VẬT và MÀN; phím mũi tên để dịch chuyển dụng cụ\"':\n    - text: BÀN QUANG HỌC · TIA SÁNG F F′ 2F′\n    - slider \"Kéo màn hứng\"\n    - slider \"Kéo vật sáng\": A B\n    - slider \"Kéo tiêu điểm ảnh F′ để đổi tiêu cự\"\n    - text: ← KÉO VẬT THẤU KÍNH KÉO MÀN →\n  - paragraph: Kéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.\n  - text: Khoảng cách ảnh dᵢ\n  - strong: 0,20\n  - text: m Độ phóng đại m\n  - strong: \"-1,00\"\n  - text: lần Chiều cao ảnh hᵢ\n  - strong: \"-0,02\"\n  - text: m Tính chất ảnh\n  - strong: Ảnh thật\n  - text: ngược chiều\n  - complementary:\n    - heading \"Thử thay đổi điều kiện\" [level=2]\n    - text: Tiêu cự f\n    - strong: 0,10 m\n    - slider \"Tiêu cự f\": \"0.1\"\n    - text: Khoảng cách vật dₒ\n    - strong: 0,20 m\n    - slider \"Khoảng cách vật dₒ\": \"0.2\"\n    - text: Chiều cao vật hₒ\n    - strong: 0,02 m\n    - slider \"Chiều cao vật hₒ\": \"0.02\"\n    - paragraph: 1/f = 1/dₒ + 1/dᵢ · 10,00 = 5,00 + 5,00 m⁻¹\n    - status: Vị trí màn trùng với ảnh thật.\n    - group: Giải thích và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo vật lại gần hoặc ra xa thấu kính, quan sát ảnh.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Vật trong tiêu cự\"\n        - button \"02 Tại tiêu điểm\"\n        - button \"03 Ngoài 2f\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 16,
+   "action": "goto",
+   "note": "Keyboard-only: test Ideal Gas piston handle",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 18,
+   "action": "press",
+   "note": "Tab to Ideal Gas piston handle",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 19,
+   "action": "focused",
+   "focused": {
+    "tag": "rect",
+    "role": "slider",
+    "name": "Kéo piston để điều chỉnh thể tích cuối",
+    "id": "gas-piston",
+    "rect": [
+     583,
+     652,
+     106,
+     184
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 20,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b27\\04-kb-gas-piston-handle.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 21,
+   "action": "press",
+   "note": "Move piston handle with ArrowRight",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 22,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 23,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: NHIỆT HỌC · LỚP 12\n  - heading \"Khí lí tưởng và các quá trình\" [level=1]\n  - paragraph: Điều khiển piston và quan sát mối liên hệ giữa áp suất, thể tích, nhiệt độ cùng trao đổi năng lượng.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh MÔ HÌNH KHÍ LÍ TƯỞNG ĐƠN NGUYÊN TỬ\"\n  - strong: t = 0,00 s\n  - group \"Tình huống thí nghiệm khí\":\n    - button \"Giãn nở\"\n    - button \"Nén khí\"\n    - 'button \"Đẳng tích: gia nhiệt\"'\n  - group \"Thao tác trực tiếp với bình khí\":\n    - button \"➕ Bơm khí\"\n    - button \"➖ Xả khí\"\n    - button \"♨️ Gia nhiệt\"\n    - button \"❄️ Làm lạnh\"\n  - group \"Bình khí có piston kéo được, các phân tử khí minh họa chuyển động nhiệt\":\n    - img \"Nhiệt kế thang Kelvin\": 0 250 500 750 1000 K 300 K\n    - slider \"Kéo piston để điều chỉnh thể tích cuối\"\n    - text: V hiện tại = 0,020 m³ V đích = 0,045 m³\n    - img \"Đồng hồ áp suất khí\": ÁP SUẤT 124,72 kPa\n    - text: KHÍ LÍ TƯỞNG · MÔ HÌNH VI MÔ KÉO PISTON ↔\n  - text: \"│ Nét đứt: thể tích đích, nét liền: piston thực Phân tử khí đang chuyển động Chuyển động minh họa · số đo lấy từ PV = nRT\"\n  - paragraph: Kéo piston sang trái hoặc phải để thay đổi thể tích cuối. Khi chọn đẳng tích, piston được cố định. Vị trí piston dùng thang logarit để dễ thấy cả thể tích nhỏ; số đo và công thức luôn sử dụng thể tích thực.\n  - text: Áp suất P\n  - strong: 124.716,94\n  - text: Pa Thể tích V\n  - strong: 0,02\n  - text: m³ Nhiệt độ T\n  - strong: 300,00\n  - text: K Nội năng U\n  - strong: 3.741,51\n  - text: J Công W\n  - strong: 0,00\n  - text: J Nhiệt lượng Q\n  - strong: 0,00\n  - text: J\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tiến trình / 10,00 s\n  - slider \"Tiến trình quá trình nhiệt\": \"0\"\n  - complementary:\n    - heading \"Điều kiện ban đầu và quá trình\" [level=2]\n    - text: Quá trình nhiệt\n    - combobox \"Chọn quá trình nhiệt\":\n      - option \"Đẳng nhiệt\" [selected]\n      - option \"Đẳng áp\"\n      - option \"Đẳng tích\"\n    - text: Lượng chất n\n    - strong: 1,00 mol\n    - slider \"Lượng chất n\": \"1\"\n    - text: Thể tích đầu V₀\n    - strong: 0,02 m³\n    - slider \"Thể tích đầu V₀\": \"0.02\"\n    - text: Thể tích cuối V₁\n    - strong: 0,05 m³\n    - slider \"Thể tích cuối V₁\": \"0.045\"\n    - text: Nhiệt độ đầu T₀\n    - strong: 300,00 K\n    - slider \"Nhiệt độ đầu T₀\": \"300\"\n    - paragraph: PV = nRT · P = 124.716,94 Pa · W = 0,00 J · ΔU = 0,00 J · Q = ΔU + W\n    - paragraph: \"PV = nRT, khí lí tưởng đơn nguyên tử: U = 3nRT/2. Quy ước W dương khi khí sinh công, Q = ΔU + W.\"\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo piston để thay đổi thể tích; theo dõi va chạm của phân tử.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đẳng nhiệt\"\n        - button \"02 Đẳng áp\"\n        - button \"03 Đẳng tích\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  }
+ ],
+ "consoleErrors": []
+}

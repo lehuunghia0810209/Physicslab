@@ -1,0 +1,114 @@
+{
+ "plan": "c27",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test top bar Search and HS button, then 3D canvas drag",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "tap",
+   "note": "Tap HS button in top bar",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c27\\01-hs-modal.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 6,
+   "action": "goto",
+   "note": "Go to 3D page and inspect canvas",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 7,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 8,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 10,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c27\\02-3d-canvas-before.png",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 12,
+   "action": "dragBy",
+   "note": "Drag on 3D canvas to rotate camera",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/3d"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c27\\03-3d-canvas-after-drag.png",
+   "ok": true,
+   "url": "/#/3d"
+  }
+ ],
+ "consoleErrors": []
+}

@@ -1,0 +1,106 @@
+{
+ "plan": "a20",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test running Friction with Mặt thô",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Change surface to rough",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 3,
+   "action": "click",
+   "note": "Run friction",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a20\\01-friction-rough-run.png",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 6,
+   "action": "goto",
+   "note": "Open Work & Kinetic Energy simulation",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 7,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 8,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a20\\02-work-initial.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 11,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Công và động năng\" [level=1]\n  - paragraph: Theo dõi công của lực kéo, công của ma sát và sự biến đổi động năng.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\"\n    - button \"Phân tích\" [pressed]\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh CÔNG CỦA LỰC TRÊN MẶT PHẲNG\"\n  - strong: t = 0,00 s\n  - group \"CÔNG CỦA LỰC TRÊN MẶT PHẲNG. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\":\n    - text: F cos θ\n    - slider \"Kéo ngang để thay đổi lực tác dụng\": ⟶\n    - slider \"Kéo khối để thiết lập thí nghiệm\": 4 kg\n    - status: \"Quãng đường: 0,00 m\"\n  - button \"Không ma sát\"\n  - button \"Có ma sát\"\n  - button \"Kéo chếch 30°\"\n  - paragraph: Kéo khối trên bàn để thiết lập quãng đường khảo sát. Quan sát công và động năng khi thả. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 1,90 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - text: \"ĐỘNG NĂNG: 8,00 J\"\n  - progressbar\n  - text: \"|CÔNG TỔNG|: 0,00 J\"\n  - progressbar\n  - text: Công lực kéo\n  - strong: 0,00\n  - text: J Công ma sát\n  - strong: 0,00\n  - text: J Công tổng\n  - strong: 0,00\n  - text: J Động năng\n  - strong: 8,00\n  - text: J Tốc độ\n  - strong: 2,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m\n  - complementary:\n    - heading \"Thiết lập\" [level=2]\n    - text: SI Khối lượng\n    - slider \"Khối lượng\": \"4\"\n    - text: 4,00 kg Độ lớn lực kéo\n    - slider \"Độ lớn lực kéo\": \"24\"\n    - text: 24,00 N Quãng đường khảo sát\n    - slider \"Quãng đường khảo sát\": \"12\"\n    - text: 12,00 m Góc với chuyển dời\n    - slider \"Góc với chuyển dời\": \"0\"\n    - text: 0,00 ° Hệ số ma sát\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: 0,15 Tốc độ ban đầu\n    - slider \"Tốc độ ban đầu\": \"2\"\n    - text: 2,00 m/s\n    - paragraph: A hợp lực = ΔWđ = 217.37 J. Lực song song chuyển dời bằng F cos θ; công ma sát âm.\n    - group: Giả định vật lý\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo vật trên đường để chọn quãng đường thí nghiệm; chạy để quan sát công và động năng.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Lực 5 N\"\n        - button \"02 Lực 25 N\"\n        - button \"03 Lực 50 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - heading \"Công và biến đổi năng lượng\" [level=2]\n  - paragraph: Đồ thị được đồng bộ với thời gian trên mô phỏng.\n  - article:\n    - heading \"Công lực kéo · W–t\" [level=3]\n    - text: J\n    - img \"Đồ thị Công lực kéo · W–t, đơn vị J\": \"-34,6 0,0 54,7 0,5 144,0 1,0 233,3 1,4 322,6 1,9 t (s)\"\n    - paragraph: t = 0,00 s · appliedWork = 0,00 J\n    - text: Chạm vào đường để đọc số liệu\n    - group \"Tùy chọn đồ thị\":\n      - button \"Phóng to trục thời gian\": ＋\n      - button \"Thu nhỏ trục thời gian\" [disabled]: −\n      - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n      - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n      - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n      - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n  - article:\n    - heading \"Động năng · Wđ–t\" [level=3]\n    - text: J\n    - img \"Đồ thị Động năng · Wđ–t, đơn vị J\": \"-27,0 0,0 42,8 0,5 112,7 1,0 182,5 1,4 252,4 1,9 t (s)\"\n    - paragraph: t = 0,00 s · kineticEnergy = 8,00 J\n    - text: Chạm vào đường để đọc số liệu\n    - group \"Tùy chọn đồ thị\":\n      - button \"Phóng to trục thời gian\": ＋\n      - button \"Thu nhỏ trục thời gian\" [disabled]: −\n      - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n      - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n      - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n      - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n  - text: EXPERIMENT STUDIO · 2.2\n  - heading \"Thực nghiệm và sổ đo\" [level=2]\n  - paragraph: Giả thuyết → Thiết lập → Đo lường → Phân tích → Kết luận. Số đo lấy từ mô hình lý tưởng.\n  - text: Tên lần chạy\n  - textbox \"Tên lần chạy\": Công và động năng · 12:13:59\n  - group: Thiết lập và giới hạn mô hình\n  - button \"＋ Ghi phép đo\"\n  - button \"Lưu lần chạy\" [disabled]\n  - button \"Thí nghiệm mới\"\n  - button \"Xuất CSV\" [disabled]\n  - button \"Xóa bảng\" [disabled]\n  - status: Bắt đầu bằng mục tiêu và giả thuyết trong Notebook bên dưới.\n  - group:\n    - text: Bảng đo · chọn hàng đưa vào Notebook\n    - table \"Số đo mô hình và lựa chọn bằng chứng\":\n      - caption: Số đo mô hình và lựa chọn bằng chứng\n      - rowgroup:\n        - row \"Notebook Thời gian (s) Công lực kéo (J) Công ma sát (J) Công tổng (J) Động năng (J) Tốc độ (m/s) Độ dời (m)\":\n          - columnheader \"Notebook\"\n          - columnheader \"Thời gian (s)\"\n          - columnheader \"Công lực kéo (J)\"\n          - columnheader \"Công ma sát (J)\"\n          - columnheader \"Công tổng (J)\"\n          - columnheader \"Động năng (J)\"\n          - columnheader \"Tốc độ (m/s)\"\n          - columnheader \"Độ dời (m)\"\n      - rowgroup:\n        - row \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\":\n          - cell \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\"\n  - group: Các lần chạy đã lưu (0)\n  - group: So sánh 2–3 lần chạy\n  - group: Student Notebook · giả thuyết, nhận xét và kết luận",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 12,
+   "action": "click",
+   "note": "Run Work-Energy",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a20\\03-work-running-full.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  }
+ ],
+ "consoleErrors": []
+}

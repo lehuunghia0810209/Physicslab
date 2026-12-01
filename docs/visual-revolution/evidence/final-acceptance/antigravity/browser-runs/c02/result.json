@@ -1,0 +1,116 @@
+{
+ "plan": "c02",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open home page and check bottom scroll and dark mode toggle",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "tap",
+   "note": "Switch to dark theme",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c02\\01-home-dark-top.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "tap",
+   "note": "Tap Điện học category card from home",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 7,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 8,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: HỌC BẰNG THỬ NGHIỆM\n  - heading \"Thư viện mô phỏng\" [level=1]\n  - paragraph: Chạm vào hiện tượng. Nhìn thấy quy luật.\n  - text: 13 mô phỏng sẵn sàng\n  - searchbox \"Tìm mô phỏng\"\n  - text: Lớp\n  - combobox \"Lọc theo lớp\":\n    - option \"Tất cả\" [selected]\n    - option \"10\"\n    - option \"11\"\n    - option \"12\"\n  - checkbox \"Chỉ mô phỏng sẵn sàng\"\n  - text: Chỉ mô phỏng sẵn sàng\n  - button \"Tất cả\"\n  - button \"Cơ học\"\n  - button \"Dao động & Sóng\"\n  - button \"Điện học\" [pressed]\n  - button \"Từ trường\"\n  - button \"Quang học\"\n  - button \"Nhiệt học\"\n  - status: 2 kết quả · 2 sẵn sàng\n  - article:\n    - img \"Minh họa cho Định luật Ohm và mạch điện\"\n    - text: Sẵn sàng khám phá\n    - paragraph: Điện học · LỚP 11\n    - heading \"Định luật Ohm và mạch điện\" [level=2]\n    - paragraph: Kéo thả linh kiện, nối dây, đóng công tắc và đặt đồng hồ để tự lắp một mạch điện một chiều.\n    - text: Định luật Ohm Nối tiếp Song song Công suất điện\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/electric-circuits\"\n  - article:\n    - img \"Minh họa cho Điện trường và điện thế\": + −\n    - text: Sẵn sàng khám phá\n    - paragraph: Điện học · LỚP 11\n    - heading \"Điện trường và điện thế\" [level=2]\n    - paragraph: Kéo các điện tích trên mặt phẳng, đo vector điện trường và điện thế từ mô hình Coulomb.\n    - text: Coulomb Chồng chất điện trường Điện thế\n    - link \"Mở mô phỏng\":\n      - /url: \"#/simulation/electric-field\"\n  - paragraph: 13 mô phỏng tương tác đã sẵn sàng, thuộc các lĩnh vực Cơ học, Sóng, Điện từ học, Quang học và Nhiệt học. Các mô phỏng hoạt động dựa trên mô hình Vật lý có kiểm chứng và nêu rõ giả định.",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c02\\02-simulations-top.png",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 10,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c02\\03-simulations-mid.png",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulations"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c02\\04-simulations-bot.png",
+   "ok": true,
+   "url": "/#/simulations"
+  }
+ ],
+ "consoleErrors": []
+}

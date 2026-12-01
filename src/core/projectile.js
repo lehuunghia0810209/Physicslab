@@ -2,7 +2,7 @@ import { clamp, radians } from './units.js';
 
 export const PARAMS = Object.freeze([
   { key: 'v0', label: 'Vận tốc ban đầu', symbol: 'v₀', unit: 'm/s', min: 0, max: 60, step: 0.5 },
-  { key: 'angle', label: 'Góc phóng', symbol: 'θ', unit: '°', min: 0, max: 90, step: 1 },
+  { key: 'angle', label: 'Góc phóng', symbol: 'α', unit: '°', min: 0, max: 90, step: 1 },
   { key: 'height', label: 'Độ cao ban đầu', symbol: 'h₀', unit: 'm', min: 0, max: 30, step: 0.5 },
   { key: 'g', label: 'Gia tốc trọng trường', symbol: 'g', unit: 'm/s²', min: 0.1, max: 25, step: 0.01 }
 ]);

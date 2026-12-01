@@ -1,0 +1,58 @@
+{
+ "plan": "a19",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Open Static & Kinetic Friction simulation",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1440,
+    "viewport": 1440,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 3,
+   "action": "click",
+   "note": "Switch to Analysis mode",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a19\\01-friction-initial.png",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 6,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Ma sát nghỉ và ma sát trượt\" [level=1]\n  - paragraph: Thay đổi lực kéo để quan sát ngưỡng bắt đầu trượt và chuyển động khi có ma sát.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\"\n    - button \"Phân tích\" [pressed]\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh KHỐI TRÊN MẶT PHẲNG NGANG\"\n  - strong: t = 0,00 s\n  - group \"KHỐI TRÊN MẶT PHẲNG NGANG. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.\":\n    - text: F tác dụng\n    - slider \"Kéo ngang để thay đổi lực tác dụng\": ⟶\n    - slider \"Kéo khối để thiết lập thí nghiệm\": 5 kg\n  - status: Vật trượt; ma sát ngược chiều chuyển động\n  - button \"Mặt nhẵn\"\n  - button \"Mặt gỗ\"\n  - button \"Mặt thô\"\n  - button \"Ngừng đẩy\"\n  - paragraph: Kéo khối sang trái/phải để tác dụng lực. Thử tìm lực nhỏ nhất khiến vật bắt đầu trượt. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Thời gian / 3,51 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - text: ĐỘNG NĂNG\n  - progressbar\n  - text: THẾ NĂNG / CÔNG\n  - progressbar\n  - text: Lực ma sát (có hướng)\n  - strong: \"-12,26\"\n  - text: N Ngưỡng ma sát nghỉ\n  - strong: 19,62\n  - text: N Lực tổng\n  - strong: 9,74\n  - text: N Gia tốc\n  - strong: 1,95\n  - text: m/s² Vận tốc\n  - strong: 0,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m\n  - complementary:\n    - heading \"Thiết lập\" [level=2]\n    - text: SI Khối lượng\n    - slider \"Khối lượng\": \"5\"\n    - text: 5,00 kg Lực kéo có hướng\n    - slider \"Lực kéo có hướng\": \"22\"\n    - text: 22,00 N Hệ số ma sát nghỉ\n    - slider \"Hệ số ma sát nghỉ\": \"0.4\"\n    - text: 0,40 Hệ số ma sát trượt\n    - slider \"Hệ số ma sát trượt\": \"0.25\"\n    - text: 0,25 Gia tốc trọng trường\n    - slider \"Gia tốc trọng trường\": \"9.8\"\n    - text: 9,81 m/s²\n    - paragraph: Vật trượt; F mst = μₖN = 12.26 N, ngược chiều chuyển động. Giữ μₖ và N không đổi thì ma sát trượt không đổi khi tăng lực kéo. ΣF là tổng các lực, a = ΣF/m.\n    - group: Giả định vật lý\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo lực để tìm thời điểm vật bắt đầu trượt.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Kéo nhẹ · 10 N\"\n        - button \"02 Qua ngưỡng · 30 N\"\n        - button \"03 Kéo mạnh · 70 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - heading \"Chuyển động khi có ma sát\" [level=2]\n  - paragraph: Đồ thị được đồng bộ với thời gian trên mô phỏng.\n  - article:\n    - heading \"Độ dời · x–t\" [level=3]\n    - text: m\n    - img \"Đồ thị Độ dời · x–t, đơn vị m\": \"-1,4 0,0 2,3 0,9 6,0 1,8 9,7 2,6 13,4 3,5 t (s)\"\n    - paragraph: t = 0,00 s · position = 0,00 m\n    - text: Chạm vào đường để đọc số liệu\n    - group \"Tùy chọn đồ thị\":\n      - button \"Phóng to trục thời gian\": ＋\n      - button \"Thu nhỏ trục thời gian\" [disabled]: −\n      - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n      - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n      - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n      - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n  - article:\n    - heading \"Vận tốc · v–t\" [level=3]\n    - text: m/s\n    - img \"Đồ thị Vận tốc · v–t, đơn vị m/s\": \"-0,8 0,0 1,3 0,9 3,4 1,8 5,5 2,6 7,7 3,5 t (s)\"\n    - paragraph: t = 0,00 s · velocity = 0,00 m/s\n    - text: Chạm vào đường để đọc số liệu\n    - group \"Tùy chọn đồ thị\":\n      - button \"Phóng to trục thời gian\": ＋\n      - button \"Thu nhỏ trục thời gian\" [disabled]: −\n      - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n      - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n      - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n      - button \"Dịch khung đồ thị sang phải\" [disabled]: →\n  - text: EXPERIMENT STUDIO · 2.2\n  - heading \"Thực nghiệm và sổ đo\" [level=2]\n  - paragraph: Giả thuyết → Thiết lập → Đo lường → Phân tích → Kết luận. Số đo lấy từ mô hình lý tưởng.\n  - text: Tên lần chạy\n  - textbox \"Tên lần chạy\": Ma sát nghỉ và ma sát trượt · 12:12:44\n  - group: Thiết lập và giới hạn mô hình\n  - button \"＋ Ghi phép đo\"\n  - button \"Lưu lần chạy\" [disabled]\n  - button \"Thí nghiệm mới\"\n  - button \"Xuất CSV\" [disabled]\n  - button \"Xóa bảng\" [disabled]\n  - status: Bắt đầu bằng mục tiêu và giả thuyết trong Notebook bên dưới.\n  - group:\n    - text: Bảng đo · chọn hàng đưa vào Notebook\n    - table \"Số đo mô hình và lựa chọn bằng chứng\":\n      - caption: Số đo mô hình và lựa chọn bằng chứng\n      - rowgroup:\n        - row \"Notebook Thời gian (s) Lực ma sát (có hướng) (N) Ngưỡng ma sát nghỉ (N) Lực tổng (N) Gia tốc (m/s²) Vận tốc (m/s) Độ dời (m)\":\n          - columnheader \"Notebook\"\n          - columnheader \"Thời gian (s)\"\n          - columnheader \"Lực ma sát (có hướng) (N)\"\n          - columnheader \"Ngưỡng ma sát nghỉ (N)\"\n          - columnheader \"Lực tổng (N)\"\n          - columnheader \"Gia tốc (m/s²)\"\n          - columnheader \"Vận tốc (m/s)\"\n          - columnheader \"Độ dời (m)\"\n      - rowgroup:\n        - row \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\":\n          - cell \"Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.\"\n  - group: Các lần chạy đã lưu (0)\n  - group: So sánh 2–3 lần chạy\n  - group: Student Notebook · giả thuyết, nhận xét và kết luận",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  }
+ ],
+ "consoleErrors": []
+}

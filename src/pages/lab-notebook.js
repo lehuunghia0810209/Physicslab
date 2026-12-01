@@ -1,6 +1,6 @@
 import '../styles/lab-notebook.css';
 import { LAB_EXPERIMENTS } from '../core/lab-experiments.js';
-import { notebookMeasurementRows, validateNotebookImport } from '../core/notebook-report.js';
+import { notebookMeasurementRows, validateNotebookImport, CIRCUIT_SAMPLES_KEY } from '../core/notebook-report.js';
 import { format } from '../core/units.js';
 
 const fields = ['objective', 'hypothesis', 'observations', 'conclusion'];
@@ -38,7 +38,7 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
       <label>Quan sát và giải thích<textarea data-notebook-field="observations" maxlength="4000" rows="5" placeholder="Mô tả điều đã quan sát; dẫn số đo hoặc xu hướng trên đồ thị."></textarea><span class="notebook-print-value" data-notebook-print-field="observations"></span></label>
       <label>Kết luận<textarea data-notebook-field="conclusion" maxlength="4000" rows="5" placeholder="Kết quả có ủng hộ giả thuyết không? Nêu giới hạn của phép đo."></textarea><span class="notebook-print-value" data-notebook-print-field="conclusion"></span></label>
     </div>
-    <section class="student-notebook-measurements" aria-label="Bảng số đo thực tế"><h3>Bảng số đo thực nghiệm</h3><p data-notebook-evidence-status>Chưa có phép đo được lưu cho thí nghiệm này.</p><div class="student-notebook-table-scroll"><table><thead><tr><th>STT</th><th data-notebook-x-label>Đại lượng x</th><th data-notebook-y-label>Đại lượng y</th><th>Δx</th><th>Δy</th></tr></thead><tbody data-notebook-table></tbody></table></div></section>
+    <section class="student-notebook-measurements" aria-label="Bảng số đo thực tế"><h3>Bảng số đo thực nghiệm</h3><p data-notebook-evidence-status>Chưa có phép đo được lưu cho thí nghiệm này.</p><div class="student-notebook-table-scroll"><table><thead><tr><th>STT</th><th data-notebook-x-label>Đại lượng x</th><th data-notebook-y-label>Đại lượng y</th><th>Δℓ</th><th>Δy</th></tr></thead><tbody data-notebook-table></tbody></table></div></section>
     <div class="student-notebook-footer"><label>Mức độ tự hiểu bài<select data-notebook-assessment><option value="">Chưa tự đánh giá</option><option value="1">1 · Cần hướng dẫn lại</option><option value="2">2 · Hiểu một phần</option><option value="3">3 · Hiểu ý chính</option><option value="4">4 · Có thể giải thích</option><option value="5">5 · Có thể vận dụng</option></select><span class="notebook-print-assessment" data-notebook-print-assessment></span></label><p data-notebook-status role="status" aria-live="polite">Sổ được lưu cục bộ cùng bản sao tiến độ PhysicsLab.</p></div>
   </section>`;
   const $ = selector => root.querySelector(selector);
@@ -67,12 +67,14 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
       return;
     }
     const data = progress.get();
-    const rows = notebookMeasurementRows(data, activeId);
+    let circuitSamples = [];
+    if (activeId === 'ohms-law') { try { circuitSamples = JSON.parse(localStorage.getItem(CIRCUIT_SAMPLES_KEY) || 'null')?.samples || []; } catch { /* unreadable: no rows */ } }
+    const rows = notebookMeasurementRows(data, activeId, { circuitSamples });
     const setup = setupSummary(data, activeId);
     $('[data-notebook-count]').textContent = String(rows.length);
     const experiment = LAB_EXPERIMENTS.find(item => item.id === activeId);
-    $('[data-notebook-x-label]').textContent = activeId === 'hooke-law' ? 'Độ dãn (m)' : experiment?.xLabel || 'x';
-    $('[data-notebook-y-label]').textContent = activeId === 'hooke-law' ? 'Lực (N)' : experiment?.yLabel || 'y';
+    $('[data-notebook-x-label]').textContent = activeId === 'hooke-law' ? 'Độ dãn (m)' : activeId === 'ohms-law' ? 'I nguồn (A)' : experiment?.xLabel || 'x';
+    $('[data-notebook-y-label]').textContent = activeId === 'hooke-law' ? 'Lực (N)' : activeId === 'ohms-law' ? 'U nguồn (V)' : experiment?.yLabel || 'y';
     const table = $('[data-notebook-table]');
     table.replaceChildren();
     for (const [i, row] of rows.entries()) {
@@ -84,7 +86,7 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
     }
     $('[data-notebook-evidence-status]').textContent = rows.length
       ? `${rows.length} phép đo đã lưu. Bảng bên dưới sẽ được in đầy đủ trong báo cáo.`
-      : activeId === 'ohms-law' ? 'Số đo chi tiết đang nằm ở bàn lắp mạch. Không tự tạo số đo từ sơ đồ mạch.' : 'Chưa có phép đo được lưu cho thí nghiệm này.';
+      : activeId === 'ohms-law' ? 'Chưa có phép đo. Bấm « ＋ Ghi phép đo » ở bàn lắp mạch; số liệu không được tự tạo từ sơ đồ.' : 'Chưa có phép đo được lưu cho thí nghiệm này.';
     $('[data-notebook-setup]').textContent = setup
       ? Object.entries(setup).map(([key, value]) => `${key}=${value}`).join(' · ')
       : activeId === 'ohms-law' ? 'Sơ đồ mạch được lưu trong bàn lắp mạch' : 'Chưa ghi thiết lập';

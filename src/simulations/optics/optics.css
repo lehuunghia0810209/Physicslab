@@ -92,3 +92,7 @@
 #optics-scene .optics-mark-label.minor, .optics-focus.minor { opacity: .6; font-size: 11px; }
 #optics-scene.pve-presentation .optics-ruler text{font-size:13px}#optics-scene.pve-presentation .optics-point-label,#optics-scene.pve-presentation .optics-mark-label{font-size:16px}
 .optics-ray.blocked{stroke-dasharray:3 6;opacity:.35;filter:none}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+body[data-theme='dark'] #optics-scene .optics-point-label.image{fill:#f2b766}body[data-theme='light'] #optics-scene .optics-spot-label{fill:#8a5200}
+#optics-scene [data-object-handle]:focus-visible .optics-object-knob,#optics-scene [data-screen-handle]:focus-visible .optics-screen-grip{stroke:var(--amber)}

@@ -1,0 +1,13 @@
+{
+  "url": "https://physicslab-edulab.pages.dev/",
+  "source": "index.html og:url + docs/AI_PROJECT_CONTEXT.md Cloudflare project physicslab-edulab",
+  "status": 200,
+  "finalUrl": "https://physicslab-edulab.pages.dev/",
+  "server": "cloudflare",
+  "title": "PhysicsLab — Không gian khám phá Vật lý | EduLab",
+  "assets": [
+    "./assets/index-DGxZVFnH.js",
+    "./assets/index-M60sohGd.css"
+  ],
+  "success": true
+}

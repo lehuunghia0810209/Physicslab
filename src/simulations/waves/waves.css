@@ -85,3 +85,5 @@
 .wave-legend .lg-dir::before { display: none; }
 #wave-scene.pve-presentation text{font-size:15px}#wave-scene.pve-presentation .wave-dim-label{font-size:16px}
 .wave-node-dot{fill:var(--pve-negative)}.wave-antinode-dot{fill:var(--pve-positive)}
+
+.wave-readouts > div[hidden], .wave-parameter[hidden] { display: none; }

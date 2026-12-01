@@ -1,0 +1,132 @@
+{
+ "plan": "b19",
+ "device": "desktop 1920x1080",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Check Magnetic Field slider values after moving + Faraday induction",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 2,
+   "action": "setRange",
+   "note": "Move velocity slider to see if value label appears",
+   "value": "9.5",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 4,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b19\\01-mfield-after-slider-move.png",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 5,
+   "action": "click",
+   "note": "Switch to Faraday electromagnetic induction",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b19\\02-mfield-faraday-induction.png",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 8,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: ĐIỆN TỪ HỌC · LỚP 11–12\n  - heading \"Từ trường và cảm ứng điện từ\" [level=1]\n  - paragraph: Khảo sát lực Lorentz lên điện tích chuyển động và suất điện động cảm ứng khi từ thông biến thiên.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh MÔ HÌNH ĐIỆN TỪ\"\n  - strong: ĐỊNH LUẬT FARADAY–LENZ\n  - group \"Các tình huống điện từ\"\n  - text: Số vòng dây N\n  - strong: 100 vòng\n  - slider \"Số vòng dây\": \"100\"\n  - slider \"Cuộn dây trong từ trường biến thiên tạo suất điện động cảm ứng\": G ⊗ B hướng vào · |Φ|/BS = 1,00 I = 0 · N = 100 vòng · Φ = 5,00 mWb B biến thiên vuông góc với mặt khung dây KÉO ĐỔI SỐ VÒNG N = 100\n  - paragraph: Kéo nút trên cảnh để đổi góc vận tốc hoặc số vòng dây. Kéo trên nền để tua thời gian; số đo luôn lấy từ cùng mô hình.\n  - text: Từ thông Φ\n  - strong: 0,01\n  - text: Wb Suất điện động ε\n  - strong: 0,00\n  - text: V Dòng cảm ứng I\n  - strong: 0,00\n  - text: A Chu kỳ T\n  - strong: 1,00\n  - text: s\n  - button \"Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - strong: t = 0,00 s\n  - text: Thời gian / 3,00 s\n  - slider \"Thời điểm trong mô phỏng\": \"0\"\n  - complementary:\n    - heading \"Thiết lập thí nghiệm\" [level=2]\n    - text: Hiện tượng\n    - combobox \"Hiện tượng điện từ\":\n      - option \"Lực Lorentz\"\n      - option \"Cảm ứng điện từ\" [selected]\n    - text: Cảm ứng từ cực đại B₀\n    - strong\n    - slider \"Cảm ứng từ cực đại B₀\": \"0.5\"\n    - text: Diện tích cuộn dây S\n    - strong\n    - slider \"Diện tích cuộn dây S\": \"0.01\"\n    - text: Số vòng dây N\n    - strong\n    - slider \"Số vòng dây N\": \"100\"\n    - text: Tần số biến thiên f\n    - strong\n    - slider \"Tần số biến thiên f\": \"1\"\n    - text: Điện trở mạch R\n    - strong\n    - slider \"Điện trở mạch R\": \"10\"\n    - paragraph: Φ = BS cos(ωt) · ε = −N dΦ/dt · I = ε/R\n    - paragraph: Từ trường đều vuông góc cuộn dây; điện trở cuộn dây và tải được gộp thành R.\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Thay đổi hướng vận tốc để quan sát lực Lorentz.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Song song B\"\n        - button \"02 Góc 35°\"\n        - button \"03 Vuông góc B\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 9,
+   "action": "goto",
+   "note": "Test Teacher Studio checkboxes on Inclined Plane in Analysis mode",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 13,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 15,
+   "action": "check",
+   "note": "Try hiding graphs via Teacher Studio",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 16,
+   "action": "check",
+   "note": "Try hiding explanations via Teacher Studio",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 18,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b19\\03-incline-teacher-graphs-off.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  }
+ ],
+ "consoleErrors": []
+}

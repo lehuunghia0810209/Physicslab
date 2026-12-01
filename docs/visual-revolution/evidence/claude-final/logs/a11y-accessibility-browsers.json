@@ -1,0 +1,1840 @@
+{
+  "axe": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "home",
+      "passes": 26,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 33
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulations",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 39
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "learning",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 32
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "lab",
+      "passes": 37,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 69
+        },
+        {
+          "id": "th-has-data-cells",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "tools",
+      "passes": 31,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 15
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "explorer3d",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/projectile-motion",
+      "passes": 33,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 3
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/inclined-plane",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 54
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/newton",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 64
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/friction",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 33
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/work-energy",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 26
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/momentum-collision",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 3
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 30
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/spring-oscillation",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 21
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/wave-on-string",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/electric-circuits",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 43
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/electric-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 19
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/magnetic-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/lens",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 48
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "route": "simulation/ideal-gas",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "home",
+      "passes": 26,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 17
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulations",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "learning",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 21
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "lab",
+      "passes": 37,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 54
+        },
+        {
+          "id": "th-has-data-cells",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "tools",
+      "passes": 31,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 6
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "explorer3d",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/projectile-motion",
+      "passes": 33,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 3
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 24
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/inclined-plane",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 25
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/newton",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/friction",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 23
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/work-energy",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 16
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/momentum-collision",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 3
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/spring-oscillation",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/wave-on-string",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 10
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/electric-circuits",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 27
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/electric-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/magnetic-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 10
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/lens",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 38
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "route": "simulation/ideal-gas",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 25
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "home",
+      "passes": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 32
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulations",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 39
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "learning",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 33
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "lab",
+      "passes": 37,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 64
+        },
+        {
+          "id": "th-has-data-cells",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "tools",
+      "passes": 31,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 16
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "explorer3d",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/projectile-motion",
+      "passes": 33,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 35
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/inclined-plane",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 53
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/newton",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 56
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/friction",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 32
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/work-energy",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 25
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/momentum-collision",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 27
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/spring-oscillation",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/wave-on-string",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 19
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/electric-circuits",
+      "passes": 31,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 37
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/electric-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 18
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/magnetic-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 19
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/lens",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 47
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "simulation/ideal-gas",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 34
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "home",
+      "passes": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 16
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulations",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 20
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "learning",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 22
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "lab",
+      "passes": 37,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 49
+        },
+        {
+          "id": "th-has-data-cells",
+          "impact": "serious",
+          "count": 1
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "tools",
+      "passes": 31,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 7
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "explorer3d",
+      "passes": 28,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/projectile-motion",
+      "passes": 33,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 25
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/inclined-plane",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 25
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/newton",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 28
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/friction",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 23
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/work-energy",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 16
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/momentum-collision",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 18
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/spring-oscillation",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/wave-on-string",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 10
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/electric-circuits",
+      "passes": 31,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 22
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/electric-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/magnetic-field",
+      "passes": 28,
+      "incomplete": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 10
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/lens",
+      "passes": 29,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 38
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "simulation/ideal-gas",
+      "passes": 30,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 25
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "browsers": [
+    {
+      "name": "Firefox",
+      "checks": [
+        {
+          "width": 1440,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "newton",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "friction",
+          "heading": "Ma sát nghỉ và ma sát trượt",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "momentum-collision",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "spring-oscillation",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "wave-on-string",
+          "heading": "Sóng trên dây",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "magnetic-field",
+          "heading": "Từ trường và cảm ứng điện từ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "lens",
+          "heading": "Thấu kính hội tụ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "ideal-gas",
+          "heading": "Khí lí tưởng và các quá trình",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "newton",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "friction",
+          "heading": "Ma sát nghỉ và ma sát trượt",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "momentum-collision",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "spring-oscillation",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "wave-on-string",
+          "heading": "Sóng trên dây",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "magnetic-field",
+          "heading": "Từ trường và cảm ứng điện từ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "lens",
+          "heading": "Thấu kính hội tụ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "ideal-gas",
+          "heading": "Khí lí tưởng và các quá trình",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        }
+      ],
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "name": "WebKit",
+      "checks": [
+        {
+          "width": 1440,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "newton",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "friction",
+          "heading": "Ma sát nghỉ và ma sát trượt",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "momentum-collision",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "spring-oscillation",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "wave-on-string",
+          "heading": "Sóng trên dây",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "magnetic-field",
+          "heading": "Từ trường và cảm ứng điện từ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "lens",
+          "heading": "Thấu kính hội tụ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 1440,
+          "id": "ideal-gas",
+          "heading": "Khí lí tưởng và các quá trình",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "projectile-motion",
+          "heading": "Chuyển động ném xiên",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "inclined-plane",
+          "heading": "Mặt phẳng nghiêng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "newton",
+          "heading": "Định luật II Newton",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "friction",
+          "heading": "Ma sát nghỉ và ma sát trượt",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "work-energy",
+          "heading": "Công và động năng",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "momentum-collision",
+          "heading": "Động lượng và va chạm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "spring-oscillation",
+          "heading": "Lò xo và dao động điều hòa",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "wave-on-string",
+          "heading": "Sóng trên dây",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "electric-circuits",
+          "heading": "Lắp mạch điện một chiều",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "electric-field",
+          "heading": "Điện trường của điện tích điểm",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "magnetic-field",
+          "heading": "Từ trường và cảm ứng điện từ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "lens",
+          "heading": "Thấu kính hội tụ",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        },
+        {
+          "width": 390,
+          "id": "ideal-gas",
+          "heading": "Khí lí tưởng và các quá trình",
+          "overflow": 0,
+          "nonfinite": false,
+          "scene": true
+        }
+      ],
+      "errors": [],
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

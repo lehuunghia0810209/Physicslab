@@ -1,0 +1,214 @@
+{
+ "plan": "f15",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Focus near bench toolbar",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 3,
+   "action": "press",
+   "note": "Tab into first wire on bench",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 4,
+   "action": "focused",
+   "note": "Verify wire is focused before Delete",
+   "focused": {
+    "tag": "svg",
+    "role": "group",
+    "name": "Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.",
+    "id": "cwb-stage",
+    "rect": [
+     292,
+     442,
+     817,
+     457
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 5,
+   "action": "press",
+   "note": "Delete focused wire",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 6,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 7,
+   "action": "focused",
+   "note": "Check focus after wire Delete (R2-04)",
+   "focused": {
+    "tag": "svg",
+    "role": "group",
+    "name": "Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.",
+    "id": "cwb-stage",
+    "rect": [
+     292,
+     442,
+     817,
+     457
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 8,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f15\\01-01-circuits-after-wire-delete.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "press",
+   "note": "Tab to a component body",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "focused",
+   "note": "Check focused element",
+   "focused": {
+    "tag": "rect",
+    "role": "button",
+    "name": "Nguồn điện 9 V. Enter: chọn để xem số đo, Delete: xóa",
+    "id": "",
+    "rect": [
+     436,
+     683,
+     56,
+     51
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 11,
+   "action": "press",
+   "note": "Delete focused part or wire",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 13,
+   "action": "focused",
+   "note": "Check focus after second Delete (R2-04)",
+   "focused": {
+    "tag": "svg",
+    "role": "group",
+    "name": "Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.",
+    "id": "cwb-stage",
+    "rect": [
+     292,
+     442,
+     817,
+     457
+    ],
+    "outline": "solid 3px rgb(43, 130, 200)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f15\\02-02-circuits-after-part-delete.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 15,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 16,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 17,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 18,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f15\\03-03-work-energy-bars-0J.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 20,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 21,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 22,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f15\\04-04-work-energy-bars-running.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  }
+ ],
+ "consoleErrors": []
+}

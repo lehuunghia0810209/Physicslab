@@ -36,3 +36,14 @@ test('Lõi đồ thị từ chối NaN/Infinity thay vì vẽ kết quả sai', 
   assert.throws(() => seriesBounds([[{ t: NaN, y: 3 }]], 't', 'y'), /hữu hạn/);
   assert.throws(() => sampleSeries({ sample: () => [] }, 't', 'x'), /không hợp lệ/);
 });
+
+import { niceTicks } from '../src/engines/graph-series.js';
+test('Trục dùng mốc tròn: không có nhãn âm cho dữ liệu không âm, đủ chữ số cho khoảng nhỏ', () => {
+  const volume = niceTicks(0.0176, 0.0424);
+  assert.deepEqual(volume.ticks.map(v => +v.toFixed(3)), [0.02, 0.025, 0.03, 0.035, 0.04]);
+  assert.equal(volume.decimals, 3);
+  const pressure = niceTicks(-14966, 139683);
+  assert.ok(pressure.ticks.every(v => v >= 0) && pressure.ticks[0] === 0, pressure.ticks.join(','));
+  assert.equal(pressure.decimals, 0);
+  assert.deepEqual(niceTicks(0, 10).ticks, [0, 2, 4, 6, 8, 10]);
+});

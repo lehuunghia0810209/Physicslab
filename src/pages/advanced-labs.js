@@ -22,7 +22,7 @@ function apparatusSvg(mode,p,t,s){
   return `<defs><linearGradient id="v24mag" x1="0" x2="1"><stop stop-color="#ed846e"/><stop offset=".5" stop-color="#e6a15e"/><stop offset=".51" stop-color="#408cc0"/><stop offset="1" stop-color="#2b6aa4"/></linearGradient></defs>
    <path d="M30 262H650" stroke="currentColor" opacity=".2" stroke-width="2"/><g aria-hidden="true">${Array.from({length:7},(_,i)=>`<ellipse cx="${320+i*8}" cy="164" rx="34" ry="93" stroke="#65c6b1" stroke-width="4" fill="none"/>`).join('')}</g>
    <g data-handle="magnet" tabindex="0" role="slider" aria-label="Kéo nam châm dọc trục cuộn dây" aria-valuemin="-0.5" aria-valuemax="0.5" aria-valuenow="${f(s.x)}" aria-valuetext="${f(s.x)} mét" style="cursor:grab;outline:none"><rect x="${f(x-64)}" y="126" width="128" height="74" rx="13" fill="url(#v24mag)" stroke="#cde7e3" stroke-width="2"/><text x="${f(x-38)}" y="170" fill="white" font-size="22" font-weight="700">N</text><text x="${f(x+28)}" y="170" fill="white" font-size="22" font-weight="700">S</text><rect x="${f(x-74)}" y="100" width="148" height="130" rx="16" fill="transparent"/></g>
-   <text x="283" y="292" fill="currentColor" font-size="17">Cuộn dây</text><text x="28" y="42" fill="currentColor" font-size="17">Nam châm có thể kéo trên trục x (m)</text><text x="28" y="322" fill="currentColor" font-size="16">Dừng kéo → v = 0 → ε = 0</text>`;
+   <text x="283" y="292" fill="currentColor" font-size="17">Cuộn dây</text><text x="28" y="42" fill="currentColor" font-size="17">Nam châm có thể kéo trên trục x (m)</text><text x="28" y="322" fill="currentColor" font-size="16">Dừng kéo → v = 0 → ℰ = 0</text>`;
  }
  if(mode==='interference'){
   const xy=(x,y)=>[45+x*94,30+y*49];

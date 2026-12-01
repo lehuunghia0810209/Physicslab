@@ -1,0 +1,1070 @@
+{
+  "label": "final-acceptance",
+  "checks": [
+    {
+      "name": "Friction force anchors at rope hook; normal at contact; gravity at CG",
+      "status": "PASS",
+      "evidence": {
+        "force": [
+          410,
+          303.96
+        ],
+        "hook": [
+          410,
+          303.96
+        ],
+        "normal": [
+          376,
+          333.96
+        ],
+        "friction": [
+          342,
+          333.96
+        ],
+        "weight": [
+          376,
+          303.96
+        ],
+        "cg": [
+          376,
+          303.96
+        ],
+        "contact": 333.96875
+      }
+    },
+    {
+      "name": "Friction pull 22 to 40 N scales arrow and keeps kinetic friction constant",
+      "status": "PASS",
+      "evidence": [
+        {
+          "force": 0,
+          "friction": "0,00",
+          "length": 0
+        },
+        {
+          "force": 5,
+          "friction": "-5,00",
+          "length": 12
+        },
+        {
+          "force": 22,
+          "friction": "-12,26",
+          "length": 52.80000000000001
+        },
+        {
+          "force": 38,
+          "friction": "-12,26",
+          "length": 91.19999999999999
+        },
+        {
+          "force": 40,
+          "friction": "-12,26",
+          "length": 96
+        },
+        {
+          "force": -40,
+          "friction": "12,26",
+          "length": 96
+        }
+      ]
+    },
+    {
+      "name": "Friction HUD separates named quantities and shows resultant and acceleration",
+      "status": "PASS",
+      "evidence": "F kéo = 38,00 N | F mst = 12,26 N"
+    },
+    {
+      "name": "Mobile friction separates resultant/acceleration from block and keeps caption outside scene",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 320,
+          "block": {
+            "x": 126,
+            "y": 878.421875,
+            "width": 68,
+            "height": 60,
+            "top": 878.421875,
+            "right": 194,
+            "bottom": 938.421875,
+            "left": 126
+          },
+          "rects": [
+            {
+              "x": 202.28709411621094,
+              "y": 841.416259765625,
+              "width": 67.14845275878906,
+              "height": 15,
+              "top": 841.416259765625,
+              "right": 269.435546875,
+              "bottom": 856.416259765625,
+              "left": 202.28709411621094
+            },
+            {
+              "x": 128.27146911621094,
+              "y": 800.416259765625,
+              "width": 69.55517578125,
+              "height": 15,
+              "top": 800.416259765625,
+              "right": 197.82664489746094,
+              "bottom": 815.416259765625,
+              "left": 128.27146911621094
+            }
+          ],
+          "captionInside": false,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "block": {
+            "x": 161,
+            "y": 713.125,
+            "width": 68,
+            "height": 60,
+            "top": 713.125,
+            "right": 229,
+            "bottom": 773.125,
+            "left": 161
+          },
+          "rects": [
+            {
+              "x": 244.04318237304688,
+              "y": 676.119384765625,
+              "width": 67.1484375,
+              "height": 15,
+              "top": 676.119384765625,
+              "right": 311.1916198730469,
+              "bottom": 691.119384765625,
+              "left": 244.04318237304688
+            },
+            {
+              "x": 245.04318237304688,
+              "y": 650.119384765625,
+              "width": 69.55517578125,
+              "height": 15,
+              "top": 650.119384765625,
+              "right": 314.5983581542969,
+              "bottom": 665.119384765625,
+              "left": 245.04318237304688
+            }
+          ],
+          "captionInside": false,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "Fast friction block continues moving until model endpoint",
+      "status": "PASS",
+      "evidence": {
+        "a": 468,
+        "b": 631
+      }
+    },
+    {
+      "name": "Newton contact normal, fixed force scale, zero force and separate resultant",
+      "status": "PASS",
+      "evidence": [
+        {
+          "mass": 5,
+          "force": 22,
+          "normalY": 300,
+          "forceVisible": "visible",
+          "length": 46.200000000000045,
+          "resultant": "visible"
+        },
+        {
+          "mass": 5,
+          "force": 40,
+          "normalY": 300,
+          "forceVisible": "visible",
+          "length": 84,
+          "resultant": "visible"
+        },
+        {
+          "mass": 15,
+          "force": 40,
+          "normalY": 300,
+          "forceVisible": "visible",
+          "length": 84,
+          "resultant": "visible"
+        },
+        {
+          "mass": 5,
+          "force": 0,
+          "normalY": 300,
+          "forceVisible": "hidden",
+          "length": 0,
+          "resultant": "hidden"
+        },
+        {
+          "mass": 5,
+          "force": -45,
+          "normalY": 300,
+          "forceVisible": "visible",
+          "length": 94.5,
+          "resultant": "visible"
+        }
+      ]
+    },
+    {
+      "name": "Spring restoring-force arrow changes with stiffness and marks truncation",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 4.8,
+          "tipLength": 36.0625,
+          "cut": false,
+          "direction": "left"
+        },
+        {
+          "width": 9.6,
+          "tipLength": 72.140625,
+          "cut": false,
+          "direction": "left"
+        },
+        {
+          "width": 30,
+          "tipLength": 225.484375,
+          "cut": true,
+          "direction": "left"
+        }
+      ]
+    },
+    {
+      "name": "Inclined normal starts at contact and force scale is disclosed",
+      "status": "PASS",
+      "evidence": {
+        "x": 350.52558883257655,
+        "y": 138,
+        "nx": 350.52558883257655,
+        "ny": 138,
+        "text": "xyPx = 19,62 NPy = 33,98 NP = 39,24 NN = 33,98 NFmst = 8,50 NLực vẽ cùng tỉ lệ: 80 đv SVG ↔ P = 39,24 N"
+      }
+    },
+    {
+      "name": "Collision cart faces stay separated immediately before and after contact",
+      "status": "PASS",
+      "evidence": [
+        126.859375,
+        31.71875,
+        0.125,
+        0.203125,
+        50.75,
+        203
+      ]
+    },
+    {
+      "name": "Wave particles keep material x coordinates in traveling, standing and interference modes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "mode": "traveling",
+          "beads": 33,
+          "nodes": 0
+        },
+        {
+          "mode": "standing",
+          "beads": 33,
+          "nodes": 11
+        },
+        {
+          "mode": "interference",
+          "beads": 33,
+          "nodes": 0
+        }
+      ]
+    },
+    {
+      "name": "Lens virtual image cannot be focused on screen; focal singularity stays finite",
+      "status": "PASS"
+    },
+    {
+      "name": "Electric field uses equal physical scale on both coordinate axes",
+      "status": "PASS",
+      "evidence": {
+        "x": 43.75,
+        "y": 43.75
+      }
+    },
+    {
+      "name": "Magnetic force is perpendicular to rendered velocity at interior frame",
+      "status": "PASS",
+      "evidence": {
+        "v": [
+          -2.3232492225846215,
+          36.926988951846056
+        ],
+        "f": [
+          37.42600231606019,
+          2.3546444823492436
+        ]
+      }
+    },
+    {
+      "name": "Ideal gas thermometer uses kelvin and exchanger follows heating or cooling",
+      "status": "PASS"
+    },
+    {
+      "name": "Circuit explains conventional current, opposite electron direction and qualitative animation",
+      "status": "PASS",
+      "evidence": "Mũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ."
+    },
+    {
+      "name": "Projectile independent geometry at six flight frames and comparison rescale",
+      "status": "PASS",
+      "evidence": [
+        {
+          "p": {
+            "v0": 20,
+            "angle": 45,
+            "height": 0,
+            "g": 9.81
+          },
+          "hit": 2.8832080782326095,
+          "range": 40.77471967380224,
+          "maxHeight": 10.19367991845056,
+          "frames": [
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 14.142135623730951,
+                "vy": 14.14213562373095,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 14.142135623730951,
+                "vy": 14.14213562373095,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 20
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 17.658
+              }
+            },
+            {
+              "t": 0.7208020195581524,
+              "expected": {
+                "x": 10.19367991845056,
+                "y": 7.64525993883792,
+                "vx": 14.142135623730951,
+                "vy": 7.071067811865474,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0.7208020195581524,
+                "x": 10.19367991845056,
+                "y": 7.64525993883792,
+                "vx": 14.142135623730951,
+                "vy": 7.071067811865474,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 15.811388300841898
+              },
+              "scene": {
+                "x": 240,
+                "y": 215,
+                "scale": 17.658
+              }
+            },
+            {
+              "t": 1.4416040391163047,
+              "expected": {
+                "x": 20.38735983690112,
+                "y": 10.19367991845056,
+                "vx": 14.142135623730951,
+                "vy": -1.7763568394002505e-15,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 1.4416040391163047,
+                "x": 20.38735983690112,
+                "y": 10.19367991845056,
+                "vx": 14.142135623730951,
+                "vy": -1.7763568394002505e-15,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 14.142135623730951
+              },
+              "scene": {
+                "x": 420,
+                "y": 170,
+                "scale": 17.658
+              }
+            },
+            {
+              "t": 2.162406058674457,
+              "expected": {
+                "x": 30.581039755351682,
+                "y": 7.645259938837917,
+                "vx": 14.142135623730951,
+                "vy": -7.071067811865477,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.162406058674457,
+                "x": 30.581039755351682,
+                "y": 7.645259938837917,
+                "vx": 14.142135623730951,
+                "vy": -7.071067811865477,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 15.811388300841898
+              },
+              "scene": {
+                "x": 600,
+                "y": 215.00000000000006,
+                "scale": 17.658
+              }
+            },
+            {
+              "t": 2.880324870154377,
+              "expected": {
+                "x": 40.73394495412844,
+                "y": 0.040733944954126855,
+                "vx": 14.142135623730951,
+                "vy": -14.113851352483488,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.880324870154377,
+                "x": 40.73394495412844,
+                "y": 0.040733944954126855,
+                "vx": 14.142135623730951,
+                "vy": -14.113851352483488,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 19.980010010007504
+              },
+              "scene": {
+                "x": 779.2800000000001,
+                "y": 349.28072000000003,
+                "scale": 17.658
+              }
+            },
+            {
+              "t": 2.8832080782326095,
+              "expected": {
+                "x": 40.77471967380224,
+                "y": 0,
+                "vx": 14.142135623730951,
+                "vy": -14.142135623730953,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.8832080782326095,
+                "x": 40.77471967380224,
+                "y": 0,
+                "vx": 14.142135623730951,
+                "vy": -14.142135623730953,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 20
+              },
+              "scene": {
+                "x": 780,
+                "y": 350,
+                "scale": 17.658
+              }
+            }
+          ]
+        },
+        {
+          "p": {
+            "v0": 10,
+            "angle": 0,
+            "height": 20,
+            "g": 9.81
+          },
+          "hit": 2.019275109384609,
+          "range": 20.192751093846088,
+          "maxHeight": 20,
+          "frames": [
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 20,
+                "vx": 10,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 20,
+                "vx": 10,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 10
+              },
+              "scene": {
+                "x": 60,
+                "y": 105,
+                "scale": 12.25
+              }
+            },
+            {
+              "t": 0.5048187773461522,
+              "expected": {
+                "x": 5.048187773461522,
+                "y": 18.75,
+                "vx": 10,
+                "vy": -4.9522722057657536,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0.5048187773461522,
+                "x": 5.048187773461522,
+                "y": 18.75,
+                "vx": 10,
+                "vy": -4.9522722057657536,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 11.15907702276492
+              },
+              "scene": {
+                "x": 121.84030022490364,
+                "y": 120.3125,
+                "scale": 12.25
+              }
+            },
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 20,
+                "vx": 10,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 20,
+                "vx": 10,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 10
+              },
+              "scene": {
+                "x": 60,
+                "y": 105,
+                "scale": 12.25
+              }
+            },
+            {
+              "t": 1.5144563320384568,
+              "expected": {
+                "x": 15.144563320384567,
+                "y": 8.749999999999998,
+                "vx": 10,
+                "vy": -14.85681661729726,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 1.5144563320384568,
+                "x": 15.144563320384567,
+                "y": 8.749999999999998,
+                "vx": 10,
+                "vy": -14.85681661729726,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 17.908796721164713
+              },
+              "scene": {
+                "x": 245.52090067471093,
+                "y": 242.81250000000003,
+                "scale": 12.25
+              }
+            },
+            {
+              "t": 2.017255834275224,
+              "expected": {
+                "x": 20.17255834275224,
+                "y": 0.03998000000000701,
+                "vx": 10,
+                "vy": -19.789279734239948,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.017255834275224,
+                "x": 20.17255834275224,
+                "y": 0.03998000000000701,
+                "vx": 10,
+                "vy": -19.789279734239948,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 22.17240610308227
+              },
+              "scene": {
+                "x": 307.11383969871497,
+                "y": 349.51024499999994,
+                "scale": 12.25
+              }
+            },
+            {
+              "t": 2.019275109384609,
+              "expected": {
+                "x": 20.192751093846088,
+                "y": 0,
+                "vx": 10,
+                "vy": -19.809088823063014,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.019275109384609,
+                "x": 20.192751093846088,
+                "y": 0,
+                "vx": 10,
+                "vy": -19.809088823063014,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 22.190087877248256
+              },
+              "scene": {
+                "x": 307.3612008996146,
+                "y": 350,
+                "scale": 12.25
+              }
+            }
+          ]
+        },
+        {
+          "p": {
+            "v0": 20,
+            "angle": 30,
+            "height": 10,
+            "g": 9.81
+          },
+          "hit": 2.773747393938096,
+          "range": 48.042714136625484,
+          "maxHeight": 15.096839959225278,
+          "frames": [
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 10,
+                "vx": 17.320508075688775,
+                "vy": 9.999999999999998,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 10,
+                "vx": 17.320508075688775,
+                "vy": 9.999999999999998,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 20
+              },
+              "scene": {
+                "x": 60,
+                "y": 200.13336300017525,
+                "scale": 14.986663699982474
+              }
+            },
+            {
+              "t": 0.693436848484524,
+              "expected": {
+                "x": 12.010678534156371,
+                "y": 14.575776363633928,
+                "vx": 17.320508075688775,
+                "vy": 3.1973845163668173,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0.693436848484524,
+                "x": 12.010678534156371,
+                "y": 14.575776363633928,
+                "vx": 17.320508075688775,
+                "vy": 3.1973845163668173,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 17.613156098368695
+              },
+              "scene": {
+                "x": 240,
+                "y": 131.55774147206486,
+                "scale": 14.986663699982474
+              }
+            },
+            {
+              "t": 1.0193679918450558,
+              "expected": {
+                "x": 17.655971534850938,
+                "y": 15.096839959225278,
+                "vx": 17.320508075688775,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 1.0193679918450558,
+                "x": 17.655971534850938,
+                "y": 15.096839959225278,
+                "vx": 17.320508075688775,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 17.320508075688775
+              },
+              "scene": {
+                "x": 324.6041076892744,
+                "y": 123.74873659863363,
+                "scale": 14.986663699982474
+              }
+            },
+            {
+              "t": 2.080310545453572,
+              "expected": {
+                "x": 36.032035602469115,
+                "y": 9.575776363633931,
+                "vx": 17.320508075688775,
+                "vy": -10.407846450899543,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.080310545453572,
+                "x": 36.032035602469115,
+                "y": 9.575776363633931,
+                "vx": 17.320508075688775,
+                "vy": -10.407846450899543,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 20.207010361394442
+              },
+              "scene": {
+                "x": 600,
+                "y": 206.4910599719772,
+                "scale": 14.986663699982474
+              }
+            },
+            {
+              "t": 2.770973646544158,
+              "expected": {
+                "x": 47.99467142248886,
+                "y": 0.04769973646544656,
+                "vx": 17.320508075688775,
+                "vy": -17.183251472598194,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.770973646544158,
+                "x": 47.99467142248886,
+                "y": 0.04769973646544656,
+                "vx": 17.320508075688775,
+                "vy": -17.183251472598194,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 24.39803539571471
+              },
+              "scene": {
+                "x": 779.28,
+                "y": 349.28514009101457,
+                "scale": 14.986663699982474
+              }
+            },
+            {
+              "t": 2.773747393938096,
+              "expected": {
+                "x": 48.042714136625484,
+                "y": 0,
+                "vx": 17.320508075688775,
+                "vy": -17.210461934532724,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 2.773747393938096,
+                "x": 48.042714136625484,
+                "y": 0,
+                "vx": 17.320508075688775,
+                "vy": -17.210461934532724,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 24.4172070474901
+              },
+              "scene": {
+                "x": 780,
+                "y": 350,
+                "scale": 14.986663699982474
+              }
+            }
+          ]
+        },
+        {
+          "p": {
+            "v0": 0,
+            "angle": 0,
+            "height": 0,
+            "g": 9.81
+          },
+          "hit": 0,
+          "range": 0,
+          "maxHeight": 0,
+          "frames": [
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 0
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 30.625
+              }
+            },
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 0
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 30.625
+              }
+            },
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 0
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 30.625
+              }
+            },
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 0
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 30.625
+              }
+            },
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 0
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 30.625
+              }
+            },
+            {
+              "t": 0,
+              "expected": {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ay": -9.81
+              },
+              "model": {
+                "t": 0,
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0,
+                "ax": 0,
+                "ay": -9.81,
+                "speed": 0
+              },
+              "scene": {
+                "x": 60,
+                "y": 350,
+                "scale": 30.625
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Projectile UI readouts and graph cursors follow SI oracle at six frames",
+      "status": "PASS",
+      "evidence": [
+        {
+          "t": 0,
+          "x": "0,00",
+          "y": "10,00",
+          "graphs": [
+            "t = 0,00 s · Vị trí ngang = 0,00 m",
+            "t = 0,00 s · Độ cao = 10,00 m",
+            "t = 0,00 s · Vận tốc ngang = 17,32 m/s",
+            "t = 0,00 s · Vận tốc đứng = 10,00 m/s"
+          ]
+        },
+        {
+          "t": 0.6934368484845242,
+          "x": "12,01",
+          "y": "14,58",
+          "graphs": [
+            "t = 0,69 s · Vị trí ngang = 12,01 m",
+            "t = 0,69 s · Độ cao = 14,58 m",
+            "t = 0,69 s · Vận tốc ngang = 17,32 m/s",
+            "t = 0,69 s · Vận tốc đứng = 3,20 m/s"
+          ]
+        },
+        {
+          "t": 1.0207390409692196,
+          "x": "17,68",
+          "y": "15,10",
+          "graphs": [
+            "t = 1,02 s · Vị trí ngang = 17,68 m",
+            "t = 1,02 s · Độ cao = 15,10 m",
+            "t = 1,02 s · Vận tốc ngang = 17,32 m/s",
+            "t = 1,02 s · Vận tốc đứng = -0,01 m/s"
+          ]
+        },
+        {
+          "t": 2.080310545453573,
+          "x": "36,03",
+          "y": "9,58",
+          "graphs": [
+            "t = 2,08 s · Vị trí ngang = 36,03 m",
+            "t = 2,08 s · Độ cao = 9,58 m",
+            "t = 2,08 s · Vận tốc ngang = 17,32 m/s",
+            "t = 2,08 s · Vận tốc đứng = -10,41 m/s"
+          ]
+        },
+        {
+          "t": 2.770973646544159,
+          "x": "47,99",
+          "y": "0,05",
+          "graphs": [
+            "t = 2,77 s · Vị trí ngang = 47,99 m",
+            "t = 2,77 s · Độ cao = 0,05 m",
+            "t = 2,77 s · Vận tốc ngang = 17,32 m/s",
+            "t = 2,77 s · Vận tốc đứng = -17,18 m/s"
+          ]
+        },
+        {
+          "t": 2.773747393938097,
+          "x": "48,04",
+          "y": "0,00",
+          "graphs": [
+            "t = 2,77 s · Vị trí ngang = 48,04 m",
+            "t = 2,77 s · Độ cao = 0,00 m",
+            "t = 2,77 s · Vận tốc ngang = 17,32 m/s",
+            "t = 2,77 s · Vận tốc đứng = -17,21 m/s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Projectile parameter edits register quick-action listeners only once per mount",
+      "status": "PASS",
+      "evidence": {
+        "30": 1,
+        "45": 1,
+        "60": 1,
+        "projectile-compare-shortcut": 1
+      }
+    },
+    {
+      "name": "Saving comparison preserves paused projectile model time and rendered position",
+      "status": "PASS",
+      "evidence": {
+        "before": [
+          "314.1584760869556",
+          "139.97973612704862"
+        ],
+        "after": [
+          "314.1584760869556",
+          "139.97973612704862"
+        ],
+        "time": "t = 2,62 s"
+      }
+    }
+  ],
+  "errors": []
+}

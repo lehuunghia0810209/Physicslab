@@ -1,0 +1,157 @@
+{
+ "plan": "c25",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test Focus Mode and Graph Panel on mobile (projectile-motion)",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 2,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 3,
+   "action": "tap",
+   "note": "Enter Focus Mode",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 5,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c25\\01-proj-focus-mode.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 7,
+   "action": "tap",
+   "note": "Open Graph Panel on projectile-motion",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 9,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 10,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c25\\02-proj-graph-panel.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 11,
+   "action": "goto",
+   "note": "Test Graph Panel on ideal-gas",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 14,
+   "action": "tap",
+   "note": "Open Graph Panel on ideal-gas",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 15,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 16,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 17,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c25\\03-gas-graph-panel.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 18,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  },
+  {
+   "i": 20,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c25\\04-gas-graph-below.png",
+   "ok": true,
+   "url": "/#/simulation/ideal-gas"
+  }
+ ],
+ "consoleErrors": []
+}

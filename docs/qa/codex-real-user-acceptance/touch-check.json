@@ -1,0 +1,32 @@
+{
+  "errors": [],
+  "circuitBefore": "LINH KIỆN\n3",
+  "trayBox": {
+    "x": 147,
+    "y": 679.59375,
+    "width": 76,
+    "height": 88.390625
+  },
+  "circuitAfterTap": "LINH KIỆN\n4",
+  "circuitBoardText": "ĐIỆN HỌC · LỚP 11\n\nLắp mạch điện một chiều\n\nKéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nVIRTUAL LAB / ĐIỆN HỌC\nHãy tự lắp một mạch điện.\n\nChọn linh kiện, đặt lên bàn, chạm hai đầu nối để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n\nDC · Mô hình lí tưởng\nBắt đầu với:\n● Mạch nối tiếp\n◎ Mạch song song\n＋ Bàn trống\nKhay dụng cụ\nChạm để thêm · Hoặc kéo vào bàn\n🔋\nNguồn điện\n+\n💡\nBóng đèn\n+\n▰\nĐiện trở\n+\n◉\nCông tắc\n+\nⒶ\nAmpe kế\n+\nⓋ\nVôn kế\n+\n BÀN THỰC HÀNH\nⅡ Dừng hiệu ứng\nXóa dây\nĐặt lại mẫu\n⤢ Xem toàn bàn\n+\n−\nNguồn điện\n9 V\nCông tắc\nĐã đóng\nBóng đèn\n12 Ω\n+\n−\nNguồn điện\n9 V\nChạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n\nKéo linh kiện hoặc đầu nối để lắp mạch; vuốt chỗ trống để xem phần còn lại của bàn.\n\nMũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\n\n✓\nMạch kín — dòng đ",
+  "zoomButton": 1,
+  "zoomAfter": "⤢ Xem toàn bàn",
+  "springHandleCount": 1,
+  "springHandleBox": {
+    "x": 187.890625,
+    "y": 582.359375,
+    "width": 64,
+    "height": 64
+  },
+  "springBefore": [
+    "x = 0,50 m",
+    "x = 0,50 m",
+    "Li độ\n0,50"
+  ],
+  "springAfter": [
+    "x = 0,86 m",
+    "x = 0,86 m",
+    "Kéo quả nặng sang trái hoặc phải rồi thả để bắt đầu dao động. Vạch giữa là vị trí cân bằng. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.",
+    "Li độ\n0,86"
+  ]
+}

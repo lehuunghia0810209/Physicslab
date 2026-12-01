@@ -17,9 +17,9 @@ const guided={
   'wave-interference':['Kéo tay điều khiển pha của nguồn 2 lên/xuống.','Quan sát sóng 1, sóng 2 và sóng tổng hợp.','Thử Δφ = 0° và 180°, rồi ghi phép đo để so sánh.']
 };
 const science={
-  'inclined-plane':'Máng dài 4 m, xe thả không vận tốc đầu, lực ma sát Coulomb có cùng hệ số trong mô hình. Trượt khi mg sinθ > μmg cosθ; khi xe đến chân dốc nó dừng tại chặn cuối. Vectơ lực vẽ theo quy ước minh họa. Sổ đo ghi gia tốc lí thuyết theo góc và độ chia dụng cụ, không giả số đo thực nghiệm ngẫu nhiên.',
-  'thin-lens':'Mô hình thấu kính mỏng, gần trục; 1/f = 1/dₒ + 1/dᵢ. Ảnh thật có thể hứng trên màn, ảnh ảo không. Tia và độ cao biểu tượng được tăng kích thước để dễ nhìn; khoảng cách đo bằng mô hình SI. Khi dₒ = f, ảnh ở vô cực và không thể ghi một phép đo hữu hạn.',
-  'wave-speed':'Dây 1D lý tưởng, không tán sắc, truyền với v = fλ. Xung và sóng tuần hoàn được phát từ đầu trái; đầu phải có điều kiện phản xạ cố định hoặc tự do. Sóng không tính ma sát, âm thanh, hay lực căng dây độc lập. Sổ đo ghi d/v theo khoảng cách đầu dò và độ chia thiết bị.',
+  'inclined-plane':'Máng dài 4 m, xe thả không vận tốc đầu, lực ma sát Coulomb có cùng hệ số trong mô hình. Trượt khi mg sinα > μmg cosα; khi xe đến chân dốc nó dừng tại chặn cuối. Vectơ lực vẽ theo quy ước minh họa. Sổ đo ghi gia tốc lí thuyết theo góc và độ chia dụng cụ, không giả số đo thực nghiệm ngẫu nhiên.',
+  'thin-lens':'Mô hình thấu kính mỏng, gần trục; 1/f = 1/d + 1/d′. Ảnh thật có thể hứng trên màn, ảnh ảo không. Tia và độ cao biểu tượng được tăng kích thước để dễ nhìn; khoảng cách đo bằng mô hình SI. Khi d = f, ảnh ở vô cực và không thể ghi một phép đo hữu hạn.',
+  'wave-speed':'Dây 1D lý tưởng, không tán sắc: tốc độ truyền v do dây quy định, đổi tần số nguồn thì bước sóng λ = v/f đổi theo còn v giữ nguyên. Xung và sóng tuần hoàn được phát từ đầu trái; đầu phải có điều kiện phản xạ cố định hoặc tự do. Sóng không tính ma sát, âm thanh, hay lực căng dây độc lập. Sổ đo ghi d/v theo khoảng cách đầu dò và độ chia thiết bị.',
   'wave-interference':'Hai nguồn đồng bộ cùng biên độ, tần số và bước sóng; sóng tổng là tổng li độ tức thời của từng nguồn. Số đọc tại đầu dò là tức thời theo mô hình lý tưởng. Sổ đo có quy ước đo tại thời điểm tham chiếu của thí nghiệm, không phải vị trí đầu dò trên ảnh.'
 };
 const isWave=id=>id.startsWith('wave-');

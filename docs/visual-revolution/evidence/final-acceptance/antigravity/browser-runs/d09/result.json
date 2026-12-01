@@ -1,0 +1,306 @@
+{
+ "plan": "d09",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 3,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 4,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 5,
+   "action": "focused",
+   "note": "First SVG handle (cart grip)",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Di chuyển xe đến vị trí thả trên máng",
+    "id": "inclined-cart-grip",
+    "rect": [
+     819,
+     465,
+     179,
+     179
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\01-kb-incline-cart-grip.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 7,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 8,
+   "action": "focused",
+   "note": "Second SVG handle (angle grip)",
+   "focused": {
+    "tag": "g",
+    "role": "slider",
+    "name": "Kéo lên hoặc xuống để đổi góc dốc",
+    "id": "inclined-grip",
+    "rect": [
+     1004,
+     490,
+     179,
+     179
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\02-kb-incline-angle-grip.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 10,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\03-kb-incline-angle-after-arrowup.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 13,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 15,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 16,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 18,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 20,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\04-kb-incline-scrub-1arrow.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 21,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 22,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 23,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\05-kb-incline-scrub-pageup.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 24,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 25,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 26,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 27,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 28,
+   "action": "focused",
+   "note": "Check Lens SVG handle 1",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Ảnh thật",
+    "id": "",
+    "rect": [
+     310,
+     389,
+     83,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 29,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\06-kb-lens-handle1.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 30,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 31,
+   "action": "focused",
+   "note": "Check Lens SVG handle 2",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Ảnh ảo",
+    "id": "",
+    "rect": [
+     402,
+     389,
+     73,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 32,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\07-kb-lens-handle2.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 33,
+   "action": "press",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 34,
+   "action": "focused",
+   "note": "Check Lens SVG handle 3",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Vật tại F",
+    "id": "",
+    "rect": [
+     482,
+     389,
+     80,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 35,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d09\\08-kb-lens-handle3.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  }
+ ],
+ "consoleErrors": []
+}

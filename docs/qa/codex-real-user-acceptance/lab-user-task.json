@@ -1,0 +1,20 @@
+{
+  "url": "http://localhost:5198/#/lab",
+  "measurementButtonCount": 1,
+  "disabled": false,
+  "beforeCount": [
+    "0 phép đo"
+  ],
+  "afterCount": [
+    "1 phép đo"
+  ],
+  "recordedRows": [
+    "\n1\tLò xo chuẩn\t0,50\t4,910\t0,1962\t25,03\t± 0,02"
+  ],
+  "notebookAfter": "SỔ THÍ NGHIỆM\n\nĐo nhiều quả cân để tìm độ cứng k\n\nChỉ kết nối những điểm đo của cùng một lò xo. Thay quả cân, chờ cân bằng rồi ghi lại.\n\n1 phép đo\n0\nĐộ dãn Δℓ (m)\nLực F (N)\n0,40\n6,0\n\nGhi ít nhất hai phép đo có độ dãn khác nhau với cùng một lò xo để tìm độ cứng từ độ dốc F–Δℓ.\n\nLần\tLò xo\tm (kg)\tF (N)\tΔℓ (m)\tk (N/m)\tu(k)\n1\tLò xo chuẩn\t0,50\t4,910\t0,1962\t25,03\t± 0,02\n",
+  "guidedInitially": true,
+  "guideVisibleInFree": false,
+  "guideAfterReturn": false,
+  "freeSnippet": "CHƯƠNG TRÌNH THPT\nChọn lớp để thực hành\nLớp 10\nLớp 11\nLớp 12\n\nChương trình lớp 10 · Chọn một bàn thí nghiệm bên dưới, hoặc tìm theo tên và lĩnh vực.\n\nChọn bàn thí nghiệm\nChạm một thí nghiệm để bắt đầu\nTìm thí nghiệm\nTất cả\nCơ học\nĐiện học\nSóng\nTừ trường\nQuang học\nNhiệt học\nĐặt lại bộ lọc\n7 thí nghiệ",
+  "errors": []
+}

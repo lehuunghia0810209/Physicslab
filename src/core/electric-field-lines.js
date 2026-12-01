@@ -28,14 +28,16 @@ export function traceFieldLine(charges,start,{direction=1,step=.055,maxSteps=230
 export function sampleElectricFieldLines(charges,{perCharge=11,bounds=FIELD_VIEW}={}){
  const emitters=charges.filter(q=>q.charge!==0);
  const positive=emitters.filter(q=>q.charge>0);
- const origins=positive.length?positive:emitters.filter(q=>q.charge<0);
- return origins.flatMap(q=>{
+ // Seed from every charge (count ∝ |q|). Lines traced back from a negative charge that end on a positive
+ // charge duplicate a forward line and are dropped; the rest show flux arriving from outside the view.
+ const endsOnPositive=points=>{const end=points[points.length-1];return positive.some(q=>near(end,q,FIELD_MIN_DISTANCE*1.7+.06));};
+ return emitters.flatMap(q=>{
   const dir=q.charge>0?1:-1;
   const count=Math.max(3,Math.round(perCharge*Math.abs(q.charge)/2));
   return Array.from({length:count},(_,i)=>{
    const angle=2*Math.PI*(i+.25)/count;
    const start={x:q.x+Math.cos(angle)*.15,y:q.y+Math.sin(angle)*.15};
    return inside(start,bounds)?traceFieldLine(charges,start,{direction:dir,bounds}):[];
-  }).filter(points=>points.length>1);
+  }).filter(points=>points.length>1&&(dir>0||!endsOnPositive(points)));
  });
 }

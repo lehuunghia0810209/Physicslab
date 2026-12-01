@@ -28,7 +28,7 @@ const config = {
   ],
   graphs: [
     { key: 'momentum', label: 'Động lượng hệ · p–t', unit: 'kg·m/s', role: 'teal' },
-    { key: 'kineticEnergy', label: 'Động năng hệ · Eₖ–t', unit: 'J', role: 'blue' }
+    { key: 'kineticEnergy', label: 'Động năng hệ · Wđ–t', unit: 'J', role: 'blue' }
   ],
   graphHeading: 'Bảo toàn động lượng và biến thiên động năng',
   explain: model => model.approaching

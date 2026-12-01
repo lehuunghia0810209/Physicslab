@@ -1,0 +1,5673 @@
+{
+  "routes": 13,
+  "records": [
+    {
+      "index": 1,
+      "route": "#/simulation/projectile-motion",
+      "heading": [
+        "Chuyển động ném xiên"
+      ],
+      "headings": [
+        "Thiết lập cú ném",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "So sánh hai lần ném",
+        "Đồ thị kể câu chuyện chuyển động",
+        "Sổ đo của bạn",
+        "Hai phương, cùng thời gian"
+      ],
+      "text": "← Thư viện mô phỏng\n\nCƠ HỌC · LỚP 10\n\nChuyển động ném xiên\n\nThay một tham số. Quan sát cả một quỹ đạo.\n\nBài khám phá\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nBÀN MÔ PHỎNG 2D\nSẵn sàng\n0\n10\n20\n30\n40\n0\n5\n10\nx (m)\ny (m)\nMẶT ĐẤT · y = 0\nH = 10,19 m\nL = 40,77 m\nα = 45°\nv\nvₓ\nvᵧ\na = g\nKÉO\n\nThử ngay: kéo nút “KÉO” trên mũi tên để đổi góc và vận tốc phóng; số liệu và quỹ đạo tự cập nhật.\n\nQuỹ đạo hiện tại\nQuỹ đạo tham chiếu\nVận tốc v\nvₓ\nvᵧ\nv và a (hồng, luôn hướng xuống) dùng hai thang riêng. Trục x và y cùng tỉ lệ, tự vừa khung.\n30°\n45°\n60°\nLưu quỹ đạo đối chiếu\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nt = 0,00 s\nThời gian · kéo để xem lại\n0 → 2,88 s\nQuỹ đạo\nVector v\nvₓ, vᵧ\nLưới tọa độ\nGiao bài nhanh\n\nChia sẻ liên kết chứa thông số hiện tại; không chia sẻ điểm số hay tiến độ học sinh.\n\nSao chép liên kết\nVị trí ngang\n0,00\nm\nĐộ cao hiện tại\n0,00\nm\nTốc độ\n20,00\nm/s\nĐộ cao cực đại\n10,19\nm\nTầm xa\n40,77\nm\nThiết lập cú ném\nSI\nTrái Đất\nMặt Trăng\n\nTrái Đất · g = 9,81 m/s²\n\nVận tốc ban đầu\nv₀\nm/s\n0\n60 m/s\nGóc phóng\nα\n°\n0\n90 °\nĐộ cao ban đầu\nh₀\nm\n0\n30 m\nGia tốc trọng trường\ng\nm/s²\n0.1\n25 m/s²\n\nĐổi tham số sẽ đặt thời gian về 0 và xóa bảng đo của lần t",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo đầu mũi tên để đổi vận tốc và góc phóng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "30°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "45°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "60°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu quỹ đạo đối chiếu",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy mô phỏng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong chuyển động",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Quỹ đạo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Vector v",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "vₓ, vᵧ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Lưới tọa độ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Sao chép liên kết",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Trái Đất",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Mặt Trăng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "number",
+          "name": "Vận tốc ban đầu, m/s",
+          "value": "20",
+          "min": "0",
+          "max": "60"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điều chỉnh Vận tốc ban đầu",
+          "value": "20",
+          "min": "0",
+          "max": "60"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "number",
+          "name": "Góc phóng, °",
+          "value": "45",
+          "min": "0",
+          "max": "90"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điều chỉnh Góc phóng",
+          "value": "45",
+          "min": "0",
+          "max": "90"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "number",
+          "name": "Độ cao ban đầu, m",
+          "value": "0",
+          "min": "0",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điều chỉnh Độ cao ban đầu",
+          "value": "0",
+          "min": "0",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "number",
+          "name": "Gia tốc trọng trường, m/s²",
+          "value": "9.81",
+          "min": "0.1",
+          "max": "25"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điều chỉnh Gia tốc trọng trường",
+          "value": "9.81",
+          "min": "0.1",
+          "max": "25"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nGóc 25°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nGóc 45°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nGóc 65°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Lưu làm mốc",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Xóa mốc",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 2,
+      "route": "#/simulation/inclined-plane",
+      "heading": [
+        "Mặt phẳng nghiêng"
+      ],
+      "headings": [
+        "Thiết lập mặt phẳng",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Quan sát vận tốc"
+      ],
+      "text": "CƠ HỌC · LỚP 10\n\nMặt phẳng nghiêng\n\nKéo góc dốc, đặt xe ở vị trí muốn thả rồi quan sát lực và chuyển động.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nTHÍ NGHIỆM TƯƠNG TÁC · CƠ HỌC\nt = 0,00 s\n30°\nm\nx\ny\nPx = 19,62 N\nPy = 33,98 N\nP = 39,24 N\nN = 33,98 N\nFmst = 8,50 N\nLực vẽ cùng tỉ lệ: 80 đv SVG ↔ P = 39,24 N\nα = 30°\nChiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí\n\nKéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.\n\nDốc nhẹ 15°\nDốc 35°\nDốc 55°\nHiện các lực\nChạy⏭ BướcTạm dừngĐặt lại vị trí xe\nTốc độ\n0,5×\n1×\n2×\nGia tốc\n2,78\nm/s²\nLực xuống dốc\n19,62\nN\nPhản lực\n33,98\nN\nMa sát\n8,50\nN\nVận tốc\n0,00\nm/s\nĐã trượt\n0,00\nm\nTua thời gian\n0 → 3,48 s\nThiết lập mặt phẳng\nSI\nGóc nghiêng α\n30 °\nKhối lượng m\n4,00 kg\nTrọng trường g\n9,81 m/s²\nHệ số ma sát μ\n0,25\nKhôi phục cấu hình\n\nVật trượt xuống: hợp lực hướng xuống dốc, ma sát trượt Fₘₛₜ = μN.\n\nF∥ = 19,62 N · Fma sát = 8,50 N\n\nGiả định của mô hình\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Di chuyển xe đến vị trí thả trên máng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo lên hoặc xuống để đổi góc dốc",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dốc nhẹ 15°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dốc 35°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dốc 55°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Hiện các lực",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Tạm dừng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại vị trí xe",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ\n0,5×\n1×\n2×",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời gian mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Góc nghiêng α",
+          "value": "30",
+          "min": "5",
+          "max": "80"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng m",
+          "value": "4",
+          "min": "1",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Trọng trường g",
+          "value": "9.8",
+          "min": "1",
+          "max": "25"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Hệ số ma sát μ",
+          "value": "0.25",
+          "min": "0",
+          "max": "1.2"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Khôi phục cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nDốc 10°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nDốc 30°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nDốc 60°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 3,
+      "route": "#/simulation/newton",
+      "heading": [
+        "Định luật II Newton"
+      ],
+      "headings": [
+        "Tùy chỉnh điều kiện",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n\nĐịnh luật II Newton\n\nThử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n\nThư viện mô phỏng\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nSÂN THÍ NGHIỆM LỰC\nt = 0,00 s\nKÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\nx = 0\nMặt bàn · μ = 0,15\n5 kg\nFmst = 7,36 N\nP = 49,05 N\nN = 49,05 N\nF\na = 2,93 m/s²\nΣF = 14,64 N\n-10\n-5\n0 m\n5\n10\n+22,00 N\nF lực tác dụng\nFms ma sát\nP trọng lực\nN phản lực\nv\na\nĐẨY SANG PHẢI\n\nMọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\n\nCân bằng\nĐẩy phải\nĐẩy trái\nHiện vectơ\n▶ Chạy\n⏭ Bước\n⏮ Thả lại từ đầu\n↺ Đặt lại\nTốc độ\n0,5×\n1×\n2×\nTua thời gian\n0 – 3,17 s\nGia tốc\n2,93\nm/s²\nHợp lực\n14,64\nN\nVận tốc\n0,00\nm/s\nĐộ dời\n0,00\nm\nMa sát\n7,36\nN\n\nHợp lực 14,64 N tạo gia tốc 2,93 m/s². Đổi khối lượng để quan sát a = Fₕ/m.\n\nTùy chỉnh điều kiện\nSI\n\nThử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n\nKhối lượng\n5,00 kg\nLực tác dụng\n22,00 N\nHệ số ma sát\n0,15\nTrọng trường\n9,81 m/s²\nGiả thiết và giới hạn mô hình\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo mũi tên lực. Khi chạy, so sánh hướng ",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo khối để xem các thời điểm chuyển động",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo tay nắm để thay đổi lực tác dụng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Cân bằng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đẩy phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đẩy trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Hiện vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "▶ Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Giữ thông số hiện tại, đưa vật về trạng thái nghỉ tại t = 0",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "↺ Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng",
+          "value": "5",
+          "min": "1",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Lực tác dụng",
+          "value": "22",
+          "min": "-80",
+          "max": "80"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Hệ số ma sát",
+          "value": "0.15",
+          "min": "0",
+          "max": "1"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Trọng trường",
+          "value": "9.8",
+          "min": "1",
+          "max": "25"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nĐứng yên",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nLực 20 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nLực 60 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Định luật II Newton · 19:44:45",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 4,
+      "route": "#/simulation/friction",
+      "heading": [
+        "Ma sát nghỉ và ma sát trượt"
+      ],
+      "headings": [
+        "Thiết lập",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Chuyển động khi có ma sát",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "CƠ HỌC · LỚP 10\n\nMa sát nghỉ và ma sát trượt\n\nThay đổi lực kéo để quan sát ngưỡng bắt đầu trượt và chuyển động khi có ma sát.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nKHỐI TRÊN MẶT PHẲNG NGANG\nt = 0,00 s\nĐANG TRƯỢT · MA SÁT TRƯỢT\nF kéo = 22,00 N | F mst = 12,26 N\nF tác dụng\n⟶\n5 kg\nlực kế 22 N\nF = 22,00 N\nFmst = 12,26 N\nP = 49,05 N\nN = 49,05 N\nΣF = 9,74 N\na = 1,95 m/s²\nLực: 2,40 px/N · //: rút gọn\na: 12,00 px/(m/s²) · ΣF: tổng lực\nFmsn,max = 19,62 N\n|F| > Fmsn,max → vật trượt\n\nVật trượt; ma sát ngược chiều chuyển động\n\nMặt nhẵn\nMặt gỗ\nMặt thô\nNgừng đẩy\nVật mô phỏng\nKéo vật để thiết lập\nThả để quan sát\n\nKéo khối sang trái/phải để tác dụng lực. Thử tìm lực nhỏ nhất khiến vật bắt đầu trượt. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nThời gian\n/ 3,51 s\nLực ma sát (có hướng)\n-12,26\nN\nNgưỡng ma sát nghỉ\n19,62\nN\nLực tổng\n9,74\nN\nGia tốc\n1,95\nm/s²\nVận tốc\n0,00\nm/s\nĐộ dời\n0,00\nm\nThiết lập\nSI\nKhối lượng\n5,00 kg\nLực kéo có hướng\n22,00 N\nHệ số ma sát nghỉ\n0,40\nHệ số ma sát trượt\n0,25\nGia tốc trọng trường\n9,81 m/s²\n\nVật trượt; Fₘₛₜ = μₜN = 12.26 N, ngược chiều chuyển động. G",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo ngang để thay đổi lực tác dụng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo khối để thiết lập thí nghiệm",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Mặt nhẵn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Mặt gỗ",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Mặt thô",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ngừng đẩy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng",
+          "value": "5",
+          "min": "1",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Lực kéo có hướng",
+          "value": "22",
+          "min": "-80",
+          "max": "80"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Hệ số ma sát nghỉ",
+          "value": "0.4",
+          "min": "0",
+          "max": "1.2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Hệ số ma sát trượt",
+          "value": "0.25",
+          "min": "0",
+          "max": "1.2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Gia tốc trọng trường",
+          "value": "9.8",
+          "min": "1",
+          "max": "25"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nKéo nhẹ · 10 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nQua ngưỡng · 30 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nKéo mạnh · 70 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Ma sát nghỉ và ma sát trượt · 19:44:45",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 5,
+      "route": "#/simulation/work-energy",
+      "heading": [
+        "Công và động năng"
+      ],
+      "headings": [
+        "Thiết lập",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Công và biến đổi năng lượng",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "CƠ HỌC · LỚP 10\n\nCông và động năng\n\nTheo dõi công của lực kéo, công của ma sát và sự biến đổi động năng.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nCÔNG CỦA LỰC TRÊN MẶT PHẲNG\nt = 0,00 s\nA hợp lực = 0,00 J\nΔWđ = 0,00 J\nF cos α\n⟶\n4 kg\n\nQuãng đường: 0,00 m\n\nvị trí đầu\ns = 12,00 m\nF = 24,00 N\nFmst = 5,89 N\nKhông ma sát\nCó ma sát\nKéo chếch 30°\nVật mô phỏng\nKéo vật để thiết lập\nThả để quan sát\n\nKéo khối trên bàn để thiết lập quãng đường khảo sát. Quan sát công và động năng khi thả. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nThời gian\n/ 1,90 s\nĐỘNG NĂNG: 8,00 J\n|CÔNG TỔNG|: 0,00 J\nCông lực kéo\n0,00\nJ\nCông ma sát\n0,00\nJ\nCông tổng\n0,00\nJ\nĐộng năng\n8,00\nJ\nTốc độ\n2,00\nm/s\nĐộ dời\n0,00\nm\nThiết lập\nSI\nKhối lượng\n4,00 kg\nĐộ lớn lực kéo\n24,00 N\nQuãng đường khảo sát\n12,00 m\nGóc với chuyển dời\n0,00 °\nHệ số ma sát\n0,15\nTốc độ ban đầu\n2,00 m/s\n\nA hợp lực = ΔWđ = 217.37 J. Lực song song chuyển dời bằng F cos α; công ma sát âm.\n\nGiả định vật lý\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo vật trên đường để chọn quãng đường thí nghiệm; chạy để quan sát công và động năng.\n\n⛶ Tập trung quan sát\n↗ Xe",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo ngang để thay đổi lực tác dụng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo khối để thiết lập thí nghiệm",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không ma sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Có ma sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Kéo chếch 30°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng",
+          "value": "4",
+          "min": "0.5",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Độ lớn lực kéo",
+          "value": "24",
+          "min": "0",
+          "max": "100"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Quãng đường khảo sát",
+          "value": "12",
+          "min": "0.5",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Góc với chuyển dời",
+          "value": "0",
+          "min": "0",
+          "max": "90"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Hệ số ma sát",
+          "value": "0.15",
+          "min": "0",
+          "max": "1"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tốc độ ban đầu",
+          "value": "2",
+          "min": "0",
+          "max": "20"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nLực 5 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nLực 25 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nLực 50 N",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Công và động năng · 19:44:46",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 6,
+      "route": "#/simulation/momentum-collision",
+      "heading": [
+        "Động lượng và va chạm"
+      ],
+      "headings": [
+        "Thiết lập",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Bảo toàn động lượng và biến thiên động năng",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "CƠ HỌC · LỚP 10\n\nĐộng lượng và va chạm\n\nQuan sát va chạm một chiều và so sánh động lượng, động năng trước và sau va chạm.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nVA CHẠM MỘT CHIỀU\nt = 0,00 s\nTRƯỚC VA CHẠM\np = 8,00 kg·m/s\n↔ khoảng cách\n2,00 kg\n3,00 kg\n\nHai vật đang tiến lại gần nhau\n\nv₁ = 4,00 m/s\nv₂ = 0\nĐỘNG LƯỢNG · TRƯỚC VA CHẠM\np1 = 8,00 kg·m/s\np2 = 0\np hệ = 8,00 kg·m/s\ne = 0,80 · va chạm không đàn hồi (0 < e < 1)\nĐàn hồi hoàn toàn\nDính vào nhau\nĐối đầu\nVật mô phỏng\nKéo vật để thiết lập\nThả để quan sát\n\nKéo xe để điều chỉnh vận tốc xuất phát. Hai xe chỉ va chạm khi đang tiến lại gần nhau. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nThời gian\n/ 4,50 s\nĐỘNG NĂNG: 16,00 J\nĐỘNG NĂNG TRƯỚC: 16,00 J\nĐộng lượng trước\n8,00 kg·m/s\nĐộng lượng sau\n8,00 kg·m/s\nĐộng năng trước\n16,00 J\nĐộng năng sau\n12,54 J\nVận tốc vật 1\n4,00\nm/s\nVận tốc vật 2\n0,00\nm/s\nĐộng lượng hệ\n8,00\nkg·m/s\nĐộng năng hệ\n16,00\nJ\nVị trí vật 1\n0,00\nm\nVị trí vật 2\n6,00\nm\nThiết lập\nSI\nKhối lượng vật 1\n2,00 kg\nKhối lượng vật 2\n3,00 kg\nVận tốc vật 1\n4,00 m/s\nVận tốc vật 2\n0,00 m/s\nHệ số đàn hồi e\n0,80\nKhoảng",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo để đặt khoảng cách ban đầu",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo để đặt vận tốc đầu xe số 1",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo để đặt vận tốc đầu xe số 2",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đàn hồi hoàn toàn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dính vào nhau",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đối đầu",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng vật 1",
+          "value": "2",
+          "min": "0.5",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng vật 2",
+          "value": "3",
+          "min": "0.5",
+          "max": "30"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Vận tốc vật 1",
+          "value": "4",
+          "min": "-20",
+          "max": "20"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Vận tốc vật 2",
+          "value": "0",
+          "min": "-20",
+          "max": "20"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Hệ số đàn hồi e",
+          "value": "0.8",
+          "min": "0",
+          "max": "1"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khoảng cách ban đầu",
+          "value": "6",
+          "min": "2",
+          "max": "12"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nVa chạm mềm",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nĐàn hồi một phần",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nĐàn hồi hoàn toàn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Động lượng và va chạm · 19:44:46",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 7,
+      "route": "#/simulation/spring-oscillation",
+      "heading": [
+        "Lò xo và dao động điều hòa"
+      ],
+      "headings": [
+        "Thiết lập",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Đồ thị dao động điều hòa",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "CƠ HỌC · LỚP 11\n\nLò xo và dao động điều hòa\n\nKhảo sát li độ, vận tốc và trao đổi động năng – thế năng trong dao động lò xo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nDAO ĐỘNG CỦA VẬT GẮN LÒ XO\nt = 0,00 s\nCHU KỲ T = 1,57 s\nx = 0,50 m\nFđh = 8,00 N\n1,00 kg\n\nx = 0,50 m\n\nKéo trái\nKéo phải\nLò xo mềm\nVật mô phỏng\nKéo vật để thiết lập\nThả để quan sát\n\nKéo quả nặng sang trái hoặc phải rồi thả để bắt đầu dao động. Vạch giữa là vị trí cân bằng. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nThời gian\n/ 4,71 s\nĐỘNG NĂNG: 0,00 J\nTHẾ NĂNG: 2,00 J\nLi độ\n0,50\nm\nVận tốc\n0,00\nm/s\nGia tốc\n-8,00\nm/s²\nĐộng năng\n0,00\nJ\nThế năng đàn hồi\n2,00\nJ\nCơ năng\n2,00\nJ\nThiết lập\nSI\nKhối lượng vật\n1,00 kg\nĐộ cứng lò xo\n16,00 N/m\nBiên độ\n0,50 m\nPha ban đầu\n0,00 °\n\nω = √(k/m) = 4 rad/s; chu kỳ T = 1.57 s. Cơ năng không đổi khi bỏ qua ma sát. Vectơ lực: 1 N = 0,6% chiều rộng cảnh; dấu // chỉ vectơ rút gọn.\n\nGiả định vật lý\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo vật và quan sát li độ thay đổi theo thời gian.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tì",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SPAN",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo quả nặng sang trái hoặc phải rồi thả để dao động",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Kéo trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Kéo phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lò xo mềm",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng vật",
+          "value": "1",
+          "min": "0.2",
+          "max": "20"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Độ cứng lò xo",
+          "value": "16",
+          "min": "1",
+          "max": "200"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Biên độ",
+          "value": "0.5",
+          "min": "0.05",
+          "max": "2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Pha ban đầu",
+          "value": "0",
+          "min": "-180",
+          "max": "180"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nBiên độ 0,25 m",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nBiên độ 0,5 m",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nBiên độ 1 m",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Lò xo và dao động điều hòa · 19:44:47",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu lần chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thí nghiệm mới",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 8,
+      "route": "#/simulation/wave-on-string",
+      "heading": [
+        "Sóng trên dây"
+      ],
+      "headings": [
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Thông số sóng",
+        "Dao động tại đầu dò x = 2,00 m"
+      ],
+      "text": "DAO ĐỘNG & SÓNG · LỚP 11\n\nSóng trên dây\n\nKéo nguồn để tạo xung, di chuyển đầu dò và quan sát sóng phản xạ tại đầu cố định hoặc tự do.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nXUNG SÓNG · ĐẦU CỐ ĐỊNH\nt = 0,00 s\nĐẦU DÒ\nKÉO NGUỒN\n0 m\n8,00 m\nx\n\nPhần tử dây: chỉ dao động lên – xuống\nPhần tử đánh dấu\nSóng truyền dọc theo dây →\n\nKéo nút NGUỒN lên hoặc xuống rồi thả để phát sóng. Kéo ĐẦU DÒ dọc theo dây để đo tại vị trí khác.\n\nPhát xung\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nBiên độ thành phần A\n0,50\nm\nĐộ rộng xung (nửa cực đại)\n1,25\nm\nTốc độ truyền sóng\n6,00\nm/s\nLi độ tại đầu dò\n0,00\nm\nVận tốc dao động\n0,00\nm/s\nThời gian\n/ 4,00 s\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo dây lên xuống; quan sát nút, bụng và bước sóng.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n\n01\nSóng truyền\n02\nSóng dừng\n03\nGiao thoa\n💡 Dự đoán trước khi thử\nHướng dẫn khám phá · 3 bước\nThông số sóng\nKiểu khám phá\nXung và phản xạ\nNguồn rung tuần hoàn\nSóng truyền lý tưởng\nSóng dừng\nGiao thoa hai sóng\nĐiều kiện biên\nĐầu cố định · đảo",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Vị trí đầu dò",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Biên độ nguồn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Phát xung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nSóng truyền",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nSóng dừng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nGiao thoa",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Kiểu khám phá sóng",
+          "value": "pulse",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Điều kiện biên",
+          "value": "fixed",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Biên độ",
+          "value": "0.5",
+          "min": "0.1",
+          "max": "2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tần số nguồn f",
+          "value": "1.5",
+          "min": "0.5",
+          "max": "5"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tốc độ truyền sóng v (do dây quy định)",
+          "value": "6",
+          "min": "1",
+          "max": "10"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Pha ban đầu",
+          "value": "0",
+          "min": "-180",
+          "max": "180"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Độ lệch pha hai nguồn",
+          "value": "0",
+          "min": "-180",
+          "max": "180"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 9,
+      "route": "#/simulation/electric-circuits",
+      "heading": [
+        "Lắp mạch điện một chiều"
+      ],
+      "headings": [
+        "Hãy tự lắp một mạch điện.",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học"
+      ],
+      "text": "ĐIỆN HỌC · LỚP 11\n\nLắp mạch điện một chiều\n\nKéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nVIRTUAL LAB / ĐIỆN HỌC\nHãy tự lắp một mạch điện.\n\nChọn linh kiện, đặt lên bàn, chạm hai đầu nối để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n\nDC · Mô hình lí tưởng\nBắt đầu với:\n● Mạch nối tiếp\n◎ Mạch song song\n＋ Bàn trống\nKhay dụng cụ\nChạm để thêm · Hoặc kéo vào bàn\n🔋\nNguồn điện\n+\n💡\nBóng đèn\n+\n▰\nĐiện trở\n+\n◉\nCông tắc\n+\nⒶ\nAmpe kế\n+\nⓋ\nVôn kế\n+\n BÀN THỰC HÀNH\nⅡ Dừng hiệu ứng\nXóa dây\nĐặt lại mẫu\n+\n−\nNguồn điện\n9 V\nCông tắc\nĐã đóng\nBóng đèn\n12 Ω\nChạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n\nMũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\n\n✓\nMạch kín — dòng điện đang chạy. Hãy chọn linh kiện để xem số đo.\nDÒNG ĐIỆN TỪ NGUỒN\n0,75 A\nCÔNG SUẤT NGUỒN CẤP\n6,75 W\nLINH KIỆN\n3\n🔎 Xem & thao tác\n👆\n\nChọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.\n\nHỌC QUA KHÁM PHÁ\nTự kiểm tra\nĐóng/ngắt công tắc: bóng đèn t",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "● Mạch nối tiếp",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "◎ Mạch song song",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "＋ Bàn trống",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "🔋\nNguồn điện\n+",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "💡\nBóng đèn\n+",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "▰\nĐiện trở\n+",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "◉\nCông tắc\n+",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ⓐ\nAmpe kế\n+",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ⓥ\nVôn kế\n+",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ⅱ Dừng hiệu ứng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xóa dây",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đặt lại mẫu",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⤢ Xem toàn bàn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xóa sổ",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nNối tiếp",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nSong song",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nBàn trống",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 10,
+      "route": "#/simulation/electric-field",
+      "heading": [
+        "Điện trường của điện tích điểm"
+      ],
+      "headings": [
+        "Thiết lập & đo lường",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học"
+      ],
+      "text": "ĐIỆN HỌC · LỚP 11\n\nĐiện trường của điện tích điểm\n\nKéo hai điện tích, thay đổi điện lượng và đo cường độ điện trường ngay tại đầu dò.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nMẶT CẮT XY · ĐIỆN TRƯỜNG TĨNH\nĐầu dò (0,0; 1,0) m · |E| = 11,32 V/m\nE = 11,32 V/m\n+\nq₁ = 2,0 nC\n−\nq₂ = -2,0 nC\nLưỡng cực +/−\nHai điện tích +\nHai điện tích −\nĐường sức\nVectơ\nĐiện tích dương\nĐiện tích âm\nĐầu dò\n\nMô hình điện tích điểm trong chân không, bỏ qua môi trường và chuyển động điện tích. Các vector được chuẩn hóa chiều dài để dễ quan sát; độ lớn chính xác hiển thị ở số đo.\n\nThiết lập & đo lường\nĐiện tích q₁\n2,0 nC\nĐiện tích q₂\n-2,0 nC\nVị trí đầu dò (m)\nTọa độ x\n0,0 m\nTọa độ y\n1,0 m\n|E|\n11,32\nV/m\nEₓ\n11,32\nV/m\nEᵧ\n0,00\nV/m\nĐiện thế V\n0,00\nV\n↺ Khôi phục điện tích\nCông thức & giả định\n\nE = Σ kqᵢrᵢ/|rᵢ|³ (chữ đậm: vectơ); V = Σ kqᵢ/|rᵢ|. Hằng số k ≈ 8,99 × 10⁹ N·m²/C². Đơn vị cường độ điện trường V/m (1 V/m = 1 N/C). 1 nC = 10⁻⁹ C.\n\nKhông lấy mẫu ngay trên điện tích vì cường độ tiến tới vô cực.\n\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nDi chuyển điện tích và đầu dò trên mặt phẳng.\n\n⛶ Tập trung quan sát\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực ",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Vị trí điện tích 1",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Vị trí điện tích 2",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Vị trí đầu dò điện trường",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưỡng cực +/−",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Hai điện tích +",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Hai điện tích −",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Đường sức",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điện tích q₁\n2,0 nC",
+          "value": "2",
+          "min": "-5",
+          "max": "5"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điện tích q₂\n-2,0 nC",
+          "value": "-2",
+          "min": "-5",
+          "max": "5"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tọa độ x\n0,0 m",
+          "value": "0",
+          "min": "-3.4",
+          "max": "3.4"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tọa độ y\n1,0 m",
+          "value": "1",
+          "min": "-2.2",
+          "max": "2.2"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↺ Khôi phục điện tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nTrái dấu",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nCùng dấu",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nMột điện tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 11,
+      "route": "#/simulation/magnetic-field",
+      "heading": [
+        "Từ trường và cảm ứng điện từ"
+      ],
+      "headings": [
+        "Thiết lập thí nghiệm",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Lực từ theo thời gian · F–t"
+      ],
+      "text": "ĐIỆN TỪ HỌC · LỚP 11–12\n\nTừ trường và cảm ứng điện từ\n\nKhảo sát lực Lorentz lên điện tích chuyển động và suất điện động cảm ứng khi từ thông biến thiên.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nMÔ HÌNH ĐIỆN TỪ\nLỰC LORENTZ · QUỸ ĐẠO HẠT\nv ⟂ B\nv ∥ B\nĐổi dấu q\nKhảo sát cảm ứng\nGóc giữa v và B\n90°\nr = 16,00 m\nv\n+\nB hướng vào mặt phẳng · q = 1,00 C\nF = 4,00 N\nKÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · 90°\n\nKéo nút trên cảnh để đổi góc vận tốc hoặc số vòng dây. Kéo trên nền để tua thời gian; số đo luôn lấy từ cùng mô hình.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nt = 0,00 s\nLực từ F\n4,00\nN\nGia tốc a\n4,00\nm/s²\nBán kính r\n16,00\nm\nChu kỳ T\n12,57\ns\nThời gian\n/ 25,13 s\nThiết lập thí nghiệm\nHiện tượng\nLực Lorentz\nCảm ứng điện từ\nĐiện tích q\n1,00 C\n\nDấu của điện tích quyết định chiều lực từ.\n\nKhối lượng m\n1,00 kg\nTốc độ v\n8,00 m/s\nCảm ứng từ B\n0,50 T\nGóc với B\n90,00 °\n\nLực Lorentz (mở rộng ngoài SGK Vật lí 12): F = |q|vB sinα · r = mv⊥/(|q|B) · T = 2πm/(|q|B)\n\nĐiện tích chuyển động trong từ trường đều; mũi tên F luôn hướng về tâm quỹ đạo tròn. Dấu q quyết định chiều quay; thành phần song song B không bị đổi hướng. Giá trị F trên đồ thị mang ",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "v ⟂ B",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "v ∥ B",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đổi dấu q",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khảo sát cảm ứng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Góc giữa vận tốc và từ trường",
+          "value": "90",
+          "min": "0",
+          "max": "90"
+        },
+        {
+          "tag": "svg",
+          "role": "slider",
+          "type": "",
+          "name": "Điện tích trong từ trường đều chịu lực Lorentz và chuyển động cong",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thời điểm trong mô phỏng",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Hiện tượng điện từ",
+          "value": "lorentz",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Điện tích q",
+          "value": "1",
+          "min": "-5",
+          "max": "5"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khối lượng m",
+          "value": "1",
+          "min": "0.1",
+          "max": "20"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tốc độ v",
+          "value": "8",
+          "min": "0",
+          "max": "50"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Cảm ứng từ B",
+          "value": "0.5",
+          "min": "0.01",
+          "max": "2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Góc với B",
+          "value": "90",
+          "min": "0",
+          "max": "90"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nSong song B",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nGóc 35°",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nVuông góc B",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 12,
+      "route": "#/simulation/lens",
+      "heading": [
+        "Thấu kính hội tụ"
+      ],
+      "headings": [
+        "Thử thay đổi điều kiện",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Khoảng cách ảnh theo vị trí vật",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "QUANG HỌC · LỚP 11\n\nThấu kính hội tụ\n\nKéo vật sáng, di chuyển màn hứng và quan sát tia sáng ngay trên bàn quang học.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nKHÁM PHÁ TRỰC TIẾP\n✓ Ảnh thật đã hội tụ trên màn\nẢnh thật\nẢnh ảo\nVật tại F\nĐưa màn vào nét\nVừa khung\nHiện tia sáng\nBÀN QUANG HỌC · TIA SÁNG\nẢNH RÕ\nO\nF\nF′\n2F\n2F′\nA′\nB′\nA\nB\n45\n40\n35\n30\n25\n20\n15\n10\n5\n0\n5\n10\n15\n20\n25\n30\n35\n40\ncm\n← KÉO VẬT\nTHẤU KÍNH\nKÉO MÀN →\n\nKéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.\n\nKhoảng cách ảnh d′\n0,15\nm · d′ < 0: ảnh ảo\nTỉ số h′/h\n0,50\nlần\nChiều cao ảnh h′\n0,025\nm\nTính chất ảnh\nẢnh thật\nngược chiều\nThử thay đổi điều kiện\nTiêu cự f\n0,10 m\nKhoảng cách vật d\n0,30 m\nChiều cao vật h\n0,05 m\n\n1/f = 1/d + 1/d′ · 10,00 = 3,33 + 6,67 m⁻¹ · h′/h = |d′|/d = 0,50\n\nVị trí màn trùng với ảnh thật.\n\nGiải thích và giới hạn mô hình\nPHYSICSLAB · BÀN KHÁM PHÁ\n\nKéo vật lại gần hoặc ra xa thấu kính, quan sát ảnh.\n\n⛶ Tập trung quan sát\n↗ Xem đồ thị\nⓘ Hướng dẫn\n01 / KHÁM PHÁ\nThử một tình huống thực tế\n\nChạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ảnh thật",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ảnh ảo",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Vật tại F",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa màn vào nét",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": "Hiện các tia sáng",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo màn hứng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo vật sáng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "g",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo tiêu điểm ảnh F′ để đổi tiêu cự",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tiêu cự f",
+          "value": "0.1",
+          "min": "0.02",
+          "max": "1"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Khoảng cách vật d",
+          "value": "0.3",
+          "min": "0.02",
+          "max": "2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Chiều cao vật h",
+          "value": "0.05",
+          "min": "0.01",
+          "max": "1"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nVật trong tiêu cự",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nTại tiêu điểm",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nNgoài 2f",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Thấu kính hội tụ · 19:44:50",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu lần chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thí nghiệm mới",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xóa bảng",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Sao lưu toàn bộ JSON",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Nhập bản sao JSON",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tải kho gốc để cứu hộ",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "file",
+          "name": "Bản sao thí nghiệm JSON",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Đại lượng so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "So sánh các lần chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "index": 13,
+      "route": "#/simulation/ideal-gas",
+      "heading": [
+        "Khí lí tưởng và các quá trình"
+      ],
+      "headings": [
+        "Điều kiện ban đầu và quá trình",
+        "Thử một tình huống thực tế",
+        "Điều phối tiết học",
+        "Đồ thị trạng thái p–V",
+        "Thực nghiệm và sổ đo",
+        "Sổ thực hành điện tử"
+      ],
+      "text": "NHIỆT HỌC · LỚP 12\n\nKhí lí tưởng và các quá trình\n\nĐiều khiển piston và quan sát mối liên hệ giữa áp suất, thể tích, nhiệt độ cùng trao đổi năng lượng.\n\nQuay lại thư viện\nKhám phá\nPhân tích\nNhãn gợi ý\nKhám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\nMÔ HÌNH KHÍ LÍ TƯỞNG ĐƠN NGUYÊN TỬ\nt = 0,00 s\nGiãn nở\nNén khí\nĐẳng tích: gia nhiệt\n➕ Bơm khí\n➖ Xả khí\n♨️ Gia nhiệt\n❄️ Làm lạnh\n0\n250\n500\n750\n1000\nK\n300 K\nKhí nhận nhiệt\nV hiện tại = 0,020 m³\nV đích = 0,040 m³\n1\n10\n100\n1000\nkPa\nthang log\nÁP SUẤT\n124,72 kPa\nKHÍ LÍ TƯỞNG · MÔ HÌNH VI MÔ\nKÉO PISTON ↔\n│ Nét đứt: thể tích đích, nét liền: piston thực\n Phân tử khí đang chuyển động\nChuyển động minh họa · số đo lấy từ pV = nRT\n\nKéo piston sang trái hoặc phải để thay đổi thể tích cuối. Khi chọn đẳng tích, piston được cố định. Vị trí piston dùng thang logarit để dễ thấy cả thể tích nhỏ; số đo và công thức luôn sử dụng thể tích thực.\n\nChạy\n⏭ Bước\nĐặt lại\nTốc độ\n0,5×\n1×\n2×\nÁp suất p\n124.716,94\nPa\nThể tích V\n0,02\nm³\nNhiệt độ T\n300,00\nK\nNội năng U\n3.741,51\nJ\nCông khí nhận A\n0,00\nJ\nNhiệt lượng khí nhận Q\n0,00\nJ\nTiến trình\n/ 10,00 s\nĐiều kiện ban đầu và quá trình\nQuá trình nhiệt\nĐẳng nhiệt\nĐẳng áp\nĐẳng tích\nLượng chất n\n1,00 mol\nThể tích ",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Không gian lớn, ít bảng số",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đồ thị, bảng dữ liệu, phép đo và so sánh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Giãn nở",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Nén khí",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đẳng tích: gia nhiệt",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "➕ Bơm khí",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "➖ Xả khí",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "♨️ Gia nhiệt",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "❄️ Làm lạnh",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "rect",
+          "role": "slider",
+          "type": "",
+          "name": "Kéo piston để điều chỉnh thể tích cuối",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Tiến một bước thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "submit",
+          "name": "Đặt lại",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Tốc độ phát",
+          "value": "1",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Tiến trình quá trình nhiệt",
+          "value": "0",
+          "min": "0",
+          "max": "1000"
+        },
+        {
+          "tag": "SELECT",
+          "role": null,
+          "type": "select-one",
+          "name": "Chọn quá trình nhiệt",
+          "value": "isothermal",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Lượng chất n",
+          "value": "1",
+          "min": "0.1",
+          "max": "10"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thể tích đầu V₀",
+          "value": "0.02",
+          "min": "0.001",
+          "max": "0.2"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Thể tích cuối V₁",
+          "value": "0.04",
+          "min": "0.001",
+          "max": "0.4"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Nhiệt độ đầu T₀",
+          "value": "300",
+          "min": "100",
+          "max": "1000"
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "range",
+          "name": "Nhiệt độ cuối T₁",
+          "value": "450",
+          "min": "100",
+          "max": "1000"
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "⛶ Tập trung quan sát",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "↗ Xem đồ thị",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "ⓘ Hướng dẫn",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "01\nĐẳng nhiệt",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "02\nĐẳng áp",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "03\nĐẳng tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu cấu hình",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Khôi phục",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dừng để phân tích",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Số đo",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Vectơ",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Đồ thị",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "checkbox",
+          "name": " Giải thích",
+          "value": "on",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Phóng to trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thu nhỏ trục thời gian",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Đưa đồ thị về vừa khung",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất dữ liệu đồ thị CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang trái",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Dịch khung đồ thị sang phải",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "INPUT",
+          "role": null,
+          "type": "text",
+          "name": "Tên lần chạy",
+          "value": "Khí lí tưởng · 19:44:50",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "＋ Ghi phép đo",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Lưu lần chạy",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Thí nghiệm mới",
+          "value": "",
+          "min": "",
+          "max": ""
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": "Xuất CSV",
+          "value": "",
+          "min": "",
+          "max": ""
+        }
+      ],
+      "bodyWidth": 1440,
+      "viewport": 1440
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

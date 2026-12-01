@@ -14,8 +14,8 @@ import { createInclinedPlane } from './inclined.js';
 
 export const LAB_EXPERIMENTS = Object.freeze([
   Object.freeze({
-    id: 'newton-second-law', title: 'Định luật II Newton', description: 'Thay đổi lực kéo, đo gia tốc và kiểm tra a = Fnet/m.',
-    apparatus: ['Xe lăn trên máng ngang', 'Cảm biến lực', 'Gia tốc kế'], xKey: 'netForce', xLabel: 'Fnet (N)', yKey: 'acceleration', yLabel: 'a (m/s²)',
+    id: 'newton-second-law', title: 'Định luật II Newton', description: 'Thay đổi lực kéo, đo gia tốc và kiểm tra a = ΣF/m.',
+    apparatus: ['Xe lăn trên máng ngang', 'Cảm biến lực', 'Gia tốc kế'], xKey: 'netForce', xLabel: 'ΣF (N)', yKey: 'acceleration', yLabel: 'a (m/s²)',
     instruments: Object.freeze({ force: 'force-sensor', acceleration: 'accelerometer' }),
     axisInstruments: Object.freeze({ x: 'force', y: 'acceleration' }),
     parameters: Object.freeze([{ key: 'mass', label: 'Khối lượng', unit: 'kg', min: 1, max: 20, step: 0.5, value: 5 }, { key: 'force', label: 'Lực kéo', unit: 'N', min: 0, max: 80, step: 1, value: 30 }, { key: 'friction', label: 'Hệ số ma sát', unit: '', min: 0, max: 0.5, step: 0.01, value: 0.1 }, { key: 'gravity', label: 'Trọng trường', unit: 'm/s²', min: 1, max: 20, step: 0.1, value: 9.81 }]),
@@ -26,8 +26,8 @@ export const LAB_EXPERIMENTS = Object.freeze([
     }
   }),
   Object.freeze({
-    id: 'hooke-law', title: 'Định luật Hooke', description: 'Thay đổi lực, đo độ dãn và xác định độ cứng lò xo từ độ dốc F–Δx.',
-    apparatus: ['Giá treo lò xo', 'Bộ quả cân', 'Thước đo', 'Lực kế'], xKey: 'extension', xLabel: 'Δx (m)', yKey: 'force', yLabel: 'F (N)',
+    id: 'hooke-law', title: 'Định luật Hooke', description: 'Thay đổi lực, đo độ dãn và xác định độ cứng lò xo từ độ dốc F–Δℓ.',
+    apparatus: ['Giá treo lò xo', 'Bộ quả cân', 'Thước đo', 'Lực kế'], xKey: 'extension', xLabel: 'Δℓ (m)', yKey: 'force', yLabel: 'F (N)',
     instruments: Object.freeze({ extension: 'ruler', force: 'force-sensor' }),
     axisInstruments: Object.freeze({ x: 'extension', y: 'force' }),
     parameters: Object.freeze([{ key: 'springId', label: 'Lò xo', unit: '', type: 'select', options: SPRINGS.map(spring => ({ value: spring.id, label: `${spring.label} · ${spring.constant} N/m` })), value: 'standard' }, { key: 'force', label: 'Lực tác dụng', unit: 'N', min: 0.1, max: 29.4, step: 0.1, value: 5 }]),
@@ -54,17 +54,20 @@ export const LAB_EXPERIMENTS = Object.freeze([
     apparatus: ['Dây đàn hồi', 'Nguồn rung', 'Thước đo quãng đường', 'Đồng hồ bấm giây'], xKey: 'travelTime', xLabel: 't (s)', yKey: 'distance', yLabel: 'd (m)',
     instruments: Object.freeze({ travelTime: 'stopwatch', distance: 'ruler' }),
     axisInstruments: Object.freeze({ x: 'travelTime', y: 'distance' }),
-    parameters: Object.freeze([{ key: 'frequency', label: 'Tần số sóng', unit: 'Hz', min: 0.2, max: 5, step: 0.1, value: 2 }, { key: 'wavelength', label: 'Bước sóng', unit: 'm', min: 0.2, max: 8, step: 0.1, value: 3 }, { key: 'distance', label: 'Quãng đường truyền', unit: 'm', min: 0.5, max: 8, step: 0.1, value: 4 }]),
+    // The string sets the speed c; the source sets f; λ = c/f. Changing f must not change c.
+    parameters: Object.freeze([{ key: 'frequency', label: 'Tần số nguồn', unit: 'Hz', min: 0.5, max: 5, step: 0.1, value: 2 }, { key: 'speed', label: 'Tốc độ truyền sóng v (do dây quy định)', unit: 'm/s', min: 1, max: 10, step: 0.1, value: 6 }, { key: 'distance', label: 'Quãng đường truyền', unit: 'm', min: 0.5, max: 8, step: 0.1, value: 4 }]),
+    // Setups saved before 2.5 stored (f, λ): keep their speed c = fλ.
+    normalize: input => (!Number.isFinite(Number(input.speed)) && Number(input.wavelength) > 0 && Number(input.frequency) > 0) ? { ...input, speed: Number(input.frequency) * Number(input.wavelength) } : input,
     measure: setup => {
-      const model = createTravelingWave({ amplitude: 0.5, frequency: setup.frequency, wavelength: setup.wavelength, phase: 0 });
+      const model = createTravelingWave({ amplitude: 0.5, frequency: setup.frequency, wavelength: setup.speed / setup.frequency, phase: 0 });
       const travelTime = setup.distance / model.speed;
       return { x: travelTime, y: setup.distance, values: { frequency: model.parameters.frequency, wavelength: model.parameters.wavelength, speed: model.speed, period: model.period, travelTime, distance: setup.distance } };
     }
   }),
   Object.freeze({
-    id: 'thin-lens', title: 'Dựng ảnh qua thấu kính', description: 'Thay đổi khoảng cách vật và đo khoảng cách ảnh, độ phóng đại.',
+    id: 'thin-lens', title: 'Dựng ảnh qua thấu kính', description: 'Thay đổi khoảng cách vật d, đo khoảng cách ảnh d′ và tỉ số chiều cao ảnh h′/h.',
     fit: false,
-    apparatus: ['Nguồn sáng', 'Vật sáng', 'Thấu kính hội tụ', 'Màn ảnh', 'Thước đo'], xKey: 'objectDistance', xLabel: 'dₒ (m)', yKey: 'imageDistance', yLabel: 'dᵢ (m)',
+    apparatus: ['Nguồn sáng', 'Vật sáng', 'Thấu kính hội tụ', 'Màn ảnh', 'Thước đo'], xKey: 'objectDistance', xLabel: 'd (m)', yKey: 'imageDistance', yLabel: 'd′ (m)',
     instruments: Object.freeze({ objectDistance: 'ruler', imageDistance: 'ruler' }),
     axisInstruments: Object.freeze({ x: 'objectDistance', y: 'imageDistance' }),
     parameters: Object.freeze([{ key: 'focalLength', label: 'Tiêu cự', unit: 'm', min: 0.02, max: 1, step: 0.01, value: 0.1 }, { key: 'objectDistance', label: 'Khoảng cách vật', unit: 'm', min: 0.02, max: 2, step: 0.01, value: 0.3 }, { key: 'objectHeight', label: 'Chiều cao vật', unit: 'm', min: 0.01, max: 0.5, step: 0.01, value: 0.05 }]),
@@ -76,7 +79,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
     }
   }),
   Object.freeze({
-    id: 'gas-law', title: 'Định luật khí lí tưởng', description: 'Thay đổi thể tích ở nhiệt độ không đổi, đo áp suất và kiểm chứng PV = nRT.',
+    id: 'gas-law', title: 'Định luật khí lí tưởng', description: 'Thay đổi thể tích ở nhiệt độ không đổi, đo áp suất và kiểm chứng pV = nRT.',
     fit: false,
     apparatus: ['Xi lanh có piston', 'Khí lí tưởng', 'Cảm biến áp suất', 'Nhiệt kế'], xKey: 'volume', xLabel: 'V (m³)', yKey: 'pressure', yLabel: 'P (Pa)',
     instruments: Object.freeze({ pressure: 'pressure-sensor', volume: 'volume-sensor', temperature: 'thermometer' }),
@@ -151,7 +154,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
     }
   }),
   Object.freeze({
-    id: 'lorentz-force', title: 'Lực Lorentz lên hạt tích điện', description: 'Thay đổi cảm ứng từ và đo lực từ, kiểm tra F = |q|vB sinθ.',
+    id: 'lorentz-force', title: 'Lực Lorentz lên hạt tích điện', description: 'Thay đổi cảm ứng từ và đo lực từ, kiểm tra F = |q|vB sinα.',
     apparatus: ['Nguồn hạt tích điện', 'Nam châm điện', 'Đầu dò từ trường', 'Cảm biến lực'], xKey: 'magneticField', xLabel: 'B (T)', yKey: 'force', yLabel: 'F (N)',
     instruments: Object.freeze({ magneticField: 'magnetic-field-sensor', force: 'force-sensor' }),
     axisInstruments: Object.freeze({ x: 'magneticField', y: 'force' }),
@@ -164,7 +167,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
   }),
   Object.freeze({
     id: 'electromagnetic-induction', title: 'Suất điện động cảm ứng', description: 'Thay đổi tần số từ thông, đo suất điện động cảm ứng theo định luật Faraday.',
-    apparatus: ['Cuộn dây', 'Từ trường xoay chiều', 'Vôn kế', 'Bộ đo tần số'], xKey: 'frequency', xLabel: 'f (Hz)', yKey: 'emf', yLabel: 'ε (V)',
+    apparatus: ['Cuộn dây', 'Từ trường xoay chiều', 'Vôn kế', 'Bộ đo tần số'], xKey: 'frequency', xLabel: 'f (Hz)', yKey: 'emf', yLabel: 'ℰ (V)',
     instruments: Object.freeze({ frequency: 'frequency-counter', emf: 'voltmeter' }),
     axisInstruments: Object.freeze({ x: 'frequency', y: 'emf' }),
     parameters: Object.freeze([{ key: 'turns', label: 'Số vòng dây', unit: '', min: 10, max: 500, step: 10, value: 100 }, { key: 'area', label: 'Diện tích cuộn dây', unit: 'm²', min: 0.0001, max: 0.005, step: 0.0001, value: 0.002 }, { key: 'frequency', label: 'Tần số từ thông', unit: 'Hz', min: 0.1, max: 5, step: 0.1, value: 1 }, { key: 'resistance', label: 'Điện trở mạch', unit: 'Ω', min: 1, max: 1000, step: 1, value: 10 }, { key: 'magneticField', label: 'Cảm ứng từ cực đại', unit: 'T', min: 0.01, max: 1, step: 0.01, value: 0.5 }]),
@@ -177,7 +180,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
   Object.freeze({
     id: 'projectile-motion', title: 'Tầm xa theo góc phóng', description: 'Thay đổi góc phóng, đo tầm xa và đối chiếu quỹ đạo ném xiên.',
     fit: false,
-    apparatus: ['Máy phóng', 'Thước đo góc', 'Cổng quang', 'Thước dây'], xKey: 'angle', xLabel: 'θ (°)', yKey: 'range', yLabel: 'R (m)',
+    apparatus: ['Máy phóng', 'Thước đo góc', 'Cổng quang', 'Thước dây'], xKey: 'angle', xLabel: 'α (°)', yKey: 'range', yLabel: 'R (m)',
     instruments: Object.freeze({ angle: 'protractor', range: 'distance-tape' }),
     axisInstruments: Object.freeze({ x: 'angle', y: 'range' }),
     parameters: Object.freeze([{ key: 'v0', label: 'Vận tốc ban đầu', unit: 'm/s', min: 1, max: 8, step: 0.5, value: 6 }, { key: 'angle', label: 'Góc phóng', unit: '°', min: 10, max: 80, step: 1, value: 45 }, { key: 'height', label: 'Độ cao đầu', unit: 'm', min: 0, max: 10, step: 0.5, value: 0 }, { key: 'g', label: 'Trọng trường', unit: 'm/s²', min: 5, max: 20, step: 0.1, value: 9.81 }]),
@@ -190,7 +193,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
   Object.freeze({
     id: 'inclined-plane', title: 'Gia tốc trên mặt phẳng nghiêng', description: 'Thay đổi góc nghiêng, đo gia tốc của vật dọc theo mặt phẳng.',
     fit: false,
-    apparatus: ['Máng nghiêng điều chỉnh được', 'Xe lăn', 'Thước đo góc', 'Gia tốc kế'], xKey: 'angle', xLabel: 'θ (°)', yKey: 'acceleration', yLabel: 'a (m/s²)',
+    apparatus: ['Máng nghiêng điều chỉnh được', 'Xe lăn', 'Thước đo góc', 'Gia tốc kế'], xKey: 'angle', xLabel: 'α (°)', yKey: 'acceleration', yLabel: 'a (m/s²)',
     instruments: Object.freeze({ angle: 'protractor', acceleration: 'accelerometer' }),
     axisInstruments: Object.freeze({ x: 'angle', y: 'acceleration' }),
     parameters: Object.freeze([{ key: 'angle', label: 'Góc nghiêng', unit: '°', min: 5, max: 80, step: 1, value: 35 }, { key: 'mass', label: 'Khối lượng', unit: 'kg', min: 0.5, max: 20, step: 0.5, value: 4 }, { key: 'gravity', label: 'Trọng trường', unit: 'm/s²', min: 5, max: 20, step: 0.1, value: 9.81 }, { key: 'mu', label: 'Hệ số ma sát', unit: '', min: 0, max: 1.2, step: 0.01, value: 0.25 }]),
@@ -215,6 +218,7 @@ export function defaultLabSetup(id) {
 export function measureLabExperiment(id, input) {
   const experiment = getLabExperiment(id);
   if (!input || typeof input !== 'object') throw new TypeError('Thiếu thông số thí nghiệm.');
+  if (experiment.normalize) input = experiment.normalize(input);
   const setup = Object.fromEntries(experiment.parameters.map(parameter => {
     const value = input[parameter.key] ?? parameter.value;
     return [parameter.key, parameter.type === 'select' ? value : Number(value)];

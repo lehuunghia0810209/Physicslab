@@ -48,3 +48,11 @@
 #inclined-scene .it.inclined-normal{text-anchor:end}
 .inclined-cg{fill:#fff;stroke:#0c2934;stroke-width:2}
 .iv,.ih,.it,.inclined-axis,.inclined-guide{pointer-events:none}
+
+.inclined-stop{stroke:var(--text-muted,#9fb3b8);stroke-width:6;stroke-linecap:round}
+.iv.inclined-stop-force{stroke:#ff9db0}.ih.inclined-stop-force{fill:#ff9db0}#inclined-scene .it.inclined-stop-force{fill:#ff9db0}
+
+/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
+#inclined-scene .inclined-angle-text{fill:#b9cdd2}.inclined-gesture-hint{color:#b9cdd2}
+#inclined-cart-grip:focus-visible .inclined-cart-ring,#inclined-cart-grip:hover .inclined-cart-ring{stroke:var(--amber);stroke-width:5;filter:drop-shadow(0 0 7px var(--amber))}
+#inclined-grip,#inclined-cart-grip{outline:none}

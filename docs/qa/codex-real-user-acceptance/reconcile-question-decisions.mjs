@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+const inventory=JSON.parse(fs.readFileSync('docs/qa/codex-real-user-acceptance/question-audit-inventory.json','utf8'));
+const decisions=JSON.parse(fs.readFileSync('docs/qa/codex-real-user-acceptance/question-review-decisions.json','utf8'));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().replace(/\s+/g,' ').trim();
+const out=[];for(const q of inventory){const d=decisions[q.id];if(!d)continue;let matched=false,app='';if(q.type==='single'){app=q.options.find(x=>x.id===q.appAnswer)?.text??`ID:${q.appAnswer}`;matched=norm(app)===norm(d.answer)}else if(q.type==='true-false'){app=q.appAnswer.map(x=>x.answer);matched=JSON.stringify(app)===JSON.stringify(d.answer)}else if(q.type==='numeric'){app=`${q.appAnswer} ${q.unit}`;matched=q.unit===d.unit&&Math.abs(q.appAnswer-d.answer)<=Math.max(q.tolerance?.absolute??0,Math.abs(d.answer)*(q.tolerance?.relative??0),Number.EPSILON)}else{app=q.accepted.join(' | ');matched=q.accepted.some(x=>norm(x)===norm(d.answer))}out.push({id:q.id,independent:d.answer,app,matched,basis:d.basis})}
+fs.writeFileSync('docs/qa/codex-real-user-acceptance/question-review-reconciliation.json',JSON.stringify(out,null,2));console.log(JSON.stringify({reviewed:out.length,matched:out.filter(x=>x.matched).length,mismatches:out.filter(x=>!x.matched)},null,2));

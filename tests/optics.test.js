@@ -28,3 +28,13 @@ test('Object at the focal plane produces a collimated image and graph avoids sin
   assert.throws(() => createThinLens({ focalLength: 0, objectDistance: 0.3, objectHeight: 0.02 }), RangeError);
   assert.throws(() => lens.at(NaN), RangeError);
 });
+
+test('Teacher dataset (KHTN 9 notation): f = 0,10 m, d = 0,30 m, h = 0,02 m → d′ = 0,15 m, h′ = 0,01 m, h′/h = d′/d = 0,5, real and inverted', () => {
+  const s = createThinLens({ focalLength: 0.1, objectDistance: 0.3, objectHeight: 0.02 });
+  const dPrime = 1 / (1 / 0.1 - 1 / 0.3); // independent: thin-lens relation
+  near(s.imageDistance, dPrime); near(dPrime, 0.15);
+  near(Math.abs(s.imageHeight), 0.02 * dPrime / 0.3); near(Math.abs(s.imageHeight), 0.01);
+  near(Math.abs(s.magnification), dPrime / 0.3); // h′/h = d′/d for a real image
+  assert.ok(s.magnification < 0 && s.imageHeight < 0, 'signed model value: negative means inverted');
+  assert.equal(s.imageType, 'real');
+});

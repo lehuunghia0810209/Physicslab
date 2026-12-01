@@ -28,6 +28,7 @@ const pages = {
 };
 export function createRouter(main, context) {
   let dispose = () => {}; let sequence = 0; let current = null;
+  let initialRender = true; // on first load keep the natural Tab order (skip link first); focus <main> only after navigation
   async function render() {
     const token = ++sequence;
     dispose(); dispose = () => {};
@@ -50,7 +51,7 @@ export function createRouter(main, context) {
       if (route === 'simulation') { addExperimentGuide(main, id); studioDispose = installSimulationStudio(main, id, context, { returnHash }); promoteSimulationStage(main,id); }
       dispose = () => { studioDispose(); simulationDispose(); };
       document.title = `${route === 'simulation' ? badge || 'Mô phỏng' : document.querySelector('[data-nav].active span')?.textContent || 'PhysicsLab'} · PhysicsLab | EduLab`;
-      window.scrollTo(0, 0); main.focus({ preventScroll: true });
+      window.scrollTo(0, 0); if (!initialRender) main.focus({ preventScroll: true }); initialRender = false;
     } catch (error) {
       if (token !== sequence) return;
       if (isLazyModuleLoadFailure(error)) {

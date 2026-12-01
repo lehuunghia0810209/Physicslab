@@ -1,0 +1,34 @@
+{
+  "before": {
+    "body": 1280,
+    "doc": 1280,
+    "client": 1280,
+    "height": 2464,
+    "viewport": 720
+  },
+  "p1280": {
+    "body": 1280,
+    "doc": 1280,
+    "client": 1280,
+    "height": 2030,
+    "viewport": 720,
+    "mainClass": "sim-mode-explore",
+    "bodyClass": "presentation-mode",
+    "presentationButtons": []
+  },
+  "p1920": {
+    "body": 1920,
+    "doc": 1920,
+    "client": 1920,
+    "height": 2074,
+    "viewport": 1080,
+    "mainClass": "sim-mode-explore",
+    "bodyClass": "presentation-mode",
+    "presentationButtons": []
+  },
+  "pauseCount": 1,
+  "timeDuring": "t = 0,20 s",
+  "stepped": "t = 0,26 s",
+  "reset": "t = 0,00 s",
+  "errors": []
+}

@@ -1,0 +1,108 @@
+{
+ "plan": "c22",
+ "device": "iPhone 13 (Playwright emulation)",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Test Converging Lens on mobile",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 390,
+    "viewport": 390,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 3,
+   "action": "snapshot",
+   "aria": "- main:\n  - paragraph: QUANG HỌC · LỚP 11\n  - heading \"Thấu kính hội tụ\" [level=1]\n  - paragraph: Kéo vật sáng, di chuyển màn hứng và quan sát tia sáng ngay trên bàn quang học.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: KHÁM PHÁ TRỰC TIẾP\n  - status: ✓ Ảnh thật đã hội tụ trên màn\n  - button \"Ảnh thật\"\n  - button \"Ảnh ảo\"\n  - button \"Vật tại F\"\n  - button \"Đưa màn vào nét\"\n  - button \"Vừa khung\"\n  - checkbox \"Hiện tia sáng\" [checked]\n  - text: Hiện tia sáng\n  - 'group \"Bàn quang học: kéo tay nắm VẬT và MÀN; phím mũi tên để dịch chuyển dụng cụ\"':\n    - text: BÀN QUANG HỌC · TIA SÁNG F F′ 2F 2F′\n    - slider \"Kéo màn hứng\"\n    - slider \"Kéo vật sáng\": A B\n    - slider \"Kéo tiêu điểm ảnh F′ để đổi tiêu cự\"\n    - text: ← KÉO VẬT THẤU KÍNH KÉO MÀN →\n  - paragraph: Kéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.\n  - text: Khoảng cách ảnh dᵢ\n  - strong: 0,15\n  - text: m Độ phóng đại m\n  - strong: \"-0,50\"\n  - text: lần Chiều cao ảnh hᵢ\n  - strong: \"-0,01\"\n  - text: m Tính chất ảnh\n  - strong: Ảnh thật\n  - text: ngược chiều\n  - complementary:\n    - heading \"Thử thay đổi điều kiện\" [level=2]\n    - text: Tiêu cự f\n    - strong: 0,10 m\n    - slider \"Tiêu cự f\": \"0.1\"\n    - text: Khoảng cách vật dₒ\n    - strong: 0,30 m\n    - slider \"Khoảng cách vật dₒ\": \"0.3\"\n    - text: Chiều cao vật hₒ\n    - strong: 0,02 m\n    - slider \"Chiều cao vật hₒ\": \"0.02\"\n    - paragraph: 1/f = 1/dₒ + 1/dᵢ · 10,00 = 3,33 + 6,67 m⁻¹\n    - status: Vị trí màn trùng với ảnh thật.\n    - group: Giải thích và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo vật lại gần hoặc ra xa thấu kính, quan sát ảnh.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Vật trong tiêu cự\"\n        - button \"02 Tại tiêu điểm\"\n        - button \"03 Ngoài 2f\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 4,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c22\\01-lens-canvas.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 7,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 9,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c22\\02-lens-controls.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 10,
+   "action": "tap",
+   "note": "Test virtual image preset if present",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 11,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 12,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\c22\\03-lens-virtual.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  }
+ ],
+ "consoleErrors": []
+}

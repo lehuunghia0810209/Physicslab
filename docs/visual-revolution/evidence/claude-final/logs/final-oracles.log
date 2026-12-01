@@ -1,0 +1,22 @@
+✔ Lorentz orbit: every sample lies on a circle of radius mv⊥/|q|B centred at (0, sign(q)·r) (1.7913ms)
+✔ Friction: static friction equals |F| up to μs·mg, kinetic friction is μk·mg independent of F and opposes motion (0.7558ms)
+✔ Spring: restoring force −kx points to equilibrium and energy ½kA² is conserved (0.548ms)
+✔ Circuit: series cells share one current I = ΣE/R; ideal parallel cells are reported as a conflict (1.4508ms)
+✔ Faraday: induced current sign follows ε = −N dΦ/dt (I > 0 exactly when the flux is decreasing) (0.2356ms)
+✔ log angles for max 1e6 Pa (1..1000 kPa, 3 decades over 270 deg) (0.6924ms)
+✔ angle follows the exact log formula between ticks (0.1737ms)
+✔ clamps to dial range (0.8204ms)
+✔ invalid pressures sit at min and never leak NaN (1.343ms)
+✔ markup has unit, log note and over/under indication (1.196ms)
+✔ gradient ids are unique per position and bad geometry is sanitised (0.5739ms)
+✔ Gas catalog and model use work done by gas consistently in the first law (1.0284ms)
+✔ Projectile independent SI oracle covers canonical, horizontal, elevated and parameter limits (1.3567ms)
+✔ Kinetic friction stays mu_k N when pull changes, while net force and acceleration change (0.5641ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.3487

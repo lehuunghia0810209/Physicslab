@@ -1,0 +1,19 @@
+PASS Friction force anchors at rope hook; normal at contact; gravity at CG
+PASS Friction pull 22 to 40 N scales arrow and keeps kinetic friction constant
+PASS Friction HUD separates named quantities and shows resultant and acceleration
+PASS Mobile friction separates resultant/acceleration from block and keeps caption outside scene
+PASS Fast friction block continues moving until model endpoint
+PASS Newton contact normal, fixed force scale, zero force and separate resultant
+PASS Spring restoring-force arrow changes with stiffness and marks truncation
+PASS Inclined normal starts at contact and force scale is disclosed
+PASS Collision cart faces stay separated immediately before and after contact
+PASS Wave particles keep material x coordinates in traveling, standing and interference modes
+PASS Lens virtual image cannot be focused on screen; focal singularity stays finite
+PASS Electric field uses equal physical scale on both coordinate axes
+PASS Magnetic force is perpendicular to rendered velocity at interior frame
+PASS Ideal gas thermometer uses kelvin and exchanger follows heating or cooling
+PASS Circuit explains conventional current, opposite electron direction and qualitative animation
+PASS Projectile independent geometry at six flight frames and comparison rescale
+PASS Projectile UI readouts and graph cursors follow SI oracle at six frames
+PASS Projectile parameter edits register quick-action listeners only once per mount
+PASS Saving comparison preserves paused projectile model time and rendered position

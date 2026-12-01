@@ -1,0 +1,17 @@
+┌─────────┬───────────┬──────────┬──────────────────────┬──────┬─────────┬───────────┐
+│ (index) │ label     │ throttle │ id                   │ fps  │ busyPct │ longTasks │
+├─────────┼───────────┼──────────┼──────────────────────┼──────┼─────────┼───────────┤
+│ 0       │ 'final-1' │ '1×'     │ 'wave-on-string'     │ 60.2 │ 12.5    │ 0         │
+│ 1       │ 'final-1' │ '1×'     │ 'ideal-gas'          │ 60.1 │ 15      │ 0         │
+│ 2       │ 'final-1' │ '1×'     │ 'magnetic-field'     │ 60.1 │ 18.1    │ 0         │
+│ 3       │ 'final-1' │ '1×'     │ 'projectile-motion'  │ 60.1 │ 17.4    │ 0         │
+│ 4       │ 'final-1' │ '1×'     │ 'newton'             │ 60.2 │ 21.1    │ 0         │
+│ 5       │ 'final-1' │ '1×'     │ 'spring-oscillation' │ 60.1 │ 13.9    │ 0         │
+│ 6       │ 'final-1' │ '4×'     │ 'wave-on-string'     │ 59.3 │ 33.8    │ 0         │
+│ 7       │ 'final-1' │ '4×'     │ 'ideal-gas'          │ 59.5 │ 81.5    │ 0         │
+│ 8       │ 'final-1' │ '4×'     │ 'magnetic-field'     │ 58.8 │ 90.4    │ 0         │
+│ 9       │ 'final-1' │ '4×'     │ 'projectile-motion'  │ 58.7 │ 76.7    │ 0         │
+│ 10      │ 'final-1' │ '4×'     │ 'newton'             │ 60.4 │ 13.7    │ 0         │
+│ 11      │ 'final-1' │ '4×'     │ 'spring-oscillation' │ 60.4 │ 46.4    │ 0         │
+└─────────┴───────────┴──────────┴──────────────────────┴──────┴─────────┴───────────┘
+{"label":"final-1","heapStartMB":1.29,"heapAfter180RoutesMB":4.28,"heapAfter360RoutesMB":4.38,"listeners":{"domNodes":354}}

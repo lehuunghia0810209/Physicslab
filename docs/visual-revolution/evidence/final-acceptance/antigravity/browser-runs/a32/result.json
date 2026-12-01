@@ -1,0 +1,131 @@
+{
+ "plan": "a32",
+ "device": "desktop 1280x720",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Check Newton at 1280x720 laptop viewport",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 2,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1280,
+    "viewport": 1280,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 3,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a32\\01-1280-newton.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 4,
+   "action": "goto",
+   "note": "Check Magnetic Field at 1280x720",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 6,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1280,
+    "viewport": 1280,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 7,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a32\\02-1280-magnetic.png",
+   "ok": true,
+   "url": "/#/simulation/magnetic-field"
+  },
+  {
+   "i": 8,
+   "action": "goto",
+   "note": "Check Electric Circuits at 1280x720",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1280,
+    "viewport": 1280,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a32\\03-1280-circuits.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 12,
+   "action": "goto",
+   "note": "Check Virtual Lab at 1280x720",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 14,
+   "action": "measureOverflow",
+   "overflow": {
+    "docWidth": 1280,
+    "viewport": 1280,
+    "horizontalScroll": false
+   },
+   "ok": true,
+   "url": "/#/lab"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\a32\\04-1280-lab.png",
+   "ok": true,
+   "url": "/#/lab"
+  }
+ ],
+ "consoleErrors": []
+}

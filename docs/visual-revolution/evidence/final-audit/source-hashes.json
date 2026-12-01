@@ -1,0 +1,82 @@
+﻿[
+    {
+        "path":  "src/app/shell.js",
+        "sha256":  "29F59B848B109CA2F006FFDDCDE247707E68F93861C2E1B302666F232DD9DD20"
+    },
+    {
+        "path":  "src/data/registry.js",
+        "sha256":  "AF2FA6429E00EE8E9477B30B066422A9D6CC179F3A6B019A3C10FD61AB048BCD"
+    },
+    {
+        "path":  "src/main.js",
+        "sha256":  "6ED671794010B37CFDB16024C982B71D0C3A6A5140DE592520D508154DDACB87"
+    },
+    {
+        "path":  "src/pages/circuit-workbench.js",
+        "sha256":  "CE54FEF8A27DE6AF745C823C454364F1122AEC60F49D9B0DFAA512550AC26650"
+    },
+    {
+        "path":  "src/pages/home.js",
+        "sha256":  "C724805E42033DCD2730CD09F3F64BF61EEEB041C72EC523AAEF054C737416E1"
+    },
+    {
+        "path":  "src/pages/lab-discovery.js",
+        "sha256":  "9C026514ABB454C75A7C23BD4C6BD53442E1FF941D72705D594C4B24F9207CB4"
+    },
+    {
+        "path":  "src/simulations/friction/index.js",
+        "sha256":  "012B6A339292AE3A77C491609B0FBC2157BD9B3AD4256E44B0425AB265FE22FC"
+    },
+    {
+        "path":  "src/simulations/inclined/index.js",
+        "sha256":  "F320C5E09EDDFFE799D1D5BDCF84864CAEC808E29C83C54E1285B478CE75F693"
+    },
+    {
+        "path":  "src/simulations/mechanics-apparatus.js",
+        "sha256":  "ACEEEED1D4FAD42A706AF4A93D60BA77332D0431D6C04DAC4A908B0F8234C33D"
+    },
+    {
+        "path":  "src/simulations/mechanics-view.js",
+        "sha256":  "612AC5D6416764D8FA38F21BA69DAEA2AADB2E574876F30C0E1AB6720FD47FD5"
+    },
+    {
+        "path":  "src/simulations/newton/index.js",
+        "sha256":  "E0FD541650176D013C3973029AFC456D4CA57CA7CF69BB7DA02EA9AEFCCC6A6B"
+    },
+    {
+        "path":  "src/simulations/newton/newton.css",
+        "sha256":  "0A434651435655A7DC4F3B8D09220CB7A1445C7401307E4DD68B3D32FB840785"
+    },
+    {
+        "path":  "src/simulations/projectile/index.js",
+        "sha256":  "CB9EDBF5B0EDF5087634E54305C70D19C24476E26139D15F2E723E6F1DF04C01"
+    },
+    {
+        "path":  "src/simulations/projectile/projectile.css",
+        "sha256":  "410F400244C034E8E4546CE0B8B32CA0D646B74CE730BEA30E46FD1DD1DCE704"
+    },
+    {
+        "path":  "src/simulations/projectile/scene.js",
+        "sha256":  "50476DA788B020487A7EC39E4837CBED4CAFDF842E8EF023223C832A4557A542"
+    },
+    {
+        "path":  "src/simulations/simulation-first-half.css",
+        "sha256":  "C7C9B3A208327A4E0113EF5E1327C023553B1A33196D4E0C034C3707CC772CBA"
+    },
+    {
+        "path":  "src/simulations/thermal/index.js",
+        "sha256":  "81B9BF0B7CC83822C4838D1ED50E4220DF712B44DE2B2B8DDE785766857FEEA2"
+    },
+    {
+        "path":  "src/styles/tokens.css",
+        "sha256":  "434E1983D5C3A9D381CC8A63FC81F0C248CA42E18A844E2E9DE6A3D2309D2C40"
+    },
+    {
+        "path":  "scripts/scientific-audit.cjs",
+        "sha256":  "4F7E81EE2E418D1AE11EDB1050649ABB9A8248EA37B05710D0B249314D284DA4"
+    },
+    {
+        "path":  "tests/scientific-oracles.test.js",
+        "sha256":  "5B0CB75EA16D963D6E26C0F42B16F3842C6E4D015001963C3B012209B4C4340E"
+    }
+]

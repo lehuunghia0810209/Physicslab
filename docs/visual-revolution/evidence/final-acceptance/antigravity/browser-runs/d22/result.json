@@ -1,0 +1,102 @@
+{
+ "plan": "d22",
+ "device": "desktop 1280x720",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 2,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d22\\01-proj-1280-light.png",
+   "ok": true,
+   "url": "/#/simulation/projectile-motion"
+  },
+  {
+   "i": 3,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 4,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 5,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d22\\02-friction-1280-light.png",
+   "ok": true,
+   "url": "/#/simulation/friction"
+  },
+  {
+   "i": 6,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 7,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 8,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d22\\03-work-1280-light.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 9,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 11,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d22\\04-momentum-1280-light.png",
+   "ok": true,
+   "url": "/#/simulation/momentum-collision"
+  },
+  {
+   "i": 12,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/spring-oscillation"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/spring-oscillation"
+  },
+  {
+   "i": 14,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\d22\\05-spring-1280-light.png",
+   "ok": true,
+   "url": "/#/simulation/spring-oscillation"
+  }
+ ],
+ "consoleErrors": []
+}

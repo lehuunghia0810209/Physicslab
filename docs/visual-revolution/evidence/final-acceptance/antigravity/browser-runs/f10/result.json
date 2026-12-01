@@ -1,0 +1,163 @@
+{
+ "plan": "f10",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Click HS/GV toggle button in header",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 4,
+   "action": "focused",
+   "note": "Check exact accessible name of HS/GV button",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "GV · Đang ở chế độ giáo viên. Chuyển sang học sinh",
+    "id": "role-toggle",
+    "rect": [
+     1128,
+     17,
+     105,
+     44
+    ],
+    "outline": "none 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 5,
+   "action": "snapshot",
+   "note": "Check GV toolbar button and Teacher Studio on Newton",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n  - heading \"Định luật II Newton\" [level=1]\n  - paragraph: Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n  - link \"Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: SÂN THÍ NGHIỆM LỰC t = 0,00 s\n  - group \"Mô phỏng khối chịu lực trên mặt bàn nằm ngang\":\n    - text: KÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\n    - img:\n      - slider \"Kéo khối để xem các thời điểm chuyển động\": 5 kg\n      - slider \"Kéo tay nắm để thay đổi lực tác dụng\": +22,00 N\n    - status: ĐẨY SANG PHẢI\n  - paragraph: \"Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\"\n  - group \"Tình huống thử nhanh\":\n    - button \"Cân bằng\"\n    - button \"Đẩy phải\"\n    - button \"Đẩy trái\"\n    - checkbox \"Hiện vectơ\" [checked]\n    - text: Hiện vectơ\n  - button \"▶ Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"⏮ Thả lại từ đầu\"\n  - button \"↺ Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 – 3,17 s\n  - slider \"Thời điểm mô phỏng\": \"0\"\n  - text: Gia tốc\n  - strong: 2,93\n  - text: m/s² Hợp lực\n  - strong: 14,64\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Độ dời\n  - strong: 0,00\n  - text: m Ma sát\n  - strong: 7,36\n  - text: \"N\"\n  - status: Hợp lực 14,64 N tạo gia tốc 2,93 m/s². Đổi khối lượng để quan sát a = Fₕ/m.\n  - complementary:\n    - heading \"Tùy chỉnh điều kiện\" [level=2]\n    - text: SI\n    - paragraph: Thử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n    - text: Khối lượng\n    - status: 5,00 kg\n    - slider \"Khối lượng\": \"5\"\n    - text: Lực tác dụng\n    - status: 22,00 N\n    - slider \"Lực tác dụng\": \"22\"\n    - text: Hệ số ma sát\n    - status: 0,15\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: Trọng trường\n    - status: 9,81 m/s²\n    - slider \"Trọng trường\": \"9.8\"\n    - group: Giả thiết và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đứng yên\"\n        - button \"02 Lực 20 N\"\n        - button \"03 Lực 60 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Cấu hình được lưu riêng trên trình duyệt này.",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f10\\01-01-newton-gv-toolbar.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 7,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 9,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "note": "Wait for run to finish",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "note": "Replay mixed-force trajectory",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "note": "Pause during early +22 N segment using GV toolbar",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 13,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f10\\02-02-newton-replay-before-change.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 16,
+   "action": "snapshot",
+   "note": "Check F, label, status in +22 N segment",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n  - heading \"Định luật II Newton\" [level=1]\n  - paragraph: Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n  - link \"Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: SÂN THÍ NGHIỆM LỰC t = 0,53 s\n  - group \"Mô phỏng khối chịu lực trên mặt bàn nằm ngang\":\n    - text: KÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\n    - img:\n      - slider \"Kéo khối để xem các thời điểm chuyển động\": 5 kg\n      - slider \"Kéo tay nắm để thay đổi lực tác dụng\": +22,00 N\n    - status: ĐẨY SANG PHẢI\n  - paragraph: \"Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\"\n  - group \"Tình huống thử nhanh\":\n    - button \"Cân bằng\"\n    - button \"Đẩy phải\"\n    - button \"Đẩy trái\"\n    - checkbox \"Hiện vectơ\" [checked]\n    - text: Hiện vectơ\n  - button \"▶ Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"⏮ Thả lại từ đầu\"\n  - button \"↺ Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 – 3,68 s\n  - slider \"Thời điểm mô phỏng\": \"145\"\n  - text: Gia tốc\n  - strong: 2,93\n  - text: m/s² Hợp lực\n  - strong: 14,64\n  - text: N Vận tốc\n  - strong: 1,56\n  - text: m/s Độ dời\n  - strong: 0,42\n  - text: m Ma sát\n  - strong: 7,36\n  - text: \"N\"\n  - status: Hợp lực 14,64 N tạo gia tốc 2,93 m/s². Đổi khối lượng để quan sát a = Fₕ/m.\n  - complementary:\n    - heading \"Tùy chỉnh điều kiện\" [level=2]\n    - text: SI\n    - paragraph: Thử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n    - text: Khối lượng\n    - status: 5,00 kg\n    - slider \"Khối lượng\": \"5\"\n    - text: Lực tác dụng\n    - status: \"-45,00 N\"\n    - slider \"Lực tác dụng\": \"-45\"\n    - text: Hệ số ma sát\n    - status: 0,15\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: Trọng trường\n    - status: 9,81 m/s²\n    - slider \"Trọng trường\": \"9.8\"\n    - group: Giả thiết và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đứng yên\"\n        - button \"02 Lực 20 N\"\n        - button \"03 Lực 60 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Đã dừng mô phỏng tại trạng thái hiện tại.",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 17,
+   "action": "setRange",
+   "note": "Scrub past change into -45 N segment",
+   "value": "745",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 18,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f10\\03-03-newton-replay-after-change.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 20,
+   "action": "snapshot",
+   "note": "Check F, label, status in -45 N segment",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP\n  - heading \"Định luật II Newton\" [level=1]\n  - paragraph: Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?\n  - link \"Thư viện mô phỏng\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - button \"⏸ Dừng để phân tích\"\n  - text: SÂN THÍ NGHIỆM LỰC t = 2,74 s\n  - group \"Mô phỏng khối chịu lực trên mặt bàn nằm ngang\":\n    - text: KÉO TAY NẮM MÀU VÀNG Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA\n    - img:\n      - slider \"Kéo khối để xem các thời điểm chuyển động\": 5 kg\n      - slider \"Kéo tay nắm để thay đổi lực tác dụng\": \"-45,00 N\"\n    - status: ĐẨY SANG TRÁI\n  - paragraph: \"Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.\"\n  - group \"Tình huống thử nhanh\":\n    - button \"Cân bằng\"\n    - button \"Đẩy phải\"\n    - button \"Đẩy trái\"\n    - checkbox \"Hiện vectơ\" [checked]\n    - text: Hiện vectơ\n  - button \"▶ Chạy\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"⏮ Thả lại từ đầu\"\n  - button \"↺ Đặt lại\"\n  - text: Tốc độ\n  - combobox \"Tốc độ phát\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Tua thời gian 0 – 3,68 s\n  - slider \"Thời điểm mô phỏng\": \"745\"\n  - text: Gia tốc\n  - strong: \"-7,53\"\n  - text: m/s² Hợp lực\n  - strong: \"-37,64\"\n  - text: N Vận tốc\n  - strong: \"-7,82\"\n  - text: m/s Độ dời\n  - strong: \"-0,73\"\n  - text: m Ma sát\n  - strong: 7,36\n  - text: \"N\"\n  - status: \"Hợp lực -37,64 N tạo gia tốc -7,53 m/s². Đổi khối lượng để quan sát a = Fₕ/m. Lực đã đổi tại t = 1,33 s: vị trí và vận tốc giữ liên tục, chỉ gia tốc đổi.\"\n  - complementary:\n    - heading \"Tùy chỉnh điều kiện\" [level=2]\n    - text: SI\n    - paragraph: Thử ngay trên sân mô phỏng trước; những điều kiện khác có thể đổi ở đây.\n    - text: Khối lượng\n    - status: 5,00 kg\n    - slider \"Khối lượng\": \"5\"\n    - text: Lực tác dụng\n    - status: \"-45,00 N\"\n    - slider \"Lực tác dụng\": \"-45\"\n    - text: Hệ số ma sát\n    - status: 0,15\n    - slider \"Hệ số ma sát\": \"0.15\"\n    - text: Trọng trường\n    - status: 9,81 m/s²\n    - slider \"Trọng trường\": \"9.8\"\n    - group: Giả thiết và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Đứng yên\"\n        - button \"02 Lực 20 N\"\n        - button \"03 Lực 60 N\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - region \"Teacher Studio\":\n    - text: TEACHER STUDIO\n    - heading \"Điều phối tiết học\" [level=2]\n    - paragraph: Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.\n    - button \"Lưu cấu hình\"\n    - button \"Khôi phục\"\n    - button \"Dừng để phân tích\"\n    - group \"Lớp hiển thị\":\n      - text: Lớp hiển thị\n      - checkbox \"Số đo\" [checked]\n      - text: Số đo\n      - checkbox \"Vectơ\" [checked]\n      - text: Vectơ\n      - checkbox \"Đồ thị\" [checked]\n      - text: Đồ thị\n      - checkbox \"Giải thích\" [checked]\n      - text: Giải thích\n    - status: Đã dừng mô phỏng tại trạng thái hiện tại.",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  }
+ ],
+ "consoleErrors": []
+}

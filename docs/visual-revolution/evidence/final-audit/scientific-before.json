@@ -1,0 +1,104 @@
+{
+  "label": "before",
+  "checks": [
+    {
+      "name": "Friction force anchors at rope hook; normal at contact; gravity at CG",
+      "status": "FAIL",
+      "error": "263.59999999999997 != 305.59999999999997"
+    },
+    {
+      "name": "Friction pull 22 to 40 N scales arrow and keeps kinetic friction constant",
+      "status": "PASS",
+      "evidence": [
+        {
+          "force": 0,
+          "friction": "0,00",
+          "length": 0
+        },
+        {
+          "force": 5,
+          "friction": "-5,00",
+          "length": 7.5
+        },
+        {
+          "force": 22,
+          "friction": "-12,26",
+          "length": 33
+        },
+        {
+          "force": 38,
+          "friction": "-12,26",
+          "length": 57
+        },
+        {
+          "force": 40,
+          "friction": "-12,26",
+          "length": 60
+        },
+        {
+          "force": -40,
+          "friction": "12,26",
+          "length": 60
+        }
+      ]
+    },
+    {
+      "name": "Friction HUD separates named quantities and shows resultant and acceleration",
+      "status": "FAIL",
+      "error": "The input did not match the regular expression /F kéo/. Input:\n\n'F = 38,00 N · Fms = 12,26 N'\n"
+    },
+    {
+      "name": "Fast friction block continues moving until model endpoint",
+      "status": "FAIL",
+      "error": "631 -> 631"
+    },
+    {
+      "name": "Projectile independent geometry at six flight frames and comparison rescale",
+      "status": "FAIL",
+      "error": "page.evaluate: Error: Missing downward acceleration vector\n    at eval (eval at evaluate (:370:30), <anonymous>:18:93)\n    at async <anonymous>:396:30"
+    },
+    {
+      "name": "Projectile UI readouts and graph cursors follow SI oracle at six frames",
+      "status": "PASS",
+      "evidence": [
+        {
+          "t": 0,
+          "x": "0,00",
+          "y": "10,00",
+          "graphs": []
+        },
+        {
+          "t": 0.6934368484845242,
+          "x": "12,01",
+          "y": "14,58",
+          "graphs": []
+        },
+        {
+          "t": 1.0207390409692196,
+          "x": "17,68",
+          "y": "15,10",
+          "graphs": []
+        },
+        {
+          "t": 2.080310545453573,
+          "x": "36,03",
+          "y": "9,58",
+          "graphs": []
+        },
+        {
+          "t": 2.770973646544159,
+          "x": "47,99",
+          "y": "0,05",
+          "graphs": []
+        },
+        {
+          "t": 2.773747393938097,
+          "x": "48,04",
+          "y": "0,00",
+          "graphs": []
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

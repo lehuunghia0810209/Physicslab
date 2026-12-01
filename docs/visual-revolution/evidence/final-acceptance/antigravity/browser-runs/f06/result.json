@@ -1,0 +1,136 @@
+{
+ "plan": "f06",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Switch to GV mode",
+   "ok": false,
+   "error": "locator.click: Timeout 5000ms exceeded.",
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 4,
+   "action": "click",
+   "note": "Check y-axis label vs SVG scale note at 35 deg",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f06\\01-01-incline-35deg-gv-toolbar.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 7,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 9,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "note": "Let 30 deg slide reach end-stop + 0.8s",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 11,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 12,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 13,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f06\\02-02-incline-vt-graph.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 16,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 18,
+   "action": "snapshot",
+   "note": "Check Teacher Studio checkboxes",
+   "aria": "- main:\n  - paragraph: CƠ HỌC · LỚP 10\n  - heading \"Mặt phẳng nghiêng\" [level=1]\n  - paragraph: Kéo góc dốc, đặt xe ở vị trí muốn thả rồi quan sát lực và chuyển động.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\"\n    - button \"Phân tích\" [pressed]\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh THÍ NGHIỆM TƯƠNG TÁC · CƠ HỌC\"\n  - strong: t = 3,48 s\n  - group \"Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt\":\n    - text: \"m x y Px = 19,62 N Py = 33,98 N P = 39,24 N N = 33,98 N Fmsn ≤ 8,50 N Qchặn ≥ 11,12 N Lực vẽ cùng tỉ lệ: 80 đv SVG ↔ P = 39,24 N\"\n    - slider \"Di chuyển xe đến vị trí thả trên máng\"\n    - slider \"Kéo lên hoặc xuống để đổi góc dốc\"\n    - text: \"θ = 30° Chiều dài dốc mô phỏng: 10 m · bỏ qua lực cản không khí\"\n  - paragraph: Kéo tay nắm tròn phía trên để chỉnh góc; kéo chấm tròn trên xe để chọn vị trí thả. Thử tăng góc vượt ngưỡng ma sát.\n  - button \"Dốc nhẹ 15°\"\n  - button \"Dốc 35°\"\n  - button \"Dốc 55°\"\n  - checkbox \"Hiện các lực\" [checked]\n  - text: Hiện các lực\n  - button \"Chạy lại\"\n  - button \"Tiến một bước thời gian\": ⏭ Bước\n  - button \"Tạm dừng\"\n  - button \"Đặt lại vị trí xe\"\n  - text: Tốc độ\n  - combobox \"Tốc độ\":\n    - option \"0,5×\"\n    - option \"1×\" [selected]\n    - option \"2×\"\n  - text: Gia tốc\n  - strong: 0,00\n  - text: m/s² Lực xuống dốc\n  - strong: 19,62\n  - text: N Phản lực\n  - strong: 33,98\n  - text: N Ma sát\n  - strong: ≤ 8,50\n  - text: N Vận tốc\n  - strong: 0,00\n  - text: m/s Đã trượt\n  - strong: 10,00\n  - text: m Tua thời gian 0 → 3,48 s\n  - slider \"Thời gian mô phỏng\": \"1000\"\n  - complementary:\n    - heading \"Thiết lập mặt phẳng\" [level=2]\n    - text: SI Góc nghiêng θ\n    - slider \"Góc nghiêng θ\": \"30\"\n    - text: 30 ° Khối lượng m\n    - slider \"Khối lượng m\": \"4\"\n    - text: 4,00 kg Trọng trường g\n    - slider \"Trọng trường g\": \"9.8\"\n    - text: 9,81 m/s² Hệ số ma sát μ\n    - slider \"Hệ số ma sát μ\": \"0.25\"\n    - text: 0,25\n    - button \"Khôi phục cấu hình\"\n    - status: \"Vật chạm chặn với vận tốc 7,46 m/s rồi dừng hẳn (va chạm mềm). Trên chặn: v = 0, a = 0, ΣF = 0 và F_msn + Q = P·sinθ = 19,62 N. Cách chia giữa hai lực không xác định được từ cân bằng (F_msn ≤ μN), nên Q ≥ 11,12 N; hình vẽ trường hợp F_msn = μN.\"\n    - paragraph: F∥ = 19,62 N · Fma sát = 8,50 N\n    - group: Giả định của mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Dốc 10°\"\n        - button \"02 Dốc 30°\"\n        - button \"03 Dốc 60°\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước\n  - heading \"Quan sát vận tốc\" [level=2]\n  - paragraph: Thời gian và tốc độ được lấy từ phương trình chuyển động thẳng biến đổi đều trên mặt dốc.\n  - heading \"Vận tốc khi trượt · v–t\" [level=3]\n  - text: m/s\n  - img \"Đồ thị Vận tốc khi trượt · v–t, đơn vị m/s\": 0 2 4 6 8 0 1 2 3 t (s)\n  - paragraph: t = 3,48 s · Vận tốc khi trượt = 0,00 m/s\n  - text: Chạm vào đường để đọc số liệu\n  - group \"Tùy chọn đồ thị\":\n    - button \"Phóng to trục thời gian\": ＋\n    - button \"Thu nhỏ trục thời gian\" [disabled]: −\n    - button \"Đưa đồ thị về vừa khung\" [disabled]: ⊞\n    - button \"Xuất dữ liệu đồ thị CSV\": CSV ↓\n    - button \"Dịch khung đồ thị sang trái\" [disabled]: ←\n    - button \"Dịch khung đồ thị sang phải\" [disabled]: →",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  },
+  {
+   "i": 19,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f06\\03-03-incline-teacher-studio.png",
+   "ok": true,
+   "url": "/#/simulation/inclined-plane"
+  }
+ ],
+ "consoleErrors": []
+}

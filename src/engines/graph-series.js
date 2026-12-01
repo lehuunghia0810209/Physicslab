@@ -21,7 +21,9 @@ export function seriesBounds(series, xKey, yKey) {
     }
   }
   if (!count) throw new RangeError('Đồ thị chưa có dữ liệu.');
-  const span = yMax - yMin || Math.max(Math.abs(yMax), 1);
+  // Round-off (a node of a standing wave gives ~1e-16) must not be magnified into a fake oscillation.
+  const spread = yMax - yMin, size = Math.max(Math.abs(yMin), Math.abs(yMax));
+  const span = spread > 1e-9 * Math.max(1, size) ? spread : Math.max(size, 1);
   return { xMin, xMax, low: yMin - span * 0.12, high: yMax + span * 0.12 };
 }
 
@@ -34,4 +36,15 @@ export function nearestSeriesPoint(points, xKey, xValue) {
     if (Number.isFinite(distance) && distance < best) { best = distance; nearest = point; }
   }
   return nearest;
+}
+
+/** Round-number axis ticks inside [min, max] (1–2–5 steps) and the decimals their step needs. */
+export function niceTicks(min, max, count = 4) {
+  const span = max - min;
+  if (!(span > 0) || !Number.isFinite(span)) return { ticks: [min], decimals: 2 };
+  const raw = span / count, magnitude = 10 ** Math.floor(Math.log10(raw)), n = raw / magnitude;
+  const step = (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * magnitude;
+  const ticks = [];
+  for (let i = Math.ceil(min / step - 1e-9); i * step <= max + step * 1e-9; i++) ticks.push(Math.abs(i * step) < step * 1e-9 ? 0 : i * step);
+  return { ticks, decimals: Math.min(6, Math.max(0, -Math.floor(Math.log10(step) + 1e-9))) };
 }

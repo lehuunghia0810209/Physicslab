@@ -2,6 +2,7 @@
  * The graphical presentation is not used as a source of scientific measurements.
  */
 import { getLabExperiment } from './lab-experiments.js';
+import { waveLength } from './lab-16-physics.js';
 
 export const BENCH_SIZE = Object.freeze({ width: 960, height: 540 });
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -78,7 +79,7 @@ export function benchHandlePoint(id, setup) {
 
 export function benchGuidance(id) {
   return ({
-    'newton-second-law': ['Dùng chuột kéo mũi tên lực ở đầu xe.', 'Khối lượng không đổi: lực tổng hợp càng lớn thì gia tốc càng lớn.', 'Thử đổi khối lượng để kiểm tra a = Fnet/m.'],
+    'newton-second-law': ['Dùng chuột kéo mũi tên lực ở đầu xe.', 'Khối lượng không đổi: lực tổng hợp càng lớn thì gia tốc càng lớn.', 'Thử đổi khối lượng để kiểm tra a = ΣF/m.'],
     friction: ['Kéo lực kế, quan sát khi nào xe bắt đầu trượt.', 'Lực ma sát nghỉ tự điều chỉnh cho đến ngưỡng cực đại.', 'So sánh với ma sát trượt khi vật đã chuyển động.'],
     'work-energy': ['Kéo mốc đích đến trên đường ray.', 'Quan sát quãng đường liên hệ với công của lực.', 'Đối chiếu công tổng với độ biến thiên động năng.'],
     'momentum-collision': ['Thay đổi vận tốc xe A bằng mũi tên trên xe.', 'Bấm Chạy để thấy hai xe tiến đến và bật ra.', 'Tổng động lượng không đổi nếu hệ cô lập.'],
@@ -98,7 +99,7 @@ export function benchLocalObservation(id,setup,point,time=0) {
   if (!point || !Number.isFinite(point.x) || !Number.isFinite(time)) return null;
   if (id === 'wave-speed' || id === 'wave-interference') {
     const x = Math.max(0,(point.x-128)/42);
-    const phase=2*Math.PI*(x/setup.wavelength-setup.frequency*time);
+    const phase=2*Math.PI*(x/waveLength(setup)-setup.frequency*time);
     const local=id==='wave-speed'
       ? 0.5*Math.sin(phase)
       : setup.amplitude*(Math.sin(phase)+Math.sin(phase+(setup.phaseDifference||0)*Math.PI/180));

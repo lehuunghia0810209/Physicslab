@@ -1,0 +1,228 @@
+{
+ "plan": "f13",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "ok": false,
+   "error": "locator.click: Timeout 5000ms exceeded.",
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 4,
+   "action": "press",
+   "note": "Delete wire via keyboard (R2-04)",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 6,
+   "action": "focused",
+   "note": "Check focus stays on bench after wire Delete",
+   "focused": {
+    "tag": "BODY",
+    "role": null,
+    "name": "Đi đến nội dung\n    PhysicsLabKHÁM PHÁ QUY LUẬT TỰ NHIÊN\n    Thuộc hệ sinh thái ",
+    "id": "",
+    "rect": [
+     0,
+     -783,
+     1440,
+     2155
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 7,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 9,
+   "action": "press",
+   "note": "Delete bulb via keyboard (R2-04)",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 11,
+   "action": "focused",
+   "note": "Check focus stays on bench after part Delete",
+   "focused": {
+    "tag": "BODY",
+    "role": null,
+    "name": "Đi đến nội dung\n    PhysicsLabKHÁM PHÁ QUY LUẬT TỰ NHIÊN\n    Thuộc hệ sinh thái ",
+    "id": "",
+    "rect": [
+     0,
+     -783,
+     1440,
+     2155
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 12,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 13,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 14,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 15,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 16,
+   "action": "click",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 18,
+   "action": "click",
+   "note": "Attempt self-wiring (R2-05 / N-02)",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 19,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 20,
+   "action": "snapshot",
+   "note": "Verify self-wiring refused",
+   "aria": "- main:\n  - paragraph: ĐIỆN HỌC · LỚP 11\n  - heading \"Lắp mạch điện một chiều\" [level=1]\n  - paragraph: Kéo linh kiện, nối dây, đóng công tắc và đặt đồng hồ đo trên chính mạch bạn tạo.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh\"\n  - region \"Bàn lắp mạch điện tương tác\":\n    - text: VIRTUAL LAB / ĐIỆN HỌC\n    - heading \"Hãy tự lắp một mạch điện.\" [level=2]\n    - paragraph:\n      - text: Chọn linh kiện, đặt lên bàn,\n      - strong: chạm hai đầu nối\n      - text: để kéo dây. Mạch sáng lên khi bạn lắp đúng.\n    - text: DC · Mô hình lí tưởng\n    - group \"Bài thực hành mẫu\":\n      - text: \"Bắt đầu với:\"\n      - button \"● Mạch nối tiếp\"\n      - button \"◎ Mạch song song\"\n      - button \"＋ Bàn trống\" [pressed]\n    - group \"Khay dụng cụ\":\n      - text: Khay dụng cụ Chạm để thêm · Hoặc kéo vào bàn\n      - button \"🔋 Nguồn điện\"\n      - button \"💡 Bóng đèn\"\n      - button \"▰ Điện trở\"\n      - button \"◉ Công tắc\"\n      - button \"Ⓐ Ampe kế\"\n      - button \"Ⓥ Vôn kế\"\n    - text: BÀN THỰC HÀNH\n    - button \"Ⅱ Dừng hiệu ứng\"\n    - button \"Xóa dây\"\n    - button \"Đặt lại mẫu\"\n    - group \"Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím.\":\n      - text: V\n      - 'button \"Vôn kế 0 V. Enter: chọn để xem số đo, Delete: xóa\"'\n      - button \"Cực 1 của Vôn kế\"\n      - button \"Cực 2 của Vôn kế\"\n      - text: Vôn kế 0 V\n    - text: Chạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.\n    - paragraph: \"Mũi tên vàng: chiều dòng điện quy ước (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.\"\n    - status: Hãy thêm nguồn điện và nối thành mạch kín.\n    - text: DÒNG ĐIỆN TỪ NGUỒN\n    - strong:\n      - text: \"0\"\n      - emphasis: A\n    - text: CÔNG SUẤT NGUỒN CẤP\n    - strong:\n      - text: \"0\"\n      - emphasis: W\n    - text: LINH KIỆN\n    - strong: \"1\"\n    - complementary:\n      - heading \"🔎 Xem & thao tác\" [level=3]\n      - text: 👆\n      - paragraph: Chọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.\n      - text: HỌC QUA KHÁM PHÁ\n      - heading \"Tự kiểm tra\" [level=3]\n      - list:\n        - listitem: \"Đóng/ngắt công tắc: bóng đèn thay đổi thế nào?\"\n        - listitem:\n          - text: Thử lắp hai bóng\n          - strong: song song\n          - text: . Dòng nguồn có tăng không?\n        - listitem:\n          - text: Thêm ampe kế\n          - strong: nối tiếp\n          - text: hoặc vôn kế\n          - strong: song song\n          - text: với bóng đèn.\n      - group: Tại sao bóng đèn sáng?\n    - heading \"📒 Sổ tay quan sát\" [level=3]\n    - paragraph: Ghi dòng điện, điện áp và công suất của mạch bạn tự lắp. Các phép đo không tự ghi.\n    - button \"＋ Ghi phép đo\"\n    - button \"Xuất CSV\" [disabled]\n    - button \"Xóa sổ\" [disabled]\n    - region \"Bảng số đo mạch điện, cuộn ngang để xem\":\n      - table:\n        - rowgroup:\n          - row \"STT Thời điểm Trạng thái U nguồn (V) I nguồn (A) P nguồn (W)\":\n            - columnheader \"STT\"\n            - columnheader \"Thời điểm\"\n            - columnheader \"Trạng thái\"\n            - columnheader \"U nguồn (V)\"\n            - columnheader \"I nguồn (A)\"\n            - columnheader \"P nguồn (W)\"\n        - rowgroup:\n          - row \"Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!\":\n            - cell \"Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!\"\n    - paragraph: Mô hình mạch điện một chiều dùng định luật Ohm và Kirchhoff, dây dẫn/công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω; vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Chọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Nối tiếp\"\n        - button \"02 Song song\"\n        - button \"03 Bàn trống\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 21,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f13\\01-01-circuits-self-wire-refused.png",
+   "ok": true,
+   "url": "/#/simulation/electric-circuits"
+  },
+  {
+   "i": 22,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 23,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 24,
+   "action": "snapshot",
+   "note": "Check Lens #optics-show-rays accessible name (R2-04)",
+   "aria": "- main:\n  - paragraph: QUANG HỌC · LỚP 11\n  - heading \"Thấu kính hội tụ\" [level=1]\n  - paragraph: Kéo vật sáng, di chuyển màn hứng và quan sát tia sáng ngay trên bàn quang học.\n  - link \"Quay lại thư viện\":\n    - /url: \"#/simulations\"\n  - group \"Chế độ mô phỏng\":\n    - button \"Khám phá\" [pressed]\n    - button \"Phân tích\"\n  - button \"● Nhãn gợi ý\" [pressed]\n  - text: \"Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh KHÁM PHÁ TRỰC TIẾP\"\n  - status: ✓ Ảnh thật đã hội tụ trên màn\n  - button \"Ảnh thật\"\n  - button \"Ảnh ảo\"\n  - button \"Vật tại F\"\n  - button \"Đưa màn vào nét\"\n  - button \"Vừa khung\"\n  - checkbox \"Hiện các tia sáng\" [checked]\n  - text: Hiện tia sáng\n  - 'group \"Bàn quang học: kéo tay nắm VẬT và MÀN; phím mũi tên để dịch chuyển dụng cụ\"':\n    - text: BÀN QUANG HỌC · TIA SÁNG F F′ 2F 2F′\n    - slider \"Kéo màn hứng\"\n    - slider \"Kéo vật sáng\": A B\n    - slider \"Kéo tiêu điểm ảnh F′ để đổi tiêu cự\"\n    - text: ← KÉO VẬT THẤU KÍNH KÉO MÀN →\n  - paragraph: Kéo vật ở bên trái; kéo màn ở bên phải. Tia nét liền là tia sáng thật, nét đứt là đường kéo dài để xác định ảnh ảo.\n  - text: Khoảng cách ảnh dᵢ\n  - strong: 0,15\n  - text: m Độ phóng đại m\n  - strong: \"-0,50\"\n  - text: lần Chiều cao ảnh hᵢ\n  - strong: \"-0,03\"\n  - text: m Tính chất ảnh\n  - strong: Ảnh thật\n  - text: ngược chiều\n  - complementary:\n    - heading \"Thử thay đổi điều kiện\" [level=2]\n    - text: Tiêu cự f\n    - strong: 0,10 m\n    - slider \"Tiêu cự f\": \"0.1\"\n    - text: Khoảng cách vật dₒ\n    - strong: 0,30 m\n    - slider \"Khoảng cách vật dₒ\": \"0.3\"\n    - text: Chiều cao vật hₒ\n    - strong: 0,05 m\n    - slider \"Chiều cao vật hₒ\": \"0.05\"\n    - paragraph: 1/f = 1/dₒ + 1/dᵢ · 10,00 = 3,33 + 6,67 m⁻¹\n    - status: Vị trí màn trùng với ảnh thật.\n    - group: Giải thích và giới hạn mô hình\n  - region \"Điều khiển bàn mô phỏng\":\n    - text: PHYSICSLAB · BÀN KHÁM PHÁ\n    - paragraph: Kéo vật lại gần hoặc ra xa thấu kính, quan sát ảnh.\n    - button \"⛶ Tập trung quan sát\"\n    - button \"↗ Xem đồ thị\"\n    - button \"ⓘ Hướng dẫn\"\n    - region \"Thử thách khám phá vật lý\":\n      - text: 01 / KHÁM PHÁ\n      - heading \"Thử một tình huống thực tế\" [level=2]\n      - paragraph: Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.\n      - group \"Tình huống thí nghiệm\":\n        - button \"01 Vật trong tiêu cự\"\n        - button \"02 Tại tiêu điểm\"\n        - button \"03 Ngoài 2f\"\n      - group: 💡 Dự đoán trước khi thử\n  - group: Hướng dẫn khám phá · 3 bước",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 25,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f13\\02-02-lens-initial.png",
+   "ok": true,
+   "url": "/#/simulation/lens"
+  },
+  {
+   "i": 26,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 27,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 28,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  },
+  {
+   "i": 29,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\f13\\03-03-work-energy-0J-bar.png",
+   "ok": true,
+   "url": "/#/simulation/work-energy"
+  }
+ ],
+ "consoleErrors": []
+}

@@ -609,9 +609,15 @@ async function ensureBrowserServer() {
   await page.locator('#play').click(); await page.waitForTimeout(240); await page.locator('#play').click();
   wave = await page.evaluate(() => window.PhysicsLabApp.context().simulation);
   assert.ok(wave.state.time > 0);
+  // A single pulse has no frequency: the source-frequency control belongs to the periodic source.
+  assert.equal(await page.locator('#wave-frequency').isVisible(), false);
+  await page.locator('#wave-mode').selectOption('harmonic');
+  const speedBefore = (await page.evaluate(() => window.PhysicsLabApp.context().simulation)).measurements.speed;
   await page.locator('#wave-frequency').fill('2');
   wave = await page.evaluate(() => window.PhysicsLabApp.context().simulation);
   assert.equal(wave.state.time, 0); assert.equal(wave.measurements.speed, wave.parameters.frequency * wave.parameters.wavelength);
+  // The string sets c: a new source frequency changes λ = c/f, never c.
+  assert.ok(Math.abs(wave.measurements.speed - speedBefore) < 1e-9 && Math.abs(wave.parameters.wavelength - speedBefore / 2) < 1e-9);
   await page.locator('#wave-mode').selectOption('standing');
   assert.ok((await page.locator('#wave-equation').textContent()).includes('sin(kx)'));
   assert.equal((await page.evaluate(() => window.PhysicsLabApp.context().simulation)).measurements.mode, 'standing');

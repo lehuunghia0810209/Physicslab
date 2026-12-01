@@ -26,14 +26,14 @@ export const lessons = Object.freeze([
     observation: 'Đồ thị vận tốc–thời gian có độ dốc bằng gia tốc. So sánh các khối lượng để thấy cùng lực tổng tạo gia tốc nhỏ hơn khi khối lượng lớn hơn.',
     quizPrompt: 'Với lực tổng không đổi, tăng khối lượng lên gấp đôi làm gia tốc thay đổi thế nào?',
     quizOptions: [['a', 'Giảm còn một nửa.'], ['b', 'Tăng gấp đôi.'], ['c', 'Không đổi.']],
-    predictionCorrect: 'c', correct: 'a', explanation: 'Theo a = Fnet/m, khi giữ Fnet và tăng m gấp đôi, gia tốc giảm một nửa.'
+    predictionCorrect: 'c', correct: 'a', explanation: 'Theo a = ΣF/m, khi giữ ΣF và tăng m gấp đôi, gia tốc giảm một nửa.'
   },
   {
     id: 'work-energy-discovery', title: 'Công và động năng', grade: 10, simulation: 'work-energy', category: 'mechanics',
     steps: ['Dự đoán', 'Thử nghiệm', 'Đối chiếu năng lượng', 'Kiểm tra hiểu biết'],
     prompt: 'Giữ lực và góc không đổi, tăng quãng đường lên gấp đôi thì công của lực kéo…',
     predictionOptions: [['a', 'Tăng gấp đôi'], ['b', 'Không đổi'], ['c', 'Giảm một nửa']],
-    observation: 'Công của lực kéo là Fd cosθ. Công của ma sát âm; tổng công bằng độ biến thiên động năng khi mô hình chỉ xét công của các lực đã khai báo.',
+    observation: 'Công của lực kéo là Fd cosα. Công của ma sát âm; tổng công bằng độ biến thiên động năng khi mô hình chỉ xét công của các lực đã khai báo.',
     quizPrompt: 'Một vật ban đầu đứng yên nhận tổng công dương 50 J. Động năng của nó tăng bao nhiêu?',
     quizOptions: [['a', '25 J'], ['b', '50 J'], ['c', '100 J']],
     predictionCorrect: 'a', correct: 'b', explanation: 'Định lý công–động năng: Wnet = ΔEk. Động năng tăng 50 J.'
@@ -93,40 +93,40 @@ export const lessons = Object.freeze([
     steps: ['Dự đoán', 'Thử nghiệm', 'Phân tích quỹ đạo', 'Kiểm tra hiểu biết'],
     prompt: 'Khi vận tốc vuông góc với từ trường đều, lực Lorentz lên hạt tích điện sẽ…',
     predictionOptions: [['a', 'Song song với vận tốc'], ['b', 'Vuông góc với vận tốc'], ['c', 'Bằng không']],
-    observation: 'Độ lớn lực từ F = |q|vB sinθ. Với v ⟂ B, lực luôn vuông góc vận tốc nên đổi hướng chuyển động, không đổi tốc độ; quỹ đạo tròn nếu v∥ = 0.',
+    observation: 'Độ lớn lực từ F = |q|vB sinα. Với v ⟂ B, lực luôn vuông góc vận tốc nên đổi hướng chuyển động, không đổi tốc độ; quỹ đạo tròn nếu v∥ = 0.',
     quizPrompt: 'Một điện tích chuyển động song song với đường sức từ. Lực từ tác dụng lên nó là bao nhiêu?',
     quizOptions: [['a', '|q|vB'], ['b', '|q|vB/2'], ['c', '0']],
-    predictionCorrect: 'b', correct: 'c', explanation: 'Góc θ = 0 nên F = |q|vB sin0 = 0.'
+    predictionCorrect: 'b', correct: 'c', explanation: 'Góc α = 0 nên F = |q|vB sin0 = 0.'
   },
   {
     id: 'lens-discovery', title: 'Ảnh qua thấu kính hội tụ', grade: 11, simulation: 'lens', category: 'optics',
     steps: ['Dự đoán', 'Thử nghiệm', 'Dựng tia sáng', 'Kiểm tra hiểu biết'],
     prompt: 'Vật đặt giữa thấu kính hội tụ và tiêu điểm cho ảnh…',
     predictionOptions: [['a', 'Ảo, cùng chiều và phóng đại'], ['b', 'Thật, ngược chiều'], ['c', 'Không tạo ảnh']],
-    observation: 'Theo 1/f = 1/do + 1/di. Khi do < f, di âm và độ phóng đại dương: ảnh ảo, cùng chiều, lớn hơn vật; khi do = f, tia ló song song.',
+    observation: 'Theo 1/f = 1/d + 1/d′ (quy ước dấu mở rộng). Khi d < f, d′ âm: ảnh ảo, cùng chiều, lớn hơn vật (h′ > h); khi d = f, tia ló song song.',
     quizPrompt: 'Một vật cách thấu kính 0,3 m, tiêu cự 0,1 m. Ảnh cách thấu kính bao xa?',
     quizOptions: [['a', '0,05 m'], ['b', '0,15 m'], ['c', '0,30 m']],
-    predictionCorrect: 'a', correct: 'b', explanation: '1/di = 1/0,1 − 1/0,3 = 20/3 m⁻¹, do đó di = 0,15 m.'
+    predictionCorrect: 'a', correct: 'b', explanation: '1/d′ = 1/0,1 − 1/0,3 = 20/3 m⁻¹, do đó d′ = 0,15 m (ảnh thật, ngược chiều, h′/h = d′/d = 0,5).'
   },
   {
     id: 'ideal-gas-discovery', title: 'Định luật khí lí tưởng', grade: 12, simulation: 'ideal-gas', category: 'thermal',
     steps: ['Dự đoán', 'Thử nghiệm', 'Đối chiếu trạng thái', 'Kiểm tra hiểu biết'],
     prompt: 'Một lượng khí xác định được nung nóng ở thể tích không đổi. Áp suất sẽ…',
     predictionOptions: [['a', 'Tăng tỉ lệ với nhiệt độ tuyệt đối'], ['b', 'Giảm'], ['c', 'Không đổi']],
-    observation: 'PV = nRT. Khi V và n không đổi, P/T không đổi. Ở quá trình đẳng tích, khí không sinh công nên nhiệt lượng bằng độ tăng nội năng.',
+    observation: 'pV = nRT. Khi V và n không đổi, p/T không đổi. Ở quá trình đẳng tích, khí không sinh công nên nhiệt lượng bằng độ tăng nội năng.',
     quizPrompt: 'Nếu nhiệt độ tuyệt đối tăng gấp đôi ở thể tích không đổi, áp suất thay đổi thế nào?',
     quizOptions: [['a', 'Giảm còn một nửa'], ['b', 'Tăng gấp đôi'], ['c', 'Không đổi']],
-    predictionCorrect: 'a', correct: 'b', explanation: 'Từ PV = nRT với V,n không đổi, P tỉ lệ thuận T.'
+    predictionCorrect: 'a', correct: 'b', explanation: 'Từ pV = nRT với V, n không đổi, p tỉ lệ thuận với T.'
   },
   {
     id: 'friction-discovery', title: 'Ma sát nghỉ và ma sát trượt', grade: 10, simulation: 'friction', category: 'mechanics',
     steps: ['Dự đoán', 'Thử nghiệm', 'Quan sát lực ma sát', 'Kiểm tra hiểu biết'],
     prompt: 'Khi lực kéo một vật đang đứng yên tăng nhưng chưa vượt ngưỡng ma sát nghỉ, lực ma sát nghỉ…',
-    predictionOptions: [['a', 'Tăng để cân bằng lực kéo'], ['b', 'Luôn bằng μₖN'], ['c', 'Bằng không']],
-    observation: 'Ma sát nghỉ tự điều chỉnh để cân bằng lực tiếp tuyến cho đến giá trị cực đại μₛN. Khi vật trượt, ma sát động có độ lớn xấp xỉ μₖN và ngược hướng vận tốc tương đối.',
-    quizPrompt: 'Vật 5 kg trên mặt phẳng ngang có μₛ = 0,4. Với g = 9,81 m/s² và lực kéo 10 N, vật chuyển động không?',
-    quizOptions: [['a', 'Có, vì lực kéo dương'], ['b', 'Không, vì lực kéo nhỏ hơn μₛmg'], ['c', 'Có, vì ma sát nghỉ bằng μₖN']],
-    predictionCorrect: 'a', correct: 'b', explanation: 'Ngưỡng ma sát nghỉ là μₛmg ≈ 19,62 N, lớn hơn lực kéo 10 N nên vật vẫn đứng yên.'
+    predictionOptions: [['a', 'Tăng để cân bằng lực kéo'], ['b', 'Luôn bằng μₜN'], ['c', 'Bằng không']],
+    observation: 'Ma sát nghỉ tự điều chỉnh để cân bằng lực tiếp tuyến cho đến giá trị cực đại μₙN. Khi vật trượt, ma sát trượt có độ lớn xấp xỉ μₜN và ngược hướng vận tốc tương đối.',
+    quizPrompt: 'Vật 5 kg trên mặt phẳng ngang có μₙ = 0,4. Với g = 9,81 m/s² và lực kéo 10 N, vật chuyển động không?',
+    quizOptions: [['a', 'Có, vì lực kéo dương'], ['b', 'Không, vì lực kéo nhỏ hơn μₙmg'], ['c', 'Có, vì ma sát nghỉ bằng μₜN']],
+    predictionCorrect: 'a', correct: 'b', explanation: 'Ngưỡng ma sát nghỉ là μₙmg ≈ 19,62 N, lớn hơn lực kéo 10 N nên vật vẫn đứng yên.'
   },
   {
     id: 'hooke-discovery', title: 'Lực đàn hồi và định luật Hooke', grade: 10, simulation: 'lab', category: 'mechanics',
@@ -163,10 +163,10 @@ export const lessons = Object.freeze([
     steps: ['Dự đoán', 'Thử nghiệm', 'Theo dõi suất điện động cảm ứng', 'Kiểm tra hiểu biết'],
     prompt: 'Từ thông qua một vòng dây không đổi theo thời gian. Suất điện động cảm ứng trong vòng dây là…',
     predictionOptions: [['a', 'Bằng không'], ['b', 'Cực đại'], ['c', 'Tỉ lệ với điện trở dây']],
-    observation: 'Định luật Faraday cho ε = −dΦB/dt. Dấu trừ trong định luật Lenz biểu thị dòng cảm ứng chống lại sự biến thiên từ thông gây ra nó; không có biến thiên từ thông thì không có suất điện động cảm ứng.',
+    observation: 'Định luật Faraday: ℰ = −ΔΦ/Δt (một vòng dây). Dấu trừ trong định luật Lenz biểu thị dòng cảm ứng chống lại sự biến thiên từ thông gây ra nó; không có biến thiên từ thông thì không có suất điện động cảm ứng.',
     quizPrompt: 'Nếu từ thông qua một vòng dây tăng đều, độ lớn suất điện động cảm ứng phụ thuộc trực tiếp vào đại lượng nào?',
     quizOptions: [['a', 'Tốc độ biến thiên từ thông'], ['b', 'Chỉ từ thông ban đầu'], ['c', 'Khối lượng vòng dây']],
-    predictionCorrect: 'a', correct: 'a', explanation: '|ε| = |dΦB/dt| với một vòng dây. Chiều dòng điện được xác định để chống lại sự tăng từ thông.'
+    predictionCorrect: 'a', correct: 'a', explanation: '|ℰ| = |ΔΦ/Δt| với một vòng dây. Chiều dòng điện được xác định để chống lại sự tăng từ thông.'
   }
 ]);
 

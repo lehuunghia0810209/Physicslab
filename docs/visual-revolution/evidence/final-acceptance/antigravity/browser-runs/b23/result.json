@@ -1,0 +1,300 @@
+{
+ "plan": "b23",
+ "device": "desktop 1440x900",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "note": "Keyboard-only: Shift+Tab from initial focus to inspect header/sidebar/skip link",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 2,
+   "action": "focused",
+   "note": "Check initial activeElement right after load",
+   "focused": {
+    "tag": "MAIN",
+    "role": null,
+    "name": "KHÔNG GIAN KHÁM PHÁ VẬT LÝHôm nay, bạn muốn khám phá điều gì?Đặt câu hỏi. Thử ng",
+    "id": "main",
+    "rect": [
+     248,
+     78,
+     1192,
+     2110
+    ],
+    "outline": "none 3px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 3,
+   "action": "press",
+   "note": "Shift+Tab 1",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 4,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "HS · Đang ở chế độ học sinh. Chuyển sang giáo viên",
+    "id": "role-toggle",
+    "rect": [
+     1306,
+     17,
+     44,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 5,
+   "action": "press",
+   "note": "Shift+Tab 2",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 6,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "☀️ Sáng",
+    "id": "theme-toggle",
+    "rect": [
+     1095,
+     17,
+     86,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 7,
+   "action": "press",
+   "note": "Shift+Tab 3 (should be theme toggle Sáng)",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 8,
+   "action": "focused",
+   "focused": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Tìm nhanhCtrl K",
+    "id": "quick-search-toggle",
+    "rect": [
+     903,
+     17,
+     180,
+     44
+    ],
+    "outline": "solid 3px rgb(18, 105, 94)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 9,
+   "action": "press",
+   "note": "Activate theme toggle to Dark via keyboard",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 11,
+   "action": "press",
+   "note": "Shift+Tab all the way back to skip link in Dark Mode",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 12,
+   "action": "focused",
+   "focused": {
+    "tag": "A",
+    "role": null,
+    "name": "Bắt đầu học miễn phí",
+    "id": "",
+    "rect": [
+     322,
+     288,
+     178,
+     47
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 13,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b23\\01-kb-dark-skiplink-focus.png",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 14,
+   "action": "press",
+   "note": "Tab to Mô phỏng in sidebar",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 15,
+   "action": "focused",
+   "focused": {
+    "tag": "SUMMARY",
+    "role": null,
+    "name": "Thí nghiệm ảo có thay thế hoàn toàn thí nghiệm thật không?",
+    "id": "",
+    "rect": [
+     325,
+     549,
+     1038,
+     44
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 16,
+   "action": "press",
+   "note": "Open Mô phỏng library via keyboard",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 18,
+   "action": "focused",
+   "focused": {
+    "tag": "SUMMARY",
+    "role": null,
+    "name": "Thí nghiệm ảo có thay thế hoàn toàn thí nghiệm thật không?",
+    "id": "",
+    "rect": [
+     325,
+     549,
+     1038,
+     44
+    ],
+    "outline": "solid 3px rgb(179, 108, 32)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 19,
+   "action": "press",
+   "note": "Use Ctrl+K to jump to Newton via keyboard",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 20,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 21,
+   "action": "type",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 22,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 23,
+   "action": "press",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 24,
+   "action": "press",
+   "note": "Open Newton simulation via keyboard",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 25,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 26,
+   "action": "focused",
+   "focused": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "",
+    "id": "quick-search-input",
+    "rect": [
+     479,
+     202,
+     516,
+     52
+    ],
+    "outline": "none 0px rgb(23, 52, 60)",
+    "boxShadow": "none"
+   },
+   "ok": true,
+   "url": "/#/"
+  },
+  {
+   "i": 27,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b23\\02-kb-newton-landed.png",
+   "ok": true,
+   "url": "/#/"
+  }
+ ],
+ "consoleErrors": []
+}

@@ -1,0 +1,131 @@
+{
+ "plan": "b06",
+ "device": "desktop 1280x720",
+ "steps": [
+  {
+   "i": 0,
+   "action": "goto",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 1,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 2,
+   "action": "click",
+   "note": "Switch to Teacher GV mode",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 3,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 4,
+   "action": "click",
+   "note": "Enter Presentation mode",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 5,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 6,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b06\\01-newton-present-full.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 7,
+   "action": "click",
+   "note": "Start Newton simulation",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 8,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 9,
+   "action": "click",
+   "note": "Click Teacher Studio Pause for Analysis",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 10,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 11,
+   "action": "scroll",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 12,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b06\\02-newton-paused-midmotion.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 13,
+   "action": "click",
+   "note": "Enter Focus mode",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 14,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 15,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b06\\03-newton-focus-mode-1280.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 16,
+   "action": "click",
+   "note": "Switch to Analysis mode",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 17,
+   "action": "wait",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  },
+  {
+   "i": 18,
+   "action": "screenshot",
+   "file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\claude\\0c7ad865fd0e68e0\\4d5bf4f5-55a8-40fd-8f21-57f54fffe9ca\\scratchpad\\ux\\out\\b06\\04-newton-analysis-mode.png",
+   "ok": true,
+   "url": "/#/simulation/newton"
+  }
+ ],
+ "consoleErrors": []
+}

@@ -1,7 +1,13 @@
 /** Read-only measured evidence for Student Lab Notebook (never fabricate data). */
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 
-export function notebookMeasurementRows(snapshot, experimentId) {
+/** Storage key of the circuit bench (records kept there, not in the progress snapshot). */
+export const CIRCUIT_SAMPLES_KEY = 'physicslab.circuit-workbench.v1';
+
+export function notebookMeasurementRows(snapshot, experimentId, { circuitSamples = [] } = {}) {
+  // Circuit bench: the student's own "Ghi phép đo" rows, as I (x) and U (y) of the source.
+  if (experimentId === 'ohms-law') return (Array.isArray(circuitSamples) ? circuitSamples : [])
+    .filter(row => finite(row?.current) && finite(row?.voltage)).map(row => ({ x: row.current, y: row.voltage, dx: null, dy: null })).slice(-100);
   const sessions = snapshot?.sessions || {};
   const entries = experimentId === 'hooke-law'
     ? sessions['hooke-lab']?.measurements
