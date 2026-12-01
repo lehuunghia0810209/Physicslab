@@ -32,11 +32,12 @@ Chi tiết thao tác: [CODEX_FINAL_MANUAL_CHECKLIST.md](CODEX_FINAL_MANUAL_CHECK
 
 - `npm run check:release` cuối cùng: **PASS**, exit code 0. Bao gồm syntax/import check, toàn bộ unit/core tests, browser QA, production build và online/SW retirement. Log: [release-gate-final.log](codex-real-user-acceptance/release-gate-final.log).
 - Bản build được phục vụ cục bộ tại `http://localhost:5198` trong lượt chấm 245 câu; server sẽ dừng sau QA.
-- RC package cuối: `work/release/physicslab-2.5.0-rc-kntt-acceptance-final-20261201/` và `.tar.gz`, 67 file build / 2,581,157 byte; SHA-256 archive `30bdac9b6be7a31c48955d00c6b6e85966fda8050e9c2b29678034930eda024e`. Bản package này đã chạy độc lập qua 245/245 câu trên static server. Artifact được tạo sau release gate, thư mục `work/` bị gitignore; không deploy, không merge `main`.
+- RC package cuối: `work/release/physicslab-2.5.0-rc-kntt-release-20261201/` và `.tar.gz`, 67 file build / 2,581,157 byte; SHA-256 archive `663c0257c0f2157bf21bbc7811f323a4de97fb8129d9cb9d38b10b6651acc1d0`. Manifest gắn với commit `370148f`; 67/67 file khớp SHA-256 với package đã chạy độc lập 245/245 trên static server.. Artifact được tạo sau release gate, thư mục `work/` bị gitignore; không deploy, không merge `main`.
 
 ## Kết luận phát hành
 
 **READY FOR MANUAL APPROVAL.** Khi mọi mục manual được ký, người phụ trách có thể duyệt một RC chính xác rồi mới cân nhắc Stable. Không có lý do từ audit này để tuyên bố “READY FOR STABLE” trước các xác nhận đó.
+
 
 
 
