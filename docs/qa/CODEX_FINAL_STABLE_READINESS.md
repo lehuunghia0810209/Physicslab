@@ -41,10 +41,11 @@ Chi tiết thao tác: [CODEX_FINAL_MANUAL_CHECKLIST.md](CODEX_FINAL_MANUAL_CHECK
 
 ## Production deployment — 2026-12-01
 
-Theo yêu cầu trực tiếp của chủ dự án, nhánh `release/2.5-rc-kntt` đã fast-forward lên `main`. `origin/main` hiện là `385ade5100077bf6d251d20354f35ee213ff69f5` (trước push: `7d5521127704a6b6898043400c7cc92bac2b0f06`). Push kích hoạt Cloudflare Pages production `https://physicslab-edulab.pages.dev/`.
+Theo yêu cầu trực tiếp của chủ dự án, nhánh `release/2.5-rc-kntt` đã fast-forward lên `main`. Mã ứng dụng được fast-forward lên `main` tại `385ade5100077bf6d251d20354f35ee213ff69f5` (base trước push: `7d5521127704a6b6898043400c7cc92bac2b0f06`). Sau smoke test, commit `973b1a0` bổ sung hồ sơ triển khai và kết quả live; commit này chỉ thay đổi QA docs/logs, không đổi source ứng dụng. Push lên `main` kích hoạt Cloudflare Pages production `https://physicslab-edulab.pages.dev/`.
 
-- HTTP HEAD production: 200 OK.
+- HTTP production: 200 OK; phiên bản runtime `2.5.0-RC`. 2/2 asset hash production khớp đúng `dist` trong RC package.
 - Browser suite chạy trên URL production: PASS, exit code 0; không có lỗi runtime, console, request. Kết quả JSON: [production-live-browser-report.json](codex-real-user-acceptance/production-live-browser-report.json).
 - Lần chạy live đầu tiên ngay sau push timeout ở route Learning và thấy module response MIME `text/html`; mở lại route sau đó và chạy lại toàn bộ suite thành công. Không kết luận lỗi sản phẩm từ lần timeout đầu; lần chạy cuối là kết quả acceptance được ghi nhận.
 - Đã push **2.5.0-RC** theo yêu cầu. Đây là triển khai RC lên production, không phải tuyên bố Stable. Các xác nhận giáo viên, Safari thật, screen reader, máy chiếu và thiết bị thật vẫn cần hoàn thành theo checklist thủ công.
 - Release gate trước push: `npm run check:release` PASS, exit code 0; log: [release-gate-before-main-push.log](codex-real-user-acceptance/release-gate-before-main-push.log).
+
