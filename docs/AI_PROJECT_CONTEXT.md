@@ -200,6 +200,8 @@ Trạng thái nghiệm thu cuối và checklist thủ công còn lại: `docs/vi
 
 ## 13. AI onboarding workflow
 
+Learning checkpoint ngày 2026-12-20: `question.version` mặc định 1; ba câu discovery Newton/sóng/khí đã có phiên bản 2 với bốn nhận định. `physicslab.learning.v1` bổ sung tùy chọn `attempt.questionVersions` để phân biệt bộ câu và phiên bản đã chấm; backup cũ vẫn đọc được, không di trú/xóa dữ liệu khi mở bài. Hình câu hỏi dùng `figure.src` SVG cục bộ trong `public/learning/` và `figure.alt`. Quy chuẩn và trạng thái kiểm định thật tại `docs/standards/PHYSICSLAB_QUESTION_DESIGN_STANDARD.md` và `docs/learning/LEARNING_QUESTION_REVOLUTION_REPORT.md`; chưa coi toàn bộ 49 bài được nghiệm thu học thuật.
+
 1. Đọc `AGENTS.md`.
 2. Đọc tài liệu này.
 3. Kiểm tra `git status`, diff staged/unstaged và untracked files.

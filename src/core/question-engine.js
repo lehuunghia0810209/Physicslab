@@ -16,12 +16,21 @@ function parseNumericResponse(value){
 const normalizeUnit=unit=>String(unit).replace(/\s+/g,'').replace(/²/g,'2').replace(/³/g,'3');
 export function parseNumericAnswer(value){return parseNumericResponse(value).value;}
 
+export function questionVersions(questions){return Object.fromEntries(questions.map(q=>[q.id,q.version??1]));}
+export function attemptMatchesQuestions(attempt,questions){
+ const current=questionVersions(questions),saved=attempt?.questionVersions;
+ if(!saved)return Object.values(current).every(version=>version===1);
+ return Object.keys(saved).length===questions.length&&Object.entries(current).every(([id,version])=>saved[id]===version);
+}
+
 export function validateQuestionBank(questions,lessonIds){
  if(!Array.isArray(questions))throw new TypeError('Ngân hàng câu hỏi phải là một mảng.');
  const ids=new Set(),known=lessonIds?new Set(lessonIds):null;
  for(const q of questions){
   if(!q||!text(q.id)||!text(q.lessonId)||!TYPES.has(q.type)||![10,11,12].includes(q.grade)||!LEVELS.has(q.level)||!text(q.prompt)||!text(q.explanation)||!text(q.review))throw new RangeError(`Câu hỏi không đủ metadata: ${q?.id||'không rõ'}.`);
   if(ids.has(q.id))throw new RangeError(`Trùng mã câu hỏi: ${q.id}.`);ids.add(q.id);
+  if(q.version!==undefined&&(!Number.isSafeInteger(q.version)||q.version<1))throw new RangeError(`Phiên bản câu hỏi không hợp lệ: ${q.id}.`);
+  if(q.figure&&(!/^\/learning\/[a-z0-9-]+\.svg$/.test(q.figure.src)||!text(q.figure.alt)))throw new RangeError(`Hình câu hỏi không hợp lệ: ${q.id}.`);
   if(known&&!known.has(q.lessonId))throw new RangeError(`Câu hỏi ${q.id} không liên kết được bài học.`);
   if(q.type==='single'){
    if(!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(x=>x.id)).size!==q.options.length||q.options.some(x=>!text(x.id)||!text(x.text))||!q.options.some(x=>x.id===q.answer))throw new RangeError(`Đáp án lựa chọn không hợp lệ: ${q.id}.`);
@@ -43,7 +52,8 @@ export function scoreQuestion(q,response){
  }
  if(q.type==='numeric'){
   const {value,unit}=parseNumericResponse(response),absolute=q.tolerance?.absolute??0,relative=(q.tolerance?.relative??0)*Math.abs(q.answer);
-  const correct=Number.isFinite(value)&&(!unit||normalizeUnit(unit)===normalizeUnit(q.unit))&&Math.abs(value-q.answer)<=Math.max(absolute,relative,Number.EPSILON);
+  const rounding=4*Number.EPSILON*Math.max(Math.abs(q.answer),Math.abs(value));
+  const correct=Number.isFinite(value)&&(!unit||normalizeUnit(unit)===normalizeUnit(q.unit))&&Math.abs(value-q.answer)<=Math.max(absolute,relative)+rounding;
   return {correct,score:correct?100:0,value,explanation:q.explanation};
  }
  const correct=q.accepted.some(answer=>normalizeLearningAnswer(answer)===normalizeLearningAnswer(response));

@@ -46,6 +46,16 @@ test('THPT map links to 49 complete, distinct lessons across 3 grades',()=>{
  assert.equal(validateQuestionBank(QUESTION_BANK,ids),true);
 });
 
+test('standing-wave lesson explains node cancellation and antinode reinforcement',()=>{
+ const lesson=COMPLETE_LESSONS.find(item=>item.id==='11-standing');
+ const explanation=lesson.theory.map(section=>section.paragraphs.join(' ')).join(' ');
+ assert.match(explanation,/ngược pha và có biên độ bằng nhau nên li độ tổng bằng 0/);
+ assert.match(explanation,/cùng pha nên biên độ tổng cực đại/);
+ assert.match(explanation,/phần tử ở nút không dao động/);
+ assert.match(explanation,/phần tử giữa hai nút dao động tại chỗ/);
+ assert.match(explanation,/nút kề bụng cách nhau λ\/4/);
+});
+
 test('new lessons have 60 original worked examples and 150 lesson-linked exercises',()=>{
  const added=COMPLETE_LESSONS.filter(x=>x.grade>=11&&!['wave-discovery','ideal-gas-discovery'].includes(x.id));
  const newBank=QUESTION_BANK.filter(q=>q.grade>=11&&!['wave-discovery','ideal-gas-discovery'].includes(q.lessonId));
@@ -60,7 +70,7 @@ test('new lessons have 60 original worked examples and 150 lesson-linked exercis
 });
 
 test('independent calculations verify all 30 new numeric answers and units',()=>{
- const numeric=QUESTION_BANK.filter(q=>q.grade>=11&&q.verification);
+ const numeric=QUESTION_BANK.filter(q=>q.grade>=11&&q.verification&&!['wave-discovery','ideal-gas-discovery'].includes(q.lessonId));
  assert.equal(numeric.length,30);
  for(const q of numeric){
   const fn=arithmetic[q.verification.op];
@@ -70,4 +80,11 @@ test('independent calculations verify all 30 new numeric answers and units',()=>
   assert.ok(Math.abs(expected-q.answer)<=tolerance,`${q.id}: ${expected} !== ${q.answer}`);
   assert.equal(scoreQuestion(q,String(q.answer)).correct,true,q.id);
  }
+});
+
+test('gravity exercise accepts the three-significant-figure result shown in its worked example',()=>{
+ const q=QUESTION_BANK.find(question=>question.id==='11-gravity-elective-q3');
+ assert.equal(scoreQuestion(q,'4.00e-10 N').correct,true);
+ assert.equal(scoreQuestion(q,'0 N').correct,false);
+ assert.equal(scoreQuestion(q,'4.02e-10 N').correct,false);
 });

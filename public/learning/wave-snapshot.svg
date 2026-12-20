@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" role="img" aria-labelledby="title desc">
+ <title id="title">Ảnh chụp sóng trên dây</title>
+ <desc id="desc">Đồ thị li độ u theo vị trí x. Hai đỉnh liên tiếp tại x bằng 0,20 m và 0,80 m. Nguồn có tần số 5 Hz. Các vạch chia ngang cách nhau 0,10 m.</desc>
+ <rect width="600" height="240" fill="white"/>
+ <g fill="none" stroke="#64748b" stroke-width="1.5"><path d="M50 30V190M45 120H565"/><path d="M150 115V125M450 115V125M100 117V123M200 117V123M250 117V123M300 117V123M350 117V123M400 117V123M500 117V123M550 117V123"/></g>
+ <g stroke="#94a3b8" stroke-dasharray="4 4"><path d="M150 60V190M450 60V190"/></g>
+ <path d="M50 150 C66.7 131.9 83.3 108.1 100 90 C116.7 71.9 133.3 60 150 60 C166.7 60 183.3 71.9 200 90 C216.7 108.1 233.3 131.9 250 150 C266.7 168.1 283.3 180 300 180 C316.7 180 333.3 168.1 350 150 C366.7 131.9 383.3 108.1 400 90 C416.7 71.9 433.3 60 450 60 C466.7 60 483.3 71.9 500 90 C516.7 108.1 533.3 131.9 550 150" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+ <g font-family="sans-serif" font-size="36" fill="#0f172a"><text x="10" y="28" font-size="28">u</text><text x="505" y="160" font-size="28">x (m)</text><text x="30" y="225">0</text><text x="110" y="225">0,20</text><text x="410" y="225">0,80</text><text x="430" y="28" font-size="28">f = 5 Hz</text></g>
+ <g fill="#1d4ed8"><circle cx="150" cy="60" r="4"/><circle cx="450" cy="60" r="4"/></g>
+</svg>

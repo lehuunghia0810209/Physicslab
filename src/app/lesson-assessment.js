@@ -1,8 +1,8 @@
 import { escapeHtml } from './icons.js';
-import { scoreQuestion } from '../core/question-engine.js';
+import { scoreQuestion, questionVersions, attemptMatchesQuestions } from '../core/question-engine.js';
 
 function questionMarkup(q,index){
- const head=`<legend><span>Câu ${index+1} · ${escapeHtml(q.level)}</span>${escapeHtml(q.prompt)}</legend>`;
+ const head=`<legend><span>Câu ${index+1} · ${escapeHtml(q.level)}</span>${escapeHtml(q.prompt)}</legend>${q.figure?`<figure style="margin:12px 0"><img src="${escapeHtml(q.figure.src)}" alt="${escapeHtml(q.figure.alt)}" style="width:100%;max-width:36rem;height:auto;background:white;border-radius:8px"></figure>`:''}`;
  if(q.type==='single')return `<fieldset data-question="${q.id}">${head}${q.options.map(x=>`<label class="lesson-answer"><input type="radio" name="${q.id}" value="${x.id}"> ${escapeHtml(x.text)}</label>`).join('')}<button class="button secondary" type="button" data-check="${q.id}">Kiểm tra câu này</button><p data-feedback="${q.id}" role="status"></p></fieldset>`;
  if(q.type==='true-false')return `<fieldset data-question="${q.id}">${head}${q.statements.map(x=>`<label class="lesson-statement">${escapeHtml(x.text)}<select data-statement="${x.id}" aria-label="${escapeHtml(x.text)}"><option value="">Chọn</option><option value="true">Đúng</option><option value="false">Sai</option></select></label>`).join('')}<button class="button secondary" type="button" data-check="${q.id}">Kiểm tra câu này</button><div data-feedback="${q.id}" role="status"></div></fieldset>`;
  const label=q.type==='numeric'?`Đáp án (${escapeHtml(q.unit)})`:'Câu trả lời ngắn';
@@ -12,7 +12,7 @@ export function mountLessonAssessment(root,{lessonId,questions,progress,store,in
  let mode=initialMode==='test'?'test':'practice',results=new Map(),wrongOnly=false;
  const snapshot=store.get(),previous=snapshot.attempts[lessonId];
  const previousWrong=snapshot.practiceWrong?.[lessonId]??previous?.wrong??[];
- root.innerHTML=`<div class="lesson-assessment-head"><div><span class="tag">LUYỆN TẬP CÓ PHẢN HỒI</span><h3>Kiểm tra kiến thức bằng ${questions.length} câu khác dạng</h3></div><div class="lesson-mode" role="group" aria-label="Chế độ làm bài"><button type="button" data-mode="practice" aria-pressed="${mode==='practice'}">Luyện tập</button><button type="button" data-mode="test" aria-pressed="${mode==='test'}">Kiểm tra</button></div></div>${previous?`<p class="lesson-attempt-summary">Lần kiểm tra gần nhất: ${previous.score}% · ${previousWrong.length} câu cần ôn.</p>`:previousWrong.length?`<p class="lesson-attempt-summary">Đang luyện tập · ${previousWrong.length} câu cần ôn. Chưa có điểm kiểm tra toàn bài.</p>`:''}<form data-assessment-form>${questions.map(questionMarkup).join('')}<div class="lesson-assessment-actions"><button class="button primary" type="submit" data-submit ${mode==='test'?'':'hidden'}>Nộp bài kiểm tra</button>${previousWrong.length?'<button class="button secondary" type="button" data-review-wrong>Chỉ ôn lại câu sai</button>':''}<button class="button ghost" type="button" data-show-all hidden>Hiện tất cả câu</button></div></form><p data-assessment-status role="status" aria-live="polite">${mode==='test'?'Lời giải chỉ hiện sau khi nộp toàn bộ bài.':''}</p>`;
+ root.innerHTML=`<div class="lesson-assessment-head"><div><span class="tag">LUYỆN TẬP CÓ PHẢN HỒI</span><h3>Kiểm tra kiến thức bằng ${questions.length} câu khác dạng</h3></div><div class="lesson-mode" role="group" aria-label="Chế độ làm bài"><button type="button" data-mode="practice" aria-pressed="${mode==='practice'}">Luyện tập</button><button type="button" data-mode="test" aria-pressed="${mode==='test'}">Kiểm tra</button></div></div>${previous?`<p class="lesson-attempt-summary">${attemptMatchesQuestions(previous,questions)?'Lần kiểm tra gần nhất':'Lần kiểm tra bộ câu/phiên bản trước'}: ${previous.score}% · ${previousWrong.length} câu cần ôn.</p>`:previousWrong.length?`<p class="lesson-attempt-summary">Đang luyện tập · ${previousWrong.length} câu cần ôn. Chưa có điểm kiểm tra toàn bài.</p>`:''}<form data-assessment-form>${questions.map(questionMarkup).join('')}<div class="lesson-assessment-actions"><button class="button primary" type="submit" data-submit ${mode==='test'?'':'hidden'}>Nộp bài kiểm tra</button>${previousWrong.length?'<button class="button secondary" type="button" data-review-wrong>Chỉ ôn lại câu sai</button>':''}<button class="button ghost" type="button" data-show-all hidden>Hiện tất cả câu</button></div></form><p data-assessment-status role="status" aria-live="polite">${mode==='test'?'Lời giải chỉ hiện sau khi nộp toàn bộ bài.':''}</p>`;
  const form=root.querySelector('[data-assessment-form]'),status=root.querySelector('[data-assessment-status]');
  const modeButtons=root.querySelectorAll('[data-mode]'),feedbackNodes=root.querySelectorAll('[data-feedback]');
  const response=q=>{
@@ -24,7 +24,7 @@ export function mountLessonAssessment(root,{lessonId,questions,progress,store,in
  const persistFull=()=>{
   const graded=[...results.values()],score=graded.length?Math.round(graded.reduce((sum,x)=>sum+x.score,0)/graded.length):0;
   const wrong=[...results].filter(([,value])=>!value.correct).map(([id])=>id);
-  store.record(lessonId,score,wrong);
+  store.record(lessonId,score,wrong,questionVersions(questions));
   progress.quiz(lessonId,score);
   return {score,wrong};
  };

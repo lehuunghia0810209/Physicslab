@@ -11,6 +11,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 3. Xác định module, callers, dynamic imports, registry, storage và tests liên quan.
 4. Dùng Codebase Memory MCP cho truy vấn cấu trúc nếu có; luôn kiểm tra source thực tế và coverage.
 5. Chạy baseline phù hợp trước khi sửa; với thay đổi release-sensitive, dùng `npm run check:release`.
+6. Khi sửa Learning hoặc câu hỏi, đọc `docs/standards/PHYSICSLAB_QUESTION_DESIGN_STANDARD.md` và kiểm tra checkpoint `docs/learning/LEARNING_QUESTION_REVOLUTION_REPORT.md`.
 
 ## Stack và entry points
 

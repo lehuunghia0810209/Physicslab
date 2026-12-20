@@ -1,6 +1,5 @@
 import { THPT_PROGRAM } from '../thpt-program.js';
 
-const LEVELS = ['nhận biết','thông hiểu','vận dụng','vận dụng cao'];
 const program = new Map(THPT_PROGRAM.map(item => [item.id, item]));
 const makeExample = (raw, topic, i) => {
  const [problem, analysis, step1, step2, step3, answer, meaning] = raw;
@@ -30,16 +29,16 @@ export function buildAdvancedGrade(grade, seeds) {
    examples:s.examples.map((e,i)=>makeExample(e,(s.exampleTopics||s.sections)[i],i)),
    experiment,exercises:[1,2,3,4,5].map(n=>`${s.id}-q${n}`),
    summary:{points:summary,formulas:[s.formula],mistakes:s.mistakes,nextProgramId:s.next||undefined}});
-  const common=(n,type,prompt,explanation,review)=>({id:`${s.id}-q${n}`,lessonId:s.id,grade,
-    level:LEVELS[Math.min(n-1,3)],type,prompt,explanation,review});
-  questions.push({...common(1,'single',s.mc[0],s.mc[3],s.sections[0]),options:s.mc[1].map((text,i)=>({id:String.fromCharCode(97+i),text})),answer:String.fromCharCode(97+s.mc[2])});
-  questions.push({...common(2,'true-false',`Đánh giá các phát biểu về ${p.title.toLowerCase()}.`,s.tf[4],s.sections[1]),statements:[
+  const common=(n,type,level,prompt,explanation,review)=>({id:`${s.id}-q${n}`,lessonId:s.id,grade,
+    level,type,prompt,explanation,review});
+  questions.push({...common(1,'single','nhận biết',s.mc[0],s.mc[3],s.sections[0]),options:s.mc[1].map((text,i)=>({id:String.fromCharCode(97+i),text})),answer:String.fromCharCode(97+s.mc[2])});
+  questions.push({...common(2,'true-false','thông hiểu',`Đánh giá các phát biểu về ${p.title.toLowerCase()}.`,s.tf[4],s.sections[1]),statements:[
      {id:'a',text:s.tf[0],answer:true,explanation:s.tf[1]},{id:'b',text:s.tf[2],answer:false,explanation:s.tf[3]}]});
   const n=s.num;
-  questions.push({...common(3,'numeric',n[0],n[4],s.formula),answer:n[1],unit:n[2],formula:s.formula,
+  questions.push({...common(3,'numeric','vận dụng',n[0],n[4],s.formula),answer:n[1],unit:n[2],formula:s.formula,
     tolerance:{absolute:n[3]},verification:n[5]});
-  questions.push({...common(4,'short',s.short[0],s.short[2],s.sections[0]),accepted:s.short[1]});
-  questions.push({...common(5,'single',s.mc2[0],s.mc2[3],s.sections[1]),options:s.mc2[1].map((text,i)=>({id:String.fromCharCode(97+i),text})),answer:String.fromCharCode(97+s.mc2[2])});
+  questions.push({...common(4,'short','nhận biết',s.short[0],s.short[2],s.sections[0]),accepted:s.short[1]});
+  questions.push({...common(5,'single','vận dụng',s.mc2[0],s.mc2[3],s.sections[1]),options:s.mc2[1].map((text,i)=>({id:String.fromCharCode(97+i),text})),answer:String.fromCharCode(97+s.mc2[2])});
  }
  return {lessons:Object.freeze(lessons),questions:Object.freeze(questions)};
 }

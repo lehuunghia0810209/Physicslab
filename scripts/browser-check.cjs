@@ -295,10 +295,67 @@ async function ensureBrowserServer() {
   assert.equal(await page.locator('a[href="#/lab/advanced-calorimetry"]').count(),1);
   assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),5);
   ok('Learning 3.0 grade 11/12 lesson readers, real advanced stations, curriculum sequence and hash-safe TOC work');
+  for(const [lesson,id,answers] of [
+    ['newton-discovery','n3-tf-forces',['true','false','false','true']],
+    ['wave-discovery','w3-tf-phase',['true','true','false','true']],
+    ['ideal-gas-discovery','g3-tf-model',['true','false','true','false']],
+    ['10-speed','10-speed-q2',['true','false','true','false']],
+    ['11-source','11-source-q2',['true','false','true','false']],
+    ['12-thermal','12-thermal-q2',['true','false','true','true']]
+  ]){
+    await page.evaluate(lesson=>window.PhysicsLabApp.navigate('learning/'+lesson),lesson);
+    const field=page.locator('[data-question="'+id+'"]');await field.waitFor();
+    assert.equal(await field.locator('select').count(),4);
+    if(id==='w3-tf-phase'){
+      const viewport=page.viewportSize();
+      for(const width of [1440,320]){
+        await page.setViewportSize({width,height:900});
+        const img=field.locator('img');await img.evaluate(node=>node.decode());
+        await page.waitForFunction(()=>{const node=document.querySelector('[data-question="w3-tf-phase"] img');return node?.naturalWidth>0&&node.getBoundingClientRect().right<=innerWidth;});
+        await field.screenshot({path:path.join(out,`wave-question-${width}.png`)});
+      }
+      await page.setViewportSize(viewport);
+    }
+    for(let i=0;i<4;i++)await field.locator('select').nth(i).selectOption(answers[i]);
+    await field.locator('[data-check]').click();
+    assert.match(await field.locator('[data-feedback]').textContent(),/^Đúng\./);
+    await field.locator('select').first().selectOption(answers[0]==='true'?'false':'true');
+    await field.locator('[data-check]').click();
+    assert.match(await field.locator('[data-feedback]').textContent(),/75%/);
+    await page.locator('[data-mode="test"]').click();
+    await page.locator('[data-submit]').click();
+    assert.equal(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson].questionVersions[id],{lesson,id}),id==='11-source-q2'?3:2);
+    await page.reload();await page.locator('[data-question="'+id+'"]').waitFor();
+    assert.ok(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).practiceWrong[lesson].includes(id),{lesson,id}));
+  }
+  ok('Four-statement discovery and curriculum questions grade all four ideas and retain wrong-answer revision after reload');
+
+  await page.evaluate(()=>window.PhysicsLabApp.navigate('simulation/newton'));
+  await page.locator('#newton-restart').waitFor();
+  for(const [id,value]of Object.entries({mass:2,gravity:10,friction:.5})){
+    await page.locator('#'+id).fill(String(value));await page.locator('#'+id).dispatchEvent('input');
+  }
+  for(const force of [2,4,6]){
+    await page.locator('#force').fill(String(force));await page.locator('#force').dispatchEvent('input');
+    await page.locator('#newton-restart').click();
+    assert.match(await page.locator('#result-state').textContent(),/Ma sát nghỉ cân bằng lực/);
+  }
+  await page.locator('#friction').fill('0.2');await page.locator('#friction').dispatchEvent('input');
+  await page.locator('#force').fill('8');await page.locator('#force').dispatchEvent('input');
+  await page.locator('#newton-restart').click();
+  assert.match(await page.locator('#result-state').textContent(),/Hợp lực 4.*gia tốc 2/);
+  await page.evaluate(()=>window.PhysicsLabApp.navigate('simulation/wave-on-string'));
+  await page.locator('#wave-mode').selectOption('standing');
+  for(const [id,value]of Object.entries({'wave-medium-speed':2,'wave-frequency':1})){
+    await page.locator('#'+id).fill(String(value));await page.locator('#'+id).dispatchEvent('input');
+  }
+  assert.match(await page.locator('#wave-wavelength-value').textContent(),/^2(?:\D|$)/);
+  ok('Corrected Learning activities use real Newton controls and a standing-wave wavelength compatible with two fixed ends');
+
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/revision'));await page.locator('.revision-home').waitFor();
   assert.equal(await page.locator('[data-revision-assessment] fieldset').count(),10);assert.equal(await page.locator('[data-revision-assessment] [data-question]').evaluateAll(nodes=>new Set(nodes.map(node=>node.dataset.question)).size),10);
   assert.equal(await page.locator('[data-revision-assessment] [data-check]:visible').count(),0);await page.locator('[data-revision-assessment] [data-submit]').click();assert.match(await page.locator('[data-assessment-status]').textContent(),/Đã nộp/);
-  await page.reload();await page.locator('.revision-home').waitFor();assert.match(await page.locator('.revision-home').textContent(),/Lần kiểm tra gần nhất/);assert.ok(Number((await page.locator('[data-revision-mode="wrong"]').textContent()).match(/\d+/)?.[0])>=10);
+  await page.reload();await page.locator('.revision-home').waitFor();assert.match(await page.locator('.revision-home').textContent(),/Kết quả lịch sử của bộ câu đã làm/);assert.ok(Number((await page.locator('[data-revision-mode="wrong"]').textContent()).match(/\d+/)?.[0])>=10);
   await page.locator('[data-revision-grade]').selectOption('11');assert.equal(await page.locator('[data-revision-assessment] fieldset').count(),10);
   ok('Revision Home builds unique graded tests, saves results, restores them and filters by grade');
   await page.evaluate(() => window.PhysicsLabApp.openTool()); await page.locator('#conversion').waitFor(); assert.ok((await page.locator('#conversion').textContent()).includes('72'));

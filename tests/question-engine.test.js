@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {validateQuestionBank,scoreQuestion,parseNumericAnswer} from '../src/core/question-engine.js';
+import {QUESTION_BANK} from '../src/data/learning/question-bank.js';
 const base={id:'q-1',lessonId:'lesson-1',grade:10,level:'vận dụng',prompt:'Tính đại lượng.',explanation:'Lời giải đủ bước.',review:'Ôn định luật.'};
 test('numeric scoring accepts decimal comma and equivalent notation within declared tolerance',()=>{
  const q={...base,type:'numeric',answer:2,tolerance:{absolute:.01},unit:'m/s²',formula:'a=F/m'};
@@ -17,6 +18,17 @@ test('true/false grades each statement and short answers ignore accents and case
  assert.deepEqual(scoreQuestion(tf,{a:true,b:true}).details.map(x=>x.correct),[true,false]);assert.equal(scoreQuestion(tf,{a:true,b:true}).score,50);
  const short={...base,id:'q-2',type:'short',accepted:['hợp lực']};assert.equal(scoreQuestion(short,'HOP LỰC').correct,true);
  assert.equal(validateQuestionBank([tf,short],['lesson-1']),true);
+});
+test('short-answer grading does not accept a generic field name for electric-field strength',()=>{
+ const question=QUESTION_BANK.find(item=>item.id==='11-field-q4');
+ assert.equal(scoreQuestion(question,'cường độ điện trường').correct,true);
+ assert.equal(scoreQuestion(question,'điện trường').correct,false);
+});
+test('wave questions distinguish propagating oscillation and energy from material transport',()=>{
+ const question=QUESTION_BANK.find(item=>item.id==='w3-single-medium');
+ assert.equal(question.version,2);
+ assert.equal(scoreQuestion(question,'b').correct,true);
+ assert.equal(scoreQuestion(question,'a').correct,false);
 });
 
 test('numeric grading rejects wrong or malformed physical units instead of accepting a numeric prefix',()=>{

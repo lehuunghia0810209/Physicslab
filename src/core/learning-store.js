@@ -9,6 +9,11 @@ export function validateLearningBackup(raw){
   if(!id(lessonId)||!value||!Number.isInteger(value.score)||value.score<0||value.score>100||!Number.isFinite(value.at))continue;
   const wrong=Array.isArray(value.wrong)?validIds(value.wrong):[];
   data.attempts[lessonId]={score:value.score,wrong,at:value.at};
+  if(value.questionVersions!==undefined){
+   const versions=value.questionVersions;
+   if(!versions||typeof versions!=='object'||Array.isArray(versions)||Object.keys(versions).length>50||Object.entries(versions).some(([key,v])=>!id(key)||!Number.isSafeInteger(v)||v<1))throw new RangeError('Phiên bản câu hỏi trong lịch sử không hợp lệ.');
+   data.attempts[lessonId].questionVersions={...versions};
+  }
  }
  if(raw.notes&&typeof raw.notes==='object'&&!Array.isArray(raw.notes))for(const [lessonId,value] of Object.entries(raw.notes).slice(0,100))if(id(lessonId)&&typeof value==='string')data.notes[lessonId]=value.slice(0,4000);
  // Optional additive field. Older v1 backups that lack it remain readable, and the legacy keys stay intact.
@@ -34,7 +39,7 @@ export function createLearningStore(storage){
  };
  return {get:()=>structuredClone(data),isPersistent:()=>persistent&&!blocked,isDamaged:()=>blocked,issue:()=>issue,rescue:()=>raw,
   // Full assessments only. A partial practice click must not be reported as a graded attempt.
-  record(lessonId,score,wrong=[]){if(!id(lessonId)||!Number.isInteger(score)||score<0||score>100||!Array.isArray(wrong)||wrong.some(x=>!id(x)))throw new RangeError('Kết quả luyện tập không hợp lệ.');const next=structuredClone(data);const valid=validIds(wrong);next.attempts[lessonId]={score,wrong:valid,at:Date.now()};next.practiceWrong[lessonId]=valid;save(next);return structuredClone(data.attempts[lessonId]);},
+  record(lessonId,score,wrong=[],questionVersions){if(!id(lessonId)||!Number.isInteger(score)||score<0||score>100||!Array.isArray(wrong)||wrong.some(x=>!id(x)))throw new RangeError('Kết quả luyện tập không hợp lệ.');const next=structuredClone(data);const valid=validIds(wrong);next.attempts[lessonId]={score,wrong:valid,at:Date.now()};if(questionVersions!==undefined){next.attempts[lessonId].questionVersions=structuredClone(questionVersions);validateLearningBackup(next);}next.practiceWrong[lessonId]=valid;save(next);return structuredClone(data.attempts[lessonId]);},
   // Track a question for revision without inventing an overall quiz score.
   trackPractice(lessonId,questionId,correct){if(!id(lessonId)||!id(questionId)||typeof correct!=='boolean')throw new RangeError('Câu luyện tập không hợp lệ.');const next=structuredClone(data);const previous=next.practiceWrong[lessonId]??next.attempts[lessonId]?.wrong??[];const wrong=new Set(previous);if(correct)wrong.delete(questionId);else wrong.add(questionId);next.practiceWrong[lessonId]=[...wrong].slice(-50);save(next);return [...data.practiceWrong[lessonId]];},
   note(lessonId,value){if(!id(lessonId)||typeof value!=='string')throw new TypeError('Ghi chú không hợp lệ.');const next=structuredClone(data);next.notes[lessonId]=value.slice(0,4000);save(next);}

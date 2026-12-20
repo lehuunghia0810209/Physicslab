@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {COMPLETE_LESSONS} from '../src/data/learning/lesson-content.js';
 import {QUESTION_BANK} from '../src/data/learning/question-bank.js';
+import {TRUE_FALSE_UPGRADES} from '../src/data/learning/true-false-upgrades.js';
 import {validateLessonContents} from '../src/core/lesson-content.js';
 import {validateQuestionBank,scoreQuestion} from '../src/core/question-engine.js';
 test('complete lessons meet the content contract across all three grades',()=>{
@@ -24,8 +25,19 @@ test('independent formula checks match numeric answer keys',()=>{
 test('grade 10 numeric answer keys are independently recalculated from their declared data',()=>{
  const calculate=({op,values:v})=>({mean:()=>v.reduce((a,b)=>a+b,0)/v.length,half:()=>v[0]/2,divide:()=>v[0]/v[1],differenceDivide:()=>(v[0]-v[1])/v[2],halfProductSquare:()=>v[0]*v[1]**2/2,linear:()=>v[0]+v[1]*v[2],squareDivide:()=>v[0]**2/v[1],hypot:()=>Math.hypot(...v),subtract:()=>v[0]-v[1],product3:()=>v[0]*v[1]*v[2],multiply:()=>v[0]*v[1],kinetic:()=>v[0]*v[1]**2/2,momentum:()=>v[0]*v[1]+v[2]*v[3]}[op]());
  const grade10Numeric=QUESTION_BANK.filter(q=>q.grade===10&&q.verification);
- assert.equal(grade10Numeric.length,16);
+ assert.equal(grade10Numeric.length,18);
  for(const question of grade10Numeric)assert.equal(question.answer,calculate(question.verification),question.id);
+});
+test('discovery numerical keys carry independent inputs and reproduce the declared answers',()=>{
+ const numeric=QUESTION_BANK.filter(question=>question.type==='numeric');
+ assert.equal(numeric.filter(question=>!question.verification).length,0);
+ const discovery=numeric.filter(question=>['newton-discovery','wave-discovery','ideal-gas-discovery'].includes(question.lessonId));
+ assert.equal(discovery.length,6);
+ const calculate=({op,values:v})=>({divide:()=>v[0]/v[1],differenceDivide:()=>(v[0]-v[1])/v[2],mul:()=>v[0]*v[1],div:()=>v[0]/v[1],ratio:()=>v[0]*v[1]/v[2]}[op]());
+ for(const question of discovery){
+  assert.equal(question.answer,calculate(question.verification),question.id);
+  assert.ok(question.unit,question.id);
+ }
 });
 test('lesson and question text uses KNTT notation without raw underscores or English shorthand',()=>{
  const lessons=Object.fromEntries(COMPLETE_LESSONS.map(l=>[l.id,JSON.stringify([l,QUESTION_BANK.filter(q=>q.lessonId===l.id)])]));
@@ -36,4 +48,77 @@ test('lesson and question text uses KNTT notation without raw underscores or Eng
  assert.doesNotMatch(lessons['10-power'],/P=W\//,'power is 𝒫 = A/t');
  assert.doesNotMatch(lessons['12-nuclear'],/A *= *λN/,'activity is H = λN');
  for(const l of COMPLETE_LESSONS) for(const e of l.examples) assert.doesNotMatch(e.title,/undefined/,`${l.id} example title`);
+});
+test('lesson question levels reflect the authored operation rather than question order',()=>{
+ for(const q of QUESTION_BANK.filter(question=>question.grade>10&&question.id.endsWith('-q4')))assert.equal(q.level,'nhận biết',q.id);
+ assert.equal(QUESTION_BANK.find(question=>question.id==='12-atom-q5').level,'nhận biết');
+ assert.equal(QUESTION_BANK.find(question=>question.id==='11-current-q5').level,'thông hiểu');
+ assert.equal(QUESTION_BANK.find(question=>question.id==='11-wavelength-q5').level,'vận dụng');
+ assert.equal(QUESTION_BANK.find(question=>question.id==='10-intro-q5').level,'thông hiểu');
+ for(const q of QUESTION_BANK.filter(question=>question.grade===10&&question.id.endsWith('-q4'))){
+  assert.equal(q.type,'short',q.id);
+  assert.equal(q.level,'nhận biết',q.id);
+ }
+});
+test('every Learning true-false question has four independently explained and scoreable ideas',()=>{
+ const trueFalse=QUESTION_BANK.filter(question=>question.type==='true-false');
+ assert.equal(Object.keys(TRUE_FALSE_UPGRADES).length,46);
+ assert.equal(trueFalse.length,49);
+ assert.equal(trueFalse.filter(question=>question.statements.length===2).length,0);
+ assert.equal(trueFalse.filter(question=>question.statements.length===4).length,49);
+ const revisedAgain=new Set(['12-nuclear-q2','12-ac-elective-q2','12-quantum-elective-q2','12-induction-q2','12-magnetic-force-q2','12-atom-q2','12-calorimetry-q2','12-isochoric-q2','12-temperature-q2','12-phase-q2','11-current-q2','11-interf-q2','11-osc-energy-q2','10-energy-q2','10-power-q2','10-intro-q2','10-freefall-q2','10-acceleration-q2','10-forces-q2','11-wavelength-q2','11-source-q2','12-isothermal-q2']);
+ assert.ok(trueFalse.every(question=>question.version===(revisedAgain.has(question.id)?3:2)));
+ for(const [id,upgrade] of Object.entries(TRUE_FALSE_UPGRADES)){
+  const question=trueFalse.find(item=>item.id===id);
+  assert.ok(question,id);
+  assert.equal(question.version,revisedAgain.has(id)?3:2,id);
+  assert.equal(question.prompt,upgrade.prompt,id);
+  assert.deepEqual(question.statements.map(statement=>statement.id),['a','b','c','d'],id);
+  for(const statement of question.statements){
+   assert.ok(statement.explanation,id+':'+statement.id);
+   assert.equal(scoreQuestion(question,{[statement.id]:statement.answer}).score,25,id+':'+statement.id);
+  }
+  assert.equal(scoreQuestion(question,Object.fromEntries(question.statements.map(statement=>[statement.id,statement.answer]))).score,100,id);
+ }
+});
+test('wave, gas-temperature, and thermal-law questions state the intended concept and assumptions',()=>{
+ const by=id=>QUESTION_BANK.find(question=>question.id===id);
+ const wave=by('w3-short-node');
+ assert.equal(wave.version,2);
+ assert.match(wave.prompt,/cùng pha/);
+ assert.ok(wave.accepted.includes('bước sóng'));
+ const kelvin=by('g3-single-kelvin');
+ assert.equal(kelvin.version,2);
+ assert.match(kelvin.options.find(option=>option.id===kelvin.answer).text,/độ không tuyệt đối/);
+ assert.match(kelvin.explanation,/mốc lệch/);
+ const thermal=by('12-thermal-q1');
+ assert.equal(thermal.version,2);
+ assert.match(thermal.prompt,/A>0 khi khí nhận công và Q>0 khi khí nhận nhiệt/);
+ const thermalNumeric=by('12-thermal-q3');
+ assert.equal(thermalNumeric.version,2);
+ assert.match(thermalNumeric.prompt,/A>0 khi khí nhận công và Q>0 khi khí nhận nhiệt/);
+ assert.equal(thermalNumeric.answer,300);
+ const calorimetry=by('12-calorimetry-q3');
+ assert.equal(calorimetry.version,2);
+ assert.match(calorimetry.prompt,/bình cách nhiệt; bỏ qua nhiệt dung bình/);
+ const potential=by('11-potential-q3');
+ assert.equal(potential.version,2);
+ assert.match(potential.prompt,/dịch chuyển từ A đến B/);
+ const gravity=by('11-gravity-elective-q3');
+ assert.equal(gravity.version,2);
+ assert.match(gravity.prompt,/khối lượng điểm/);
+});
+test('true-false situations keep every retained assertion consistent with its revised context',()=>{
+ const by=id=>QUESTION_BANK.find(question=>question.id===id);
+ const statement=(id,key)=>by(id).statements.find(item=>item.id===key);
+ assert.match(statement('11-interf-q2','a').text,/hai nguồn cùng pha/);
+ assert.equal(statement('11-interf-q2','c').answer,true);
+ assert.match(statement('11-current-q2','b').text,/song song với điện trở/);
+ assert.equal(statement('11-current-q2','b').answer,false);
+ assert.match(statement('11-source-q2','a').text,/đang phát điện/);
+ assert.equal(statement('11-source-q2','a').answer,true);
+ assert.match(statement('11-lens-extension-q2','a').text,/ảnh ảo và cùng chiều/);
+ assert.equal(statement('11-lens-extension-q2','a').answer,true);
+ assert.match(statement('12-isochoric-q2','a').text,/T₂>T₁/);
+ assert.equal(statement('12-isochoric-q2','a').answer,true);
 });
