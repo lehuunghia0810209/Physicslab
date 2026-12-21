@@ -448,8 +448,8 @@ export function mount(main, context = {}) {
     disposeHooke = mountHookeWorkbench(hookeWorkspace, { progress }); mountedHooke = true;
     showWorkspace('hooke');
   } else if (GENERIC_EXPERIMENTS.some(item => location.hash === `#/lab/${item.id}`)) {
-    activeExperimentId=location.hash.slice('#/lab/'.length);
-    main.querySelector('#generic-experiment').value=activeExperimentId;
+    // The change handler assigns activeExperimentId after saving the previous bench's setup.
+    main.querySelector('#generic-experiment').value=location.hash.slice('#/lab/'.length);
     main.querySelector('#generic-experiment').dispatchEvent(new Event('change',{bubbles:true}));
     showWorkspace('generic');
   } else showWorkspace('circuit');

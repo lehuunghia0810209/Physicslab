@@ -893,6 +893,18 @@ async function ensureBrowserServer() {
   await require('./touch-check.cjs')(browser, base);
   ok('Phone touch (360 px, Explore and Analyze): wave knob, gas piston and magnetic knob drag without jumps, map to the model, and vertical swipes still scroll');
   await page.evaluate(() => window.PhysicsLabApp.navigate('simulation/nonexistent')); await page.getByRole('heading', { name: 'Chưa thể mở trang này' }).waitFor(); ok('Unavailable simulation fails gracefully');
+  // Regression: a deep link must build the bench from its own parameters, not the previously active bench's.
+  for (const id of ['friction', 'momentum-collision', 'spring-oscillation', 'thin-lens', 'projectile-motion']) {
+    const fresh = await browser.newContext(); const deep = await fresh.newPage();
+    await deep.goto(`${base}/#/lab/${id}`); await deep.locator('#generic-parameters [data-generic-parameter]').first().waitFor({ state: 'attached' });
+    const got = await deep.evaluate(() => ({
+      saved: Object.keys(JSON.parse(localStorage.getItem('physicslab.progress.v1')).sessions['virtual-lab'].setup.parameters).sort(),
+      controls: [...document.querySelectorAll('#generic-parameters [data-generic-parameter]')].map(el => el.dataset.genericParameter).sort()
+    }));
+    assert.ok(got.controls.every(key => got.saved.includes(key)), `${id}: ${JSON.stringify(got)}`);
+    await fresh.close();
+  }
+  ok('Lab deep links mount with the experiment’s own parameters');
   assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []); assert.deepEqual(report.requestsFailed, []); ok('No runtime exceptions, console errors or failed requests');
   await browser.close(); report.passed = true; saveReport();
   await managedServer?.close();
