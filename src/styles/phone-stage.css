@@ -1,0 +1,40 @@
+.phone-stage-toggle[hidden] { display: none; }
+.phone-stage-toggle { display: block; min-height: 44px; margin: 0 0 6px auto; padding: 0 14px; border: 1px solid var(--line, #cbd5e1); border-radius: 10px; background: transparent; color: inherit; font: 600 13px/1 inherit; cursor: pointer; }
+
+@media (max-width: 899px) {
+  .phone-stage.is-zoomed { overflow-x: auto; overscroll-behavior-x: contain; }
+  .phone-stage.is-zoomed > * { width: max(660px, 100%) !important; max-width: none !important; height: auto !important; min-height: 0 !important; aspect-ratio: var(--ratio); touch-action: pan-x pan-y !important; }
+  .phone-stage.is-zoomed > #scene-container > svg { width: 100% !important; height: 100% !important; touch-action: pan-x pan-y !important; }
+  /* Labels never render under 11 screen pixels. --u is viewBox units per CSS pixel. */
+  .phone-stage.is-zoomed svg text:not([font-size], .em-particle-sign, .pressure-gauge text) { font-size: calc(var(--u) * 11) !important; }
+  .physics-stage-tip { right: 12px; max-width: calc(100% - 24px) !important; font-size: 11px !important; }
+}
+
+/* Tablet: the friction stage was too short for its limit gauge and force labels to sit apart. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .mechanics-scene--friction { height: 420px !important; }
+}
+@media (max-width: 360px) {
+  .mechanics-scene .force-label { font-size: 11px !important; white-space: nowrap; }
+}
+
+/* Circuit bench keeps its readable width and scrolls inside its own shell. */
+@media (max-width: 899px) {
+  #cwb-stage { min-width: 700px; }
+}
+
+/* Laboratory canvas benches draw on a 960 px stage; keep it wide enough to read and let it scroll. */
+@media (max-width: 599px) {
+  .lab15-canvas-frame { overflow-x: auto !important; overscroll-behavior-x: contain; }
+  .lab15-canvas-frame canvas { width: 660px !important; max-width: none !important; touch-action: pan-x pan-y !important; }
+}
+
+/* Student-first on phones: no repeated title, no keyboard hint on touch screens, say that wide benches swipe. */
+@media (max-width: 599px) {
+  .lab16-head p, .lab16-head h3 { display: none; }
+  .lab15-tool-label small::after { content: ' · Vuốt ngang để xem cả bàn'; }
+}
+@media (hover: none) {
+  .lab15-shortcuts { display: none; }
+}
+body.presentation-mode svg#cwb-stage#cwb-stage text:not([font-size], .none) { font-size: calc(var(--u) * 12.5) !important; }

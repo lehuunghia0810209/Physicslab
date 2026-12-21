@@ -1,0 +1,39 @@
+/* Projector mode (teacher). Chrome shrinks, the scene takes the screen, labels are sized in screen pixels
+   through --u (viewBox units per CSS pixel, set by app/presentation-fit.js). Hides UI only, never physics. */
+body.presentation-mode .topbar { min-height: 48px; padding-block: 2px; }
+body.presentation-mode .topbar :is(.quick-search-toggle, .local-label, .avatar) { display: none; }
+body.presentation-mode #breadcrumb { font-size: 20px; }
+body.presentation-mode main { padding: 8px 16px 16px; }
+body.presentation-mode main:has(.sim-stage-toolbar) :is(.page-heading, .back-link) { display: none; }
+body.presentation-mode .sim-stage-toolbar { margin: 0 0 8px; padding-block: 4px; }
+body.presentation-mode .sim-stage-toolbar > :is(span, p, small) { display: none; }
+
+body.presentation-mode :is(.viewport-panel, .mechanics-viewport, .wave-viewport, .field-workbench, .em-workbench, .optics-workbench, .gas-workbench) { padding: 10px; }
+
+/* Controls stay one glance away in a narrow column; the scene gets the rest of the width. */
+@media (min-width: 1000px) {
+  body.presentation-mode :is(.simulation-layout:has(> .simulation-controls, > aside), .mechanics-layout, .field-layout, .em-layout, .optics-layout, .gas-layout) { grid-template-columns: minmax(0, 1fr) 270px; gap: 10px; }
+  body.presentation-mode :is(.field-layout, .em-layout, .optics-layout, .gas-layout, .mechanics-layout) > :not(:first-child) { max-height: calc(100vh - 116px); overflow: auto; }
+}
+
+/* Phones are too narrow for projector-size labels (they collide), so the scene rules start at tablet width. */
+@media (min-width: 700px) {
+  /* Scene height = what is left of the screen. */
+  body.presentation-mode main :is(#inclined-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, #wave-scene, #cwb-stage) { height: var(--fit-h, 60vh); max-height: none; width: 100%; }
+  body.presentation-mode main #scene-container { height: var(--fit-h, 60vh); max-height: none; }
+  body.presentation-mode main #scene-container > svg { height: calc(var(--fit-h, 60vh) - 12px); max-height: none; }
+  body.presentation-mode main #newton-stage { height: var(--fit-h, 60vh); }
+  /* HTML blocks and their SVG overlay share pixel coordinates, so the whole stage is zoomed as one piece. */
+  body.presentation-mode main .mechanics-scene.mechanics-scene { zoom: var(--zoom, 1); height: calc(var(--fit-h, 60vh) / var(--zoom, 1)); min-height: 0 !important; }
+  
+  /* Scientific labels: one floor in real screen pixels for every SVG scene. */
+  body.presentation-mode main svg[style*='--u']:not(#wave-scene, #inclined-scene) text:not(.pressure-gauge text, [font-size], .em-particle-sign) { font-size: calc(var(--u) * 15) !important; }
+  /* The rope and ramp scenes are already large on wide screens; only tablets need the floor there. */
+  @media (max-width: 1099px) { body.presentation-mode main :is(#wave-scene, #inclined-scene)[style*='--u'] text { font-size: calc(var(--u) * 15) !important; } }
+  body.presentation-mode .mechanics-scene :is(.motion-block, .collision-block, .oscillator-mass, .force-label, #scene-caption, .oscillator-force b) { font-size: 17px; }
+  /* A halo keeps letters readable where they cross grid lines, field symbols or rays; positions stay physical. */
+  body.presentation-mode main :is(#inclined-scene, .projectile-scene, .mech-apparatus, .newton-svg) text { paint-order: stroke; stroke: #102a33; stroke-width: calc(var(--u) * 3.5); stroke-linejoin: round; }
+  body.presentation-mode main :is(#field-stage, #em-scene) text:not([font-size], .em-particle-sign) { paint-order: stroke; stroke: var(--surface, #fff); stroke-width: calc(var(--u) * 4); stroke-linejoin: round; }
+  body.presentation-mode .mechanics-scene--oscillation .oscillator-center::before { font-size: 17px; }
+}
+

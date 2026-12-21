@@ -1,4 +1,5 @@
 /** Live, interactive experiment scenes. Measurements remain owned by scientific core. */
+import { createElectromagneticModel } from '../core/electromagnetism.js';
 import { createCollision } from '../core/momentum.js';
 import { createOscillation } from '../core/oscillation.js';
 import { createProjectile } from '../core/projectile.js';
@@ -9,6 +10,7 @@ import { createWorkEnergyMotion } from '../core/work-energy.js';
 import { measureLabExperiment } from '../core/lab-experiments.js';
 import { waveLength } from '../core/lab-16-physics.js';
 import { BENCH_SIZE, benchHandleFor, benchHandlePoint, benchValueFromPoint, benchGuidance, benchLocalObservation } from '../core/lab-workbench-model.js';
+import { drawSprite, whenSpritesReady } from './apparatus-sprites.js';
 import '../styles/lab-1-5.css';
 
 const { width: W, height: H } = BENCH_SIZE;
@@ -19,9 +21,12 @@ const circle=(c,x,y,r,color,stroke)=>{c.beginPath();c.arc(x,y,Math.max(1,r),0,Ma
 function line(c,x,y,x2,y2,color=palette.mint,lw=3,dash=[]) {c.beginPath();c.setLineDash(dash);c.moveTo(x,y);c.lineTo(x2,y2);c.lineWidth=lw;c.strokeStyle=color;c.stroke();c.setLineDash([]);}
 function label(c,x,y,value,color=palette.ink,size=19,align='left') {c.font=`600 ${size}px system-ui, sans-serif`;c.fillStyle=color;c.textAlign=align;c.fillText(String(value),x,y);c.textAlign='left';}
 function pill(c,x,y,value,bg='#203e49',color=palette.ink){c.font='600 16px system-ui';const tw=c.measureText(value).width;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,tw+24,31,10);c.fill();label(c,x+12,y+22,value,color,15);}
-function arrow(c,x,y,x2,y2,color=palette.mint,lw=5) {line(c,x,y,x2,y2,color,lw);const a=Math.atan2(y2-y,x2-x);const n=14;line(c,x2,y2,x2-n*Math.cos(a-.48),y2-n*Math.sin(a-.48),color,lw);line(c,x2,y2,x2-n*Math.cos(a+.48),y2-n*Math.sin(a+.48),color,lw);}
-function ruler(c,x1,y,x2,unit='m') {line(c,x1,y,x2,y,'#57778a',2);for(let i=0;i<=10;i++){const x=x1+(x2-x1)*i/10;line(c,x,y,x,y+(i%5===0?18:9),'#789aaa',2);if(i%2===0)label(c,x,y+39,`${i/10}`,palette.muted,13,'center');}label(c,x2+18,y+9,unit,palette.muted,15);}
-function cart(c,x,y,name,color=palette.mint,size=105){c.fillStyle=color;c.beginPath();c.roundRect(x-size/2,y-53,size,66,16);c.fill();c.fillStyle='#1d3540';c.beginPath();c.roundRect(x-size/2+8,y-43,size-16,43,11);c.fill();circle(c,x-size*.27,y+20,17,'#a8bac6','#1e303c');circle(c,x+size*.27,y+20,17,'#a8bac6','#1e303c');label(c,x,y-13,name,'#ebffff',17,'center');}
+function arrow(c,x,y,x2,y2,color=palette.mint,lw=5) {line(c,x,y,x2,y2,color,lw);const a=Math.atan2(y2-y,x2-x);const n=14;if(Math.hypot(x2-x,y2-y)<1)return;line(c,x2,y2,x2-n*Math.cos(a-.48),y2-n*Math.sin(a-.48),color,lw);line(c,x2,y2,x2-n*Math.cos(a+.48),y2-n*Math.sin(a+.48),color,lw);}
+function ruler(c,x1,y,x2,max,unit='m') {line(c,x1,y,x2,y,'#57778a',2);for(let i=0;i<=10;i++){const x=x1+(x2-x1)*i/10;line(c,x,y,x,y+(i%5===0?18:9),'#789aaa',2);if(i%2===0)label(c,x,y+39,fmt(max*i/10),palette.muted,13,'center');}label(c,x2+18,y+9,unit,palette.muted,15);}
+function cart(c,x,y,name,color=palette.mint,size=105){const h=size*90/105;if(drawSprite(c,color===palette.orange?'cart-orange':'cart-teal',x-size/2,y+37-h,size,h)){label(c,x,y-4,name,'#ebffff',17,'center');return;}c.fillStyle=color;c.beginPath();c.roundRect(x-size/2,y-53,size,66,16);c.fill();c.fillStyle='#1d3540';c.beginPath();c.roundRect(x-size/2+8,y-43,size-16,43,11);c.fill();circle(c,x-size*.27,y+20,17,'#a8bac6','#1e303c');circle(c,x+size*.27,y+20,17,'#a8bac6','#1e303c');label(c,x,y-13,name,'#ebffff',17,'center');}
+function block(c,x,y,name){if(!drawSprite(c,'wood-block',x-52,y-29,105,66))return cart(c,x,y,name);label(c,x,y+10,name,'#fff4e2',17,'center');}
+// Dynamometer scale behind the force vector: same 3 px/N as the arrow, so the tip is the reading.
+function forceScale(c,x0,y){c.fillStyle='#e8eef0';c.beginPath();c.roundRect(x0-4,y-24,248,22,5);c.fill();for(let n=0;n<=80;n+=5){const x=x0+n*3;line(c,x,y-2,x,y-(n%10?7:11),'#27424f',1.5);if(n%20===0)label(c,x,y-12,n,'#122a35',11,'center');}label(c,x0+256,y-8,'N',palette.muted,13);}
 function spring(c,x1,x2,y,color=palette.mint){const count=17;c.beginPath();c.moveTo(x1,y);c.lineTo(x1+12,y);for(let i=0;i<count;i++)c.lineTo(x1+12+(x2-x1-24)*(i+.5)/count,y+(i%2?-18:18));c.lineTo(x2,y);c.strokeStyle=color;c.lineWidth=4;c.stroke();}
 function handle(c,p){if(!p)return;circle(c,p.x,p.y,25,'rgba(92,225,197,.19)',palette.mint);circle(c,p.x,p.y,11,palette.mint,'#083b39');circle(c,p.x-3,p.y-3,3,'#fff');}
 function renderBackdrop(c,id,guide,t,playing){
@@ -46,29 +51,31 @@ function mechanics(c,id,s,t){
   pill(c,55,154,`p hiện tại = ${fmt(state.momentum)} kg·m/s`);
   label(c,90,460,'ĐƯỜNG RAY KHÔNG MA SÁT',palette.muted,15);
  }else{
-  let x=265;
-  if(id==='work-energy'){const motion=createWorkEnergyMotion(s);x=185+550*clamp(motion.at(Math.min(t,motion.duration)).position/30,0,1);}
+  let x=265;const ppm=550/29,x0=185-ppm;
+  if(id==='work-energy'){const motion=createWorkEnergyMotion(s);x=x0+ppm*clamp(motion.at(Math.min(t,motion.duration)).position,0,30);}
   else if(id==='newton-second-law'){const motion=createNewtonMotion(s);x+=clamp(motion.at(Math.min(t,motion.duration)).position*18,0,350);}
   else if(id==='friction'){const motion=createFrictionMotion(s);x+=clamp(motion.at(Math.min(t,motion.duration)).position*18,0,350);}
-  cart(c,x,360,`${fmt(s.mass)} kg`,palette.mint);
+  (id==='friction'?block:cart)(c,x,360,`${fmt(s.mass)} kg`);
   if(id==='work-energy'){
-   line(c,185,433,735,433,palette.blue,2,[9,8]);ruler(c,185,449,735,'d');
-   const finish=185+550*clamp((Number(s.distance)-1)/29,0,1);
+   ruler(c,x0,436,x0+30*ppm,30);
+   const finish=x0+ppm*clamp(Number(s.distance),0,30);
    line(c,finish,310,finish,423,palette.gold,2,[5,5]);label(c,finish,303,'ĐÍCH',palette.gold,13,'center');
-   line(c,185,391,x,391,palette.gold,6);pill(c,55,110,`Đoạn đường đặt trước: ${fmt(s.distance)} m`);
+   line(c,x0,391,x,391,palette.gold,6);pill(c,55,110,`Đoạn đường đặt trước: ${fmt(s.distance)} m`);
    pill(c,55,150,`Lực kéo: ${fmt(s.force)} N`);
   }else{
-   arrow(c,x+56,330,Math.min(860,x+56+s.force*3),330,palette.gold);
+   // The vector is never shortened: near the right edge the dynamometer stays put instead.
+   const origin=Math.min(x+56,690),tip=origin+s.force*3;forceScale(c,origin,292);line(c,tip,292,tip,330,palette.gold,1.5,[3,4]);arrow(c,origin,330,tip,330,palette.gold);
    pill(c,58,111,`F kéo = ${fmt(s.force)} N`);
    if(id==='friction'){
     const threshold=s.mass*s.gravity*s.staticCoefficient;
     const stat=s.force<=threshold;
-    arrow(c,x-57,332,x-57-Math.min(160,(stat?s.force:s.mass*s.gravity*s.kineticCoefficient)*3),332,palette.orange);
+    // Same 3 px/N as the pull, uncapped, so static equilibrium shows equal arrows.
+    arrow(c,x,378,x-(stat?s.force:s.mass*s.gravity*s.kineticCoefficient)*3,378,palette.orange);
     pill(c,58,152,stat?'MA SÁT NGHỈ · XE ĐỨNG YÊN':'MA SÁT TRƯỢT · XE ĐANG CHẠY',stat?'#264b47':'#784a35');
    }else pill(c,58,152,'Gia tốc do lực tổng hợp gây ra');
   }
  }
- handle(c,primary);
+ if(!t||!['newton-second-law','friction'].includes(id))handle(c,primary);
 }
 function drawIncline(c,s,t){
  const theta=Number(s.angle)*Math.PI/180;
@@ -84,22 +91,24 @@ function drawIncline(c,s,t){
  handle(c,benchHandlePoint('inclined-plane',s));
 }
 function drawProjectile(c,s,t){
- const model=createProjectile(s);const scaleX=600/Math.max(1,model.range),scaleY=255/Math.max(1,model.maxHeight);
- const pos=(state)=>({x:146+state.x*scaleX,y:420-state.y*scaleY});
- line(c,44,421,916,421,'#9fbbbd',5);ruler(c,146,439,830,'m');
+ const model=createProjectile(s);const decade=10**Math.floor(Math.log10(Math.max(1,model.range)));
+ const span=decade*[1,2,4,5,10].find(k=>k*decade>=model.range),scale=Math.min(684/span,255/Math.max(.1,model.maxHeight)),maxM=684/scale;
+ const pos=(state)=>({x:146+state.x*scale,y:420-state.y*scale});
+ line(c,44,421,916,421,'#9fbbbd',5);ruler(c,146,439,830,maxM);
  c.beginPath();for(let i=0;i<=100;i++){const p=pos(model.at(model.duration*i/100));if(i)c.lineTo(p.x,p.y);else c.moveTo(p.x,p.y);}c.strokeStyle=palette.blue;c.lineWidth=4;c.setLineDash([10,7]);c.stroke();c.setLineDash([]);
  const x0=146,y0=420,ang=s.angle*Math.PI/180;
- arrow(c,x0,y0,x0+105*Math.cos(ang),y0-105*Math.sin(ang),palette.gold,8);
+ drawSprite(c,'launcher-base',x0-32,y0-30+1,64,30);c.save();c.translate(x0,y0);c.rotate(-ang);drawSprite(c,'launcher-barrel',-12,-15,84,30);c.restore();
+ arrow(c,x0,y0,x0+105*Math.cos(ang),y0-105*Math.sin(ang),palette.gold,4);
  const p=pos(model.at(Math.min(model.duration,t)));circle(c,p.x,p.y,11,palette.orange);circle(c,p.x,p.y,20,'rgba(251,150,111,.12)');
  pill(c,42,109,`Góc phóng = ${fmt(s.angle)}°`);pill(c,42,152,`Tầm xa = ${fmt(model.range)} m`);
- label(c,147,394,'MÁY PHÓNG',palette.muted,15);handle(c,benchHandlePoint('projectile-motion',s));
+ label(c,18,394,'MÁY PHÓNG',palette.muted,15);handle(c,benchHandlePoint('projectile-motion',s));
 }
 function drawSpring(c,s,t){
  const model=createOscillation(s);const x=model.at(t%model.duration).position;const massX=400+x*140;
  line(c,120,274,120,367,'#a5b8c6',16);line(c,120,320,800,320,'#5b798a',3,[5,7]);
  spring(c,150,massX-62,320);cart(c,massX,316,`${fmt(s.mass)} kg`,palette.orange);
  line(c,400,221,400,408,palette.blue,2,[6,6]);pill(c,45,115,`x = ${fmt(x)} m`);pill(c,45,157,`T = ${fmt(model.period)} s`);
- label(c,425,249,'VỊ TRÍ CÂN BẰNG',palette.muted,15);handle(c,benchHandlePoint('spring-oscillation',s));
+ label(c,425,421,'VỊ TRÍ CÂN BẰNG',palette.muted,15);handle(c,benchHandlePoint('spring-oscillation',s));
 }
 function drawWaves(c,id,s,t){
  const isSpeed=id==='wave-speed',freq=s.frequency,wave=waveLength(s);
@@ -148,13 +157,24 @@ function drawLorentz(c,s,t){
  pill(c,45,111,`B = ${fmt(B)} T`);pill(c,45,152,`α = ${fmt(s.pitchAngle)}°`);label(c,140,470,'× TỪ TRƯỜNG HƯỚNG VÀO MÀN HÌNH',palette.muted,15);
  handle(c,benchHandlePoint('lorentz-force',s));
 }
+function voltmeter(c,s,t){
+ const model=createElectromagneticModel({...s,mode:'induction'}),emf=model.at(t).emf;
+ const peak=Math.abs(s.turns*s.magneticField*s.area*2*Math.PI*s.frequency),decade=10**Math.floor(Math.log10(peak||1));
+ const range=decade*[1,2,5,10].find(k=>k*decade>=peak),x=128,y=438,swing=a=>-Math.PI/2+a*.9;
+ line(c,x+46,y-52,277,398,palette.muted,2);line(c,x+62,y-20,405,398,palette.muted,2);
+ c.fillStyle='#e8eef0';c.beginPath();c.roundRect(x-66,y-66,132,98,10);c.fill();
+ for(let n=-4;n<=4;n++){const a=swing(n/4),r=n%2?46:42;line(c,x+r*Math.cos(a),y+r*Math.sin(a),x+52*Math.cos(a),y+52*Math.sin(a),'#27424f',n%4?1.5:2.5);}
+ const a=swing(clamp(emf/range,-1,1));line(c,x,y,x+50*Math.cos(a),y+50*Math.sin(a),'#c0392b',2.5);circle(c,x,y,5,'#27424f');
+ label(c,x,y+17,`e = ${fmt(emf)} V`,'#122a35',13,'center');label(c,x,y+29,`thang ±${fmt(range)} V`,'#122a35',11,'center');
+}
 function drawInduction(c,s,t){
  const f=s.frequency,theta=2*Math.PI*f*t;
- for(let i=0;i<7;i++){c.strokeStyle=palette.gold;c.lineWidth=5;c.beginPath();c.ellipse(285+i*20,291,22,109,0,0,Math.PI*2);c.stroke();}
+ if(!drawSprite(c,'coil',243,168,204,240))for(let i=0;i<7;i++){c.strokeStyle=palette.gold;c.lineWidth=5;c.beginPath();c.ellipse(285+i*20,291,22,109,0,0,Math.PI*2);c.stroke();}
  c.save();c.translate(625,287);c.rotate(theta);c.fillStyle='#dc7772';c.fillRect(-83,-40,83,80);c.fillStyle=palette.blue;c.fillRect(0,-40,83,80);label(c,-48,8,'N','#fff',24);label(c,32,8,'S','#fff',24);c.restore();
  circle(c,735,395,50,'#173c4a','#729ca8');arrow(c,735,395,735+34*Math.cos(theta),395-34*Math.sin(theta),palette.mint,3);
  pill(c,45,115,`f = ${fmt(f)} Hz`);pill(c,45,157,`N = ${fmt(s.turns)} vòng`);
- label(c,214,439,'CUỘN DÂY',palette.muted,17);label(c,610,466,'TỪ TRƯỜNG XOAY',palette.muted,17);
+ label(c,214,439,'CUỘN DÂY',palette.muted,17);label(c,625,180,'TỪ TRƯỜNG XOAY',palette.muted,17,'center');
+ voltmeter(c,s,t);
  handle(c,benchHandlePoint('electromagnetic-induction',s));
 }
 const SCIENCE_NOTE={
@@ -233,6 +253,15 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
   if(!hp||Math.hypot(hp.x-point.x,hp.y-point.y)>105)return;
   pointerId=e.pointerId;canvas.setPointerCapture?.(e.pointerId);e.preventDefault();
  },{signal:abort.signal});
+ // Phones show the bench wider than the screen: a swipe scrolls it, except when it starts on the handle.
+ canvas.addEventListener('touchstart',e=>{
+  const hp=mode!=='probe'&&handleInfo&&benchHandlePoint(experiment.id,setup),point=getPoint(e.touches[0]);
+  if(hp&&Math.hypot(hp.x-point.x,hp.y-point.y)<=105)e.preventDefault();
+ },{passive:false,signal:abort.signal});
+ requestAnimationFrame(()=>{
+  const frame=canvas.parentElement,hp=handleInfo&&benchHandlePoint(experiment.id,setup);
+  if(hp&&frame.scrollWidth>frame.clientWidth)frame.scrollLeft=hp.x*canvas.clientWidth/W-frame.clientWidth/2;
+ });
  canvas.addEventListener('pointermove',e=>{
   if(pointerId!==e.pointerId)return;
   const value=benchValueFromPoint(experiment.id,getPoint(e),setup[handleInfo.key]);
@@ -242,6 +271,6 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  canvas.addEventListener('pointerup',end,{signal:abort.signal});canvas.addEventListener('pointercancel',end,{signal:abort.signal});
  canvas.addEventListener('keydown',e=>{if(!handleInfo||!['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))return;e.preventDefault();if(e.key===' '||e.key==='Enter'){playing?pause():start();return;}const p=handleInfo.parameter;const direction=e.key==='ArrowRight'?1:-1;onParameterChange(p.key,Number(clamp(Number(setup[p.key])+p.step*direction,p.min,p.max).toFixed(6)));time=0;draw();},{signal:abort.signal});
  // Reduced motion: all motion remains opt-in via explicit Play, not automatic.
- updateReadout();draw();
+ updateReadout();draw();whenSpritesReady(['cart-teal','cart-orange','wood-block','coil','launcher-barrel','launcher-base'],draw);
  return { pause, update(nextSetup){setup=nextSetup;updateReadout();draw();},destroy(){active=false;pause();abort.abort();host.replaceChildren();} };
 }

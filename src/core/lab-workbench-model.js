@@ -60,7 +60,7 @@ export function benchHandlePoint(id, setup) {
   if (!info) return null;
   const p = info.parameter;
   const fraction = clamp((Number(setup[p.key]) - p.min) / (p.max - p.min), 0, 1);
-  if (info.mode === 'horizontal') return { x: info.origin + info.span * fraction, y: id === 'wave-speed' ? 263 : id === 'wave-interference' ? 350 : id === 'spring-oscillation' ? 285 : id === 'friction' || id === 'newton-second-law' ? 330 : 350 };
+  if (info.mode === 'horizontal') return { x: info.origin + info.span * fraction, y: id === 'wave-speed' ? 263 : id === 'wave-interference' ? 350 : id === 'spring-oscillation' ? 238 : id === 'friction' || id === 'newton-second-law' ? 330 : 350 };
   if (info.mode === 'velocity') return { x: info.origin + Number(setup[p.key]) * info.span, y: 290 };
   if (info.mode === 'lens') return { x: info.origin - Number(setup[p.key]) * info.span, y: 226 };
   if (info.mode === 'reverse') return { x: info.origin - info.span * fraction, y: 296 };

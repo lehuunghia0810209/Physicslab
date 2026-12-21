@@ -1,5 +1,6 @@
 /** PhysicsLab 1.6. All positions are in an internal 960×540 drawing space. */
 import { rampState, opticalBench, ropeDisplacement, interferenceDisplacement, ROPE_LENGTH, waveSpeed } from '../core/lab-16-physics.js';
+import { drawSprite } from './apparatus-sprites.js';
 export const LAB16_SIZE = { width: 960, height: 540 };
 const C={text:'#effbff',sub:'#a9c0c9',mint:'#60dfcd',amber:'#f7bf67',blue:'#85b5ff',orange:'#f49982',purple:'#d2acff',surface:'#183641',edge:'#536d7d',ground:'#617b8b'};
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -12,12 +13,13 @@ function pill(c,s,x,y,color='#1c4149'){const w=Math.min(410,c.measureText(s).wid
 function arrow(c,x,y,x2,y2,color=C.amber,w=4){line(c,x,y,x2,y2,color,w);const a=Math.atan2(y2-y,x2-x);line(c,x2,y2,x2-13*Math.cos(a-.48),y2-13*Math.sin(a-.48),color,w);line(c,x2,y2,x2-13*Math.cos(a+.48),y2-13*Math.sin(a+.48),color,w);}
 function grip(c,x,y,label,options={}){const dx=options.dx??0,dy=options.dy??-31,align=options.align??'center';circle(c,x,y,22,'#60dfcd33',C.mint);circle(c,x,y,9,C.mint,'#103e3e');if(options.leader){line(c,x,y+Math.sign(dy)*14,x+dx*.72,y+dy+9,'#68efe0a0',1.5,[4,4]);}text(c,label,x+dx,y+dy,13,C.mint,align);}
 function ruler(c,x1,y,x2,n=8){line(c,x1,y,x2,y,C.edge,2);for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;line(c,x,y,x,y+(i%2?9:17),C.sub,1);text(c,String(i),x,y+34,11,C.sub,'center',500);}}
+function lensRuler(c,lens,y,scale){line(c,lens-.8*scale,y,lens+.8*scale,y,C.edge,2);for(let cm=-80;cm<=80;cm+=5){const x=lens+cm*scale/100;line(c,x,y,x,y+(cm%10?8:15),C.sub,1);if(cm%10===0)text(c,String(Math.abs(cm)),x,y+32,11,C.sub,'center',500);}text(c,'cm',lens+.8*scale+22,y+5,12,C.sub);}
 export function paintLab16Background(c,title){
  const g=c.createLinearGradient(0,0,960,540);g.addColorStop(0,'#13323e');g.addColorStop(1,'#081d2a');c.fillStyle=g;c.fillRect(0,0,960,540);
  for(let x=0;x<960;x+=40)line(c,x,0,x,540,'#c4f5ff0b',1);for(let y=0;y<540;y+=40)line(c,0,y,960,y,'#c4f5ff0b',1);
  rounded(c,20,18,920,56,15,'#214450');text(c,title,40,52,21,C.text);
 }
-function cart(c,x,y,angle){c.save();c.translate(x,y);c.rotate(-angle*Math.PI/180);rounded(c,-49,-52,98,55,12,'#55c8ba','#a8f7e7');rounded(c,-37,-42,74,34,7,'#194454');circle(c,-29,10,13,'#a5bbce','#1b3547');circle(c,29,10,13,'#a5bbce','#1b3547');c.restore();}
+function cart(c,x,y,angle){c.save();c.translate(x,y);c.rotate(-angle*Math.PI/180);if(!drawSprite(c,'cart-teal',-49,-61,98,84)){rounded(c,-49,-52,98,55,12,'#55c8ba','#a8f7e7');rounded(c,-37,-42,74,34,7,'#194454');circle(c,-29,10,13,'#a5bbce','#1b3547');circle(c,29,10,13,'#a5bbce','#1b3547');}c.restore();}
 export function drawRamp(c,setup,time,release,flags){
  const st=rampState(setup,time,release), g=st.geometry;
  polygon(c,[[g.foot.x,g.foot.y],[g.top.x,g.top.y],[g.top.x,g.foot.y]],'#284a54','#627d87');
@@ -28,21 +30,21 @@ export function drawRamp(c,setup,time,release,flags){
  const theta=setup.angle*Math.PI/180;
  c.beginPath();c.arc(g.foot.x,g.foot.y,75,-theta,0);c.strokeStyle=C.amber;c.lineWidth=3;c.stroke();
  text(c,`${setup.angle}°`,g.foot.x+102,g.foot.y-26,25,C.amber);
- const rampHandle={x:g.top.x,y:g.top.y}, cartHandle={x:st.x,y:st.y-43};
- const crowded=Math.hypot(rampHandle.x-cartHandle.x,rampHandle.y-cartHandle.y)<112;
- grip(c,rampHandle.x,rampHandle.y,'KÉO ĐẦU MÁNG', crowded?{dx:84,dy:-6,align:'left',leader:true}:{dx:18,dy:-34,align:'left'});
- grip(c,cartHandle.x,cartHandle.y,'KÉO XE', crowded?{dx:0,dy:-58,align:'center',leader:true}:{});
+ // The angle grip sits on the rail below the cart; any point on that ray reads the same angle.
+ const reach=115/Math.hypot(g.top.x-g.foot.x,g.top.y-g.foot.y), rampHandle={x:g.top.x+(g.foot.x-g.top.x)*reach,y:g.top.y+(g.foot.y-g.top.y)*reach}, cartHandle={x:st.x,y:st.y-43};
+ // Labels sit on opposite sides of the rail so neither is hidden by the cart.
+ grip(c,rampHandle.x,rampHandle.y,'KÉO MÁNG',{dx:26,dy:30,align:'left'});
+ grip(c,cartHandle.x,cartHandle.y,'KÉO XE',{dx:-66,dy:-26,align:'right',leader:true});
  pill(c,st.moving?'Vật trượt xuống dốc':'Lực ma sát giữ vật đứng yên',38,104,st.moving?'#194d46':'#534330');
  text(c,`a = ${st.acceleration.toFixed(2)} m/s²`,43,169,24,C.mint);
  text(c,`s = ${st.distance.toFixed(2)} m     v = ${st.velocity.toFixed(2)} m/s`,43,206,18,C.text);
- text(c,'Thước quãng đường và các lực nằm trên cùng mô hình 4 m.',43,255,15,C.sub);
- return {state:st,handles:[{id:'ramp-angle',x:g.top.x,y:g.top.y,r:48},{id:'ramp-cart',x:st.x,y:st.y-43,r:47}],
+ return {state:st,handles:[{id:'ramp-angle',x:rampHandle.x,y:rampHandle.y,r:48},{id:'ramp-cart',x:st.x,y:st.y-43,r:47}],
   telemetry:[['GIA TỐC',`${st.acceleration.toFixed(2)} m/s²`],['ĐÃ TRƯỢT',`${st.distance.toFixed(2)} m`],['VẬN TỐC',`${st.velocity.toFixed(2)} m/s`]]};
 }
 function ray(c,x1,y1,x2,y2,color,w=3,dash=[]){line(c,x1,y1,x2,y2,color,w,dash);}
 export function drawOptics(c,setup,screenDistance,flags){
  const v=opticalBench(setup,screenDistance),{lensX:lens,axisY:axis,objectX:ox,objectTipY:oy,screenX:sx,imageX:ix,imageTipY:iy}=v;
- line(c,28,axis,932,axis,C.sub,2,[9,7]);ruler(c,115,474,885,10);
+ line(c,28,axis,932,axis,C.sub,2,[9,7]);lensRuler(c,lens,474,v.scale);
  const f=setup.focalLength*v.scale;
  for(const x of [lens-f,lens+f]){circle(c,x,axis,6,C.amber);text(c,'F',x,axis+33,17,C.amber,'center');}
  // Object and lens are physically independent draggable instruments.

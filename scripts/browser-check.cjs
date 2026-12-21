@@ -514,14 +514,15 @@ async function ensureBrowserServer() {
   assert.ok(await page.locator('#generic-apparatus [data-lab15-canvas]').isVisible());
   assert.equal(await page.locator('#generic-apparatus [data-lab15-canvas]').getAttribute('tabindex'), '0');
   assert.equal(await page.locator('[data-lab-mode=guided]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#lab-guide [aria-current=step] strong').textContent(), 'Chuẩn bị dụng cụ');
+  assert.deepEqual(await page.locator('#lab-guide li strong').allTextContents(), ['Thử', 'Quan sát', 'Kết luận']);
+  assert.equal(await page.locator('.lab-advanced-stations').evaluate(el => el.open), false, 'The advanced station stays closed until asked for');
   await page.locator('.lab15-advanced > summary').click();
   // A setup restored from earlier sessions may already differ from defaults, so adjust can be done.
-  // The details `toggle` event is async, so wait for the rail to advance.
-  await page.locator('#lab-guide [aria-current=step] strong', { hasText: /Điều chỉnh điều kiện|Ghi phép đo đầu tiên/ }).waitFor({ timeout: 5000 });
+  // The first hint is met by acting on the bench, never by opening an equipment list.
+  await page.locator('#lab-guide [aria-current=step] strong', { hasText: /Thử|Quan sát/ }).waitFor({ timeout: 5000 });
   await page.locator('[data-generic-parameter="force"]').fill('20'); await page.locator('#generic-capture').click();
   await page.locator('#generic-capture').click();
-  assert.equal(await page.locator('#lab-guide [aria-current=step] strong').textContent(), 'Đo ở ít nhất 3 giá trị khác nhau', 'Repeating one x must not complete the vary step');
+  assert.equal(await page.locator('#lab-guide [aria-current=step] strong').textContent(), 'Quan sát', 'Repeating one x must not complete the observe step');
   await page.locator('#generic-table-body tr').count().then(n => assert.equal(n, 2));
   await page.locator('#generic-clear').click();
   await page.locator('#generic-lab-status', { hasText: 'đã được xóa' }).waitFor();
@@ -537,7 +538,7 @@ async function ensureBrowserServer() {
   assert.ok(await page.locator('#generic-report').isEnabled());
   const labReportDownload = page.waitForEvent('download'); await page.locator('#generic-report').click();
   const labReport = await labReportDownload; await labReport.saveAs(path.join(out, 'newton-lab-report.txt'));
-  assert.equal(await page.locator('#lab-guide [data-step-state=done]').count(), 5);
+  assert.equal(await page.locator('#lab-guide [data-step-state=done]').count(), 3);
   assert.match(await page.locator('#lab-guide-hint').textContent(), /Hoàn thành/);
   await page.locator('[data-lab-mode=free]').click();
   assert.equal(await page.locator('#lab-guide').isVisible(), false);
@@ -596,7 +597,7 @@ async function ensureBrowserServer() {
   await page.locator('[data-thpt-grade="11"]').click(); await page.locator('#lab-open-hooke').click();
   const hookeRail = page.locator('[data-guide-for=hooke]');
   await hookeRail.waitFor();
-  assert.ok(await hookeRail.locator('[data-step-state=done]').count() >= 2, 'Hooke rail must reflect the recorded measurements');
+  assert.ok(await hookeRail.locator('[data-step-state=done]').count() >= 1, 'Hooke rail must reflect the recorded measurements');
   assert.equal(await page.locator('#lab-guide').isVisible(), false);
   await page.locator('[data-lab-mode=free]').click(); assert.equal(await hookeRail.isVisible(), false);
   await page.locator('[data-lab-mode=guided]').click(); await hookeRail.waitFor();
@@ -604,14 +605,14 @@ async function ensureBrowserServer() {
   const circuitRail = page.locator('[data-guide-for=circuit]'); await circuitRail.waitFor();
   assert.equal(await hookeRail.isVisible(), false);
   await page.locator('#circuit-workspace [data-record]').click();
-  await circuitRail.locator('li[data-step-state=done]', { hasText: 'Ghi số đo mạch kín' }).waitFor({ timeout: 5000 });
+  await circuitRail.locator('li[data-step-state=done]', { hasText: 'Thử' }).waitFor({ timeout: 5000 });
   await page.locator('[data-thpt-grade="12"]').click(); await page.locator('#lab-open-gas').click();
   const gasRail = page.locator('[data-guide-for=gas]'); await gasRail.waitFor();
   for (const position of ['0', '500', '1000']) {
     await page.locator('#gas-workspace #scrubber').fill(position);
     await page.locator('#gas-workspace [data-measure-capture]').click();
   }
-  await gasRail.locator('li[data-step-state=done]', { hasText: 'Ghi 3 trạng thái khác nhau' }).waitFor({ timeout: 5000 });
+  await gasRail.locator('li[data-step-state=done]', { hasText: 'Quan sát' }).waitFor({ timeout: 5000 });
   const gasCsv = page.waitForEvent('download'); await page.locator('#gas-workspace [data-measure-export]').click(); await gasCsv;
   await gasRail.locator('.lab-guide-hint', { hasText: 'Hoàn thành' }).waitFor({ timeout: 5000 });
   ok('Guided rails for Hooke, DC circuit and ideal gas follow persisted measurements; Free mode hides them');
@@ -905,6 +906,49 @@ async function ensureBrowserServer() {
     await fresh.close();
   }
   ok('Lab deep links mount with the experiment’s own parameters');
+
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+      await context.addInitScript(() => localStorage.setItem('physicslab.role', 'teacher'));
+      const projector = await context.newPage();
+      for (const id of ['newton', 'ideal-gas', 'lens']) {
+        await projector.goto(base + '/#/simulation/' + id);
+        await projector.locator('.simulation-studio-bar').waitFor();
+        const read = () => projector.evaluate(() => {
+          const svg = [...document.querySelectorAll('main svg[viewBox]')].find(node => node.getBoundingClientRect().width > 300);
+          const sizes = [...svg.querySelectorAll('text')].filter(text => !text.closest('.pressure-gauge') && text.getBoundingClientRect().width)
+            .map(text => parseFloat(getComputedStyle(text).fontSize) * Math.hypot(text.getScreenCTM().a, text.getScreenCTM().b));
+          return { height: Math.round(svg.getBoundingClientRect().height), smallest: Math.min(...sizes) };
+        });
+        const before = await read();
+        await projector.locator('#presentation-toggle').click();
+        await projector.waitForTimeout(400);
+        const shown = await read();
+        assert.ok(shown.smallest >= 14 && shown.height > before.height, id + ' projector ' + JSON.stringify({ before, shown }));
+        await projector.keyboard.press('Escape');
+        await projector.waitForTimeout(400);
+        assert.equal((await read()).height, before.height, id + ' must return to the normal layout');
+      }
+      await context.close();
+    }
+    ok('Projector mode enlarges the scene, keeps labels readable and restores the layout');
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const phone = await context.newPage(); phone.on('pageerror', error => report.pageErrors.push(error.message));
+    await phone.goto(`${base}/#/simulation/lens`); await phone.locator('.phone-stage.is-zoomed #optics-scene').waitFor(); await phone.waitForTimeout(300);
+    const labels = () => phone.evaluate(() => Math.min(...[...document.querySelectorAll('#optics-scene text:not([font-size])')].filter(t => t.textContent.trim()).map(t => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM().a)));
+    assert.ok(await labels() >= 10, 'zoomed phone labels are readable');
+    await phone.getByRole('button', { name: /Xem toàn cảnh/ }).click();
+    assert.ok(await phone.evaluate(() => document.querySelector('#optics-scene').getBoundingClientRect().width <= innerWidth), 'the whole scene fits');
+    assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    for (const id of ['friction', 'hooke-law']) {
+      await phone.goto(`${base}/#/lab/${id}`); await phone.reload(); await phone.waitForTimeout(700);
+      const top = await phone.evaluate(() => document.querySelector('#hooke-workspace:not([hidden]),#lab-generic-workspace:not([hidden]) #generic-apparatus').getBoundingClientRect().top);
+      assert.ok(top >= 0 && top < 200, `${id}: the bench is on the first screen (${Math.round(top)})`);
+    }
+    await context.close();
+  }
+  ok('Phone: scenes keep readable labels, offer the whole view, and lab links open on the bench');
   assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []); assert.deepEqual(report.requestsFailed, []); ok('No runtime exceptions, console errors or failed requests');
   await browser.close(); report.passed = true; saveReport();
   await managedServer?.close();

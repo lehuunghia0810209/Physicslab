@@ -1,3 +1,4 @@
+import { installPhoneStage } from '../app/phone-stage.js';
 import '../styles/lab.css';
 import { icon } from '../app/icons.js';
 import { EQUIPMENT_CATALOG, getEquipment, measureWithInstrument } from '../core/equipment.js';
@@ -90,7 +91,7 @@ export function mount(main, context = {}) {
       <div class="generic-lab-graph"><h3 id="generic-graph-title">Đồ thị đo</h3><article id="generic-graph" class="graph-card"></article></div>
       <div class="header-row generic-table-heading"><div><h3>Sổ tay phép đo</h3><p id="generic-table-summary">Chưa ghi phép đo.</p></div></div>
       <div class="table-scroll"><table><thead><tr><th>STT</th><th id="generic-x-heading">Đại lượng x</th><th id="generic-y-heading">Đại lượng y</th><th>Độ không đảm bảo x</th><th>Độ không đảm bảo y</th><th>Dụng cụ</th></tr></thead><tbody id="generic-table-body"></tbody></table></div>
-    </section><div id="advanced-physics-stations"></div><div id="student-lab-notebook"></div>`;
+    </section><details class="lab-advanced-stations"><summary>Trạm thực hành chuyên sâu · mở rộng, không bắt buộc (lớp 11–12)</summary><div id="advanced-physics-stations"></div></details><div id="student-lab-notebook"></div>`;
 
   const advancedRequested=location.hash.startsWith('#/lab/advanced-')?location.hash.slice('#/lab/advanced-'.length):null;
   const disposeAdvanced = mountAdvancedLab(main.querySelector('#advanced-physics-stations'),advancedRequested||'induction');
@@ -125,15 +126,14 @@ export function mount(main, context = {}) {
     section.querySelector('.lab-guide-hint').textContent = state.complete ? completeText : `Bước ${state.current + 1}: ${state.steps[state.current].hint}`;
   }
   // Guided Lab state is session-only evidence; measurements themselves stay in the existing store.
-  const reviewedEquipment = new Set();
   const exportedExperiments = new Set();
   function renderGuide() {
     const defaults = defaultLabSetup(activeExperimentId);
     const state = guidedLabProgress({
-      equipmentReviewed: reviewedEquipment.has(activeExperimentId),
       setupChanged: Object.keys(defaults).some(key => genericSetup[key] !== defaults[key]),
       rows: selectedRows(),
-      exported: exportedExperiments.has(activeExperimentId)
+      exported: exportedExperiments.has(activeExperimentId),
+      concluded: Boolean(main.querySelector('[data-notebook-field="conclusion"]')?.value.trim() && main.querySelector('[data-notebook-title]')?.textContent === selectedExperiment().title)
     });
     renderRail(main.querySelector('#lab-guide'), state, `Hoàn thành! Dựa vào đồ thị ${selectedExperiment().yLabel} theo ${selectedExperiment().xLabel}, viết kết luận và nêu nguồn sai số trong sổ tay.`);
   }
@@ -244,7 +244,7 @@ export function mount(main, context = {}) {
   }, { signal: genericAbort.signal });
   hookeCard.addEventListener('click',()=>{if(!mountedHooke){disposeHooke=mountHookeWorkbench(hookeWorkspace,{progress});mountedHooke=true;}showWorkspace('hooke');hookeWorkspace.scrollIntoView({block:'start',behavior:'smooth'});},{signal:genericAbort.signal});
   gasCard.addEventListener('click',()=>{
-    if(!mountedGas){disposeGas=mountGasWorkbench(gasWorkspace,context);mountedGas=true;}
+    if(!mountedGas){disposeGas=mountGasWorkbench(gasWorkspace,context);mountedGas=true;showWorkspace('gas');installPhoneStage(gasWorkspace,genericAbort.signal);}
     showWorkspace('gas');gasWorkspace.scrollIntoView({block:'start',behavior:'smooth'});
   },{signal:genericAbort.signal});
   main.querySelectorAll('[data-open-lab]').forEach(button=>button.addEventListener('click',()=>{
@@ -341,14 +341,11 @@ export function mount(main, context = {}) {
     const mode = event.target.closest('[data-lab-mode]')?.dataset.labMode;
     if (mode) setLabMode(mode);
   }, { signal: genericAbort.signal });
-  // `toggle` does not bubble, so listen in the capture phase for the apparatus/instrument details.
-  genericWorkspace.addEventListener('toggle', event => {
-    if (event.target.open && event.target.matches('.lab-apparatus-details,.lab15-advanced')) { reviewedEquipment.add(activeExperimentId); renderGuide(); }
-  }, { capture: true, signal: genericAbort.signal });
+  // The notebook is outside the bench: re-read the hint rail once the conclusion has been typed.
+  main.addEventListener('change', event => { if (event.target.matches?.('[data-notebook-field="conclusion"]')) renderGuide(); }, { signal: genericAbort.signal });
   main.querySelector('#generic-instruments').addEventListener('change', event => {
     const key = event.target.dataset.genericInstrument;
     if (!key) return;
-    reviewedEquipment.add(activeExperimentId); renderGuide();
     genericInstruments[key] = event.target.value;
     persistGenericLab();
   }, { signal: genericAbort.signal });
@@ -440,10 +437,11 @@ export function mount(main, context = {}) {
   if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; notebook.refresh(); }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
   if (advancedRequested) {
     showWorkspace('advanced');
+    main.querySelector('.lab-advanced-stations').open=true;
     requestAnimationFrame(()=>main.querySelector('#advanced-physics-stations')?.scrollIntoView({block:'start'}));
   } else if (location.hash.startsWith('#/lab/gas')) {
     disposeGas=mountGasWorkbench(gasWorkspace,context);mountedGas=true;
-    showWorkspace('gas');
+    showWorkspace('gas');installPhoneStage(gasWorkspace,genericAbort.signal);
   } else if (location.hash.startsWith('#/lab/hooke')) {
     disposeHooke = mountHookeWorkbench(hookeWorkspace, { progress }); mountedHooke = true;
     showWorkspace('hooke');
@@ -453,6 +451,12 @@ export function mount(main, context = {}) {
     main.querySelector('#generic-experiment').dispatchEvent(new Event('change',{bubbles:true}));
     showWorkspace('generic');
   } else showWorkspace('circuit');
+
+  // A link to one experiment must open on its bench, not on the chooser above it (the router has just scrolled to the top).
+  if (!advancedRequested && location.hash.startsWith('#/lab/')) requestAnimationFrame(() => {
+    const bench = main.querySelector('#lab-generic-workspace:not([hidden]) #generic-apparatus,#gas-workspace:not([hidden]),#hooke-workspace:not([hidden]),#circuit-workspace:not([hidden])');
+    if (bench) { bench.style.scrollMarginTop = '80px'; bench.scrollIntoView({ block: 'start' }); }
+  });
 
   return () => {
     genericAbort.abort();

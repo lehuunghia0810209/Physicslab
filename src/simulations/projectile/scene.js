@@ -4,7 +4,7 @@ import { format } from '../../core/units.js';
 function nice(value) { const base = 10 ** Math.floor(Math.log10(value)); return [1, 2, 5, 10].find(n => n * base >= value) * base; }
 export class ProjectileScene {
   constructor(container) {
-    this.svg = svg('svg', { viewBox: '0 0 920 440', role: 'group', 'aria-label': 'Quỹ đạo ném xiên trên hệ tọa độ x ngang, y thẳng đứng; đơn vị mét.' });
+    this.svg = svg('svg', { viewBox: '-45 0 965 440', role: 'group', 'aria-label': 'Quỹ đạo ném xiên trên hệ tọa độ x ngang, y thẳng đứng; đơn vị mét.' });
     this.svg.classList.add('projectile-scene'); container.append(this.svg);
     this.grid = svg('g', { class: 'scene-grid' });
     this.comparison = svg('path', { class: 'comparison-path', role: 'img', 'aria-label': 'Đường ném tham chiếu' });
@@ -30,7 +30,7 @@ export class ProjectileScene {
     // Direct launch-vector handle: physical v₀ and α are still supplied by the validated model.
     this.aim = svg('g', { class: 'launch-aim-handle', tabindex: '0', role: 'slider', 'aria-label': 'Kéo đầu mũi tên để đổi vận tốc và góc phóng' });
     this.aimLine = svg('line', { class: 'launch-aim-line' });
-    this.aimHit = svg('circle', { class: 'launch-aim-hit', r: 80 });
+    this.aimHit = svg('circle', { class: 'launch-aim-hit', r: 84 });
     this.aimPoint = svg('circle', { class: 'launch-aim-point', r: 14 });
     this.aimText = svg('text', { class: 'launch-aim-text', 'text-anchor': 'middle' }, 'KÉO');
     this.aim.append(this.aimLine, this.aimHit, this.aimPoint, this.aimText);
@@ -57,11 +57,11 @@ export class ProjectileScene {
       const py = 350 - y * this.scale;
       this.grid.append(svg('line', { class: 'coordinate-grid', x1: 60, x2: 855, y1: py, y2: py }), svg('text', { x: 46, y: py + 4, 'text-anchor': 'end' }, format(y, 0)));
     }
-    this.grid.append(svg('rect', { x: 60, y: 350, width: 795, height: 12, fill: '#d9e9e3' }), svg('path', { class: 'coordinate-axis', d: 'M60 65V350H855' }), svg('text', { x: 858, y: 374 }, 'x (m)'), svg('text', { x: 26, y: 52 }, 'y (m)'), svg('text', { x: 60, y: 405, class: 'scene-ground-label' }, 'MẶT ĐẤT · y = 0'));
+    this.grid.append(svg('rect', { x: 60, y: 350, width: 795, height: 12, fill: '#d9e9e3' }), svg('path', { class: 'coordinate-axis', d: 'M60 65V350H855' }), svg('text', { x: 858, y: 374 }, 'x (m)'), svg('text', { x: 26, y: 52 }, 'y (m)'), svg('text', { x: 450, y: 404, class: 'scene-ground-label' }, 'MẶT ĐẤT · y = 0'));
     const points = model.sample(); this.prediction.setAttribute('d', path(points.map(this.position)));
     this.comparison.setAttribute('d', this.compareModel ? path(this.compareModel.sample().map(this.position)) : '');
     const [ax, ay] = this.position(model.at(model.apexTime));
-    this.apex.replaceChildren(svg('circle', { cx: ax, cy: ay, r: 3 }), svg('text', { x: ax + 9, y: ay - 12 }, `H = ${format(model.maxHeight)} m`));
+    this.apex.replaceChildren(svg('circle', { cx: ax, cy: ay, r: 3 }), svg('text', { x: ax + 12, y: ay - 30 }, `H = ${format(model.maxHeight)} m`));
     this.launchOrigin = this.position({ x: 0, y: model.parameters.height });
     const [lx, ly] = this.launchOrigin, theta = model.parameters.angle, rad = theta * Math.PI / 180;
     // The muzzle stays at the launch point; the pivot sits 30 px back along the barrel axis, the mount below it.

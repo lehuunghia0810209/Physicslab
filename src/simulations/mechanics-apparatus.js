@@ -56,10 +56,12 @@ export function createMechanicsApparatus(stage, kind) {
       : labelAt === 'outward' ? { x: x + dx * 4, y: ey - 10, 'text-anchor': dx > 0 ? 'start' : 'end' } // grows away from the object it is attached to
       : labelAt === 'below' ? { x: (x + ex) / 2, y: ey + 18, 'text-anchor': 'middle' }
       : horizontal ? { x: ex + (dx > 0 ? 6 : -6), y: ey + 5, 'text-anchor': dx > 0 ? 'start' : 'end' }
-        : { x: ex + side * 8, y: ey + (dy > 0 ? -2 : 12), 'text-anchor': side > 0 ? 'start' : 'end' };
+        : { x: ex + side * 8, y: ey + (dy > 0 ? -2 : -4), 'text-anchor': side > 0 ? 'start' : 'end' };
+    // N sits left of the block so it never covers the mass written on it.
+    if (key === 'N') pos.x = x - sizes[0][0] / 2 - 4;
     // Keep labels inside the stage: flip a tip label inward when it would leave the frame.
-    if (pos['text-anchor'] === 'start' && pos.x + label.replace(/<[^>]+>/g, '').length * 7 > W) Object.assign(pos, { x: ex, y: ey - 10, 'text-anchor': 'end' });
-    if (pos['text-anchor'] === 'end' && pos.x - label.replace(/<[^>]+>/g, '').length * 7 < 0) Object.assign(pos, { x: ex, y: ey - 10, 'text-anchor': 'start' });
+    if (pos['text-anchor'] === 'start' && pos.x + label.replace(/<[^>]+>/g, '').length * 7 > W) Object.assign(pos, { x: ex, y: ey - (key === 'F' ? sizes[0][1] / 2 + 6 : 10), 'text-anchor': 'end' });
+    if (pos['text-anchor'] === 'end' && pos.x - label.replace(/<[^>]+>/g, '').length * 7 < 0) Object.assign(pos, { x: ex, y: ey + 40, 'text-anchor': 'start' });
     el(`${key}-t`, 'text', { class: `ma-label ${cls}`, ...pos }, label);
   }
   const floorTop = () => H * .82 - 17;
@@ -98,7 +100,7 @@ export function createMechanicsApparatus(stage, kind) {
     el('scale', 'text', { class: 'ma-small', x: 12, y: H - 26 }, `Lực: ${format(k)} px/N · //: rút gọn`);
     el('accel-scale', 'text', { class: 'ma-small', x: 12, y: H - 10 }, `a: ${format(ka)} px/(m/s²) · ΣF: tổng lực`);
     // Threshold gauge: compares |F| with Fms,max = μn·N, the condition for the block to start sliding.
-    const limit = model.staticFrictionLimit, gMax = Math.max(80, limit * 1.15), gw = Math.min(260, W * .42), gx = W * .6 - gw / 2, gy = W < 480 ? 132 : 64; // narrow stages: below the force handle row
+    const limit = model.staticFrictionLimit, gMax = Math.max(80, limit * 1.15), gw = Math.min(260, W * .42), gx = W * .6 - gw / 2, gy = W < 480 ? 164 : 64; // narrow stages: below the force handle row
     el('g-track', 'rect', { class: 'ma-gauge-track', x: gx, y: gy, width: gw, height: 10, rx: 5 });
     el('g-fill', 'rect', { class: `ma-gauge-fill ${fs ? 'is-holding' : 'is-sliding'}`, x: gx, y: gy, width: gw * Math.min(1, Math.abs(force) / gMax), height: 10, rx: 5 });
     const lx = gx + gw * Math.min(1, limit / gMax);

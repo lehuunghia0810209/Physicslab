@@ -148,6 +148,10 @@ export function mount(main, context) {
     arrow(vec.normal,x,FLOOR,weight*k,Math.PI/2,'N',` = ${fmt(weight)} N`,Math.max(60,vmax),{side:-sign});
     // N acts at the contact face; when its head is still inside the block (small screens) lift only the label above the block.
     if(Number(vec.normal.label.getAttribute('y'))>top-d-6)vec.normal.label.setAttribute('y',String(top-d-6));
+    // Keep the weight label clear of the ruler numbers.
+    if(Number(vec.weight.label.getAttribute('y'))>FLOOR+34)vec.weight.label.setAttribute('y',String(FLOOR+14));
+    // On narrow stages the F label sits right beside the weight label: drop the weight label one line.
+    if(W<400)vec.weight.label.setAttribute('y',String(Math.max(Number(vec.weight.label.getAttribute('y')),Number(vec.force.label.getAttribute('y'))+22)));
     attr(node('#nw-cg'),{cx:x,cy});
     // Fixed scales (7 units per m/s, 14 units per m/s²) across runs; break marks show when an arrow is capped.
     arrow(vec.velocity,x+sign*14,top-d-30,Math.abs(s.velocity)*7,s.velocity>=0?0:Math.PI,'v',` = ${fmt(Math.abs(s.velocity))} m/s`,w*1.5);

@@ -89,7 +89,7 @@ body[data-theme=light] .physics-first-projectile-stage .scene-grid text{fill:#b9
 .oscillator-force::after{content:'';position:absolute;top:50%;width:min(13px,45%);aspect-ratio:13/16;background:var(--pve-force);transform:translateY(-50%)}
 .oscillator-force[data-direction=right]::after{right:0;clip-path:polygon(0 0,100% 50%,0 100%)}
 .oscillator-force[data-direction=left]::after{left:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
-.oscillator-force b{position:absolute;bottom:8px;white-space:nowrap;color:var(--pve-force);font-size:13px;font-style:italic;text-shadow:0 1px 2px #000a}
+.oscillator-force b{position:absolute;bottom:38px;white-space:nowrap;color:var(--pve-force);font-size:13px;font-style:italic;text-shadow:0 1px 2px #000a}
 .oscillator-force[data-direction=right] b{right:0}.oscillator-force[data-direction=left] b{left:0}
 .teacher-hide-vectors .oscillator-force{display:none!important}
 /* Shared mechanics apparatus overlay (friction / work–energy / collision). Colours match Newton: F orange, Fms blue, P violet, N green. */

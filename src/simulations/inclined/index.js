@@ -91,7 +91,7 @@ export function mount(main, context) {
       const px=cx+ux*model.gravityComponent*k,py=cy+uy*model.gravityComponent*k,qx=cx-nx*model.normal*k,qy=cy-ny*model.normal*k;
       main.querySelector('#inclined-vector-markers').innerHTML=
         `<line x1="${cx-ux*70}" y1="${cy-uy*70}" x2="${cx+ux*104}" y2="${cy+uy*104}" class="inclined-axis"/><text x="${cx+ux*110}" y="${cy+uy*110+4}" class="inclined-axis-label">x</text>`
-        +`<line x1="${cx}" y1="${cy}" x2="${cx+nx*92}" y2="${cy+ny*92}" class="inclined-axis"/><text x="${cx+nx*98-4}" y="${Math.max(64,cy+ny*98)}" class="inclined-axis-label">y</text>`
+        +`<line x1="${cx}" y1="${cy}" x2="${cx+nx*116}" y2="${cy+ny*116}" class="inclined-axis"/><text x="${cx+nx*Math.max(40,(Math.max(100,cy+ny*122)-cy)/ny)-20}" y="${cy+ny*Math.max(40,(Math.max(100,cy+ny*122)-cy)/ny)}" class="inclined-axis-label">y</text>`
         +`<line x1="${cx}" y1="${cy+80}" x2="${px}" y2="${py}" class="inclined-guide"/><line x1="${cx}" y1="${cy+80}" x2="${qx}" y2="${qy}" class="inclined-guide"/>`
         +arrow(cx,cy,ux,uy,model.gravityComponent*k,'inclined-component',`P<tspan class="it-sub" dy="4">x</tspan><tspan dy="-4"> = ${format(model.gravityComponent)} N</tspan>`,-10,4,'end')
         +arrow(cx,cy,-nx,-ny,model.normal*k,'inclined-component',`P<tspan class="it-sub" dy="4">y</tspan><tspan dy="-4"> = ${format(model.normal)} N</tspan>`,10,14)

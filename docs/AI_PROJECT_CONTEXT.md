@@ -21,7 +21,7 @@ Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscri
 | Path | Trách nhiệm |
 | --- | --- |
 | `index.html`, `src/main.js` | Bootstrap app, theme/role, progress, router, backup UI, retire Service Worker cũ |
-| `src/app/` | Shell, router, search, lesson UI, measurement/studio và update notice |
+| `src/app/` | Shell, router, search, lesson UI, measurement/studio, layout trình chiếu (`presentation-fit.js` + `styles/presentation.css`, xem `docs/PHYSICSLAB_VISUAL_REVOLUTION.md`) và update notice; `phone-stage.js` giữ cảnh đọc được trên điện thoại (khung vuốt ngang + nút toàn cảnh) |
 | `src/core/` | Mô hình Vật lý, validation, storage, backup, phân tích đo đạc; ưu tiên không phụ thuộc DOM |
 | `src/data/` | Registry, curriculum, Learning content/question bank và metadata hướng dẫn |
 | `src/engines/` | Timeline, graph, SVG, vector và measurement primitives dùng chung |
@@ -30,7 +30,7 @@ Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscri
 | `src/styles/` | Tokens, shell/layout và CSS theo feature |
 | `scripts/` | Static checks, browser QA và online/SW-retirement QA |
 | `tests/` | Node tests cho model, data contract, storage, routing/SW retirement và regressions |
-| `public/` | Favicon và `sw.js` tự gỡ đăng ký (retire offline worker cũ) |
+| `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `apparatus/` sprite dụng cụ render bằng Blender (xem `docs/PHYSICSLAB_APPARATUS_DECISIONS.md`) |
 
 Runtime dependencies trong manifest hiện gồm `three`; source hiện không import package này. 3D Explorer đang dùng Canvas 2D, vì vậy không được mô tả là Three.js/WebGL. Cần chủ dự án xác nhận trước khi gỡ hoặc áp dụng.
 

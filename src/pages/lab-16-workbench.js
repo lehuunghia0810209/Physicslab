@@ -2,6 +2,7 @@
 import { escapeHtml } from '../app/icons.js';
 import { LAB16_IDS, rampGeometry, opticalBench, waveSpeed, ROPE_LENGTH } from '../core/lab-16-physics.js';
 import { LAB16_SIZE, paintLab16Background, drawRamp, drawOptics, drawWave } from './lab-16-scenes.js';
+import { whenSpritesReady } from './apparatus-sprites.js';
 import '../styles/lab-1-6.css';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const titles={
@@ -72,7 +73,8 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  }
  function play(){if(id==='thin-lens')return;if(playing){pause();return;}if(time>=maxTime())time=0;playing=true;last=0;$('[data-lab16-play]').textContent='Ⅱ Tạm dừng';status('● Đang quan sát · Kéo vật để đổi điều kiện');raf=requestAnimationFrame(tick);}
  function restart(){pause();time=0;release=0;render();info(id==='thin-lens'?'Hãy kéo vật sáng và màn hứng.':'Đã đặt lại thời gian và vị trí ban đầu.');}
- function hit(p){const items=result?.handles||[];return items.find(h=>Math.hypot(p.x-h.x,p.y-h.y)<h.r)?.id||null;}
+ function hit(p){const items=result?.handles||[];const away=h=>Math.hypot(p.x-h.x,p.y-h.y);
+  return items.filter(h=>away(h)<h.r).sort((a,b)=>away(a)-away(b))[0]?.id||null;}
  function dragTo(p,which){
   if(which==='ramp-angle'){const g=rampGeometry(setup.angle),ang= Math.atan2(g.foot.y-p.y,p.x-g.foot.x)*180/Math.PI;setParam('angle',ang);info('Đã điều chỉnh dốc. Thả xe và quan sát lực ma sát.');}
   else if(which==='ramp-cart'){const {geometry:g}=result.state;const vx=g.foot.x-g.top.x,vy=g.foot.y-g.top.y;const projection=clamp(((p.x-g.top.x)*vx+(p.y-g.top.y)*vy)/(vx*vx+vy*vy),0,.98);release=4*projection;time=0;render();info(`Xe đang ở vị trí ${format(release)} m dọc máng; bấm Thả xe.`);}
@@ -125,5 +127,6 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  render();
  // On narrow touch screens, reveal the apparatus instead of an empty edge of the 960px scene.
  requestAnimationFrame(()=>{if(!disposed && scroller.scrollWidth>scroller.clientWidth){scroller.scrollLeft=id==='wave-speed'?65:id==='wave-interference'?170:190;}});
+ whenSpritesReady(['cart-teal'],render);
  return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;pause();events.abort();host.replaceChildren();}};
 }
