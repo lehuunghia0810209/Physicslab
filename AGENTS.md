@@ -4,6 +4,14 @@ PhysicsLab là sản phẩm độc lập trong hệ sinh thái EduLab: website m
 
 Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI_PROJECT_CONTEXT.md). Các báo cáo release/QA cũ trong `docs/` là hồ sơ lịch sử, không tự động mô tả trạng thái hiện tại.
 
+## Workspace chính thức (chủ dự án quy định 2026-12-21)
+
+- Chỉ phát triển tại `D:\EduLab\PhysicsLab` (repository Git của thư mục này). Không nhân bản dự án thành thư mục khác để phát triển.
+- Production là nhánh `main`. Phát triển trên nhánh trong chính repository này (hiện tại `develop/2.5`).
+- Worktree tạm chỉ dùng khi thật cần, đặt ngoài cây dự án và gỡ ngay khi xong (`git worktree list` phải chỉ còn thư mục chính).
+- Không commit, push, merge hoặc deploy khi chưa được chủ dự án phê duyệt.
+- Trạng thái bàn giao và danh sách việc tiếp theo: [`docs/PHYSICSLAB_MASTER_STATUS.md`](docs/PHYSICSLAB_MASTER_STATUS.md).
+
 ## Đọc trước khi sửa
 
 1. Đọc file này và `docs/AI_PROJECT_CONTEXT.md`.

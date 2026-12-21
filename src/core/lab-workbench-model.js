@@ -118,3 +118,22 @@ export function benchLocalObservation(id,setup,point,time=0) {
   }
   return null;
 }
+
+/**
+ * Where to draw the charge. B points to the right in the side view; "face" is the same motion seen looking along B
+ * (a circle). Offsets are screen pixels (y grows downward); the pixel radius is clamped for display only.
+ */
+export function lorentzView({ charge, mass, speed, magneticField, pitchAngle }, time) {
+  const theta = pitchAngle * Math.PI / 180, along = speed * Math.cos(theta), across = speed * Math.sin(theta);
+  const omega = Math.abs(charge * magneticField / mass), sense = Math.sign(charge) || 1;
+  const radius = omega ? Math.min(80, Math.max(across ? 3 : 0, across / omega * 14)) : 0;
+  const x = Math.min(360, Math.max(-250, along * 16 * time));
+  const y = omega ? -radius * Math.sin(omega * time) : -Math.min(180, across * 16 * time);
+  return { x, y, radius, face: { x: sense * radius * Math.cos(omega * time), y: -radius * Math.sin(omega * time) } };
+}
+
+/** Cart centres such that the two faces, not the two centres, meet when the point masses of the model collide. */
+export function collisionCartCentres({ x1, x2 }, { origin = 260, scale = 25, width = 110 } = {}) {
+  const b = Math.min(900, Math.max(60 + width, origin + x2 * scale + width / 2));
+  return { a: Math.min(b - width, Math.max(60, origin + x1 * scale - width / 2)), b };
+}

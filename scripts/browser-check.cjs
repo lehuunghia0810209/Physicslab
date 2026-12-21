@@ -925,6 +925,7 @@ async function ensureBrowserServer() {
         await projector.waitForTimeout(400);
         const shown = await read();
         assert.ok(shown.smallest >= 14 && shown.height > before.height, id + ' projector ' + JSON.stringify({ before, shown }));
+        if (id === 'lens') assert.equal(await projector.evaluate(() => getComputedStyle(document.querySelector('#optics-scene text')).strokeLinejoin), 'round', 'projector label halo and declutter rules are loaded');
         await projector.keyboard.press('Escape');
         await projector.waitForTimeout(400);
         assert.equal((await read()).height, before.height, id + ' must return to the normal layout');

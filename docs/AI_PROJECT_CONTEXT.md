@@ -130,7 +130,8 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 
 - `src/app/simulation-studio.js` thêm nút Khám phá/Phân tích cho cả 13 mô phỏng. Chế độ chỉ đổi class `sim-mode-explore` trên `main` (CSS trong `remake-studio.css` ẩn graphs, data/equations, measurement panel, compare workspace); controls vẫn mounted nên tham số và state model được giữ. Mặc định Khám phá; lựa chọn lưu ở `physicslab.simulation-mode`.
 - Router truyền `returnHash` khi đi từ `#/learning/<id>` sang mô phỏng; studio hiện "← Quay lại bài học".
-- `src/core/lab-guide.js` tính tiến độ 5 bước Guided Lab từ bằng chứng thật (mở danh mục dụng cụ, setup khác mặc định, số phép đo, ≥3 giá trị x khác nhau, đã xuất CSV/báo cáo). `src/pages/lab.js` render rail; chế độ Tự do ẩn rail và mở toàn bộ thông số. Áp dụng cho bàn chung (12 thí nghiệm) và Hooke (`hookeGuideProgress`, đọc session `hooke-lab`), mạch điện (`circuitGuideProgress`, qua `onState`/`onSamples` của circuit workbench) và khí lí tưởng (`gasGuideProgress`, đọc draft Experiment Studio `ideal-gas`). Công tắc chế độ lab nằm ở đầu trang Lab.
+- `src/core/lab-guide.js`: thanh gợi ý 3 bước Thử → Quan sát → Kết luận, tính từ bằng chứng thật (đã đổi thiết lập hoặc ghi số đo; ≥3 giá trị khác nhau; đã viết kết luận trong sổ tay hoặc xuất dữ liệu). Không bước nào khoá thao tác và không yêu cầu mở danh mục dụng cụ. Áp dụng cho bàn chung và Hooke, mạch điện, khí lí tưởng; chế độ Tự do ẩn thanh và mở toàn bộ thông số. Trạm thực hành chuyên sâu nằm trong `<details>` đóng mặc định, tự mở với `#/lab/advanced-*`. Link `#/lab/<id>` cuộn thẳng tới bàn.
+- Cảnh trên màn hình nhỏ và máy chiếu: `src/app/phone-stage.js` + `styles/phone-stage.css` (dưới 900 px: cảnh SVG rộng 660 px trong khung vuốt ngang, chữ tối thiểu 11 px, nút toàn cảnh; bàn canvas Lab vuốt ngang dưới 600 px) và `src/app/presentation-fit.js` + `styles/presentation.css` (trình chiếu). Dụng cụ 2.5D: `public/apparatus/`, script dựng `scripts/blender/`.
 - Studio chèn `.sim-stage-toolbar` (Khám phá/Phân tích) ngay trước cảnh và nút `⏭ Bước` cạnh `#play` khi mô phỏng có `#scrubber` 0–1000; Bước tạm dừng rồi tua 1% qua scrubber (cùng đường với kéo thanh thời gian).
 - `src/styles/depth-2-5.css` là lớp design system, nạp cuối trong `src/main.js`. Nó gồm:
   - 3 tầng bề mặt: nền trang → thẻ/panel (`--elevation-1/2`) → toolbar/dock/overlay (`--surface-floating`).
@@ -202,6 +203,7 @@ Trạng thái nghiệm thu cuối và checklist thủ công còn lại: `docs/vi
 
 Learning checkpoint ngày 2026-12-20: `question.version` mặc định 1; ba câu discovery Newton/sóng/khí đã có phiên bản 2 với bốn nhận định. `physicslab.learning.v1` bổ sung tùy chọn `attempt.questionVersions` để phân biệt bộ câu và phiên bản đã chấm; backup cũ vẫn đọc được, không di trú/xóa dữ liệu khi mở bài. Hình câu hỏi dùng `figure.src` SVG cục bộ trong `public/learning/` và `figure.alt`. Quy chuẩn và trạng thái kiểm định thật tại `docs/standards/PHYSICSLAB_QUESTION_DESIGN_STANDARD.md` và `docs/learning/LEARNING_QUESTION_REVOLUTION_REPORT.md`; chưa coi toàn bộ 49 bài được nghiệm thu học thuật.
 
+0. Làm việc tại `D:\EduLab\PhysicsLab` (workspace duy nhất); đọc `docs/PHYSICSLAB_MASTER_STATUS.md`.
 1. Đọc `AGENTS.md`.
 2. Đọc tài liệu này.
 3. Kiểm tra `git status`, diff staged/unstaged và untracked files.

@@ -9,7 +9,7 @@ import { createFrictionMotion } from '../core/friction.js';
 import { createWorkEnergyMotion } from '../core/work-energy.js';
 import { measureLabExperiment } from '../core/lab-experiments.js';
 import { waveLength } from '../core/lab-16-physics.js';
-import { BENCH_SIZE, benchHandleFor, benchHandlePoint, benchValueFromPoint, benchGuidance, benchLocalObservation } from '../core/lab-workbench-model.js';
+import { lorentzView, collisionCartCentres, BENCH_SIZE, benchHandleFor, benchHandlePoint, benchValueFromPoint, benchGuidance, benchLocalObservation } from '../core/lab-workbench-model.js';
 import { drawSprite, whenSpritesReady } from './apparatus-sprites.js';
 import '../styles/lab-1-5.css';
 
@@ -43,7 +43,7 @@ function mechanics(c,id,s,t){
  const isCollision=id==='momentum-collision';
  if(isCollision){
   const model=createCollision(s);const state=model.at(Math.min(t,model.duration));
-  const scale=25;const x1=clamp(260+state.x1*scale,90,900),x2=clamp(260+state.x2*scale,90,900);
+  const {a:x1,b:x2}=collisionCartCentres(state);
   cart(c,x1,360,`A · ${fmt(s.mass1)} kg`,palette.mint,110);cart(c,x2,360,`B · ${fmt(s.mass2)} kg`,palette.orange,110);
   arrow(c,220,290,220+clamp(s.velocity1*9,-155,155),290,palette.mint,5);
   arrow(c,450,290,450+clamp(s.velocity2*9,-155,155),290,palette.orange,5);
@@ -145,16 +145,18 @@ function drawLens(c,s,t){
  handle(c,benchHandlePoint('thin-lens',s));
 }
 function drawLorentz(c,s,t){
- for(let i=0;i<9;i++)for(let j=0;j<5;j++){
-  const x=140+i*83,y=127+j*65;circle(c,x,y,4,'#49698b');line(c,x-8,y-8,x+8,y+8,'#49698b',2);line(c,x+8,y-8,x-8,y+8,'#49698b',2);
- }
- const q=s.charge,B=s.magneticField,v=s.speed,m=s.mass;
- const theta=s.pitchAngle*Math.PI/180,omega=Math.abs(q*B/m);const r=Math.abs(q*B)>1e-9?Math.abs(m*v*Math.sin(theta)/(q*B)):0;
- const radius=clamp(r*14,3,120),vz=v*Math.cos(theta);
- const particleX=310+clamp(vz*16*t,0,460),particleY=305+radius*Math.sin(omega*t);
- c.beginPath();for(let i=0;i<=140;i++){const time=t*i/140,x=310+clamp(vz*16*time,0,460),y=305+radius*Math.sin(omega*time);if(i)c.lineTo(x,y);else c.moveTo(x,y);}c.strokeStyle=palette.gold;c.lineWidth=3;c.stroke();
- circle(c,particleX,particleY,15,palette.mint,'#1b5358');arrow(c,310,305,310+105*Math.cos(theta),305-105*Math.sin(theta),palette.orange);
- pill(c,45,111,`B = ${fmt(B)} T`);pill(c,45,152,`α = ${fmt(s.pitchAngle)}°`);label(c,140,470,'× TỪ TRƯỜNG HƯỚNG VÀO MÀN HÌNH',palette.muted,15);
+ // Side view: B to the right, so the path is the helix seen from the side. The inset looks along B.
+ for(let i=0;i<7;i++)for(let j=0;j<5;j++){const x=130+i*88,y=127+j*65;arrow(c,x,y,x+30,y,'#49698b',2);}
+ const view=lorentzView(s,t),theta=s.pitchAngle*Math.PI/180;
+ c.beginPath();for(let i=0;i<=140;i++){const p=lorentzView(s,t*i/140);if(i)c.lineTo(310+p.x,305+p.y);else c.moveTo(310+p.x,305+p.y);}c.strokeStyle=palette.gold;c.lineWidth=3;c.stroke();
+ arrow(c,310,305,310+105*Math.cos(theta),305-105*Math.sin(theta),palette.orange);label(c,318+105*Math.cos(theta),300-105*Math.sin(theta),'v',palette.orange,18);
+ circle(c,310+view.x,305+view.y,15,palette.mint,'#1b5358');
+ c.fillStyle='#132f3f';c.beginPath();c.roundRect(720,105,210,230,14);c.fill();
+ const cx=825,cy=232,R=view.radius;label(c,cx,128,'NHÌN DỌC THEO B',palette.muted,14,'center');
+ circle(c,cx,cy,R,'rgba(0,0,0,0)',palette.gold);label(c,cx,cy+5,'⊗',palette.muted,18,'center');
+ if(R>8){const px=cx+view.face.x,py=cy+view.face.y,k=Math.min(.6,40/R);arrow(c,px,py,px-view.face.x*k,py-view.face.y*k,'#ff8d8d',3);label(c,cx,322,'F hướng vào tâm','#ff8d8d',14,'center');}
+ circle(c,cx+view.face.x,cy+view.face.y,9,palette.mint,'#1b5358');
+ pill(c,45,111,`B = ${fmt(s.magneticField)} T`);pill(c,45,152,`α = ${fmt(s.pitchAngle)}°`);label(c,140,470,'Hình lớn: nhìn ngang · → từ trường B hướng sang phải',palette.muted,15);
  handle(c,benchHandlePoint('lorentz-force',s));
 }
 function voltmeter(c,s,t){

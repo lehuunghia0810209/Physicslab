@@ -132,6 +132,8 @@ Home, Thư viện, Khám phá 3D, Công cụ, Teacher Studio: không tràn ngang
 
 ## Đợt hoàn thiện (2026-12-21), nhánh `release/2.5-visual-revolution` trên nền `369773e`
 
+> Lịch sử: worktree và snapshot nêu dưới đây đã được hợp nhất về `D:\EduLab\PhysicsLab` rồi xoá; trạng thái hiện tại ở `PHYSICSLAB_MASTER_STATUS.md`.
+
 Worktree `D:\EduLab\PhysicsLab-vr`; chưa commit, chưa push. Bản sao lưu phần chưa commit: `D:\EduLab\_snapshots\physicslab-vr-20261221`.
 
 ### Điện thoại dọc và máy tính bảng
@@ -188,3 +190,12 @@ Cả 15 bài mở ra thấy bàn và một câu chỉ thao tác; thanh trượt 
 - "Trạm thực hành chuyên sâu" đóng mặc định; mở bằng tay hoặc bằng link `#/lab/advanced-*`. Chức năng và dữ liệu giữ nguyên.
 - 15/15 bàn, máy tính và điện thoại: mở bằng link vào đúng bàn, 3 bước, ghi số đo và tải lại vẫn còn (12 bàn dùng chung), 0 lỗi console.
 - Antigravity Balanced: nhận đổi "tay nắm" thành "dụng cụ" và thu gọn thanh hướng dẫn trên điện thoại.
+
+## Preview (2026-12-21)
+
+- Commit `44abe97bbe1369f2627fda29a7406c57cc2f51be` (cha `369773e`), nhánh `release/2.5-visual-revolution`.
+- Cloudflare deployment `e5a93ff5-3d1c-452c-ba23-5b50ac4119fb`: https://e5a93ff5.physicslab-edulab.pages.dev (alias https://release-2-5-visual-revolutio.physicslab-edulab.pages.dev).
+- Trước commit: `check:release` PASS (377/377 unit, 76 PASS), `git diff --check` sạch; `gstack-checks`: build PASS, test PASS, báo UNMAPPED 2 tệp (repo chưa khai báo ánh xạ test).
+- Trên Preview: browser-check PASS (71 mục); 15 bàn Lab máy tính và điện thoại 0 lỗi; 12 deep-link, phiên cũ, giữ số đo 0 lỗi; 13 mô phỏng × 320/390/768/1280 không chồng nhãn, không cuộn ngang; trình chiếu 3 độ phân giải và Teacher Studio 13/13; kéo chạm đạt.
+- Chưa kiểm: điện thoại thật, Safari, Firefox, máy chiếu thật, máy cấu hình yếu thật, học sinh dùng thử, đối chiếu SGK Kết nối tri thức.
+- Production vẫn là `369773e`.

@@ -37,3 +37,8 @@ body.presentation-mode :is(.viewport-panel, .mechanics-viewport, .wave-viewport,
   body.presentation-mode .mechanics-scene--oscillation .oscillator-center::before { font-size: 17px; }
 }
 
+
+/* Secondary copy steps aside; every control and reading stays. */
+body.presentation-mode :is(.inclined-gesture-hint, .cwb-side > section:not(.cwb-inspector)) { display: none; }
+body.presentation-mode #em-scene .em-field { opacity: .55; }
+body.presentation-mode main #optics-scene text { paint-order: stroke; stroke: var(--surface, #fff); stroke-width: calc(var(--u, 1px) * 4); stroke-linejoin: round; }

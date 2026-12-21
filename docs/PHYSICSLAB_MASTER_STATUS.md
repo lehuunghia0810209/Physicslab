@@ -1,0 +1,87 @@
+# PhysicsLab — Master Status (2026-12-21)
+
+## 1. Workspace chính thức
+- Chỉ phát triển tại `D:\EduLab\PhysicsLab`. Không tạo bản sao dự án thứ hai.
+- Repository: https://github.com/lehuunghia0810209/Physicslab (`origin`). Cloudflare Pages build từ GitHub; `main` là production, nhánh khác có preview. Cấu hình triển khai không đổi.
+
+## 2. HEAD, nhánh, baseline
+| Mục | Giá trị |
+|---|---|
+| Nhánh đang phát triển | `develop/2.5`, từ `44abe97` (chưa push) |
+| Production (`origin/main`) | `369773e` (hotfix deep-link) |
+| Preview đã nghiệm thu | `release/2.5-visual-revolution` = `44abe97`, https://e5a93ff5.physicslab-edulab.pages.dev |
+| Bằng chứng trước hợp nhất | `backup/pre-consolidation-20261221` = `b50e72f` (chỉ local, không phát hành) |
+| `main` local | `0ab56a6`, chậm 1 commit so với `origin/main` |
+
+Trên `develop/2.5` còn **thay đổi chưa commit** (mục 4). Không dùng `git reset --hard` hay `git clean`.
+
+## 3. Kết quả hợp nhất
+`D:\EduLab\PhysicsLab-vr` là worktree của cùng repository, không phải bản sao rời.
+
+- 30 tệp cũ (13 sửa, 17 chưa theo dõi trùng đường dẫn) được lưu vào `b50e72f` và đối chiếu blob khớp từng tệp trước khi thay.
+- Thư mục chính ở `44abe97` build ra đúng asset của Preview: `index-BE6HwsLA.js`, `index-zWYCEoeR.css`.
+- Snapshot `_snapshots\physicslab-vr-20261221`: 228/228 tệp và patch trùng nội dung đang có, không chứa gì độc nhất.
+- Sau khi gate đạt: đã gỡ worktree `PhysicsLab-vr` và xoá snapshot. `git worktree list` chỉ còn thư mục chính.
+
+## 4. Thay đổi giữ lại (chưa commit)
+- Khôi phục 3 quy tắc trình chiếu trong `src/styles/presentation.css` bị mất nhầm trước Preview (ẩn chữ phụ, làm mờ lưới từ trường, viền chữ cảnh thấu kính), kèm một assert trong `browser-check.cjs`.
+- Sửa hình Lorentz: từ trường vẽ ngang khớp với quỹ đạo, hạt đi đúng chiều mũi tên vận tốc, α > 90° trôi ngược, thêm ô "nhìn dọc theo B" (đường tròn, lực hướng tâm).
+- Sửa hình va chạm: hai xe chạm mặt nhau thay vì xuyên qua. Mô hình động lượng không đổi.
+- `tests/lab-scene-geometry.test.js`; tài liệu (`AGENTS.md`, `AI_PROJECT_CONTEXT.md`, tệp này).
+
+## 5. Thay đổi cũ đã xử lý
+| Loại | Nội dung |
+|---|---|
+| Đã có trong Visual Revolution | 15 tệp chưa theo dõi và 5 tệp sửa giống hệt |
+| Bản cũ đã bị thay thế | Thanh hướng dẫn 5 bước trong `lab.js`, `browser-check.cjs`; dòng gợi ý "xoay ngang máy" |
+| Còn giá trị, đã tích hợp lại | 3 quy tắc `presentation.css` |
+
+**Cần chủ dự án quyết (giữ nguyên trong thư mục, không xoá):**
+- `PhysicsLab_1.2_Roadmap.md`: trước hợp nhất đang bị xoá nhưng chưa commit. Hiện vẫn còn tệp.
+- Chưa theo dõi: `.claude/`, `.planning/`, `.playwright-cli/`, `physics_extracted/` (172 tệp), `PhysicsLab-PWA-Stale-Chunks-Fix.patch`, `browser-smoke.cjs`, `circuit-smoke.html`, `create-preview.py`, `docs/BAO_CAO_TONG_QUAN_PHYSICSLAB.md`, `docs/PHYSICSLAB_2_5_DOC_PROPOSALS.md`, `docs/PHYSICSLAB_PWA_FREE_HOTFIX.md`, `docs/REPO_CLEANUP_REPORT.md`, `docs/visual-revolution/HOTFIX_LAB_DEEPLINK.patch` (đã phát hành, có thể bỏ).
+- `work/` (khoảng 270 MB, bị ignore): kết quả QA cũ.
+
+## 6. Kiểm thử (mã cuối, 2026-12-21)
+- `npm run check:release`: PASS, 381/381 unit, 76 dòng PASS (gồm Learning, Teacher Studio, trình chiếu, kéo chạm). `git diff --check` sạch.
+- 15 bàn Lab, máy tính và điện thoại: 0 lỗi (mở bằng link, 3 bước, ghi số đo, tải lại còn).
+- Trên mã hợp nhất, trước khi sửa Lorentz/va chạm: 12 deep-link và phiên cũ 0 lỗi; 13 mô phỏng × 320/390/430/768/1280 không chồng nhãn, không cuộn ngang; trình chiếu 3 độ phân giải 13/13.
+- Antigravity High phản biện hai sửa đổi khoa học: không thấy lỗi.
+- Chưa kiểm: điện thoại thật, Safari, Firefox, máy chiếu thật, máy yếu thật, học sinh dùng thử.
+
+## 7. Kiến trúc mô phỏng
+13 mô phỏng đăng ký ở `src/data/registry.js`, mô hình ở `src/core/`, cảnh ở `src/simulations/`. Chi tiết: `AI_PROJECT_CONTEXT.md` mục 4 và 9a.
+
+## 8. Kiến trúc Laboratory
+- `src/pages/lab.js` điều phối; bàn riêng Hooke, mạch điện, khí; 12 bàn chung.
+- Bàn canvas: `lab-live-stage.js`; bốn bàn "1.7": `lab-16-workbench.js` + `lab-16-scenes.js`.
+- Hình học và tay nắm: `src/core/lab-workbench-model.js`. Gợi ý Thử → Quan sát → Kết luận: `lab-guide.js`.
+
+## 9. Blender assets
+`public/apparatus/`: `cart-teal`, `cart-orange`, `wood-block`, `coil`, `launcher-barrel`, `launcher-base` (WebP). Dựng bằng `scripts/blender/render-apparatus.py`. Xem `PHYSICSLAB_APPARATUS_DECISIONS.md`.
+
+## 10. Learning
+49 bài, đợt này không sửa ngân hàng câu hỏi. Chưa coi toàn bộ 49 bài được nghiệm thu học thuật (xem `docs/learning/`).
+
+## 11. Hạn chế
+- **SGK Kết nối tri thức chưa được đối chiếu** (không có bản gốc). Chỉ đối chiếu theo `src/data/thpt-program.js`.
+- Số trên đồng hồ áp suất còn nhỏ; chữ cảnh cơ học trên điện thoại 9,4–10 px.
+- `inclined-plane` chưa gắn `labId` trong bảng chương trình.
+
+## 12. Việc tiếp theo (theo mức ưu tiên)
+Danh sách lập từ ảnh chụp bàn khi đang chạy; chưa có phản hồi của học sinh thật.
+
+| # | Bàn | Vấn đề | Hướng sửa gọn nhất | Lý do |
+|---|---|---|---|---|
+| 1 | work-energy | Không thấy công hay động năng, chỉ thấy xe chạy | Hai thanh A và ΔWđ lớn dần theo xe | Kết luận A = ΔWđ (lớp 10) phải nhìn thấy được |
+| 2 | 8 bàn canvas | Số đo ghi "TRỤC X · ĐẠI LƯỢNG ĐO", 3 chữ số lẻ, ma sát "−12,25" không giải thích chiều | Ghi tên đại lượng, làm tròn theo dụng cụ, nêu "ngược chiều kéo" | Dễ hiểu |
+| 3 | newton, friction | Chuyển động khó thấy (vạch nền đều, không có mũi tên vận tốc) | Thước mét và vệt vị trí theo thời gian | Quan sát được hiện tượng |
+| 4 | 4 bàn "1.7" | Hai khối tiêu đề, thanh điều khiển khác các bàn còn lại | Bỏ tiêu đề lặp trên mọi cỡ màn | Nhất quán |
+| 5 | wave-speed, wave-interference, thin-lens, inclined-plane, hooke, ohms, gas | Chưa rà khi đang chạy ở đợt này | Chụp và rà trước khi sửa | Chưa có bằng chứng |
+
+Không thêm bài hoặc thí nghiệm mới chỉ để tăng số lượng; không thay engine vật lí.
+
+## 13. Cho phiên Claude/Copilot sau
+1. `cd D:\EduLab\PhysicsLab`; đọc `AGENTS.md`, tệp này, `docs/AI_PROJECT_CONTEXT.md`.
+2. `git status --short --branch`: làm trên `develop/2.5` (hoặc nhánh tạo từ nó), giữ thay đổi chưa commit.
+3. Kiểm bằng `npm run check:release`.
+4. Không commit, push, merge hay deploy khi chưa được phê duyệt.
