@@ -3,6 +3,7 @@ import { ELECTRIC_FIELD_DEFAULTS, measureElectricField } from '../../core/electr
 import { format } from '../../core/units.js';
 import { sampleElectricFieldLines } from '../../core/electric-field-lines.js';
 import { minimumSvgHitRadius } from '../../core/svg-touch-target.js';
+import { computeSuperpositionVectors } from './field-visuals.js';
 
 const X_MIN=-3.6, X_MAX=3.6, Y_MIN=-2.4, Y_MAX=2.4;
 const WORLD_W=820,WORLD_H=520;
@@ -35,7 +36,7 @@ export function mount(main,{progress}) {
         <g id="field-grid"></g><g id="field-lines"></g><g id="field-line-arrows" aria-hidden="true"></g><g id="field-arrows"></g><g id="field-probe-vector"></g><g id="field-objects"></g>
       </svg>
       <div class="field-scene-actions" role="group" aria-label="Tình huống điện trường"><button type="button" data-field-preset="dipole">Lưỡng cực +/−</button><button type="button" data-field-preset="positive">Hai điện tích +</button><button type="button" data-field-preset="negative">Hai điện tích −</button><label><input id="field-toggle-lines" type="checkbox" checked> Đường sức</label><label><input id="field-toggle-arrows" type="checkbox" checked> Vectơ</label></div>
-      <div class="field-legend"><span><i class="field-legend-dot positive"></i> Điện tích dương</span><span><i class="field-legend-dot negative"></i> Điện tích âm</span><span><i class="field-legend-dot probe"></i> Đầu dò</span></div>
+      <div class="field-legend"><span><i class="field-legend-dot positive"></i> Điện tích dương</span><span><i class="field-legend-dot negative"></i> Điện tích âm</span><span><i class="field-legend-dot probe"></i> Đầu dò</span><span><i class="field-legend-dot vec-e1"></i> E₁ (từ q₁)</span><span><i class="field-legend-dot vec-e2"></i> E₂ (từ q₂)</span><span><i class="field-legend-dot vec-sum"></i> E = E₁ + E₂</span></div>
       <p class="field-assumption">Mô hình điện tích điểm trong chân không, bỏ qua môi trường và chuyển động điện tích. Các vector được chuẩn hóa chiều dài để dễ quan sát; độ lớn chính xác hiển thị ở số đo.</p>
     </section><aside class="panel field-controls"><h2>Thiết lập & đo lường</h2>
       <label class="field-control" for="field-charge-0"><span>Điện tích q₁</span><strong id="field-charge-value-0"></strong><input id="field-charge-0" type="range" min="-5" max="5" step="0.5" value="2"></label>
@@ -118,13 +119,55 @@ export function mount(main,{progress}) {
     main.querySelector('#field-probe-x-value').textContent=`${format(probe.x,1)} m`;
     main.querySelector('#field-probe-y-value').textContent=`${format(probe.y,1)} m`;
     try {
-      const result=measureElectricField(charges,probe);
-      for(const [id,value] of [['field-magnitude',result.magnitude],['field-ex',result.ex],['field-ey',result.ey],['field-potential',result.potential]]) {
-        main.querySelector(`#${id}`).textContent=format(value,2);
+      const superpos = computeSuperpositionVectors(charges, probe);
+      const result = superpos.total;
+      for (const [id, value] of [['field-magnitude', result.magnitude], ['field-ex', result.ex], ['field-ey', result.ey], ['field-potential', result.potential]]) {
+        main.querySelector(`#${id}`).textContent = format(value, 2);
       }
-      main.querySelector('#field-status').textContent=`Đầu dò (${format(probe.x,1)}; ${format(probe.y,1)}) m · |E| = ${format(result.magnitude,2)} V/m`;
-      const length=result.magnitude>1e-9?Math.min(90,23+Math.log1p(result.magnitude)*13):0;
-      probeVector.innerHTML=length?`<line x1="${xToPx(probe.x)}" y1="${yToPx(probe.y)}" x2="${xToPx(probe.x)+result.ex/result.magnitude*length}" y2="${yToPx(probe.y)-result.ey/result.magnitude*length}" class="field-live-vector"/>${(()=>{const ux=result.ex/result.magnitude,uy=-result.ey/result.magnitude,ex=xToPx(probe.x)+ux*(length+8),ey=yToPx(probe.y)+uy*(length+8);return `<path class="field-live-head" d="M${ex},${ey}L${ex-ux*13-uy*6},${ey-uy*13+ux*6}L${ex-ux*13+uy*6},${ey-uy*13-ux*6}Z"/>`;})()}<text x="${Math.min(763,xToPx(probe.x)+18)}" y="${Math.max(55,yToPx(probe.y)-22)}" class="field-live-caption">E = ${format(result.magnitude,2)} V/m</text>`:'';
+      main.querySelector('#field-status').textContent = `Đầu dò (${format(probe.x, 1)}; ${format(probe.y, 1)}) m · |E| = ${format(result.magnitude, 2)} V/m (|E₁| = ${format(superpos.e1.magnitude, 2)} · |E₂| = ${format(superpos.e2.magnitude, 2)} V/m)`;
+      const px = xToPx(probe.x), py = yToPx(probe.y);
+      const { e1, e2, total } = superpos.vectors;
+      const drawArrow = (vec, lineClass, headClass, headLen, headHalf) => {
+        if (vec.length < 3) return '';
+        const ux = vec.dx / vec.length, uy = vec.dy / vec.length;
+        const tipX = px + vec.dx, tipY = py + vec.dy;
+        const shaftEndX = tipX - ux * (headLen * 0.7), shaftEndY = tipY - uy * (headLen * 0.7);
+        const p1x = tipX - ux * headLen - uy * headHalf, p1y = tipY - uy * headLen + ux * headHalf;
+        const p2x = tipX - ux * headLen + uy * headHalf, p2y = tipY - uy * headLen - ux * headHalf;
+        return `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${shaftEndX.toFixed(1)}" y2="${shaftEndY.toFixed(1)}" class="${lineClass}"/><path class="${headClass}" d="M${tipX.toFixed(1)},${tipY.toFixed(1)}L${p1x.toFixed(1)},${p1y.toFixed(1)}L${p2x.toFixed(1)},${p2y.toFixed(1)}Z"/>`;
+      };
+      const parts = [];
+      const hasE1 = e1.length >= 3, hasE2 = e2.length >= 3, hasSum = total.length >= 3;
+      if (hasE1 && hasE2 && hasSum) {
+        const e1x = px + e1.dx, e1y = py + e1.dy;
+        const e2x = px + e2.dx, e2y = py + e2.dy;
+        const sx = px + total.dx, sy = py + total.dy;
+        parts.push(`<path class="field-sum-guide" d="M${e1x.toFixed(1)},${e1y.toFixed(1)}L${sx.toFixed(1)},${sy.toFixed(1)}L${e2x.toFixed(1)},${e2y.toFixed(1)}"/>`);
+      }
+      if (hasE1) {
+        parts.push(drawArrow(e1, 'field-comp-vector is-e1', 'field-comp-head is-e1', 11, 5));
+        const ux = e1.dx / e1.length, uy = e1.dy / e1.length;
+        const lx = clamp(px + e1.dx + ux * 14, 34, 786);
+        const ly = clamp(py + e1.dy + uy * 14 + 4, 36, 496);
+        parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="field-comp-label is-e1">E₁</text>`);
+      }
+      if (hasE2) {
+        parts.push(drawArrow(e2, 'field-comp-vector is-e2', 'field-comp-head is-e2', 11, 5));
+        const ux = e2.dx / e2.length, uy = e2.dy / e2.length;
+        const lx = clamp(px + e2.dx + ux * 14, 34, 786);
+        const ly = clamp(py + e2.dy + uy * 14 + 4, 36, 496);
+        parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="field-comp-label is-e2">E₂</text>`);
+      }
+      if (hasSum) {
+        parts.push(drawArrow(total, 'field-live-vector', 'field-live-head', 14, 6.5));
+        const ux = total.dx / total.length, uy = total.dy / total.length;
+        const capX = clamp(px + total.dx + ux * 16, 95, 725);
+        const capY = clamp(py + total.dy + uy * 16 - (uy > 0.35 ? -16 : 12), 40, 498);
+        parts.push(`<text x="${capX.toFixed(1)}" y="${capY.toFixed(1)}" text-anchor="middle" class="field-live-caption">E = ${format(result.magnitude, 2)} V/m</text>`);
+      } else if (hasE1 || hasE2) {
+        parts.push(`<text x="${clamp(px, 95, 725).toFixed(1)}" y="${clamp(py - 28, 40, 498).toFixed(1)}" text-anchor="middle" class="field-live-caption">E = 0 V/m</text>`);
+      }
+      probeVector.innerHTML = parts.join('');
     } catch(error) {
       probeVector.innerHTML='';
       for(const id of ['field-magnitude','field-ex','field-ey','field-potential']) main.querySelector(`#${id}`).textContent='—';

@@ -1,7 +1,46 @@
 #circuit-construction-workbench { min-width: 0; }
 #circuit-construction-workbench .cwb { margin-top: 0; }
-#circuit-construction-workbench .cwb-heading { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+#circuit-construction-workbench .cwb-heading { border-top-left-radius: 16px; border-top-right-radius: 16px; margin-bottom: 10px; }
+#circuit-construction-workbench .cwb-heading h2 { font-size: clamp(20px, 2.2vw, 26px); margin-bottom: 4px; }
+#circuit-construction-workbench .cwb-templates { margin-bottom: 10px; }
+
+/* Clear conventional-current direction chevrons (always visible, including reduced-motion & paused). */
+#circuit-construction-workbench #cwb-stage .sim2-current-arrow {
+  fill: #ffb52e;
+  stroke: #5c3000;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+body[data-theme='dark'] #circuit-construction-workbench #cwb-stage .sim2-current-arrow {
+  fill: #ffd059;
+  stroke: #1b1200;
+}
+
+/* Bulb glow rays and computed-power readout. */
+#circuit-construction-workbench #cwb-stage .sim2-bulb-ray {
+  stroke: #f59e0b;
+  stroke-linecap: round;
+}
+body[data-theme='dark'] #circuit-construction-workbench #cwb-stage .sim2-bulb-ray {
+  stroke: #ffd55a;
+}
+#circuit-construction-workbench #cwb-stage .sim2-bulb-power {
+  font-size: 15px;
+  font-weight: 800;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--cwb-board);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#circuit-construction-workbench #cwb-stage .sim2-bulb-power.is-lit {
+  fill: #9c5300;
+}
+body[data-theme='dark'] #circuit-construction-workbench #cwb-stage .sim2-bulb-power.is-lit {
+  fill: #ffd670;
+}
 
 @media (max-width: 650px) {
-  #circuit-construction-workbench .cwb-heading h2 { font-size: 1.35rem; }
+  #circuit-construction-workbench .cwb-heading h2 { font-size: 1.25rem; }
 }

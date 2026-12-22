@@ -5,19 +5,26 @@
 .viewport-panel { border: 1px solid var(--line); background: white; border-radius: 14px; overflow: hidden; padding: 18px 20px 10px; }
 .viewport-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 #play-status { font-size: 12px; color: var(--primary); }
-.projectile-scene { display: block; width: 100%; height: auto; min-height: 220px; margin-top: 15px; }
-.scene-grid text { font-size: 13px; fill: #698182; }
-.scene-ground-label { letter-spacing: 1px; font-size: 12px; }
-.coordinate-grid { stroke: #e6edeb; stroke-width: 1; }
-.coordinate-axis { stroke: #a6b9b3; stroke-width: 1.3; fill: none; }
-.predicted-path { fill: none; stroke: #6db796; stroke-width: 2; stroke-dasharray: 5 6; }
-.traced-path { fill: none; stroke: #227f62; stroke-width: 3; }
-.projectile-ball { fill: #227f62; stroke: #fff; stroke-width: 2; }
-.apex-marker { fill: #65927e; } .apex-marker text { font-size: 12px; }
-.vector line, .vector path { stroke: currentColor; fill: none; stroke-width: 2; }
-.vector text { fill: currentColor; font-size: 16px; font-weight: 600; }
-.vector--velocity { color: #b7792c; } .vector--horizontal { color: var(--blue); } .vector--vertical { color: var(--purple); }
-.vector--acceleration { color: #ec719d; }
+.projectile-scene { display: block; width: 100%; height: auto; min-height: 260px; margin-top: 12px; }
+.scene-grid text { font-size: 13px; fill: #b9d7d8; font-weight: 600; }
+.scene-ground-label { letter-spacing: 1px; font-size: 12px; fill: #9ec8c5; }
+.scene-ground-bar { fill: #1c444a; }
+.scene-ground-surface { stroke: #6edac0; stroke-width: 2.5; }
+.coordinate-grid { stroke: rgba(196, 232, 228, 0.18); stroke-width: 1; }
+.coordinate-axis { stroke: #8fb8b6; stroke-width: 1.8; fill: none; }
+.predicted-path { fill: none; stroke: #64e2c2; stroke-width: 2.8; stroke-dasharray: 7 6; opacity: .88; }
+.traced-path { fill: none; stroke: #34f5c5; stroke-width: 4.2; stroke-linecap: round; }
+.projectile-ball { stroke: #fffdf2; stroke-width: 2.8; }
+.projectile-ball-halo { pointer-events: none; }
+.apex-marker circle { fill: #7ef2cf; stroke: #0c2934; stroke-width: 1.5; }
+.apex-marker .apex-drop { stroke: rgba(126, 242, 207, 0.42); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.apex-marker text { font-size: 13px; font-weight: 800; fill: #b5f5df; paint-order: stroke; stroke: #0c2934; stroke-width: 3px; stroke-linejoin: round; }
+.vector line, .vector path { stroke: currentColor; fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.vector--velocity line, .vector--velocity path { stroke-width: 3.4; }
+.vector text { fill: currentColor; font-size: 15px; font-weight: 800; }
+.vector--velocity { color: #ffc65c; } .vector--horizontal { color: #6ec0ff; } .vector--vertical { color: #d8a8ff; }
+.vector--acceleration { color: #ff82b2; }
+.velocity-component-box { fill: none; stroke: rgba(230, 247, 255, 0.52); stroke-width: 1.5; stroke-dasharray: 4 4; pointer-events: none; }
 .scene-legend { display: flex; flex-wrap: wrap; gap: 9px 16px; font-size: 12px; color: var(--muted); }
 .scene-legend > span { display: flex; align-items: center; gap: 6px; } .scene-legend small { flex-basis: 100%; font-size: 12px; margin: 0 0 14px; }
 .legend-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; } .teal { background: var(--primary); } .amber { background: var(--amber); } .blue { background: var(--blue); } .purple { background: var(--purple); }
@@ -70,12 +77,21 @@ table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: rig
 .protractor-base { stroke: #cfe9e3; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .7; }
 .protractor-arc { fill: none; stroke: var(--pve-highlight); stroke-width: 2; }
 .projectile-scene .protractor-label { fill: var(--pve-highlight); font-size: 13px; font-weight: 800; }
-.projectile-strobe circle { fill: none; stroke: #8fe3cf; stroke-width: 1.6; opacity: .85; }
-.landing-marker path { fill: var(--pve-positive); }
-.projectile-scene .landing-marker text { fill: #ffd2cc; font-size: 12px; font-weight: 800; }
-.projectile-ball { r: 8; fill: #f0b84f; stroke: #fff6dd; stroke-width: 2.5; }
-.projectile-scene .vector text{font-size:14px;font-weight:800;paint-order:stroke;stroke:#0c2934;stroke-width:3px}
-.launcher-mound{fill:#3d2f20;stroke:#8a6b45;stroke-width:1.2;stroke-dasharray:4 3}
+.projectile-strobe .strobe-dot { fill: rgba(114, 238, 208, 0.22); stroke: #8ff3da; stroke-width: 1.8; opacity: .8; }
+.projectile-strobe .strobe-dot.is-reached { fill: #7ef2d4; stroke: #0d2b35; stroke-width: 2; opacity: 1; }
+.projectile-strobe-guides .strobe-drop { stroke: rgba(126, 242, 212, 0.22); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.projectile-strobe-guides .strobe-drop.is-reached { stroke: rgba(126, 242, 212, 0.58); stroke-width: 1.5; }
+.projectile-strobe-guides .strobe-xtick { stroke: #76c8ff; stroke-width: 2.2; opacity: .55; }
+.projectile-strobe-guides .strobe-xtick.is-reached { opacity: 1; stroke-width: 2.8; }
+.projectile-strobe-guides .strobe-ytick { stroke: #d8a8ff; stroke-width: 2.2; opacity: .55; }
+.projectile-strobe-guides .strobe-ytick.is-reached { opacity: 1; stroke-width: 2.8; }
+.projectile-scene .strobe-caption { fill: #b8ece0; font-size: 12.5px; font-weight: 700; paint-order: stroke; stroke: #0c2934; stroke-width: 3px; stroke-linejoin: round; }
+.launch-aim-handle.is-in-flight { opacity: .45; }
+.landing-marker path { fill: #ff7c70; }
+.projectile-scene .landing-marker text { fill: #ffd7d2; font-size: 13px; font-weight: 800; paint-order: stroke; stroke: #0c2934; stroke-width: 3px; stroke-linejoin: round; }
+.projectile-scene .vector text { font-size: 14.5px; font-weight: 800; paint-order: stroke; stroke: #0c2934; stroke-width: 3.5px; stroke-linejoin: round; }
+.launcher-mound { fill: #3d2f20; stroke: #8a6b45; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.legend-dot.strobe { background: #7ef2d4; border: 1.5px solid #165e53; }
 
 /* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
-.projectile-scene .vector--horizontal text{fill:#8cc0ff}.projectile-scene .vector--vertical text{fill:#d4b0ff}.projectile-scene .vector--velocity text{fill:#f3b96c}.apex-marker text{fill:#9fd0b9}
+.projectile-scene .vector--horizontal text{fill:#8cc8ff}.projectile-scene .vector--vertical text{fill:#ddbaff}.projectile-scene .vector--velocity text{fill:#ffd073}.apex-marker text{fill:#b5f5df}

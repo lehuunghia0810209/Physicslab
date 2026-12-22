@@ -8,7 +8,7 @@
 .field-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:14px 0;font-size:13px;color:var(--muted)}
 .field-legend>span{display:inline-flex;align-items:center;gap:7px}
 .field-legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.field-legend-dot.positive{background:#16836d}.field-legend-dot.negative{background:#bb4b64}.field-legend-dot.probe{background:#477dbf}
+.field-legend-dot.positive{background:#16836d}.field-legend-dot.negative{background:#bb4b64}.field-legend-dot.probe{background:#477dbf}.field-legend-dot.vec-e1{background:#0f7b65}.field-legend-dot.vec-e2{background:#c4375a}.field-legend-dot.vec-sum{background:#d4820a}
 .field-assumption{font-size:13px;line-height:1.65}
 .field-controls h2{font-size:20px;margin-bottom:16px}.field-controls h3{font-size:15px;margin:18px 0 8px}
 .field-control{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:14px;margin:15px 0}
@@ -28,8 +28,21 @@
 .field-scene-actions label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);min-height:44px;padding:0 5px;cursor:pointer}
 .field-scene-actions input{width:18px;height:18px;accent-color:var(--primary)}
 .field-flow-line{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linecap:round;opacity:.65;pointer-events:none}
-.field-live-vector{stroke:#f0bc65;stroke-width:4;pointer-events:none;stroke-linecap:round}
-.field-live-caption{font-size:15px;font-weight:800;fill:#f0bc65;pointer-events:none}
+.field-live-vector{stroke:#d98409;stroke-width:4.4;pointer-events:none;stroke-linecap:round}
+.field-live-head{fill:#d98409;pointer-events:none}
+.field-live-caption{font-size:15px;font-weight:800;fill:#8a5200;pointer-events:none;paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;stroke-linejoin:round}
+.field-sum-guide{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;opacity:.75;pointer-events:none}
+.field-comp-vector{stroke-width:2.8;stroke-linecap:round;pointer-events:none}
+.field-comp-vector.is-e1{stroke:#0f7b65}.field-comp-head.is-e1{fill:#0f7b65;pointer-events:none}
+.field-comp-vector.is-e2{stroke:#c4375a}.field-comp-head.is-e2{fill:#c4375a;pointer-events:none}
+.field-comp-label{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.field-comp-label.is-e1{fill:#0b6653}.field-comp-label.is-e2{fill:#a82447}
+body[data-theme='dark'] .field-live-vector{stroke:#ffc95c}
+body[data-theme='dark'] .field-live-head,body[data-theme='dark'] .field-live-caption{fill:#ffd26e}
+body[data-theme='dark'] .field-comp-vector.is-e1{stroke:#5de2c6}
+body[data-theme='dark'] .field-comp-head.is-e1,body[data-theme='dark'] .field-comp-label.is-e1{fill:#73ecd2}
+body[data-theme='dark'] .field-comp-vector.is-e2{stroke:#ff85a3}
+body[data-theme='dark'] .field-comp-head.is-e2,body[data-theme='dark'] .field-comp-label.is-e2{fill:#ff9eb5}
 .field-hit{fill:transparent;stroke:transparent;stroke-width:2}
 .field-charge:focus-visible .field-hit,.field-probe:focus-visible .field-hit{stroke:var(--amber);stroke-width:3}
 .field-stage [role=slider]{outline:none}
@@ -41,7 +54,10 @@
 .field-q-label{font-size:13px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;pointer-events:none}
 .field-line-head{fill:var(--primary);opacity:.85;pointer-events:none}
 .field-flow-line{stroke-width:1.9;opacity:.75}
-.field-live-head{fill:#f0bc65;pointer-events:none}.field-live-caption{paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px}
+.field-live-caption{paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px}
 
 /* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
 body[data-theme='light'] .field-live-caption,body[data-theme='light'] .field-live-head{fill:#8a5200}
+
+/* Teacher Studio "Vectơ" also covers the probe vectors and the velocity / force arrows. */
+.teacher-hide-vectors :is(.field-live-vector, .field-live-head, .field-comp-vector, .field-comp-head, .field-comp-label, .field-sum-guide, .field-magnitude) { display: none !important; }

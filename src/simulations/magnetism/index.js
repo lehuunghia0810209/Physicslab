@@ -8,6 +8,7 @@ import { normalizePointerX } from '../../core/direct-manipulation.js';
 import { orbitForceDirection } from '../../core/lorentz-vectors.js';
 import { magneticKnobValue, magneticKnobX } from '../../core/magnetism-gestures.js';
 import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
+import { computeLorentzVisuals, computeInductionVisuals } from './magnetism-visuals.js';
 
 export function mount(main, context) {
   const { progress } = context;
@@ -95,55 +96,143 @@ export function mount(main, context) {
 
   let orbitCache = null;
   function renderScene(state) {
+    const filledArrow = (x0, y0, x1, y1, lineCls, headCls, headLen = 13, headHalf = 6) => {
+      const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
+      if (len < 3) return '';
+      const ux = dx / len, uy = dy / len;
+      const sx = x1 - ux * (headLen * 0.7), sy = y1 - uy * (headLen * 0.7);
+      const p1x = x1 - ux * headLen - uy * headHalf, p1y = y1 - uy * headLen + ux * headHalf;
+      const p2x = x1 - ux * headLen + uy * headHalf, p2y = y1 - uy * headLen - ux * headHalf;
+      return `<line class="${lineCls}" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}"/><path class="${headCls}" d="M${x1.toFixed(1)},${y1.toFixed(1)}L${p1x.toFixed(1)},${p1y.toFixed(1)}L${p2x.toFixed(1)},${p2y.toFixed(1)}Z"/>`;
+    };
     if (params.mode === 'lorentz') {
-      // The full orbit depends only on the model, not on time: sample it once per model.
+      // Shift orbit center slightly left (x=225) so both q > 0 (upper) and q < 0 (lower) orbits stay clear of the angle knob box.
+      const originX = 225, originY = 150;
       if (orbitCache?.model !== model) {
         const samples = Array.from({ length: 121 }, (_, index) => model.at(model.duration * index / 120));
         const maxRadius = Math.max(1, ...samples.map(point => Math.hypot(point.x, point.y)));
-        const scale = Math.min(18, 125 / maxRadius);
-        orbitCache = { model, scale, coords: samples.map(point => [300 + point.x * scale, 150 - point.y * scale]) };
+        const scale = Math.min(18, 108 / maxRadius);
+        orbitCache = { model, scale, coords: samples.map(point => [originX + point.x * scale, originY - point.y * scale]) };
       }
       const { scale, coords } = orbitCache;
-      const currentX = 300 + state.x * scale;
-      const currentY = 150 - state.y * scale;
-      const forceDirection = orbitForceDirection(state,params.charge);
-      // Velocity direction from the model's own trajectory (central difference), so v stays tangent and ⟂ F.
-      const dt = model.duration / 4000, before = model.at(Math.max(0, state.time - dt)), after = model.at(Math.min(model.duration, state.time + dt));
-      const vdx = after.x - before.x, vdy = after.y - before.y, vlen = Math.hypot(vdx, vdy);
-      const velX = vlen ? currentX + vdx / vlen * 46 : currentX, velY = vlen ? currentY - vdy / vlen * 46 : currentY;
-      // Fixed horizontal radius (the radial F arrow already lies on the particle-centre line).
-      // Orbit centre from the model's own geometry: x = r sin φ, y = sign(q)·r(1 − cos φ) ⇒ centre (0, sign(q)·r).
-      const centreY = 150 - Math.sign(params.charge || 1) * state.radius * scale;
-      const radiusMarkup = state.radius > 0 && Number.isFinite(state.radius) ? `<circle class="em-centre" cx="300" cy="${centreY}" r="3"/><line class="em-radius" x1="300" y1="${centreY}" x2="${300 - state.radius * scale}" y2="${centreY}"/><text class="em-radius-label" x="${300 - state.radius * scale / 2}" y="${centreY - 6}" text-anchor="middle">r = ${format(state.radius)} m</text>` : '';
-      const vHead = vlen ? (() => { const ux = vdx / vlen, uy = -vdy / vlen, ex = velX, ey = velY; return `<line class="em-velocity" x1="${currentX}" y1="${currentY}" x2="${ex - ux * 9}" y2="${ey - uy * 9}"/><path class="em-velocity-head" d="M${ex},${ey}L${ex - ux * 12 - uy * 5.5},${ey - uy * 12 + ux * 5.5}L${ex - ux * 12 + uy * 5.5},${ey - uy * 12 - ux * 5.5}Z"/><text class="em-velocity-label" x="${Math.min(593, Math.max(18, ex + ux * 10 + 4))}" y="${Math.min(280, Math.max(18, ey + uy * 10 + 4))}">v</text>`; })() : '';
-      const arrowX=forceDirection?currentX+forceDirection.x*Math.min(53,.6*state.radius*scale):currentX;
-      const arrowY=forceDirection?currentY-forceDirection.y*Math.min(53,.6*state.radius*scale):currentY;
+      const currentX = originX + state.x * scale;
+      const currentY = originY - state.y * scale;
+      const lorentz = computeLorentzVisuals(model, state, params);
+      const forceDirection = lorentz.forceDir || orbitForceDirection(state, params.charge);
+      const velDir = lorentz.velocityDir;
+      const centreY = originY - Math.sign(params.charge || 1) * state.radius * scale;
+      const radiusMarkup = state.radius > 0 && Number.isFinite(state.radius)
+        ? `<circle class="em-centre" cx="${originX}" cy="${centreY.toFixed(1)}" r="3.5"/><line class="em-radius" x1="${originX}" y1="${centreY.toFixed(1)}" x2="${(originX - state.radius * scale).toFixed(1)}" y2="${centreY.toFixed(1)}"/><text class="em-radius-label" x="${(originX - state.radius * scale / 2).toFixed(1)}" y="${(centreY - 7).toFixed(1)}" text-anchor="middle">r = ${format(state.radius)} m</text>`
+        : '';
+      const orbitChevrons = lorentz.chevrons.map(c => {
+        const cx = originX + c.x * scale, cy = originY - c.y * scale;
+        const ux = c.tx, uy = -c.ty;
+        return `<path class="em-orbit-chevron" d="M${(cx + ux * 6).toFixed(1)},${(cy + uy * 6).toFixed(1)}L${(cx - ux * 5 - uy * 4.5).toFixed(1)},${(cy - uy * 5 + ux * 4.5).toFixed(1)}L${(cx - ux * 2).toFixed(1)},${(cy - uy * 2).toFixed(1)}L${(cx - ux * 5 + uy * 4.5).toFixed(1)},${(cy - uy * 5 - ux * 4.5).toFixed(1)}Z"/>`;
+      }).join('');
+
+      let vMarkup = '';
+      if (velDir) {
+        const vux = velDir.x, vuy = -velDir.y;
+        const vLen = 58;
+        const vx2 = currentX + vux * vLen, vy2 = currentY + vuy * vLen;
+        const vText = params.pitchAngle < 90 ? 'v⊥' : 'v';
+        const vlx = Math.min(596, Math.max(20, vx2 + vux * 13));
+        const vly = Math.min(282, Math.max(38, vy2 + vuy * 13 + 5));
+        vMarkup = `${filledArrow(currentX, currentY, vx2, vy2, 'em-velocity', 'em-velocity-head', 13, 6)}<text class="em-velocity-label" x="${vlx.toFixed(1)}" y="${vly.toFixed(1)}" text-anchor="middle">${vText}</text>`;
+      } else if (lorentz.isParallel) {
+        vMarkup = `<text class="em-velocity-label" x="${(currentX + 22).toFixed(1)}" y="${(currentY + 5).toFixed(1)}">⊗ v ∥ B (vào trang) ⇒ F = 0 N</text>`;
+      }
+
+      let fMarkup = '';
+      let rightAngleMarkup = '';
+      if (forceDirection) {
+        const fux = forceDirection.x, fuy = -forceDirection.y;
+        const fLen = Math.max(44, Math.min(62, 0.72 * state.radius * scale));
+        const fx2 = currentX + fux * fLen, fy2 = currentY + fuy * fLen;
+        const flx = Math.min(510, fx2 + 10); // right of the arrow; the radius label lives to the left of the centre
+        const fly = Math.min(282, Math.max(40, fy2 + fuy * 14 + (fuy > 0 ? 8 : -2)));
+        fMarkup = `${filledArrow(currentX, currentY, fx2, fy2, 'em-force', 'em-force-head', 13, 6)}<text x="${flx.toFixed(1)}" y="${fly.toFixed(1)}" text-anchor="start" class="em-vector-label">F = ${format(Math.abs(state.force))} N</text>`;
+        if (velDir) {
+          const vux = velDir.x, vuy = -velDir.y, s = 11;
+          const p1x = currentX + vux * s, p1y = currentY + vuy * s;
+          const p2x = p1x + fux * s, p2y = p1y + fuy * s;
+          const p3x = currentX + fux * s, p3y = currentY + fuy * s;
+          rightAngleMarkup = `<path class="em-right-angle" d="M${p1x.toFixed(1)},${p1y.toFixed(1)}L${p2x.toFixed(1)},${p2y.toFixed(1)}L${p3x.toFixed(1)},${p3y.toFixed(1)}"/>`;
+        }
+      }
+
+      const signSummary = lorentz.isParallel
+        ? `q = ${format(params.charge)} C · v ∥ B ⇒ F = 0`
+        : params.charge >= 0
+          ? `q = +${format(params.charge)} C · quay ↺ (ngược KĐH)`
+          : `q = ${format(params.charge)} C · quay ↻ (cùng KĐH)`;
+
       scene.setAttribute('aria-label', 'Điện tích trong từ trường đều chịu lực Lorentz và chuyển động cong');
       scene.innerHTML = `<g class="em-field">${Array.from({ length: 5 }, (_, row) => Array.from({ length: 9 }, (_, column) => {
-        const x = 35 + column * 69, y = 30 + row * 58;
+        const x = 35 + column * 69, y = 44 + row * 56;
         return `<circle cx="${x}" cy="${y}" r="7"/><path d="M${x - 4} ${y - 4} L${x + 4} ${y + 4} M${x + 4} ${y - 4} L${x - 4} ${y + 4}"/>`;
-      }).join('')).join('')}</g><path class="em-trajectory" d="${path(coords)}"/>${forceDirection?`<defs><marker id="em-force-arrowhead" markerWidth="4" markerHeight="4" refX="5" refY="3" viewBox="0 0 6 6" orient="auto"><path d="M0 0 L6 3 L0 6Z" class="em-arrow"/></marker></defs><line class="em-force" x1="${currentX}" y1="${currentY}" x2="${arrowX}" y2="${arrowY}" marker-end="url(#em-force-arrowhead)"/>`:''}${radiusMarkup}${vHead}<circle class="em-particle ${params.charge >= 0 ? 'is-pos' : 'is-neg'}" cx="${currentX}" cy="${currentY}" r="10"/><text class="em-particle-sign" x="${currentX}" y="${currentY + 4.5}" text-anchor="middle">${params.charge >= 0 ? '+' : '−'}</text><text x="18" y="13">B hướng vào mặt phẳng · q = ${format(params.charge)} C</text>${forceDirection?`<text x="${Math.min(593,Math.max(18,arrowX+12))}" y="${Math.min(280,Math.max(18,arrowY-7))}" class="em-vector-label">F = ${format(Math.abs(state.force))} N</text>`:''}<g data-em-gesture="pitchAngle" aria-hidden="true"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="385" y="210" width="213" height="73" rx="13"/><text x="402" y="231" class="em-gesture-label">KÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · ${params.pitchAngle}°</text><path class="em-gesture-track" d="M406 256H570"/><circle class="em-gesture-knob" cx="${406+params.pitchAngle/90*164}" cy="256" r="12"/></g>`;
+      }).join('')).join('')}</g><path class="em-trajectory" d="${path(coords)}"/>${orbitChevrons}${radiusMarkup}${rightAngleMarkup}${fMarkup}${vMarkup}<circle class="em-particle ${params.charge >= 0 ? 'is-pos' : 'is-neg'}" cx="${currentX.toFixed(1)}" cy="${currentY.toFixed(1)}" r="12"/><text class="em-particle-sign" x="${currentX.toFixed(1)}" y="${(currentY + 5).toFixed(1)}" text-anchor="middle">${params.charge >= 0 ? '+' : '−'}</text><g class="em-hud-badges"><rect class="em-badge-bg" x="12" y="6" width="212" height="26" rx="8"/><text class="em-badge-b" x="22" y="23">⊗ B = ${format(params.magneticField)} T (vào trang)</text><rect class="em-badge-bg ${params.charge >= 0 ? 'is-pos' : 'is-neg'}" x="358" y="6" width="250" height="26" rx="8"/><text class="em-badge-sign ${params.charge >= 0 ? 'is-pos' : 'is-neg'}" x="483" y="23" text-anchor="middle">${signSummary}</text></g><g class="em-lorentz-legend"><rect class="em-badge-bg" x="12" y="268" width="268" height="24" rx="7"/><text class="em-legend-text" x="22" y="284"><tspan class="em-key-b">⊗ B</tspan> · <tspan class="em-key-v">→ v</tspan> · <tspan class="em-key-f">→ F ⟂ v</tspan> · quy tắc bàn tay trái</text></g><g data-em-gesture="pitchAngle" aria-hidden="true"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="385" y="210" width="213" height="73" rx="13"/><text x="402" y="231" class="em-gesture-label">KÉO ĐIỂM ĐỂ ĐỔI GÓC v/B · ${params.pitchAngle}°</text><path class="em-gesture-track" d="M406 256H570"/><circle class="em-gesture-knob" cx="${406 + params.pitchAngle / 90 * 164}" cy="256" r="12"/></g>`;
     } else {
+      const ind = computeInductionVisuals(state, params);
       const current = state.current;
-      const arrow = current >= 0 ? '→' : '←';
       scene.setAttribute('aria-label', 'Cuộn dây trong từ trường biến thiên tạo suất điện động cảm ứng');
-      const ratio = state.flux / (params.magneticField * params.area), bIn = ratio >= 0, br = 3 + 5 * Math.min(1, Math.abs(ratio));
-      const iMax = params.turns * params.magneticField * params.area * 2 * Math.PI * params.frequency / params.resistance; // amplitude of I = ε/R
-      const needle = (Math.abs(iMax) > 1e-12 ? Math.max(-1, Math.min(1, current / iMax)) : 0) * 55 * Math.PI / 180;
-      const gx = 265, gy = 250, gr = 24;
-      const galvanometer = `<g class="em-galvanometer"><circle cx="${gx}" cy="${gy}" r="${gr}" class="em-galv-body"/><path d="M${gx - 20} ${gy + 4} A20 20 0 0 1 ${gx + 20} ${gy + 4}" class="em-galv-scale"/><line x1="${gx}" y1="${gy + 8}" x2="${gx + Math.sin(needle) * 22}" y2="${gy + 8 - Math.cos(needle) * 22}" class="em-galv-needle"/><circle cx="${gx}" cy="${gy + 8}" r="3" class="em-galv-pivot"/><text x="${gx}" y="${gy + 21}" text-anchor="middle" class="em-galv-label">G</text></g>`;
-      // Flat N-turn loop lying in the page. Φ > 0 ⇔ B into the page (⊗); with that normal, the positive
-      // circulation of ε = −N dΦ/dt is clockwise (right-hand rule), so I > 0 is drawn clockwise (Lenz).
-      const L = 90, T = 58, Rt = 430, Bt = 192, flow = Math.abs(current) < 1e-6 ? 0 : Math.sign(current);
+      const bIn = ind.bIntoPage;
+      const br = 3.2 + 5.6 * Math.abs(ind.fluxRatio);
+      const needle = ind.currentRatio * 55 * Math.PI / 180;
+      const L = 54, T = 56, Rt = 356, Bt = 192;
+      const gx = (L + Rt) / 2, gy = 250, gr = 24;
+      const galvanometer = `<g class="em-galvanometer"><circle cx="${gx}" cy="${gy}" r="${gr}" class="em-galv-body"/><path d="M${gx - 20} ${gy + 4} A20 20 0 0 1 ${gx + 20} ${gy + 4}" class="em-galv-scale"/><line x1="${gx}" y1="${gy + 8}" x2="${(gx + Math.sin(needle) * 21).toFixed(1)}" y2="${(gy + 8 - Math.cos(needle) * 21).toFixed(1)}" class="em-galv-needle"/><circle cx="${gx}" cy="${gy + 8}" r="3" class="em-galv-pivot"/><text x="${gx}" y="${gy + 21}" text-anchor="middle" class="em-galv-label">G</text></g>`;
+      const flow = ind.flowDirection;
       const symbols = [];
-      for (let row = 0; row < 3; row++) for (let col = 0; col < 7; col++) {
-        const cx = 130 + col * 48, cy = 88 + row * 38, d = br * .6;
-        symbols.push(bIn ? `<circle cx="${cx}" cy="${cy}" r="${br}"/><path d="M${cx - d} ${cy - d} L${cx + d} ${cy + d} M${cx + d} ${cy - d} L${cx - d} ${cy + d}"/>` : `<circle cx="${cx}" cy="${cy}" r="${br}"/><circle cx="${cx}" cy="${cy}" r="${Math.max(1.5, br * .3)}" class="em-dot"/>`);
+      for (let row = 0; row < 3; row++) for (let col = 0; col < 6; col++) {
+        const cx = L + 34 + col * 47, cy = T + 31 + row * 38, d = br * 0.62;
+        const opacity = (0.28 + 0.72 * Math.abs(ind.fluxRatio)).toFixed(2);
+        symbols.push(bIn
+          ? `<g opacity="${opacity}"><circle cx="${cx}" cy="${cy}" r="${br.toFixed(1)}"/><path d="M${(cx - d).toFixed(1)} ${(cy - d).toFixed(1)} L${(cx + d).toFixed(1)} ${(cy + d).toFixed(1)} M${(cx + d).toFixed(1)} ${(cy - d).toFixed(1)} L${(cx - d).toFixed(1)} ${(cy + d).toFixed(1)}"/></g>`
+          : `<g opacity="${opacity}"><circle cx="${cx}" cy="${cy}" r="${br.toFixed(1)}"/><circle cx="${cx}" cy="${cy}" r="${Math.max(1.8, br * 0.34).toFixed(1)}" class="em-dot"/></g>`);
       }
-      const head = (x, y, dx, dy) => `<path class="em-current-head" d="M${x + dx * 7},${y + dy * 7} L${x - dx * 6 - dy * 6},${y - dy * 6 + dx * 6} L${x - dx * 6 + dy * 6},${y - dy * 6 - dx * 6}Z"/>`;
-      const heads = flow ? [head((L + Rt) / 2, T, flow, 0), head(Rt, (T + Bt) / 2, 0, flow), head(L + 50, Bt, -flow, 0), head(L, (T + Bt) / 2, 0, -flow)].join('') : '';
-      const loops = [0, 5, 10].map(o => `<rect class="em-loop" x="${L + o}" y="${T + o}" width="${Rt - L - 2 * o}" height="${Bt - T - 2 * o}" rx="10"/>`).join('');
-      scene.innerHTML = `<g class="em-field ${bIn ? 'is-in' : 'is-out'}">${symbols.join('')}</g>${loops}<path class="em-wire" d="M240 ${Bt} V250 H${gx - gr} M${gx + gr} 250 H290 V${Bt}"/><rect class="em-gap" x="244" y="${Bt - 4}" width="42" height="18"/>${heads}${galvanometer}<text x="600" y="24" text-anchor="end" class="em-flux-note">${bIn ? '⊗ B hướng vào' : '⊙ B hướng ra'} · |Φ|/BS = ${format(Math.abs(ratio), 2)}</text><text x="${(L + Rt) / 2}" y="${T - 8}" text-anchor="middle" class="em-loop-label">${flow ? `I ${flow > 0 ? 'cùng' : 'ngược'} chiều kim đồng hồ` : 'I = 0'} · N = ${params.turns} vòng · Φ = ${format(state.flux * 1000, 2)} mWb</text><text x="18" y="24">B biến thiên vuông góc với mặt khung dây</text><g data-em-gesture="turns" aria-hidden="true"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="380" y="233" width="220" height="57" rx="12"/><text x="397" y="252" class="em-gesture-label">KÉO ĐỔI SỐ VÒNG N = ${params.turns}</text><path class="em-gesture-track" d="M400 271H576"/><circle class="em-gesture-knob" cx="${400+(params.turns-1)/999*176}" cy="271" r="10"/></g>`;
+      const curScale = 0.85 + Math.abs(ind.currentRatio) * 0.55;
+      const head = (x, y, dx, dy) => `<path class="em-current-head" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${curScale.toFixed(2)})" d="M${dx * 9},${dy * 9} L${-dx * 7 - dy * 7},${-dy * 7 + dx * 7} L${-dx * 3},${-dy * 3} L${-dx * 7 + dy * 7},${-dy * 7 - dx * 7}Z"/>`;
+      const heads = flow ? [
+        head(L + 85, T, flow, 0), head(Rt - 85, T, flow, 0),
+        head(Rt, (T + Bt) / 2, 0, flow),
+        head(L + 60, Bt, -flow, 0), head(Rt - 60, Bt, -flow, 0),
+        head(L, (T + Bt) / 2, 0, -flow)
+      ].join('') : '';
+      const loops = [0, 5, 10].map(o => `<rect class="em-loop ${flow ? 'is-live' : ''}" x="${L + o}" y="${T + o}" width="${Rt - L - 2 * o}" height="${Bt - T - 2 * o}" rx="10"/>`).join('');
+
+      // Flux & flux-change indicator panel on the right (x=378..604, y=42..216), above the turns knob box.
+      const meterMidX = 490, barHalf = 82, barY = 98;
+      const fluxBarW = Math.abs(ind.fluxRatio) * barHalf;
+      const fluxBarX = ind.fluxRatio >= 0 ? meterMidX : meterMidX - fluxBarW;
+      const trendLabel = ind.fluxTrend === 'increasing' ? '↑ Φ đang tăng (ΔΦ/Δt > 0)'
+        : ind.fluxTrend === 'decreasing' ? '↓ Φ đang giảm (ΔΦ/Δt < 0)'
+          : '• Φ cực trị (ΔΦ/Δt = 0)';
+      const trendClass = ind.fluxTrend === 'increasing' ? 'is-up' : ind.fluxTrend === 'decreasing' ? 'is-down' : 'is-flat';
+      const lenzText = ind.inducedB === 'in' ? 'Lenz: B cảm ứng ⊗ ⇒ I quay ↻'
+        : ind.inducedB === 'out' ? 'Lenz: B cảm ứng ⊙ ⇒ I quay ↺'
+          : 'Không có dòng cảm ứng (I = 0)';
+      const currentBadge = flow
+        ? `${flow > 0 ? '↻ I cùng chiều KĐH' : '↺ I ngược chiều KĐH'} · I = ${format(current, 2)} A`
+        : 'I = 0 A (ΔΦ/Δt = 0)';
+
+      const fluxPanel = `<g class="em-flux-panel">
+        <rect class="em-flux-panel-bg" x="378" y="40" width="226" height="174" rx="12"/>
+        <text class="em-flux-panel-title" x="392" y="61">TỪ THÔNG &amp; BIẾN THIÊN</text>
+        <text class="em-flux-val" x="392" y="81">Φ = ${format(state.flux * 1000, 2)} mWb (${bIn ? '⊗ vào' : '⊙ ra'})</text>
+        <rect class="em-flux-track" x="${meterMidX - barHalf}" y="${barY}" width="${barHalf * 2}" height="12" rx="6"/>
+        <line class="em-flux-zero" x1="${meterMidX}" y1="${barY - 3}" x2="${meterMidX}" y2="${barY + 15}"/>
+        <rect class="em-flux-fill ${bIn ? 'is-in' : 'is-out'}" x="${fluxBarX.toFixed(1)}" y="${barY}" width="${Math.max(2, fluxBarW).toFixed(1)}" height="12" rx="4"/>
+        <text class="em-flux-axis" x="${meterMidX - barHalf}" y="${barY + 26}">⊙ −Φ₀</text>
+        <text class="em-flux-axis" x="${meterMidX}" y="${barY + 26}" text-anchor="middle">0</text>
+        <text class="em-flux-axis" x="${meterMidX + barHalf}" y="${barY + 26}" text-anchor="end">+Φ₀ ⊗</text>
+        <rect class="em-trend-pill ${trendClass}" x="390" y="136" width="202" height="28" rx="8"/>
+        <text class="em-trend-text ${trendClass}" x="491" y="155" text-anchor="middle">${trendLabel}</text>
+        <text class="em-lenz-note" x="491" y="182" text-anchor="middle">${lenzText}</text>
+        <text class="em-lenz-sub" x="491" y="201" text-anchor="middle">ℰ = ${format(state.emf, 2)} V · N = ${params.turns} vòng</text>
+      </g>`;
+
+      scene.innerHTML = `<g class="em-field ${bIn ? 'is-in' : 'is-out'}">${symbols.join('')}</g>${loops}<path class="em-wire" d="M${gx - 26} ${Bt} V250 H${gx - gr} M${gx + gr} 250 H${gx + 26} V${Bt}"/><rect class="em-gap" x="${gx - 22}" y="${Bt - 4}" width="44" height="18"/>${heads}${galvanometer}${fluxPanel}<rect class="em-badge-bg" x="12" y="8" width="350" height="28" rx="8"/><text x="187" y="27" text-anchor="middle" class="em-loop-label ${flow ? 'is-live' : ''}">${currentBadge}</text><g data-em-gesture="turns" aria-hidden="true"><rect class="em-gesture-hit" x="375" y="180" width="230" height="120" rx="16"/><rect class="em-gesture-track-bg" x="380" y="233" width="220" height="57" rx="12"/><text x="397" y="252" class="em-gesture-label">KÉO ĐỔI SỐ VÒNG N = ${params.turns}</text><path class="em-gesture-track" d="M400 271H576"/><circle class="em-gesture-knob" cx="${400 + (params.turns - 1) / 999 * 176}" cy="271" r="10"/></g>`;
     }
   }
 

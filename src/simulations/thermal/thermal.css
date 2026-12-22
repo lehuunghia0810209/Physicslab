@@ -57,8 +57,20 @@
 #gas-scene .gas-meter-box{stroke:var(--line);stroke-width:1.5;fill:var(--surface);}
 #gas-scene .gas-meter-caption{font-size:9px;letter-spacing:.08em;fill:var(--muted);}
 #gas-scene .gas-meter-digits{font-size:13px;font-weight:800;fill:var(--primary);}
-#gas-scene[data-thermal=hot] .gas-particle{fill:#f9a964;stroke:#ffdb9f;}
-#gas-scene[data-thermal=cold] .gas-particle{fill:#92caee;stroke:#c7e7fd;}
+#gas-scene .gas-speed-digits{font-size:13px;font-weight:800;fill:#b85e09;}
+body[data-theme='dark'] #gas-scene .gas-speed-digits{fill:#ffc86b;}
+.gas-trail{stroke:#e5972c;stroke-width:2.4;stroke-linecap:round;pointer-events:none;}
+#gas-scene[data-thermal=hot] .gas-trail{stroke:#f2672e;}
+#gas-scene[data-thermal=cold] .gas-trail{stroke:#4f9fd6;}
+.gas-wall-hit{fill:none;stroke:#e67e22;stroke-width:2.2;pointer-events:none;}
+#gas-scene[data-thermal=hot] .gas-wall-hit{stroke:#e64a19;}
+#gas-scene[data-thermal=cold] .gas-wall-hit{stroke:#3a89c9;}
+.gas-piston-arrow{stroke:#d96b14;stroke-linecap:round;pointer-events:none;}
+.gas-piston-arrow-head{fill:#d96b14;pointer-events:none;}
+body[data-theme='dark'] .gas-piston-arrow{stroke:#ffba5c;}
+body[data-theme='dark'] .gas-piston-arrow-head{fill:#ffba5c;}
+#gas-scene[data-thermal=hot] .gas-particle{fill:#f4793b;stroke:#ffe0b2;}
+#gas-scene[data-thermal=cold] .gas-particle{fill:#6db8ec;stroke:#d5eeff;}
 #gas-piston{cursor:ew-resize;touch-action:none;outline-offset:3px;}
 .gas-piston-hit{fill:transparent;stroke:transparent;}
 #gas-piston-visual{pointer-events:none;}

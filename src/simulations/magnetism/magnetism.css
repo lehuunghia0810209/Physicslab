@@ -9,7 +9,7 @@
 .em-trajectory { fill: none; stroke: var(--primary); stroke-width: 3; stroke-dasharray: 5 4; }
 .em-force, .em-arrow { stroke: var(--amber); stroke-width: 3; fill: var(--amber); }
 .em-particle { fill: var(--primary); stroke: var(--surface); stroke-width: 3; }
-.em-vector-label { fill: var(--amber) !important; font-weight: 700 !important; }
+.em-vector-label { fill: var(--amber); font-weight: 700; }
 .em-core { fill: color-mix(in srgb,var(--muted) 20%,var(--surface)); stroke: var(--line); }
 .em-coil, .em-wire { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linejoin: round; }
 .em-indicator { fill: none; stroke: var(--amber); stroke-width: 5; marker-end: none; }
@@ -59,24 +59,65 @@
 .em-direct-control strong{color:var(--primary);font-variant-numeric:tabular-nums}
 .em-direct-control input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--primary)}
 /* Lorentz: charged particle with sign, tangent velocity ⟂ force. Faraday: ⊗/⊙ flip with Φ, galvanometer needle ∝ I/Imax. */
-.em-particle.is-pos{fill:#16836d;stroke:#fff;stroke-width:2.5}.em-particle.is-neg{fill:#bb4b64;stroke:#fff;stroke-width:2.5}
-.em-particle-sign{fill:#fff;font-size:14px;font-weight:900;pointer-events:none}
-.em-velocity{stroke:#2f7fd0;stroke-width:3.5;stroke-linecap:round}.em-velocity-head{fill:#2f7fd0}
-#em-scene .em-velocity-label{fill:#2f7fd0;font-size:15px;font-weight:800;font-style:italic}
-.em-field.is-out circle:not(.em-dot){fill:none}.em-field .em-dot{fill:currentColor}
+.em-particle.is-pos{fill:#148069;stroke:#fff;stroke-width:2.6}.em-particle.is-neg{fill:#c23b5a;stroke:#fff;stroke-width:2.6}
+.em-particle-sign{fill:#fff;font-size:15px;font-weight:900;pointer-events:none}
+.em-velocity{stroke:#1d6fd6;stroke-width:4;stroke-linecap:round}.em-velocity-head{fill:#1d6fd6}
+.em-force{stroke:#d46b08;stroke-width:4;stroke-linecap:round;fill:none}.em-force-head{fill:#d46b08}
+body[data-theme='dark'] .em-force{stroke:#ffb84d}body[data-theme='dark'] .em-force-head{fill:#ffb84d}
+body[data-theme='dark'] .em-velocity{stroke:#6db4ff}body[data-theme='dark'] .em-velocity-head{fill:#6db4ff}
+.em-right-angle{fill:none;stroke:var(--ink);stroke-width:1.8;opacity:.72}
+.em-orbit-chevron{fill:var(--primary);opacity:.9}
+#em-scene .em-velocity-label{fill:#1d5c9c;font-size:15px;font-weight:800;font-style:italic;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
+#em-scene .em-vector-label{fill:#9e4e00;font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
+body[data-theme='dark'] #em-scene .em-vector-label{fill:#ffc86b}
+.em-badge-bg{fill:color-mix(in srgb,var(--surface) 94%,transparent);stroke:var(--line);stroke-width:1.2}
+.em-badge-bg.is-pos{stroke:color-mix(in srgb,#148069 50%,var(--line))}.em-badge-bg.is-neg{stroke:color-mix(in srgb,#c23b5a 50%,var(--line))}
+#em-scene .em-badge-b{fill:var(--blue);font-size:12px;font-weight:800}
+#em-scene .em-badge-sign.is-pos{fill:#0f6c58;font-size:12px;font-weight:800}
+#em-scene .em-badge-sign.is-neg{fill:#a82a49;font-size:12px;font-weight:800}
+body[data-theme='dark'] #em-scene .em-badge-sign.is-pos{fill:#73e6cc}
+body[data-theme='dark'] #em-scene .em-badge-sign.is-neg{fill:#ff94ae}
+#em-scene .em-legend-text{font-size:11.5px;font-weight:700;fill:var(--muted)}
+.em-key-b{fill:var(--blue);font-weight:800}.em-key-v{fill:#1d6fd6;font-weight:800}.em-key-f{fill:#b85a00;font-weight:800}
+body[data-theme='dark'] .em-key-v{fill:#78b6f6}body[data-theme='dark'] .em-key-f{fill:#ffc86b}
+.em-field.is-out circle:not(.em-dot){fill:none}.em-field .em-dot{fill:var(--blue)}
 .em-galv-body{fill:#f4f1e6;stroke:var(--pve-apparatus);stroke-width:2.5}
 .em-galv-scale{fill:none;stroke:var(--muted);stroke-width:1.4}
 .em-galv-needle{stroke:#d9534f;stroke-width:2.5;stroke-linecap:round}
 .em-galv-pivot{fill:var(--pve-apparatus)}
-#em-scene .em-galv-label{font-size:10px;font-weight:800;fill:var(--ink)}
+#em-scene .em-galv-label{font-size:10px;font-weight:800;fill:#183a40}
 #em-scene .em-flux-note{font-size:12px;font-weight:700;fill:var(--muted)}
 .em-centre{fill:var(--ink)}.em-radius{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4}
-#em-scene .em-radius-label{font-size:12px;font-weight:700;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+#em-scene .em-radius-label{font-size:12px;font-weight:700;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 /* Faraday: flat loop in the page plane, clockwise arrows for I > 0 (normal into the page). */
 .em-loop{fill:none;stroke:#b8732e;stroke-width:3}
+.em-loop.is-live{stroke:#c76a16}
 .em-gap{fill:var(--surface-alt,#f4f8f7);stroke:none}
-.em-current-head{fill:#d9534f}
+.em-current-head{fill:#d94126;stroke:var(--surface);stroke-width:1.4;stroke-linejoin:round}
+body[data-theme='dark'] .em-current-head{fill:#ff7659}
 #em-scene .em-loop-label{font-size:12.5px;font-weight:800;fill:var(--ink)}
+#em-scene .em-loop-label.is-live{fill:#b8331a}
+body[data-theme='dark'] #em-scene .em-loop-label.is-live{fill:#ff9178}
+.em-flux-panel-bg{fill:color-mix(in srgb,var(--surface) 95%,transparent);stroke:var(--line);stroke-width:1.4}
+#em-scene .em-flux-panel-title{font-size:10.5px;font-weight:800;letter-spacing:.05em;fill:var(--muted)}
+#em-scene .em-flux-val{font-size:12px;font-weight:800;fill:var(--ink)}
+.em-flux-track{fill:color-mix(in srgb,var(--muted) 18%,var(--surface));stroke:var(--line);stroke-width:1}
+.em-flux-zero{stroke:var(--ink);stroke-width:1.5;opacity:.6}
+.em-flux-fill.is-in{fill:#2a75c7}.em-flux-fill.is-out{fill:#148f77}
+body[data-theme='dark'] .em-flux-fill.is-in{fill:#6db4ff}body[data-theme='dark'] .em-flux-fill.is-out{fill:#5ce0c4}
+#em-scene .em-flux-axis{font-size:10px;font-weight:700;fill:var(--muted)}
+.em-trend-pill.is-up{fill:color-mix(in srgb,#148069 16%,var(--surface));stroke:#148069;stroke-width:1.2}
+.em-trend-pill.is-down{fill:color-mix(in srgb,#d94126 15%,var(--surface));stroke:#d94126;stroke-width:1.2}
+.em-trend-pill.is-flat{fill:color-mix(in srgb,var(--muted) 12%,var(--surface));stroke:var(--line);stroke-width:1.2}
+#em-scene .em-trend-text.is-up{fill:#0e6955;font-size:11.5px;font-weight:800}
+#em-scene .em-trend-text.is-down{fill:#b52e16;font-size:11.5px;font-weight:800}
+#em-scene .em-trend-text.is-flat{fill:var(--muted);font-size:11.5px;font-weight:700}
+body[data-theme='dark'] #em-scene .em-trend-text.is-up{fill:#72e8ce}
+body[data-theme='dark'] #em-scene .em-trend-text.is-down{fill:#ff947d}
+#em-scene .em-lenz-note{font-size:11.5px;font-weight:800;fill:var(--ink)}
+#em-scene .em-lenz-sub{font-size:11px;font-weight:650;fill:var(--muted)}
 
 /* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
-body[data-theme='light'] #em-scene .em-velocity-label{fill:#1d5c9c}body[data-theme='dark'] #em-scene .em-velocity-label{fill:#78b6f6}body[data-theme='light'] .em-vector-label{fill:#8a5200!important}
+body[data-theme='light'] #em-scene .em-velocity-label{fill:#1d5c9c}body[data-theme='dark'] #em-scene .em-velocity-label{fill:#78b6f6}body[data-theme='light'] #em-scene .em-vector-label{fill:#8a4900}
+
+.teacher-hide-vectors :is(.em-velocity, .em-velocity-head, .em-velocity-label, .em-force, .em-force-head) { display: none !important; }

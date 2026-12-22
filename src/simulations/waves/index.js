@@ -8,6 +8,7 @@ import { path } from '../../engines/svg.js';
 import { quantizeParameter, clampSceneValue } from '../../core/direct-manipulation.js';
 import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
 import { VisualScene } from '../../engines/visual-engine.js';
+import { computeWavelengthMarker, computeMarkedElementTraces } from './wave-visuals.js';
 
 // SVG units per metre of transverse displacement; string, probe and source knob share it.
 const WAVE_Y_SCALE = 20;
@@ -39,12 +40,12 @@ export function mount(main, context) {
     <section class="wave-viewport panel"><div class="wave-toolbar"><span class="tag" id="wave-scene-mode">XUNG SÓNG · ĐẦU CỐ ĐỊNH</span><strong id="wave-time">t = 0 s</strong></div>
       <svg id="wave-scene" viewBox="0 0 640 220" role="group" aria-label="Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được">
         <defs><pattern id="wave-wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="wave-hatch-line"/></pattern></defs>
-        <line class="wave-axis" data-pve-layer="environment" x1="40" y1="110" x2="600" y2="110"></line><g id="wave-guides" class="wave-guides" data-pve-layer="environment" aria-hidden="true"></g><path id="wave-envelope" class="wave-envelope" data-pve-layer="environment" aria-hidden="true"></path>
+        <line class="wave-axis" data-pve-layer="environment" x1="40" y1="110" x2="600" y2="110"></line><g id="wave-guides" class="wave-guides" data-pve-layer="environment" aria-hidden="true"></g><g id="wave-element-traces" class="wave-element-traces" data-pve-layer="measurements" aria-hidden="true"></g><path id="wave-envelope" class="wave-envelope" data-pve-layer="environment" aria-hidden="true"></path>
         <g id="wave-driver" class="wave-driver" data-pve-layer="apparatus" aria-hidden="true"><line id="wave-driver-rod" class="wave-driver-rod" x1="40" y1="150" x2="40" y2="110"></line><rect class="wave-driver-box" x="16" y="150" width="48" height="36" rx="6"></rect><rect class="wave-driver-slot" x="36" y="146" width="8" height="8" rx="2"></rect><circle class="wave-driver-dial" cx="30" cy="168" r="7"></circle><path class="wave-driver-wave" d="M44,168 q4,-6 8,0 t8,0"></path></g>
         <g id="wave-end-fixed" class="wave-end" data-pve-layer="apparatus" aria-hidden="true"><rect class="wave-wall" x="606" y="28" width="30" height="164" fill="url(#wave-wall-hatch)"></rect><line class="wave-wall-face" x1="606" y1="28" x2="606" y2="192"></line><rect class="wave-clamp" x="596" y="101" width="14" height="18" rx="3"></rect></g>
         <g id="wave-end-free" class="wave-end" data-pve-layer="apparatus" aria-hidden="true"><line class="wave-pole" x1="606" y1="26" x2="606" y2="190"></line><rect class="wave-pole-base" x="590" y="188" width="32" height="8" rx="3"></rect><ellipse id="wave-end-ring" class="wave-ring" cx="606" cy="110" rx="9" ry="5"></ellipse></g>
         <path id="wave-profile-core" class="wave-profile-core" data-pve-layer="objects" aria-hidden="true"></path><path id="wave-profile" class="wave-profile" data-pve-layer="objects"></path><g id="wave-beads" class="wave-beads" data-pve-layer="objects" aria-hidden="true"></g>
-        <g id="wave-dims" class="wave-dims" data-pve-layer="measurements" aria-hidden="true"><g id="wave-lambda" class="wave-dim"><line class="wave-dim-line"></line><line class="wave-dim-tick"></line><line class="wave-dim-tick"></line><text class="wave-dim-label"></text></g><g id="wave-amp" class="wave-dim"><line class="wave-dim-line"></line><text class="wave-dim-label"></text></g><g id="wave-nodes"></g></g>
+        <g id="wave-dims" class="wave-dims" data-pve-layer="measurements" aria-hidden="true"><g id="wave-lambda" class="wave-dim"><line class="wave-lambda-drop"></line><line class="wave-lambda-drop"></line><line class="wave-dim-line"></line><path class="wave-dim-arrow"></path><path class="wave-dim-arrow"></path><line class="wave-dim-tick"></line><line class="wave-dim-tick"></line><rect class="wave-lambda-pill" rx="6"></rect><text class="wave-dim-label"></text></g><g id="wave-amp" class="wave-dim"><line class="wave-dim-line"></line><text class="wave-dim-label"></text></g><g id="wave-nodes"></g></g>
         <line id="wave-probe-line" class="wave-probe-line" data-pve-layer="measurements" x1="180" y1="38" x2="180" y2="182"></line><circle id="wave-probe" class="wave-probe" data-pve-layer="measurements" cx="180" cy="110" r="7"></circle>
         <g id="wave-probe-control" class="wave-control" data-pve-layer="interaction" data-wave-drag="probe" role="slider" tabindex="0" aria-label="Vị trí đầu dò" aria-valuemin="0" aria-valuemax="8" aria-valuenow="2"><circle class="wave-hit-target" cx="180" cy="31" r="60"></circle><circle class="wave-handle-halo" cx="180" cy="31" r="20"></circle><circle class="wave-handle" cx="180" cy="31" r="9"></circle><text x="180" y="16" text-anchor="middle">ĐẦU DÒ</text></g>
         <g id="wave-source-control" class="wave-control" data-pve-layer="interaction" data-wave-drag="source" role="slider" tabindex="0" aria-label="Biên độ nguồn" aria-valuemin="0.1" aria-valuemax="2" aria-valuenow="0.5"><line id="wave-source-arm" class="wave-source-arm" x1="20" y1="110" x2="40" y2="110"></line><circle class="wave-hit-target" id="wave-source-hit" cx="40" cy="110" r="60"></circle><circle class="wave-handle-halo" id="wave-source-halo" cx="40" cy="110" r="20"></circle><circle class="wave-source-handle" id="wave-source-handle" cx="40" cy="110" r="10"></circle><text x="72" y="182" class="wave-drag-label">KÉO NGUỒN</text></g>
@@ -121,17 +122,37 @@ export function mount(main, context) {
   }
   // Beads sit at fixed x (every 5th profile sample = 0.25 m on the 8 m rope) and take the model displacement there:
   // they move only perpendicular to the string, so particle motion and wave propagation stay visually distinct.
-  const beadLayer = main.querySelector('#wave-beads'), guideLayer = main.querySelector('#wave-guides'), SVGNS = 'http://www.w3.org/2000/svg';
-  const beads = [];
+  const beadLayer = main.querySelector('#wave-beads'), guideLayer = main.querySelector('#wave-guides'), traceLayer = main.querySelector('#wave-element-traces'), SVGNS = 'http://www.w3.org/2000/svg';
+  const beads = [], markedIndices = [];
+  const FEATURED_BEAD = 12;
   for (let index = 0; index <= 32; index++) {
     const marked = index % 8 === 4;
+    const featured = index === FEATURED_BEAD;
     const bead = document.createElementNS(SVGNS, 'circle');
-    bead.setAttribute('class', marked ? 'wave-bead is-marked' : 'wave-bead');
-    bead.setAttribute('r', marked ? '5.5' : '3');
+    bead.setAttribute('class', featured ? 'wave-bead is-marked is-featured' : marked ? 'wave-bead is-marked' : 'wave-bead');
+    bead.setAttribute('r', featured ? '6.5' : marked ? '5.5' : '3');
     beadLayer.append(bead); beads.push(bead);
-    if (marked) { const guide = document.createElementNS(SVGNS, 'line'); guide.dataset.index = String(index); guide.setAttribute('y1', '30'); guide.setAttribute('y2', '190'); guideLayer.append(guide); }
+    if (marked) {
+      markedIndices.push(index);
+      const guide = document.createElementNS(SVGNS, 'line');
+      guide.dataset.index = String(index);
+      if (featured) guide.setAttribute('class', 'is-featured');
+      guide.setAttribute('y1', '30'); guide.setAttribute('y2', '190');
+      guideLayer.append(guide);
+    }
   }
-  const dim = selector => { const group = main.querySelector(selector); return { group, line: group.querySelector('.wave-dim-line'), ticks: group.querySelectorAll('.wave-dim-tick'), label: group.querySelector('.wave-dim-label') }; };
+  const dim = selector => {
+    const group = main.querySelector(selector);
+    return {
+      group,
+      line: group.querySelector('.wave-dim-line'),
+      ticks: group.querySelectorAll('.wave-dim-tick'),
+      drops: group.querySelectorAll('.wave-lambda-drop'),
+      arrows: group.querySelectorAll('.wave-dim-arrow'),
+      pill: group.querySelector('.wave-lambda-pill'),
+      label: group.querySelector('.wave-dim-label')
+    };
+  };
   const lambdaDim = dim('#wave-lambda'), ampDim = dim('#wave-amp'), nodeLayer = main.querySelector('#wave-nodes');
   const set = (element, values) => { for (const key in values) element.setAttribute(key, values[key]); };
   function drawApparatus(points, state, sceneX) {
@@ -139,35 +160,79 @@ export function mount(main, context) {
     const step = (points.length - 1) / 32;
     beads.forEach((bead, index) => { const point = points[Math.round(index * step)]; set(bead, { cx: sceneX(point.x).toFixed(2), cy: (110 - point.y * WAVE_Y_SCALE).toFixed(2) }); });
     for (const guide of guideLayer.children) { const x = sceneX(points[Math.round(Number(guide.dataset.index) * step)].x).toFixed(2); set(guide, { x1: x, x2: x }); }
+    // Short vertical motion trace for each marked rope element, strictly at fixed x.
+    const traceParts = [];
+    const traces = computeMarkedElementTraces(model, markedIndices, state.time, { beadCount: 32, steps: 5 });
+    for (const trace of traces) {
+      const mIndex = trace.beadIndex;
+      const mx = sceneX(trace.x);
+      const curY = 110 - trace.currentY * WAVE_Y_SCALE;
+      const yTop = 110 - trace.maxY * WAVE_Y_SCALE;
+      const yBot = 110 - trace.minY * WAVE_Y_SCALE;
+      if (yBot - yTop > 1.5) {
+        traceParts.push(`<line class="wave-element-trace-bar" x1="${mx.toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${yBot.toFixed(1)}"/>`);
+        for (let s = 0; s < trace.samples.length - 1; s++) {
+          const sample = trace.samples[s];
+          const gy = 110 - sample.y * WAVE_Y_SCALE;
+          const opacity = (0.16 + (1 - sample.age) * 0.42).toFixed(2);
+          const radius = (2.1 + (1 - sample.age) * 2.1).toFixed(1);
+          traceParts.push(`<circle class="wave-element-ghost" cx="${mx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${radius}" opacity="${opacity}"/>`);
+        }
+      }
+      if (mIndex === FEATURED_BEAD) {
+        // Explicit up-down track arrows at fixed x, plus live vertical velocity arrow when moving.
+        traceParts.push(`<path class="wave-element-arrow" d="M${mx.toFixed(1)},28 l-4,7 h8 Z M${mx.toFixed(1)},192 l-4,-7 h8 Z"/>`);
+        if (Math.abs(trace.vy) > 0.08) {
+          const dir = trace.vy > 0 ? -1 : 1; // +y physics is -y SVG
+          const len = Math.min(26, Math.max(10, Math.abs(trace.vy) * 4));
+          const tipY = Math.max(36, Math.min(184, curY + dir * len));
+          traceParts.push(`<line class="wave-element-vel-line" x1="${mx.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${tipY.toFixed(1)}"/><path class="wave-element-vel-head" d="M${mx.toFixed(1)},${(tipY + dir * 5).toFixed(1)} l-4,${(-dir * 6).toFixed(1)} h8 Z"/>`);
+        }
+        traceParts.push(`<text class="wave-element-caption" x="${(mx + 8).toFixed(1)}" y="189">↕ x cố định</text>`);
+      }
+    }
+    traceLayer.innerHTML = traceParts.join('');
     main.querySelector('#wave-driver').style.display = rope ? '' : 'none';
     main.querySelector('#wave-end-fixed').style.display = rope && params.boundary === 'fixed' ? '' : 'none';
     main.querySelector('#wave-end-free').style.display = rope && params.boundary === 'free' ? '' : 'none';
     main.querySelector('#wave-end-ring').setAttribute('cy', (110 - points[points.length - 1].y * WAVE_Y_SCALE).toFixed(2));
-    // Dimension guides come from the closed-form traveling/interference/standing formulas, never from pulse shapes.
-    const length = model.length ?? 10, k = model.waveNumber, w = model.angularFrequency, A = params.amplitude;
-    const phi = params.phase * Math.PI / 180, dphi = params.phaseDifference * Math.PI / 180;
-    let crestAmp = 0, crestPhase = 0;
-    if (params.mode === 'traveling') { crestAmp = A; crestPhase = phi; }
-    if (params.mode === 'interference') { crestAmp = 2 * A * Math.cos(dphi / 2); crestPhase = phi + dphi / 2; if (crestAmp < 0) { crestAmp = -crestAmp; crestPhase += Math.PI; } }
-    const lambda = params.wavelength;
-    let crest = null;
-    if (crestAmp > 0.05) {
-      // y = Ae sin(kx − ωt + φe) peaks where kx − ωt + φe = π/2 + 2πn.
-      const first = (Math.PI / 2 + w * state.time - crestPhase) / k;
-      crest = first - Math.floor(first / lambda) * lambda;
-    }
-    // Any two points one λ apart have equal phase; start at the first quarter-period point so the bracket never blinks out.
-    const start = crest === null ? null : crest % (lambda / 4);
-    const showLambda = start !== null && start + lambda <= length;
-    lambdaDim.group.style.display = showLambda ? '' : 'none';
-    ampDim.group.style.display = crest === null ? 'none' : '';
-    if (crest !== null) {
-      const x1 = sceneX(start), x2 = sceneX(start + lambda), crestY = 110 - crestAmp * WAVE_Y_SCALE, y = Math.max(22, crestY - 12), xc = sceneX(crest);
-      set(lambdaDim.line, { x1, x2, y1: y, y2: y });
-      set(lambdaDim.ticks[0], { x1, x2: x1, y1: y - 5, y2: y + 5 }); set(lambdaDim.ticks[1], { x1: x2, x2, y1: y - 5, y2: y + 5 });
-      set(lambdaDim.label, { x: (x1 + x2) / 2, y: y - 5 }); lambdaDim.label.textContent = `λ = ${format(lambda)} m`;
-      set(ampDim.line, { x1: xc, x2: xc, y1: 110, y2: crestY });
-      set(ampDim.label, { x: xc + 6, y: (110 + crestY) / 2 + 4 }); ampDim.label.textContent = params.mode === 'interference' ? 'Aᵣ' : 'A';
+    // Wavelength and amplitude dimension markers driven purely by the wave model.
+    const length = model.length ?? 10, k = model.waveNumber, A = params.amplitude, lambda = params.wavelength;
+    const marker = computeWavelengthMarker({
+      mode: params.mode, amplitude: A, wavelength: lambda, frequency: params.frequency,
+      phase: params.phase, phaseDifference: params.phaseDifference, time: state.time, length
+    });
+    lambdaDim.group.style.display = marker ? '' : 'none';
+    ampDim.group.style.display = marker && marker.crestX !== null && !marker.isReference ? '' : 'none';
+    if (marker) {
+      const x1 = sceneX(marker.x1), x2 = sceneX(marker.x2);
+      const anchorSvgY = 110 - marker.anchorY * WAVE_Y_SCALE;
+      const peakY = 110 - marker.amplitudeValue * WAVE_Y_SCALE;
+      const y = marker.isReference ? 30 : Math.max(24, Math.min(peakY - 14, 52));
+      const midX = (x1 + x2) / 2;
+      const labelText = `λ = ${format(lambda)} m`;
+      set(lambdaDim.line, { x1: x1.toFixed(1), x2: x2.toFixed(1), y1: y.toFixed(1), y2: y.toFixed(1) });
+      set(lambdaDim.ticks[0], { x1: x1.toFixed(1), x2: x1.toFixed(1), y1: (y - 6).toFixed(1), y2: (y + 6).toFixed(1) });
+      set(lambdaDim.ticks[1], { x1: x2.toFixed(1), x2: x2.toFixed(1), y1: (y - 6).toFixed(1), y2: (y + 6).toFixed(1) });
+      set(lambdaDim.arrows[0], { d: `M${x1.toFixed(1)},${y.toFixed(1)} l7,-4 v8 Z` });
+      set(lambdaDim.arrows[1], { d: `M${x2.toFixed(1)},${y.toFixed(1)} l-7,-4 v8 Z` });
+      if (marker.isReference) {
+        set(lambdaDim.drops[0], { visibility: 'hidden' });
+        set(lambdaDim.drops[1], { visibility: 'hidden' });
+      } else {
+        set(lambdaDim.drops[0], { visibility: 'visible', x1: x1.toFixed(1), x2: x1.toFixed(1), y1: y.toFixed(1), y2: anchorSvgY.toFixed(1) });
+        set(lambdaDim.drops[1], { visibility: 'visible', x1: x2.toFixed(1), x2: x2.toFixed(1), y1: y.toFixed(1), y2: anchorSvgY.toFixed(1) });
+      }
+      const pillW = Math.max(76, labelText.length * 8.2 + 12);
+      set(lambdaDim.pill, { x: (midX - pillW / 2).toFixed(1), y: (y - 21).toFixed(1), width: pillW.toFixed(1), height: '18' });
+      set(lambdaDim.label, { x: midX.toFixed(1), y: (y - 8).toFixed(1) });
+      lambdaDim.label.textContent = labelText;
+      if (marker.crestX !== null && !marker.isReference) {
+        const xc = sceneX(marker.crestX), crestY = 110 - marker.amplitudeValue * WAVE_Y_SCALE;
+        set(ampDim.line, { x1: xc.toFixed(1), x2: xc.toFixed(1), y1: '110', y2: crestY.toFixed(1) });
+        set(ampDim.label, { x: (xc + 6).toFixed(1), y: ((110 + crestY) / 2 + 4).toFixed(1) });
+        ampDim.label.textContent = marker.amplitudeLabel;
+      }
     }
     const envelope = main.querySelector('#wave-envelope');
     main.querySelector('.wave-legend .lg-dir').hidden = params.mode === 'standing';
