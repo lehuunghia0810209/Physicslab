@@ -1,12 +1,13 @@
 /* PhysicsLab 1.5 — hands-on experiment bench. Distinct from numeric control sidebar. */
-.lab15-workbench{display:grid;gap:15px;min-width:0;margin:16px 0 20px;color:var(--ink);}
-.lab15-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:17px;background:var(--surface-alt);border:1px solid var(--line)}
+.lab15-workbench{display:grid;gap:14px;min-width:0;margin:16px 0 20px;color:var(--ink)}
+.lab15-workbench :is(button,summary):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.lab15-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;background:var(--surface-alt);border:1px solid var(--line)}
 .lab15-tool-label{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
 .lab15-tool-label strong{font-size:13px;letter-spacing:.07em;line-height:1.4}
 .lab15-tool-label small{font-size:13px;color:var(--muted);line-height:1.5}
 .lab15-live-pip{width:10px;height:10px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 15%,transparent);flex:none}
 .lab15-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.lab15-actions .button{min-height:42px;padding:10px 13px;font-size:13px}
+.lab15-actions .button{min-height:44px;padding:9px 13px;font-size:13px}
 .lab15-actions [aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 20%,transparent)}
 .lab15-canvas-frame{position:relative;background:#0a2030;overflow:hidden;border-radius:18px;box-shadow:0 14px 28px rgba(5,19,33,.12);isolation:isolate}
 .lab15-canvas-frame canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:600px;cursor:grab;touch-action:none;outline-offset:-5px}
@@ -14,16 +15,17 @@
 .lab15-canvas-frame canvas:focus-visible{outline:3px solid #ffd478}
 .lab15-badge{position:absolute;right:14px;top:13px;border:1px solid #78959e55;background:#0c2534dd;color:#dce9ec;border-radius:12px;font-size:11px;padding:7px 11px;pointer-events:none;max-width:50%;line-height:1.35}
 .lab15-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.lab15-readouts>div{min-width:0;display:grid;gap:5px;background:var(--surface-alt);padding:13px 15px;border-radius:14px;border:1px solid var(--line)}
-.lab15-readouts small{font-size:11px;line-height:1.4;font-weight:750;letter-spacing:.04em;color:var(--muted)}
-.lab15-readouts strong{font-size:clamp(20px,2vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
-.lab15-readouts span{font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}
-.lab15-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.9fr);gap:12px}
-.lab15-guide{min-width:0;padding:17px 18px;background:var(--surface-alt);border:1px solid var(--line);border-radius:16px}
-.lab15-guide strong{font-size:15px}
+.lab15-readouts>div{min-width:0;display:grid;gap:4px;background:var(--surface);padding:12px 14px;border-radius:12px;border:1px solid var(--line);border-top:2px solid var(--primary)}
+.lab15-readouts>div:last-child{border-top-color:var(--line)}
+.lab15-readouts small{font-size:11px;line-height:1.35;font-weight:750;letter-spacing:.04em;color:var(--muted)}
+.lab15-readouts strong{font-size:clamp(20px,2vw,28px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+.lab15-readouts span{font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.45}
+.lab15-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.9fr);gap:12px;margin-top:2px}
+.lab15-guide{min-width:0;padding:15px 16px;background:var(--surface-alt);border:1px solid var(--line);border-radius:14px}
+.lab15-guide strong{font-size:14px;letter-spacing:.01em}
 .lab15-guide ol{margin:10px 0 0;padding-left:24px;display:grid;gap:7px}
 .lab15-guide li,.lab15-guide p{font-size:14px;line-height:1.65;color:var(--ink)}
-.lab15-measure{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.lab15-measure{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--surface)}
 .lab15-measure p{margin:0}
 .lab15-measure .button{width:100%;min-height:46px;white-space:normal}
 .lab15-science{border:1px solid var(--line);border-radius:12px;padding:3px 14px;color:var(--muted);font-size:13px;line-height:1.7}
@@ -52,7 +54,7 @@
 .lab15-layout .generic-parameters .field,.lab15-layout .generic-instruments .field{padding-block:6px}
 .lab15-layout .generic-parameters .field>span,.lab15-layout .generic-instruments .field>span{line-height:1.5}
 @media(max-width:900px){.lab15-advanced-wrap{grid-template-columns:1fr}.lab15-lower{grid-template-columns:1fr}.lab15-canvas-frame canvas{max-height:none}}
-@media(max-width:580px){.lab15-toolbar{padding:12px}.lab15-actions{width:100%}.lab15-actions .button{flex:1}.lab15-badge{position:static;border-radius:0;padding:8px 10px;max-width:100%}.lab15-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.lab15-readouts>div:last-child{grid-column:1/-1}.lab15-readouts strong{font-size:20px}.lab15-tool-label small{flex-basis:100%;padding-left:18px}.lab15-layout .lab-activity-flow{gap:8px}}
+@media(max-width:580px){.lab15-workbench{gap:10px;margin:12px 0 16px}.lab15-toolbar{padding:10px 12px;gap:8px}.lab15-tool-label{gap:6px}.lab15-tool-label small{flex-basis:100%;padding-left:16px;font-size:12px;line-height:1.35}.lab15-actions{width:100%;gap:6px}.lab15-actions .button{flex:1 1 auto;min-height:44px;padding:8px 10px}.lab15-badge{position:sticky;left:0;width:max-content;border:0;border-top:1px solid #78959e44;border-radius:0;padding:7px 11px;max-width:100%;font-size:12px}.lab15-readouts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lab15-readouts>div{padding:9px 11px;gap:2px}.lab15-readouts>div:last-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}.lab15-readouts small{font-size:10px;line-height:1.25}.lab15-readouts strong{font-size:18px}.lab15-readouts span{font-size:11px;line-height:1.3}.lab15-energy{padding:10px 12px;gap:4px 10px}.lab15-guide{padding:13px 14px}.lab15-layout .lab-activity-flow{gap:8px}}
 @media(prefers-reduced-motion:reduce){.lab15-live-pip{box-shadow:none}}
 
 /* Keep the bottom stage reachable above mobile navigation. */

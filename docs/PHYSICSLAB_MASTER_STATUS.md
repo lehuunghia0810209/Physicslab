@@ -72,7 +72,7 @@ Danh sách lập từ ảnh chụp bàn khi đang chạy; chưa có phản hồi
 
 | # | Bàn | Vấn đề | Hướng sửa gọn nhất | Lý do |
 |---|---|---|---|---|
-| 1 | work-energy | ĐÃ LÀM (chưa commit): mũi tên F và Fms, quãng đường s, bốn thanh A lực kéo / A ma sát / A tổng / ΔWđ trên canvas; bảng HTML tương đương trên điện thoại | — | Kết luận A tổng = ΔWđ. Còn lại: bảng đo "TRỤC X/Y" bên dưới vẫn dùng thuật ngữ cũ (mục 2) |
+| 1 | work-energy | ĐÃ LÀM: mũi tên F và Fms, quãng đường s, bốn thanh A lực kéo / A ma sát / A tổng / ΔWđ trên canvas; bảng HTML tương đương trên điện thoại | — | Kết luận A tổng = ΔWđ. Còn lại: bảng đo "TRỤC X/Y" bên dưới vẫn dùng thuật ngữ cũ (mục 2) |
 | 2 | 8 bàn canvas | Số đo ghi "TRỤC X · ĐẠI LƯỢNG ĐO", 3 chữ số lẻ, ma sát "−12,25" không giải thích chiều | Ghi tên đại lượng, làm tròn theo dụng cụ, nêu "ngược chiều kéo" | Dễ hiểu |
 | 3 | newton, friction | Chuyển động khó thấy (vạch nền đều, không có mũi tên vận tốc) | Thước mét và vệt vị trí theo thời gian | Quan sát được hiện tượng |
 | 4 | 4 bàn "1.7" | Hai khối tiêu đề, thanh điều khiển khác các bàn còn lại | Bỏ tiêu đề lặp trên mọi cỡ màn | Nhất quán |
@@ -85,3 +85,9 @@ Không thêm bài hoặc thí nghiệm mới chỉ để tăng số lượng; kh
 2. `git status --short --branch`: làm trên `develop/2.5` (hoặc nhánh tạo từ nó), giữ thay đổi chưa commit.
 3. Kiểm bằng `npm run check:release`.
 4. Không commit, push, merge hay deploy khi chưa được phê duyệt.
+
+## Mô hình đồng phát triển (chủ dự án, 2026-12-22)
+
+Claude là lead developer; Antigravity Balanced/High được trực tiếp viết code trong phạm vi file được giao (`agy --mode accept-edits`, không shell), Claude review diff và kiểm thử. Được commit local sau khi kiểm thử; không push, merge, deploy.
+
+Đợt 1: Anti High — ảnh cách đều thời gian, thước mét, mũi tên v cho bàn Newton/Ma sát (`motionCues`, `tests/lab-motion-cues.test.js`). Anti Balanced — bố cục bàn thí nghiệm trên điện thoại (`lab-1-5.css`). Claude — thấu kính (nhãn, d′ theo cm), dấu phẩy thập phân ở `lab-16-scenes.js`, tiêu đề ô số đo, tích hợp và QA. Đợt này đóng mục 3 (chuyển động khó thấy) trong bảng ưu tiên.

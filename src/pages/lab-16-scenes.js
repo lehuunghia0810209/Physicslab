@@ -10,6 +10,7 @@ function polygon(c,points,fill,stroke,w=2){c.beginPath();points.forEach(([x,y],i
 function rounded(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}}
 function circle(c,x,y,r,fill,stroke=C.edge){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=2;c.strokeStyle=stroke;c.stroke();}}
 function pill(c,s,x,y,color='#1c4149'){const w=Math.min(410,c.measureText(s).width+30);rounded(c,x,y,w,33,11,color);text(c,s,x+14,y+22,14);}
+const vi=(n,d)=>Number(n).toFixed(d).replace('.',',');
 function arrow(c,x,y,x2,y2,color=C.amber,w=4){line(c,x,y,x2,y2,color,w);const a=Math.atan2(y2-y,x2-x);line(c,x2,y2,x2-13*Math.cos(a-.48),y2-13*Math.sin(a-.48),color,w);line(c,x2,y2,x2-13*Math.cos(a+.48),y2-13*Math.sin(a+.48),color,w);}
 function grip(c,x,y,label,options={}){const dx=options.dx??0,dy=options.dy??-31,align=options.align??'center';circle(c,x,y,22,'#60dfcd33',C.mint);circle(c,x,y,9,C.mint,'#103e3e');if(options.leader){line(c,x,y+Math.sign(dy)*14,x+dx*.72,y+dy+9,'#68efe0a0',1.5,[4,4]);}text(c,label,x+dx,y+dy,13,C.mint,align);}
 function ruler(c,x1,y,x2,n=8){line(c,x1,y,x2,y,C.edge,2);for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;line(c,x,y,x,y+(i%2?9:17),C.sub,1);text(c,String(i),x,y+34,11,C.sub,'center',500);}}
@@ -36,10 +37,10 @@ export function drawRamp(c,setup,time,release,flags){
  grip(c,rampHandle.x,rampHandle.y,'KÉO MÁNG',{dx:26,dy:30,align:'left'});
  grip(c,cartHandle.x,cartHandle.y,'KÉO XE',{dx:-66,dy:-26,align:'right',leader:true});
  pill(c,st.moving?'Vật trượt xuống dốc':'Lực ma sát giữ vật đứng yên',38,104,st.moving?'#194d46':'#534330');
- text(c,`a = ${st.acceleration.toFixed(2)} m/s²`,43,169,24,C.mint);
- text(c,`s = ${st.distance.toFixed(2)} m     v = ${st.velocity.toFixed(2)} m/s`,43,206,18,C.text);
+ text(c,`a = ${vi(st.acceleration,2)} m/s²`,43,169,24,C.mint);
+ text(c,`s = ${vi(st.distance,2)} m     v = ${vi(st.velocity,2)} m/s`,43,206,18,C.text);
  return {state:st,handles:[{id:'ramp-angle',x:rampHandle.x,y:rampHandle.y,r:48},{id:'ramp-cart',x:st.x,y:st.y-43,r:47}],
-  telemetry:[['GIA TỐC',`${st.acceleration.toFixed(2)} m/s²`],['ĐÃ TRƯỢT',`${st.distance.toFixed(2)} m`],['VẬN TỐC',`${st.velocity.toFixed(2)} m/s`]]};
+  telemetry:[['GIA TỐC',`${vi(st.acceleration,2)} m/s²`],['ĐÃ TRƯỢT',`${vi(st.distance,2)} m`],['VẬN TỐC',`${vi(st.velocity,2)} m/s`]]};
 }
 function ray(c,x1,y1,x2,y2,color,w=3,dash=[]){line(c,x1,y1,x2,y2,color,w,dash);}
 export function drawOptics(c,setup,screenDistance,flags){
@@ -62,16 +63,16 @@ export function drawOptics(c,setup,screenDistance,flags){
  }
  if(ix!==null && ix>45 && ix<940 && Number.isFinite(iy) && Math.abs(iy)<1200){
   line(c,ix,axis,ix,iy,v.imageType==='real'?'#9cebc4':C.purple,5, [v.imageType==='virtual'?5:1]);
-  text(c,v.imageType==='real'?'ẢNH THẬT':'ẢNH ẢO',ix,clamp(iy+29,120,454),13,v.imageType==='real'?C.mint:C.purple,'center');
+  text(c,v.imageType==='real'?'ẢNH THẬT':'ẢNH ẢO',ix,clamp(v.imageType==='real'?Math.max(iy+29,axis+72):iy+29,120,454),13,v.imageType==='real'?C.mint:C.purple,'center');
  }
  if(v.screenFocused && iy!==null){circle(c,sx,clamp(iy,178,405),13,'#d4fff1','#8bffd5');}
  grip(c,ox,oy,'KÉO VẬT');grip(c,sx,axis+21,'KÉO MÀN');
  const d=v.imageDistance;
  const type=d===null?'Ảnh ở vô cực':d>0?'Ảnh thật, ngược chiều':'Ảnh ảo, cùng chiều';
  pill(c,type,34,99, d===null?'#4e4559':d>0?'#1a4d4a':'#453653');
- text(c,d===null?'d′ = ∞':`d′ = ${d.toFixed(3)} m`,40,160,22,C.mint);
+ text(c,d===null?'d′ = ∞':`d′ = ${vi(d*100,1)} cm`,40,160,22,C.mint);
  text(c,v.screenFocused?'✓ Màn đang đúng vị trí ảnh thật':d!==null&&d<0?'Ảnh ảo: không hứng được trên màn':'Hãy kéo màn tới vị trí ảnh để lấy nét',40,200,16,C.sub);
- return {state:v,handles:[{id:'lens-object',x:ox,y:oy,r:49},{id:'lens-screen',x:sx,y:axis+21,r:49}],telemetry:[['KHOẢNG CÁCH VẬT',`${setup.objectDistance.toFixed(2)} m`],['KHOẢNG CÁCH ẢNH',d===null?'Vô cực':`${d.toFixed(3)} m`],['MÀN HỨNG',v.screenFocused?'Đã lấy nét':`${screenDistance.toFixed(2)} m`]]};
+ return {state:v,handles:[{id:'lens-object',x:ox,y:oy,r:49},{id:'lens-screen',x:sx,y:axis+21,r:49}],telemetry:[['KHOẢNG CÁCH VẬT',`${vi(setup.objectDistance,2)} m`],['KHOẢNG CÁCH ẢNH',d===null?'Vô cực':`${vi(d,3)} m`],['MÀN HỨNG',v.screenFocused?'Đã lấy nét':`${vi(screenDistance,2)} m`]]};
 }
 const mapX=x=>125+710*x/ROPE_LENGTH;
 export function drawWave(c,experimentId,setup,time,probe,flags){
@@ -103,9 +104,9 @@ export function drawWave(c,experimentId,setup,time,probe,flags){
    text(c,flags.boundary==='fixed'?'Phản xạ tại đầu cố định: đảo dấu':'Phản xạ tại đầu tự do: không đảo dấu',38,141,15,C.sub);
  }
  // The speed bench asks the student to measure c = d/t, so the scene must not print the answer; a pulse has no f or λ.
- if(isInterference)text(c,`v = fλ = ${speed.toFixed(2)} m/s`,42,102,23,C.mint);
- else text(c,flags.waveMode==='pulse'?'Đo tốc độ truyền sóng v = d/t bằng đầu dò và đồng hồ':`f = ${Number(setup.frequency).toFixed(2)} Hz · đo v = d/t rồi tính λ = v/f`,42,181,19,C.mint);
+ if(isInterference)text(c,`v = fλ = ${vi(speed,2)} m/s`,42,102,23,C.mint);
+ else text(c,flags.waveMode==='pulse'?'Đo tốc độ truyền sóng v = d/t bằng đầu dò và đồng hồ':`f = ${vi(Number(setup.frequency),2)} Hz · đo v = d/t rồi tính λ = v/f`,42,181,19,C.mint);
  const local=isInterference?interferenceDisplacement(setup,probe,time).total:ropeDisplacement(setup,probe,time,{mode:flags.waveMode,boundary:flags.boundary});
- return {state:{speed,probe,displacement:local},handles:isInterference?[{id:'wave-phase',x:904,y:315-setup.phaseDifference*.55,r:52}]:[{id:'wave-probe',x:probePx,y:235,r:50}],telemetry:[isInterference?['VẬN TỐC',`${speed.toFixed(2)} m/s`]:['TỐC ĐỘ v','đo bằng d/t'],['VỊ TRÍ ĐẦU DÒ',`${probe.toFixed(2)} m`],['LI ĐỘ TẠI ĐẦU DÒ',`${local.toFixed(2)} m`]]};
+ return {state:{speed,probe,displacement:local},handles:isInterference?[{id:'wave-phase',x:904,y:315-setup.phaseDifference*.55,r:52}]:[{id:'wave-probe',x:probePx,y:235,r:50}],telemetry:[isInterference?['VẬN TỐC',`${vi(speed,2)} m/s`]:['TỐC ĐỘ v','đo bằng d/t'],['VỊ TRÍ ĐẦU DÒ',`${vi(probe,2)} m`],['LI ĐỘ TẠI ĐẦU DÒ',`${vi(local,2)} m`]]};
 }
 export const LAB16_DRAW_HELPERS=Object.freeze({clamp});
