@@ -1,9 +1,11 @@
 import '../../styles/mechanics.css';
 import '../simulation-first-half.css';
 import './momentum.css';
+import '../../styles/sim-scenes-b.css';
 import { COLLISION_DEFAULTS, createCollision } from '../../core/momentum.js';
-import { format } from '../../core/units.js';
+import { format, rulerLabelEvery } from '../../core/units.js';
 import { Timeline } from '../../engines/timeline.js';
+import { setMarkupParts } from '../../engines/svg.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
 import { velocityFromDrag, parameterFromDragDelta, momentumBalance } from '../../core/hands-on-mechanics.js';
@@ -89,6 +91,7 @@ export function mount(main, context) {
           <div class="mechanics-viewport-top"><span class="tag">${config.sceneLabel}</span><strong id="mechanics-time">t = 0 s</strong></div>
           <div class="mechanics-scene mechanics-scene--collision physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
             <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">TRƯỚC VA CHẠM</span><span id="stage-right-status">p = 0 kg·m/s</span></div>
+            <svg class="scene-env-svg" id="momentum-env-svg" aria-hidden="true"></svg>
             <div class="collision-track">
               <span class="collision-separation-handle scene-grabbable" id="collision-separation-handle" tabindex="0" role="slider" aria-label="Kéo để đặt khoảng cách ban đầu">↔ khoảng cách</span>
               <span class="collision-block collision-block--one scene-grabbable" id="body-one" tabindex="0" role="slider" aria-label="Kéo để đặt vận tốc đầu xe số 1"><span class="cart-tag">Xe 1</span><span class="cart-mass">m₁</span></span>
@@ -126,6 +129,7 @@ export function mount(main, context) {
 
   const $ = selector => main.querySelector(selector);
   const stage = $('.mechanics-scene');
+  const envSvg = $('#momentum-env-svg');
   const svg = $('#momentum-svg');
   const bodyOne = $('#body-one');
   const bodyTwo = $('#body-two');
@@ -172,7 +176,9 @@ export function mount(main, context) {
       stageW = stage.clientWidth;
       stageH = stage.clientHeight;
     }
-    svg.setAttribute('viewBox', `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`);
+    const vb = `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`;
+    envSvg.setAttribute('viewBox', vb);
+    svg.setAttribute('viewBox', vb);
   };
   const resizeObserver = typeof ResizeObserver === 'function'
     ? new ResizeObserver(() => { measureStage(); renderScene(lastState); })
@@ -186,10 +192,11 @@ export function mount(main, context) {
 
   function renderPanelMarkup(panel, compact) {
     const parts = [
-      `<rect class="mom-card${panel.active ? ' is-active' : ''}" x="${panel.x.toFixed(1)}" y="${panel.y.toFixed(1)}" width="${panel.width.toFixed(1)}" height="${panel.height.toFixed(1)}" rx="10"/>`,
-      `<text class="mom-card-title" x="${(panel.x + 10).toFixed(1)}" y="${(panel.y + 17).toFixed(1)}">${panel.title}</text>`,
+      `<rect class="mom-card${panel.active ? ' is-active' : ''}" x="${panel.x.toFixed(1)}" y="${panel.y.toFixed(1)}" width="${panel.width.toFixed(1)}" height="${panel.height.toFixed(1)}" rx="9"/>`,
+      `<text class="mom-card-title${panel.active ? ' is-active' : ''}" x="${(panel.x + 10).toFixed(1)}" y="${(panel.y + 17).toFixed(1)}">${panel.title}</text>`,
       `<line class="mom-zero" x1="${panel.zeroX.toFixed(1)}" x2="${panel.zeroX.toFixed(1)}" y1="${(panel.y + 24).toFixed(1)}" y2="${(panel.y + panel.height - 8).toFixed(1)}"/>`
     ];
+    const minLeft = panel.x + (compact ? 28 : 40);
     for (const row of panel.rows) {
       const len = Math.abs(row.signedPx);
       const dir = row.signedPx >= 0 ? 1 : -1;
@@ -200,17 +207,21 @@ export function mount(main, context) {
         parts.push(`<line class="mom-bar ${row.cls}" x1="${row.zeroX.toFixed(1)}" y1="${row.y.toFixed(1)}" x2="${lineEnd.toFixed(1)}" y2="${row.y.toFixed(1)}"/>`);
         parts.push(`<path class="mom-head ${row.cls}" d="M${row.endX.toFixed(1)},${row.y.toFixed(1)} L${(row.endX - dir * head).toFixed(1)},${(row.y - 4.5).toFixed(1)} L${(row.endX - dir * head).toFixed(1)},${(row.y + 4.5).toFixed(1)}Z"/>`);
       }
-      const valText = compact ? signedFormat(row.value) : `${signedFormat(row.value)} kg·m/s`;
-      // Place value on the side of the zero line with more room (opposite short/negative bar or past bar tip).
+      const valText = compact ? (Math.abs(row.value) >= 1000 ? `${row.value > 0 ? '+' : ''}${format(row.value, 0)}` : signedFormat(row.value)) : `${signedFormat(row.value)} kg·m/s`;
+      const estW = valText.length * 5.6;
       const onRight = dir >= 0;
       const anchorX = onRight
         ? Math.min(panel.x + panel.width - 6, Math.max(row.endX + 6, row.zeroX + 8))
-        : Math.max(panel.x + (compact ? 34 : 44), Math.min(row.endX - 6, row.zeroX - 8));
+        : Math.max(minLeft, Math.min(row.endX - 6, row.zeroX - 8));
       const needsFlip = onRight
-        ? anchorX + valText.length * 5.6 > panel.x + panel.width - 4
-        : anchorX - valText.length * 5.6 < panel.x + (compact ? 32 : 42);
-      const finalX = needsFlip ? (onRight ? row.zeroX - 6 : row.zeroX + 6) : anchorX;
-      const anchor = needsFlip ? (onRight ? 'end' : 'start') : (onRight ? 'start' : 'end');
+        ? anchorX + estW > panel.x + panel.width - 4
+        : anchorX - estW < minLeft;
+      let finalX = needsFlip ? (onRight ? row.zeroX - 6 : row.zeroX + 6) : anchorX;
+      let anchor = needsFlip ? (onRight ? 'end' : 'start') : (onRight ? 'start' : 'end');
+      if (anchor === 'end' && finalX - estW < minLeft) {
+        finalX = minLeft;
+        anchor = 'start';
+      }
       parts.push(`<text class="mom-row-value ${row.cls}" x="${finalX.toFixed(1)}" y="${(row.y + 4).toFixed(1)}" text-anchor="${anchor}">${valText}</text>`);
     }
     return parts.join('');
@@ -259,88 +270,138 @@ export function mount(main, context) {
     bodyTwo.querySelector('.cart-mass').textContent = `${format(params.mass2)} kg`;
     bodyTwo.dataset.speed = `v₂ ${format(state.v2)} m/s`;
 
-    const sepPct = 18 + ((params.separation - 2) / 10) * 64;
-    sepHandle.style.left = `${sepPct.toFixed(1)}%`;
-    sepHandle.style.top = `${stageW < 540 ? 174 : 178}px`;
+    const sepX = Math.max(64, Math.min(stageW - 64, stageW * (0.18 + ((params.separation - 2) / 10) * 0.64)));
+    sepHandle.style.left = `${sepX.toFixed(1)}px`;
+    sepHandle.style.top = `${stageW < 540 ? 152 : 155}px`;
+    sepHandle.textContent = `↔ d = ${format(params.separation, 1)} m`;
     sepHandle.setAttribute('aria-valuenow', String(params.separation));
 
-    const floorTop = stageH - 78;
-    const cartBottom = stageH - 90;
-    const railY = floorTop + 1;
-    const rulerY = floorTop + 18;
+    const cartBottom = stageH - 84;
+    const railTop = stageH - 81;
+    const railH = 18;
+    const rulerY = railTop + railH + 8;
+    const maxCartH = Math.max(s1.height, s2.height);
 
+    const envParts = [];
     const svgParts = [];
-    // 1. Before / After momentum vector-bar comparison panels (same linear scale)
-    const comp = computeMomentumComparison(model, state, stageW);
-    svgParts.push(renderPanelMarkup(comp.before, comp.compact));
-    svgParts.push(renderPanelMarkup(comp.after, comp.compact));
 
-    // 2. Restitution & strobe summary line tucked right below the momentum cards
-    const strobe = computeCollisionStrobe(model, state.time, 8);
-    const eLabel = params.restitution >= 0.999
-      ? 'e = 1 · đàn hồi hoàn toàn'
-      : params.restitution <= 0.001
-        ? 'e = 0 · va chạm mềm'
-        : `e = ${format(params.restitution)} · không đàn hồi`;
-    const strobeText = `Hoạt nghiệm Δt = ${format(strobe.dt)} s`;
-    if (stageW >= 540) {
-      svgParts.push(`<text class="mom-strobe-note" x="16" y="${(comp.before.y + comp.before.height + 16).toFixed(1)}">${strobeText}</text>`);
-      svgParts.push(`<text class="mom-e-badge" x="${(stageW - 16).toFixed(1)}" y="${(comp.before.y + comp.before.height + 16).toFixed(1)}" text-anchor="end">${eLabel}</text>`);
-    } else {
-      svgParts.push(`<text class="mom-strobe-note" x="${(stageW - 10).toFixed(1)}" y="${(comp.before.y + comp.before.height + 18).toFixed(1)}" text-anchor="end">Δt = ${format(strobe.dt)} s · e = ${format(params.restitution)}</text>`);
+    // 0. Perforated triangular air track, levelling feet, two optical photogates & strobe ghosts (behind gliders)
+    const trackLeft = 10;
+    const trackRight = stageW - 10;
+    const trackW = Math.max(80, trackRight - trackLeft);
+    // Support feet under the extruded triangular air rail
+    envParts.push(`<rect class="mom-air-foot" x="${(trackLeft + 18).toFixed(1)}" y="${(railTop + railH).toFixed(1)}" width="16" height="7" rx="2"/>`);
+    envParts.push(`<rect class="mom-air-foot" x="${(trackRight - 34).toFixed(1)}" y="${(railTop + railH).toFixed(1)}" width="16" height="7" rx="2"/>`);
+    // Extruded triangular-profile anodized aluminum rail
+    envParts.push(`<polygon class="mom-air-top" points="${(trackLeft + 6).toFixed(1)},${railTop.toFixed(1)} ${(trackRight - 6).toFixed(1)},${railTop.toFixed(1)} ${trackRight.toFixed(1)},${(railTop + 6).toFixed(1)} ${trackLeft.toFixed(1)},${(railTop + 6).toFixed(1)}"/>`);
+    envParts.push(`<rect class="mom-air-mid" x="${trackLeft.toFixed(1)}" y="${(railTop + 6).toFixed(1)}" width="${trackW.toFixed(1)}" height="9"/>`);
+    envParts.push(`<rect class="mom-air-bot" x="${trackLeft.toFixed(1)}" y="${(railTop + 15).toFixed(1)}" width="${trackW.toFixed(1)}" height="3"/>`);
+    // Perforation air-jet holes along the angled triangular face
+    for (let hx = trackLeft + 12; hx <= trackRight - 12; hx += 12) {
+      envParts.push(`<circle class="mom-air-hole" cx="${hx.toFixed(1)}" cy="${(railTop + 10.5).toFixed(1)}" r="1.45"/>`);
+    }
+    // Thin air cushion lines directly beneath the two hovering gliders
+    envParts.push(`<rect class="mom-air-cushion" x="${(x1Px - s1.width + 4).toFixed(1)}" y="${(cartBottom + 0.5).toFixed(1)}" width="${Math.max(10, s1.width - 8).toFixed(1)}" height="2.5" rx="1"/>`);
+    envParts.push(`<rect class="mom-air-cushion" x="${(x2Px + 4).toFixed(1)}" y="${(cartBottom + 0.5).toFixed(1)}" width="${Math.max(10, s2.width - 8).toFixed(1)}" height="2.5" rx="1"/>`);
+
+    // Two optical photogates straddling the air track (rendered behind the gliders)
+    const gatePositions = [Math.round(stageW * 0.25), Math.round(stageW * 0.75)];
+    const gateTop = cartBottom - maxCartH - 8;
+    const gateH = Math.max(46, railTop - gateTop + 6);
+    const glider1Span = [x1Px - s1.width, x1Px];
+    const glider2Span = [x2Px, x2Px + s2.width];
+    for (const gx of gatePositions) {
+      const triggered = (gx >= glider1Span[0] && gx <= glider1Span[1]) || (gx >= glider2Span[0] && gx <= glider2Span[1]);
+      envParts.push(`<rect class="mom-gate-frame" x="${(gx - 11).toFixed(1)}" y="${gateTop.toFixed(1)}" width="22" height="9" rx="2.5"/>`);
+      envParts.push(`<rect class="mom-gate-frame" x="${(gx - 9).toFixed(1)}" y="${(gateTop + 8).toFixed(1)}" width="4.5" height="${(gateH - 8).toFixed(1)}" rx="1"/>`);
+      envParts.push(`<rect class="mom-gate-frame" x="${(gx + 4.5).toFixed(1)}" y="${(gateTop + 8).toFixed(1)}" width="4.5" height="${(gateH - 8).toFixed(1)}" rx="1"/>`);
+      envParts.push(`<line class="mom-gate-beam" x1="${gx.toFixed(1)}" y1="${(gateTop + 9).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${railTop.toFixed(1)}"/>`);
+      envParts.push(`<circle class="mom-gate-led${triggered ? ' is-triggered' : ''}" cx="${gx.toFixed(1)}" cy="${(gateTop + 4.5).toFixed(1)}" r="2.6"/>`);
     }
 
-    // 3. Equal-time strobe ghost outlines + rail dots (makes velocity change directly visible)
+    // Stacked brass calibration ballast weights + photogate timing fins mounted atop each glider
+    const drawGliderTopGear = (leftPx, w, h, mass) => {
+      const topY = cartBottom - h;
+      const finX = leftPx + w * 0.5;
+      envParts.push(`<rect class="mom-flag-fin" x="${(finX - 2).toFixed(1)}" y="${(topY - 7).toFixed(1)}" width="4" height="7" rx="1"/>`);
+      const plates = mass >= 12 ? 3 : mass >= 4 ? 2 : mass >= 1.5 ? 1 : 0;
+      const pw = Math.min(28, w * 0.34);
+      for (let p = 0; p < plates; p++) {
+        envParts.push(`<rect class="mom-ballast" x="${(leftPx + 8).toFixed(1)}" y="${(topY - 3.5 * (p + 1)).toFixed(1)}" width="${pw.toFixed(1)}" height="3" rx="0.8"/>`);
+      }
+    };
+    drawGliderTopGear(x1Px - s1.width, s1.width, s1.height, params.mass1);
+    drawGliderTopGear(x2Px, s2.width, s2.height, params.mass2);
+
+    // Equal-time strobe ghost outlines rendered behind the gliders
+    const strobe = computeCollisionStrobe(model, state.time, 8);
     const totalMarks = Math.max(1, strobe.marks.length);
     for (let i = 0; i < strobe.marks.length; i++) {
       const m = strobe.marks[i];
-      const opacity = (0.2 + 0.55 * (i + 1) / totalMarks).toFixed(2);
+      const opacity = (0.18 + 0.5 * (i + 1) / totalMarks).toFixed(2);
       const gx1 = mapper.toPx(m.x1) - s1.width;
       const gx2 = mapper.toPx(m.x2);
-      svgParts.push(`<rect class="mom-strobe-c1" x="${gx1.toFixed(1)}" y="${(cartBottom - s1.height).toFixed(1)}" width="${s1.width}" height="${s1.height}" rx="8" opacity="${opacity}"/>`);
-      svgParts.push(`<rect class="mom-strobe-c2" x="${gx2.toFixed(1)}" y="${(cartBottom - s2.height).toFixed(1)}" width="${s2.width}" height="${s2.height}" rx="8" opacity="${opacity}"/>`);
-      svgParts.push(`<circle class="mom-strobe-dot c1" cx="${(gx1 + s1.width / 2).toFixed(1)}" cy="${(railY - 1).toFixed(1)}" r="3.5" opacity="${opacity}"/>`);
-      svgParts.push(`<circle class="mom-strobe-dot c2" cx="${(gx2 + s2.width / 2).toFixed(1)}" cy="${(railY - 1).toFixed(1)}" r="3.5" opacity="${opacity}"/>`);
+      envParts.push(`<rect class="mom-strobe-c1" x="${gx1.toFixed(1)}" y="${(cartBottom - s1.height).toFixed(1)}" width="${s1.width}" height="${s1.height}" rx="6" opacity="${opacity}"/>`);
+      envParts.push(`<rect class="mom-strobe-c2" x="${gx2.toFixed(1)}" y="${(cartBottom - s2.height).toFixed(1)}" width="${s2.width}" height="${s2.height}" rx="6" opacity="${opacity}"/>`);
+      envParts.push(`<circle class="mom-strobe-dot c1" cx="${(gx1 + s1.width / 2).toFixed(1)}" cy="${(railTop + 2).toFixed(1)}" r="2.8" opacity="${opacity}"/>`);
+      envParts.push(`<circle class="mom-strobe-dot c2" cx="${(gx2 + s2.width / 2).toFixed(1)}" cy="${(railTop + 2).toFixed(1)}" r="2.8" opacity="${opacity}"/>`);
+    }
+    setMarkupParts(envSvg, envParts);
+
+    // 1. Before / After momentum vector-bar comparison panels (same linear scale — the star)
+    const comp = computeMomentumComparison(model, state, stageW);
+    const eLabel = params.restitution >= 0.999
+      ? 'e = 1 · đàn hồi'
+      : params.restitution <= 0.001
+        ? 'e = 0 · va chạm mềm'
+        : `e = ${format(params.restitution)} · không đàn hồi`;
+    svgParts.push(`<text class="mom-header-note" x="${comp.before.x.toFixed(1)}" y="28">${comp.compact ? 'ĐỘNG LƯỢNG' : 'ĐỘNG LƯỢNG TRƯỚC & SAU VA CHẠM'}</text>`);
+    svgParts.push(`<text class="mom-e-badge" x="${(stageW - comp.before.x).toFixed(1)}" y="28" text-anchor="end">${comp.compact ? `e = ${format(params.restitution)} · Δt = ${format(strobe.dt)} s` : `${eLabel} · Δt = ${format(strobe.dt)} s`}</text>`);
+    svgParts.push(renderPanelMarkup(comp.before, comp.compact));
+    svgParts.push(renderPanelMarkup(comp.after, comp.compact));
+
+    // 2. Facing spring bumpers (leaf-spring hoops for elastic/partial, Velcro/putty pads for e = 0)
+    const noseGap = Math.max(0, x2Px - x1Px);
+    const bumpY = cartBottom - Math.min(s1.height, s2.height) * 0.5;
+    if (params.restitution > 0.05) {
+      const bow = Math.min(7.5, Math.max(2.5, noseGap * 0.35));
+      svgParts.push(`<path class="mom-bumper-spring" d="M${x1Px.toFixed(1)},${(bumpY - 10).toFixed(1)} Q${(x1Px + bow).toFixed(1)},${bumpY.toFixed(1)} ${x1Px.toFixed(1)},${(bumpY + 10).toFixed(1)}"/>`);
+      svgParts.push(`<path class="mom-bumper-spring" d="M${x2Px.toFixed(1)},${(bumpY - 10).toFixed(1)} Q${(x2Px - bow).toFixed(1)},${bumpY.toFixed(1)} ${x2Px.toFixed(1)},${(bumpY + 10).toFixed(1)}"/>`);
+    } else {
+      svgParts.push(`<rect class="mom-bumper-putty" x="${(x1Px - 0.5).toFixed(1)}" y="${(bumpY - 9).toFixed(1)}" width="3.5" height="18" rx="1"/>`);
+      svgParts.push(`<rect class="mom-bumper-putty" x="${(x2Px - 3).toFixed(1)}" y="${(bumpY - 9).toFixed(1)}" width="3.5" height="18" rx="1"/>`);
     }
 
-    // 4. Collision point marker when approaching
+    // 3. Collision point marker with label parked cleanly below the ruler so it never overlaps v₁/v₂
     if (model.approaching && model.collisionTime !== null) {
       const impactX = mapper.toPx(model.at(model.collisionTime).x1);
-      svgParts.push(`<line class="mom-impact-line" x1="${impactX.toFixed(1)}" x2="${impactX.toFixed(1)}" y1="${(cartBottom - Math.max(s1.height, s2.height) - 18).toFixed(1)}" y2="${(floorTop + 2).toFixed(1)}"/>`);
+      svgParts.push(`<line class="mom-impact-line" x1="${impactX.toFixed(1)}" x2="${impactX.toFixed(1)}" y1="${(cartBottom - maxCartH - 4).toFixed(1)}" y2="${(railTop + railH + 4).toFixed(1)}"/>`);
+      svgParts.push(`<polygon class="mom-impact-diamond" points="${impactX.toFixed(1)},${(railTop - 2).toFixed(1)} ${(impactX + 4).toFixed(1)},${(railTop + 3).toFixed(1)} ${impactX.toFixed(1)},${(railTop + 8).toFixed(1)} ${(impactX - 4).toFixed(1)},${(railTop + 3).toFixed(1)}"/>`);
       if (state.collided) {
-        svgParts.push(`<circle class="mom-impact-ring" cx="${impactX.toFixed(1)}" cy="${(cartBottom - Math.min(s1.height, s2.height) / 2).toFixed(1)}" r="14" opacity="0.85"/>`);
+        svgParts.push(`<circle class="mom-impact-ring" cx="${impactX.toFixed(1)}" cy="${bumpY.toFixed(1)}" r="13" opacity="0.8"/>`);
       }
-      svgParts.push(`<text class="mom-impact-label" x="${impactX.toFixed(1)}" y="${(cartBottom - Math.max(s1.height, s2.height) - 22).toFixed(1)}" text-anchor="middle">${state.collided ? 'Điểm va chạm' : 'x va chạm'}</text>`);
+      const lblX = Math.max(46, Math.min(stageW - 46, impactX));
+      svgParts.push(`<text class="mom-impact-label" x="${lblX.toFixed(1)}" y="${(stageH - 8).toFixed(1)}" text-anchor="middle">${state.collided ? 'Điểm va chạm' : 'x va chạm'}</text>`);
     }
 
-    // 5. Rail & cart wheels
-    svgParts.push(`<line class="mom-rail" x1="10" x2="${(stageW - 10).toFixed(1)}" y1="${railY.toFixed(1)}" y2="${railY.toFixed(1)}"/>`);
-    const drawWheels = (leftPx, w) => {
-      const wy = cartBottom + 5;
-      for (const frac of [0.24, 0.76]) {
-        const wx = leftPx + w * frac;
-        svgParts.push(`<circle class="mom-wheel" cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="7"/><circle class="mom-wheel-hub" cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="2.2"/>`);
-      }
-    };
-    drawWheels(x1Px - s1.width, s1.width);
-    drawWheels(x2Px, s2.width);
-
-    // 6. Calibrated metre ruler below the track
+    // 4. Calibrated metre ruler directly below the air track
     const ruler = computeRulerTicks(bounds, mapper, stageW);
     svgParts.push(`<line class="mom-ruler-line" x1="16" x2="${(stageW - 16).toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${rulerY.toFixed(1)}"/>`);
+    const labelChars = Math.max(3, ...ruler.ticks.map(tick => tick.major ? tick.value.toLocaleString('vi-VN').length : 0));
+    const labelEvery = rulerLabelEvery(mapper.toPx(ruler.step) - mapper.toPx(0), labelChars);
     for (const tick of ruler.ticks) {
-      svgParts.push(`<line class="mom-ruler-tick${tick.major ? '' : ' minor'}" x1="${tick.x.toFixed(1)}" x2="${tick.x.toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${(rulerY + (tick.major ? 10 : 5)).toFixed(1)}"/>`);
-      if (tick.major) {
+      svgParts.push(`<line class="mom-ruler-tick${tick.major ? '' : ' minor'}" x1="${tick.x.toFixed(1)}" x2="${tick.x.toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${(rulerY + (tick.major ? 9 : 4.5)).toFixed(1)}"/>`);
+      if (tick.major && Math.round(tick.value / ruler.step) % labelEvery === 0) {
         const text = `${tick.value.toLocaleString('vi-VN')}${tick.value === 0 ? ' m' : ''}`;
-        svgParts.push(`<text class="mom-ruler-text" x="${tick.x.toFixed(1)}" y="${(rulerY + 23).toFixed(1)}" text-anchor="middle">${text}</text>`);
+        svgParts.push(`<text class="mom-ruler-text" x="${tick.x.toFixed(1)}" y="${(rulerY + 21).toFixed(1)}" text-anchor="middle">${text}</text>`);
       }
     }
-    svgParts.push(`<text class="mom-ruler-text" x="${(stageW - 14).toFixed(1)}" y="${(rulerY + 23).toFixed(1)}" text-anchor="end">m</text>`);
+    svgParts.push(`<text class="mom-ruler-text" x="${(stageW - 14).toFixed(1)}" y="${(rulerY + 21).toFixed(1)}" text-anchor="end">m</text>`);
 
-    // 7. Velocity vectors on two distinct vertical lanes above the carts so labels never collide
+    // 5. Velocity vectors on two distinct vertical lanes well below the separation handle and above gliders
     const maxVelPx = Math.min(130, stageW * 0.24);
-    const lane1Y = cartBottom - s1.height - 16;
-    const lane2Y = cartBottom - Math.max(s1.height, s2.height) - 38;
+    const lane1Y = cartBottom - maxCartH - 20;
+    const lane2Y = lane1Y - 24;
     svgParts.push(renderVelocityArrow(x1Px - s1.width / 2, lane1Y, state.v1, maxVelPx, 'v1', 'v₁'));
     svgParts.push(renderVelocityArrow(x2Px + s2.width / 2, lane2Y, state.v2, maxVelPx, 'v2', 'v₂'));
 

@@ -15,3 +15,8 @@ export function convert(value, family, from, to) {
   if (!Number.isFinite(value) || !UNITS[family]?.[from] || !UNITS[family]?.[to]) throw new RangeError('Đơn vị hoặc giá trị không hợp lệ.');
   return value * UNITS[family][from] / UNITS[family][to];
 }
+
+/** Label every n-th major tick (counted from zero) so ruler numbers of `chars` characters never touch. */
+export function rulerLabelEvery(tickPx, chars, charPx = 6.5) {
+  return [1, 2, 5, 10, 20].find(n => n * tickPx >= chars * charPx + 6) ?? 50;
+}

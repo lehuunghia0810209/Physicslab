@@ -1,8 +1,9 @@
 /** Newton studio — direct-force workbench with one model for scene, readouts and graphs. */
 import './newton.css';
 import '../simulation-first-half.css';
+import '../../styles/sim-scenes-a.css';
 import { createNewtonMotion, continueNewtonMotion, NEWTON_DEFAULTS } from '../../core/newton.js';
-import { clamp, format } from '../../core/units.js';
+import { clamp, format, rulerLabelEvery } from '../../core/units.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { Timeline } from '../../engines/timeline.js';
 import { quantizeParameter } from '../../core/direct-manipulation.js';
@@ -37,19 +38,29 @@ export function mount(main, context) {
   main.innerHTML=`<div class="page-heading"><div><p class="eyebrow">CƠ HỌC · LỚP 10 · TƯƠNG TÁC TRỰC TIẾP</p><h1>Định luật II Newton</h1><p>Thử đẩy mạnh hơn hoặc đổi khối lượng. Vật phản ứng như thế nào?</p></div><a href="#/simulations" class="button secondary">Thư viện mô phỏng</a></div>
   <div class="simulation-layout physics-first-layout"><section class="simulation-workbench"><div class="viewport-panel physics-first-panel">
     <div class="viewport-top"><span class="tag">SÂN THÍ NGHIỆM LỰC</span><span id="newton-time" class="time-label">t = 0 s</span></div>
-    <div class="newton-scene physics-stage" id="newton-stage" role="group" aria-label="Mô phỏng khối chịu lực trên mặt bàn nằm ngang">
-      <div class="physics-stage-tip" data-pve-layer="annotations">KÉO TAY NẮM <b>MÀU VÀNG</b> Ở ĐẦU VECTƠ F ĐỂ ĐỔI LỰC · KÉO KHỐI ĐỂ TUA</div>
+    <div class="newton-scene physics-stage" id="newton-stage" role="group" aria-label="Mô phỏng xe lăn chịu lực trên đường ray nhôm nằm ngang">
+      <div class="physics-stage-tip" data-pve-layer="annotations">Kéo đầu đo lực để đổi F · kéo xe để tua thời gian</div>
       <svg class="newton-svg" id="newton-svg" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" aria-hidden="false">
         <defs>
-          <linearGradient id="nw-block-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8f9a"/><stop offset=".55" stop-color="#3d6772"/><stop offset="1" stop-color="#2a4b55"/></linearGradient>
-          <linearGradient id="nw-block-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9cc7cc"/><stop offset="1" stop-color="#7fb0b7"/></linearGradient>
-          <linearGradient id="nw-g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb48a"/><stop offset="1" stop-color="#9c815a"/></linearGradient>
-          <radialGradient id="nw-g-shadow"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="nw-block-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--nw-trolley-hi)"/><stop offset=".55" style="stop-color:var(--nw-trolley-mid)"/><stop offset="1" style="stop-color:var(--nw-trolley-lo)"/></linearGradient>
+          <linearGradient id="nw-block-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--nw-trolley-top)"/><stop offset="1" style="stop-color:var(--nw-trolley-hi)"/></linearGradient>
+          <linearGradient id="nw-g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--nw-track-hi)"/><stop offset=".45" style="stop-color:var(--nw-track-mid)"/><stop offset="1" style="stop-color:var(--nw-track-lo)"/></linearGradient>
+          <linearGradient id="nw-disc-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--nw-disc-lo)"/><stop offset=".35" style="stop-color:var(--nw-disc-hi)"/><stop offset="1" style="stop-color:var(--nw-disc-lo)"/></linearGradient>
+          <linearGradient id="nw-probe-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--nw-probe-hi)"/><stop offset="1" style="stop-color:var(--nw-probe-lo)"/></linearGradient>
+          <radialGradient id="nw-g-shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         </defs>
-        <g data-pve-layer="environment" aria-hidden="true"><line id="nw-origin" class="nw-origin"/><text id="nw-origin-label" class="nw-small-label">x = 0</text><text id="nw-strobe" class="nw-small-label nw-strobe"></text><g id="nw-ghosts"></g></g>
-        <g data-pve-layer="apparatus" aria-hidden="true"><rect id="nw-bench-top" class="nw-bench-top"/><path id="nw-rough" class="nw-rough"/><rect id="nw-bench-face" fill="url(#nw-g-bench)"/><text id="nw-mu-label" class="nw-mu-label"></text></g>
-        <g id="newton-block" class="newton-block" data-pve-layer="objects" role="slider" tabindex="0" aria-label="Kéo khối để xem các thời điểm chuyển động" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <ellipse id="nw-shadow" fill="url(#nw-g-shadow)"/><polygon id="nw-top" fill="url(#nw-block-top)"/><polygon id="nw-side" class="nw-side"/><rect id="nw-front" fill="url(#nw-block-front)" class="nw-front"/><rect id="nw-plate" class="nw-plate"/><text id="nw-mass" class="nw-mass"></text><rect id="nw-block-hit" class="nw-hit"/>
+        <g data-pve-layer="environment" aria-hidden="true"><g id="nw-wall-rules"></g><line id="nw-origin" class="nw-origin"/><text id="nw-origin-label" class="nw-small-label">x = 0</text><text id="nw-strobe" class="nw-small-label nw-strobe"></text><g id="nw-ghosts"></g></g>
+        <g data-pve-layer="apparatus" aria-hidden="true">
+          <rect id="nw-lab-bench" class="nw-lab-bench"/><line id="nw-bench-edge" class="nw-bench-edge"/>
+          <g id="nw-track-feet"></g>
+          <rect id="nw-bench-top" class="nw-bench-top"/><path id="nw-rough" class="nw-rough"/>
+          <rect id="nw-bench-face" class="nw-track-beam" fill="url(#nw-g-bench)"/><rect id="nw-track-groove" class="nw-track-groove"/>
+          <rect id="nw-track-cap-l" class="nw-track-cap" rx="2"/><rect id="nw-track-cap-r" class="nw-track-cap" rx="2"/>
+          <text id="nw-mu-label" class="nw-mu-label"></text>
+          <g id="nw-force-probe"><line id="nw-probe-rod" class="nw-probe-rod"/><circle id="nw-probe-eye" class="nw-probe-body" r="3.6"/></g>
+        </g>
+        <g id="newton-block" class="newton-block" data-pve-layer="objects" role="slider" tabindex="0" aria-label="Kéo xe để xem các thời điểm chuyển động" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <ellipse id="nw-shadow" fill="url(#nw-g-shadow)"/><polygon id="nw-top" class="nw-top-deck" fill="url(#nw-block-top)"/><g id="nw-discs"></g><polygon id="nw-side" class="nw-side"/><rect id="nw-front" fill="url(#nw-block-front)" class="nw-front"/><g id="nw-wheels"></g><rect id="nw-plate" class="nw-plate"/><text id="nw-mass" class="nw-mass"></text><rect id="nw-block-hit" class="nw-hit"/>
         </g>
         <g data-pve-layer="vectors" class="newton-vectors" aria-hidden="true">
           <g id="newton-friction-vector" class="newton-vector nw-vec nw-vec--friction"><line/><path/><text></text></g>
@@ -62,7 +73,7 @@ export function mount(main, context) {
           <circle id="nw-cg" class="nw-cg" r="4"/>
         </g>
         <g data-pve-layer="measurements" aria-hidden="true"><g id="nw-ruler" class="nw-ruler"></g></g>
-        <g data-pve-layer="interaction"><g id="newton-force-handle" class="newton-force-handle" role="slider" tabindex="0" aria-label="Kéo tay nắm để thay đổi lực tác dụng" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="22"><rect class="nw-hit" x="-34" y="-34" width="68" height="68"/><circle class="nw-grip" r="17"/><path class="nw-grip-arrows" d="M-9,0 h18 M-9,0 l5,-5 M-9,0 l5,5 M9,0 l-5,-5 M9,0 l-5,5"/><text id="newton-force-label" class="nw-handle-label" y="-27"></text></g></g>
+        <g data-pve-layer="interaction"><g id="newton-force-handle" class="newton-force-handle" role="slider" tabindex="0" aria-label="Kéo tay nắm để thay đổi lực tác dụng" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="22"><rect class="nw-hit" x="-34" y="-34" width="68" height="68"/><rect class="nw-probe-body" x="-23" y="-11" width="46" height="22" rx="11"/><rect class="nw-probe-window" x="-19" y="-4" width="8" height="8" rx="2"/><line class="nw-probe-tick" x1="-15" y1="-4" x2="-15" y2="4"/><circle class="nw-grip" r="15"/><path class="nw-grip-arrows" d="M-8,0 h16 M-8,0 l4.5,-4.5 M-8,0 l4.5,4.5 M8,0 l-4.5,-4.5 M8,0 l-4.5,4.5"/><text id="newton-force-label" class="nw-handle-label" y="-26"></text></g></g>
       </svg>
       <div class="nw-legend" data-pve-layer="annotations" aria-hidden="true"><span class="k-resultant">ΣF hợp lực</span><span class="k-accel">a</span><span class="k-force">F lực</span><span class="k-friction">F<sub>ms</sub> ma sát</span><span class="k-weight">P</span><span class="k-normal">N</span><span class="k-velocity">v</span></div>
       <div class="newton-direction" id="newton-direction" data-pve-layer="measurements" role="status">Hãy kéo lực để thử.</div>
@@ -77,7 +88,7 @@ export function mount(main, context) {
   <details class="physics-first-graphs" open><summary><strong>Đồ thị x–t và v–t</strong><span> Theo cùng thời gian với vật</span></summary><div class="graphs-grid"><article class="graph-card" id="graph-position"></article><article class="graph-card" id="graph-velocity"></article></div></details><section id="simulation-measurements"></section>`;
   const $=selector=>main.querySelector(selector), bind=(selector,type,fn)=>$(selector).addEventListener(type,fn,{signal:abort.signal});
   const stage=$('#newton-stage'), block=$('#newton-block'),handle=$('#newton-force-handle');
-  const svgRoot=$('#newton-svg'),H=400,FLOOR=300,SVGNS='http://www.w3.org/2000/svg';
+  const svgRoot=$('#newton-svg'),H=400,FLOOR=300;
   const scaleNote=document.createElement('p');scaleNote.className='scene-gesture-hint';stage.after(scaleNote);
   // Uniform-scale scene: height is fixed at 400 units, width follows the stage aspect so hit targets keep their pixel size.
   let W=1000,pxPerUnit=1,sceneReady=false,layoutKey='';
@@ -88,29 +99,74 @@ export function mount(main, context) {
   const extent=()=>Math.max(model.maxDistance,Math.abs(model.at(model.duration).position)); // drawn track always covers the full run
   const niceStep=span=>{const raw=span/4,mag=10**Math.floor(Math.log10(raw)),n=raw/mag;return (n<1.5?1:n<3.5?2:n<7.5?5:10)*mag;};
   function layoutStatic(){
-    const span=extent(),key=`${W.toFixed(1)}|${params.friction}|${span}`;if(key===layoutKey)return;layoutKey=key;
-    attr(node('#nw-bench-top'),{x:0,y:FLOOR,width:W,height:7});
-    attr(node('#nw-bench-face'),{x:0,y:FLOOR+7,width:W,height:H-FLOOR-7});
-    const amp=params.friction*4.2;let d=`M0,${FLOOR}`;
-    if(amp>.05)for(let x=0;x<W;x+=7)d+=` L${(x+2.3).toFixed(1)},${(FLOOR-amp*(.55+.45*Math.sin(x*1.7))).toFixed(2)} L${(x+4.6).toFixed(1)},${FLOOR} L${x+7},${FLOOR}`;else d+=` L${W},${FLOOR}`;
+    const span=extent(),key=`${W.toFixed(1)}|${params.friction}|${span}|${params.force<0}`;if(key===layoutKey)return;layoutKey=key;
+    const trackX=18,trackW=Math.max(240,W-36),benchY=FLOOR+66;
+    // Neutral pale lab wall guidelines.
+    const wallRules=[];
+    for(let rx=120;rx<W-60;rx+=120)wallRules.push(`<line class="nw-wall-rule" x1="${rx}" y1="0" x2="${rx}" y2="${benchY}"/>`);
+    node('#nw-wall-rules').innerHTML=wallRules.join('');
+
+    // Lab bench below the levelling feet, extruded aluminium track and end caps.
+    attr(node('#nw-lab-bench'),{x:0,y:benchY,width:W,height:H-benchY});
+    attr(node('#nw-bench-edge'),{x1:0,y1:benchY,x2:W,y2:benchY});
+    attr(node('#nw-bench-top'),{x:trackX,y:FLOOR,width:trackW,height:6});
+    attr(node('#nw-bench-face'),{x:trackX,y:FLOOR+6,width:trackW,height:30});
+    attr(node('#nw-track-groove'),{x:trackX+6,y:FLOOR+10,width:trackW-12,height:3});
+    attr(node('#nw-track-cap-l'),{x:trackX-5,y:FLOOR-4,width:7,height:40});
+    attr(node('#nw-track-cap-r'),{x:trackX+trackW-2,y:FLOOR-4,width:7,height:40});
+
+    // Adjustable steel levelling feet with rubber pads supporting the aluminium track.
+    const footXs=W>680?[trackX+46,W-trackX-46]:[trackX+28,W-trackX-28];
+    node('#nw-track-feet').innerHTML=footXs.map(fx=>
+      `<rect class="nw-foot-stem" x="${(fx-5).toFixed(1)}" y="${FLOOR+36}" width="10" height="${benchY-(FLOOR+36)-5}"/>`
+      +`<rect class="nw-foot-stem" x="${(fx-9).toFixed(1)}" y="${FLOOR+44}" width="18" height="4" rx="1"/>`
+      +`<rect class="nw-foot-pad" x="${(fx-14).toFixed(1)}" y="${benchY-6}" width="28" height="6" rx="2"/>`
+    ).join('');
+
+    // Subtle matte friction-liner micro-strip on the aluminium track when μ > 0.
+    const amp=params.friction*2.2;let d=`M${trackX},${FLOOR}`;
+    if(amp>.04){
+      for(let x=trackX;x<trackX+trackW;x+=6)d+=` L${(x+2).toFixed(1)},${(FLOOR-amp).toFixed(2)} L${(x+4).toFixed(1)},${FLOOR} L${Math.min(trackX+trackW,x+6)},${FLOOR}`;
+    }else d+=` L${trackX+trackW},${FLOOR}`;
     attr(node('#nw-rough'),{d});
-    const mu=node('#nw-mu-label');attr(mu,{x:W-14,y:FLOOR+84,'text-anchor':'end'});attr(node('#nw-strobe'),{x:14,y:76});mu.textContent=params.friction<.005?'Mặt nhẵn · μ = 0':`${W<500?'':'Mặt bàn · '}μ = ${fmt(params.friction)}`;
+
+    const mu=node('#nw-mu-label');attr(mu,{x:W-14,y:FLOOR+86,'text-anchor':'end'});attr(node('#nw-strobe'),{x:14,y:54});
+    mu.textContent=params.friction<.005?'Ray nhôm nhẵn · μ = 0':`${W<500?'':'Ray nhôm · '}μ = ${fmt(params.friction)}`;
     const cx=W/2,travel=.31*W,perMeter=travel/span,step=niceStep(span),ruler=node('#nw-ruler');
     const parts=[`<line x1="${cx-travel-20}" x2="${cx+travel+20}" y1="${FLOOR+16}" y2="${FLOOR+16}" class="nw-ruler-base"/>`];
-    const first=-Math.floor(span/step)*step;
-    for(let i=0;first+i*step/2<=span+1e-9;i++){const m=first+i*step/2,xx=cx+m*perMeter,major=i%2===0;parts.push(`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${FLOOR+16}" y2="${FLOOR+(major?32:25)}"/>`);if(major)parts.push(`<text x="${xx.toFixed(1)}" y="${FLOOR+50}" text-anchor="middle">${(Math.round(m*100)/100).toLocaleString('vi-VN')}${Math.abs(m)<1e-9?' m':''}</text>`);}
+    const majors=Math.floor(span/step),first=-majors*step,every=rulerLabelEvery(step*perMeter,(-majors*step).toLocaleString('vi-VN').length);
+    for(let i=0;first+i*step/2<=span+1e-9;i++){const m=first+i*step/2,xx=cx+m*perMeter,major=i%2===0;parts.push(`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${FLOOR+16}" y2="${FLOOR+(major?32:25)}"/>`);if(major&&(i/2-majors)%every===0)parts.push(`<text x="${xx.toFixed(1)}" y="${FLOOR+52}" text-anchor="middle">${(Math.round(m*100)/100).toLocaleString('vi-VN')}${Math.abs(m)<1e-9?' m':''}</text>`);}
     ruler.innerHTML=parts.join('');
-    attr(node('#nw-origin'),{x1:cx,x2:cx,y1:FLOOR-212,y2:FLOOR});attr(node('#nw-origin-label'),{x:cx+6,y:FLOOR-202}); // above the ΣF/a/v rows
+    attr(node('#nw-origin'),{x1:cx,x2:cx,y1:FLOOR-212,y2:FLOOR});attr(node('#nw-origin-label'),{x:cx+(params.force<0?6:-6),y:FLOOR-202,'text-anchor':params.force<0?'start':'end'}); // on the side the ΣF/a arrows leave free
   }
   function drawScene(s,time){
     layoutStatic();
     const {w,h,d}=blockSize(),cx=W/2,travel=.31*W,perMeter=travel/extent();
     const x=cx+clamp(s.position*perMeter,-travel,travel),top=FLOOR-h,cy=FLOOR-h/2;
+    const chassisBottom=FLOOR-8,chassisH=Math.max(26,chassisBottom-top);
     block.setAttribute('transform',`translate(${x.toFixed(2)},0)`);
-    attr(node('#nw-shadow'),{cx:0,cy:FLOOR+2,rx:w*.62,ry:6});
-    attr(node('#nw-front'),{x:-w/2,y:top,width:w,height:h,rx:3});
+    attr(node('#nw-shadow'),{cx:0,cy:FLOOR+1,rx:w*.56,ry:4.5});
+    attr(node('#nw-front'),{x:-w/2,y:top,width:w,height:chassisH,rx:3});
     node('#nw-top').setAttribute('points',`${-w/2},${top} ${-w/2+d},${top-d*.6} ${w/2+d},${top-d*.6} ${w/2},${top}`);
-    node('#nw-side').setAttribute('points',`${w/2},${FLOOR} ${w/2+d},${FLOOR-d*.6} ${w/2+d},${top-d*.6} ${w/2},${top}`);
+    node('#nw-side').setAttribute('points',`${w/2},${chassisBottom} ${w/2+d},${chassisBottom-d*.6} ${w/2+d},${top-d*.6} ${w/2},${top}`);
+
+    // Precision ball-bearing wheels under the trolley chassis resting on the aluminium track.
+    const wheelOff=Math.max(12,w/2-13);
+    node('#nw-wheels').innerHTML=[-wheelOff,wheelOff].map(wx=>
+      `<circle class="nw-wheel-tire" cx="${wx.toFixed(1)}" cy="${FLOOR-7}" r="7"/>`
+      +`<circle class="nw-wheel-hub" cx="${wx.toFixed(1)}" cy="${FLOOR-7}" r="2.8"/>`
+    ).join('');
+
+    // Slotted brass calibration mass discs stacked on the trolley deck (count scales with mass, clear of v arrow).
+    const discCount=clamp(Math.round(1+(params.mass-1)/7),1,5);
+    const discW=Math.min(34,w*.42),discX=d*.45,deckY=top-d*.35;
+    const discs=[`<rect class="nw-disc-pin" x="${(discX-2).toFixed(1)}" y="${(deckY-discCount*4.2-4).toFixed(1)}" width="4" height="${(discCount*4.2+4).toFixed(1)}" rx="1"/>`];
+    for(let i=0;i<discCount;i++){
+      const dy=deckY-(i+1)*4.2;
+      discs.push(`<rect class="nw-disc-body" x="${(discX-discW/2).toFixed(1)}" y="${dy.toFixed(1)}" width="${discW.toFixed(1)}" height="3.8" rx="1.4"/>`);
+    }
+    node('#nw-discs').innerHTML=discs.join('');
+
     const massText=`${params.mass.toLocaleString('vi-VN')} kg`,plate=newtonMassPlate(w,h,massText),massEl=node('#nw-mass');
     attr(node('#nw-plate'),{x:plate.x.toFixed(1),y:(top+plate.localY).toFixed(1),width:plate.width.toFixed(1),height:plate.height.toFixed(1),rx:4});
     attr(massEl,{x:plate.textX.toFixed(1),y:(top+plate.textOffsetY).toFixed(1),'text-anchor':'middle'});
@@ -120,7 +176,8 @@ export function mount(main, context) {
     const hitW=Math.max(w+d,50/pxPerUnit),hitH=Math.max(h+d,50/pxPerUnit);attr(node('#nw-block-hit'),{x:-hitW/2,y:FLOOR-hitH,width:hitW,height:hitH});
     block.setAttribute('aria-valuenow',String(Math.round(100*time/Math.max(model.duration,.001))));
     block.setAttribute('aria-valuetext',`t = ${fmt(time)} s, x = ${fmt(s.position)} m`);
-    // Equal-time stroboscopic ghosts: growing spacing between snapshots makes acceleration the main picture.
+
+    // Equal-time stroboscopic ghosts: growing spacing between snapshots makes acceleration visible.
     const ghosts=node('#nw-ghosts'),dt=model.duration/10,count=s.moving&&time>1e-6?Math.min(10,Math.floor(time/dt+1e-9)+1):0;
     if(!count){
       ghosts.replaceChildren();
@@ -129,8 +186,8 @@ export function mount(main, context) {
       for(let i=0;i<count;i++){
         const gx=cx+clamp(model.at(i*dt).position*perMeter,-travel,travel);
         pts.push(gx);
-        const op=(.36+.48*(i+1)/Math.max(count,1)).toFixed(2);
-        gParts.push(`<rect class="nw-ghost-box" x="${(gx-w/2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" opacity="${op}"/>`);
+        const op=(.34+.46*(i+1)/Math.max(count,1)).toFixed(2);
+        gParts.push(`<rect class="nw-ghost-box" x="${(gx-w/2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${chassisH.toFixed(1)}" rx="3" opacity="${op}"/>`);
       }
       if(pts.length){
         const x0=pts[0];
@@ -143,6 +200,7 @@ export function mount(main, context) {
       ghosts.innerHTML=gParts.join('');
     }
     $('#nw-strobe').textContent=count?`Hoạt nghiệm · Δt = ${fmt(dt)} s`:'';
+
     // Free-body diagram: one scale (units per newton) for F, Fms, P, N, ΣF so lengths compare honestly.
     const k=forceScale(),sign=s.force>=0?1:-1,face=x+sign*(w/2+(sign>0?d*.5:0)),vmax=Math.min(140,H-cy-14);
     const drawVec=(item,ax,ay,len,angle,text,sub='',maxLen=Infinity,headMax=15)=>{
@@ -159,6 +217,11 @@ export function mount(main, context) {
     const fs=s.frictionSign??-sign; // friction opposes v while sliding, F while held
     const weight=params.mass*params.gravity;
     const gx=clamp(face+sign*(Math.abs(s.force)*k+22),26,W-26);
+
+    // Force-probe coupling rod between the trolley side eyelet and the force-sensor grip.
+    attr(node('#nw-probe-eye'),{cx:face.toFixed(1),cy:cy.toFixed(1)});
+    attr(node('#nw-probe-rod'),{x1:face.toFixed(1),y1:cy.toFixed(1),x2:gx.toFixed(1),y2:cy.toFixed(1)});
+
     const domMax=Math.min(W*.34,Math.max(w*1.6,150));
     const arrowGeom={
       force:drawVec(vec.force,face,cy,Math.abs(s.force)*k,sign>0?0:Math.PI,'F','',Infinity,14),
@@ -177,7 +240,7 @@ export function mount(main, context) {
       if(pos&&vec[key])attr(vec[key].label,{x:pos.x.toFixed(1),y:pos.y.toFixed(1),'text-anchor':pos.anchor});
     }
     attr(node('#nw-cg'),{cx:x,cy});
-    scaleNote.textContent='Mọi vectơ lực cùng một tỉ lệ; ΣF và a (đậm) thể hiện a = ΣF/m; P và N cân bằng. Dấu //: rút gọn cho vừa khung.';
+    scaleNote.textContent='Mọi vectơ lực cùng một tỉ lệ; ΣF (vàng sẫm) và a (tím hồng) cùng hướng theo a = ΣF/m. Dấu //: rút gọn cho vừa khung.';
     // Grip sits just beyond the F arrow head, clamped inside the scene.
     handle.setAttribute('transform',`translate(${gx.toFixed(2)},${cy.toFixed(2)})`);
     const gripLabel=$('#newton-force-label');attr(gripLabel,gx<70?{x:-19,'text-anchor':'start'}:gx>W-70?{x:19,'text-anchor':'end'}:{x:0,'text-anchor':'middle'});
@@ -236,7 +299,7 @@ export function mount(main, context) {
   block.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.stopPropagation();timeline.pause();blockGesture={id:e.pointerId,start:e.clientX,time:timeline.state.get().time,width:Math.max(200,stage.getBoundingClientRect().width)};block.setPointerCapture(e.pointerId);},{signal:abort.signal});
   block.addEventListener('pointermove',e=>{if(blockGesture?.id!==e.pointerId)return;timeline.seek(blockGesture.time+(e.clientX-blockGesture.start)/blockGesture.width*model.duration*2);},{signal:abort.signal});
   const endBlock=e=>{if(blockGesture?.id===e.pointerId){try{if(block.hasPointerCapture?.(e.pointerId))block.releasePointerCapture(e.pointerId);}catch{/* detached target */}blockGesture=null;persist();}};
-  block.addEventListener('pointerup',endBlock,{signal:abort.signal});block.addEventListener('pointercancel',endBlock,{signal:abort.signal});block.addEventListener('lostpointercapture',endBlock,{signal:abort.signal});
+  block.addEventListener('pointerup',endBlock,{signal:abort.signal});block.addEventListener('pointercancel',endBlock,{signal:abort.signal});block.addEventListener('lostpointercapture',()=>{blockGesture=null;},{signal:abort.signal});
   block.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();timeline.seek(timeline.state.get().time+(e.key==='ArrowRight'?1:-1)*model.duration/40);persist();},{signal:abort.signal});
   scene.registerCleanup(()=>{if(blockGesture){try{if(block.hasPointerCapture?.(blockGesture.id))block.releasePointerCapture(blockGesture.id);}catch{/* detached target */}blockGesture=null;}});
   const unsubscribe=timeline.state.subscribe(s=>{$('#play').textContent=s.playing?'Ⅱ Tạm dừng':s.time>=model.duration?'↺ Chạy lại':'▶ Chạy';});

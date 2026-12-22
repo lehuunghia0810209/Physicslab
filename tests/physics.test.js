@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createProjectile, DEFAULTS, validateParameters } from '../src/core/projectile.js';
-import { convert } from '../src/core/units.js';
+import { convert, rulerLabelEvery } from '../src/core/units.js';
 import { MeasurementSystem } from '../src/engines/measurements.js';
 import { createNewtonMotion } from '../src/core/newton.js';
 const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(b)), `${a} != ${b}`);
@@ -64,4 +64,10 @@ test('Reusable measurement log accepts a finite model-specific schema', () => {
   assert.equal(log.rows.length, 1);
   assert.match(log.csv(), /^t_s,net_force_N,a_m_s2\n1\.000000,35\.095000,7\.019000$/);
   assert.throws(() => new MeasurementSystem(0, []), RangeError);
+});
+
+test('ruler numbers are thinned until neighbours cannot touch', () => {
+  assert.equal(rulerLabelEvery(80, 4), 1);
+  assert.equal(rulerLabelEvery(24, 4), 2);
+  assert.equal(rulerLabelEvery(10, 6), 5);
 });

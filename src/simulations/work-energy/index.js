@@ -1,9 +1,11 @@
 import '../../styles/mechanics.css';
 import '../simulation-first-half.css';
 import './work-energy.css';
+import '../../styles/sim-scenes-b.css';
 import { WORK_ENERGY_DEFAULTS, createWorkEnergyMotion } from '../../core/work-energy.js';
 import { format } from '../../core/units.js';
 import { Timeline } from '../../engines/timeline.js';
+import { setMarkupParts } from '../../engines/svg.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
 import { parameterFromDragDelta } from '../../core/hands-on-mechanics.js';
@@ -80,8 +82,9 @@ export function mount(main, context) {
           <div class="mechanics-viewport-top"><span class="tag">${config.sceneLabel}</span><strong id="mechanics-time">t = 0 s</strong></div>
           <div class="mechanics-scene mechanics-scene--work physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
             <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">A hợp lực = 0 J</span><span id="stage-right-status">ΔWđ = 0 J</span></div>
+            <svg class="scene-env-svg" id="work-env-svg" aria-hidden="true"></svg>
             <div class="force-track">
-              <span class="force-label">Kéo đổi lực F</span>
+              <span class="force-label">Lực F</span>
               <span class="force-arrow" role="slider" aria-label="Kéo ngang để thay đổi lực tác dụng" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${params.force}" title="Kéo mũi tên để đổi lực">⟶</span>
               <span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối để thiết lập quãng đường khảo sát"><span class="work-mass">4 kg</span><span class="work-speed">v = 2,00 m/s</span></span>
               <span class="motion-floor"></span>
@@ -116,6 +119,7 @@ export function mount(main, context) {
 
   const $ = selector => main.querySelector(selector);
   const stage = $('.mechanics-scene');
+  const envSvg = $('#work-env-svg');
   const svg = $('#work-svg');
   const block = $('#motion-block');
   const forceLabel = $('.force-label');
@@ -162,7 +166,9 @@ export function mount(main, context) {
       stageW = stage.clientWidth;
       stageH = stage.clientHeight;
     }
-    svg.setAttribute('viewBox', `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`);
+    const vb = `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`;
+    envSvg.setAttribute('viewBox', vb);
+    svg.setAttribute('viewBox', vb);
   };
   const resizeObserver = typeof ResizeObserver === 'function'
     ? new ResizeObserver(() => { measureStage(); renderScene(lastState); })
@@ -199,8 +205,9 @@ export function mount(main, context) {
     const track = createWorkTrack(params.distance, stageW, bw);
     const cx = track.toPx(state.position);
     const floorTop = stageH - 82;
-    const cy = floorTop - bh / 2;
-    const blockTop = floorTop - bh;
+    const cartLift = 4;
+    const cy = floorTop - cartLift - bh / 2;
+    const blockTop = floorTop - cartLift - bh;
 
     block.style.width = `${bw}px`;
     block.style.height = `${bh}px`;
@@ -209,28 +216,79 @@ export function mount(main, context) {
     block.querySelector('.work-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
     block.querySelector('.work-speed').textContent = `v = ${format(state.velocity)} m/s`;
 
+    const envParts = [];
     const parts = [];
-
-    // 1. Live Work & Kinetic Energy summary card (upper-right, clear of force handle on left)
-    const bars = computeWorkEnergyBars(model, state);
     const compact = stageW < 500;
-    if (forceLabel) forceLabel.textContent = compact ? 'Lực F' : 'Kéo đổi lực F';
-    const cardW = compact ? Math.min(205, stageW - 96) : 238;
-    const cardH = 82;
-    const cardX = stageW - cardW - 14;
-    const cardY = 50;
-    const barX = cardX + (compact ? 64 : 74);
-    const barW = Math.max(48, cardW - (compact ? 74 : 84) - 52);
+    if (forceLabel) forceLabel.textContent = 'Lực F';
+
+    // 0. Warehouse bay backdrop, poured concrete floor deck, expansion joints & travelled work strip
+    const bayCount = compact ? 3 : 5;
+    const bayStep = stageW / bayCount;
+    for (let i = 1; i < bayCount; i++) {
+      envParts.push(`<rect class="wk-pilaster" x="${(i * bayStep - 9).toFixed(1)}" y="0" width="18" height="${floorTop.toFixed(1)}"/>`);
+    }
+    const dadoY = Math.max(106, floorTop - 118);
+    envParts.push(`<line class="wk-dado" x1="0" y1="${dadoY.toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${dadoY.toFixed(1)}"/>`);
+
+    // Concrete floor slab from floorTop to bottom of stage
+    const floorH = Math.max(40, stageH - floorTop);
+    envParts.push(`<rect class="wk-floor-slab" x="0" y="${floorTop.toFixed(1)}" width="${stageW.toFixed(1)}" height="${floorH.toFixed(1)}"/>`);
+    envParts.push(`<rect class="wk-floor-sub" x="0" y="${(floorTop + 50).toFixed(1)}" width="${stageW.toFixed(1)}" height="${Math.max(10, floorH - 50).toFixed(1)}"/>`);
+    for (let jx = 110; jx < stageW - 40; jx += 130) {
+      envParts.push(`<line class="wk-floor-joint" x1="${jx}" y1="${(floorTop + 12).toFixed(1)}" x2="${jx}" y2="${stageH.toFixed(1)}"/>`);
+    }
+    envParts.push(`<line class="wk-floor-curb" x1="0" y1="${floorTop.toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${floorTop.toFixed(1)}"/>`);
+
+    // Filled travelled strip along the floor top as work accumulates from startX to cx
+    if (cx - track.startX > 2) {
+      envParts.push(`<rect class="wk-work-strip" x="${track.startX.toFixed(1)}" y="${(floorTop + 1).toFixed(1)}" width="${(cx - track.startX).toFixed(1)}" height="11" rx="2"/>`);
+      if (params.friction > 1e-4 && Math.abs(state.frictionWork) > 1e-4) {
+        envParts.push(`<line class="wk-work-strip-fric" x1="${track.startX.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${(floorTop + 10.5).toFixed(1)}" y2="${(floorTop + 10.5).toFixed(1)}"/>`);
+      }
+    }
+
+    // Checkered finish stripe on floor edge at track.endX
+    const sq = 5.5;
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 2; c++) {
+        envParts.push(`<rect class="${(r + c) % 2 === 0 ? 'wk-check-a' : 'wk-check-b'}" x="${(track.endX - sq + c * sq).toFixed(1)}" y="${(floorTop + 1 + r * sq).toFixed(1)}" width="${sq}" height="${sq}"/>`);
+      }
+    }
+
+    // Equal-time strobe ghost outlines rendered behind the solid loaded cart
+    const strobe = computeWorkStrobe(model, state.time, 8);
+    const totalMarks = Math.max(1, strobe.marks.length);
+    for (let i = 0; i < strobe.marks.length; i++) {
+      const m = strobe.marks[i];
+      const gx = track.toPx(m.position);
+      const opacity = (0.18 + 0.5 * (i + 1) / totalMarks).toFixed(2);
+      envParts.push(`<rect class="wk-strobe-box" x="${(gx - bw / 2).toFixed(1)}" y="${blockTop.toFixed(1)}" width="${bw}" height="${bh}" rx="5" opacity="${opacity}"/>`);
+      envParts.push(`<circle class="wk-strobe-dot" cx="${gx.toFixed(1)}" cy="${(floorTop - 1).toFixed(1)}" r="3.2" opacity="${opacity}"/>`);
+    }
+    // The finish post stands behind the cart, so it never crosses the numbers on the cart.
+    const markerTop = Math.max(122, blockTop - 54);
+    envParts.push(`<line class="wk-flag-pole" x1="${track.endX.toFixed(1)}" x2="${track.endX.toFixed(1)}" y1="${markerTop.toFixed(1)}" y2="${floorTop.toFixed(1)}"/>`);
+    envParts.push(`<path class="wk-flag" d="M${track.endX.toFixed(1)},${markerTop.toFixed(1)} l17,6.5 l-17,6.5 Z"/>`);
+    setMarkupParts(envSvg, envParts);
+
+    // 1. Calm Work & Kinetic Energy panel (upper-right, clear of force grip on left)
+    const bars = computeWorkEnergyBars(model, state);
+    const cardW = compact ? Math.min(206, stageW - 86) : 254;
+    const cardH = 84;
+    const cardX = stageW - cardW - 12;
+    const cardY = 12;
+    const barX = cardX + (compact ? 62 : 72);
+    const barW = Math.max(48, cardW - (compact ? 72 : 82) - 54);
     const valX = cardX + cardW - 8;
-    parts.push(`<rect class="wk-energy-card" x="${cardX.toFixed(1)}" y="${cardY}" width="${cardW.toFixed(1)}" height="${cardH}" rx="10"/>`);
-    parts.push(`<text class="wk-energy-title" x="${(cardX + 10).toFixed(1)}" y="${cardY + 16}">CÔNG – ĐỘNG NĂNG (J)</text>`);
+    parts.push(`<rect class="wk-energy-card" x="${cardX.toFixed(1)}" y="${cardY}" width="${cardW.toFixed(1)}" height="${cardH}" rx="9"/>`);
+    parts.push(`<text class="wk-energy-title" x="${(cardX + 10).toFixed(1)}" y="${cardY + 17}">CÔNG – ĐỘNG NĂNG (J)</text>`);
     const rows = [
       { label: 'Wđ(t)', cls: 'ke', ratio: bars.keRatio, text: `${format(bars.keNow)}` },
       { label: 'A kéo', cls: 'work', ratio: bars.appliedRatio, text: `+${format(bars.appliedWork)}` },
       { label: 'A ms', cls: 'fric', ratio: bars.frictionRatio, text: `${format(bars.frictionWork)}` }
     ];
     rows.forEach((row, idx) => {
-      const ry = cardY + 32 + idx * 18;
+      const ry = cardY + 33 + idx * 18;
       parts.push(`<text class="wk-energy-lbl" x="${(cardX + 10).toFixed(1)}" y="${ry + 3}">${row.label}</text>`);
       parts.push(`<rect class="wk-energy-track" x="${barX.toFixed(1)}" y="${ry - 5}" width="${barW.toFixed(1)}" height="9" rx="4.5"/>`);
       if (row.ratio > 0.005) {
@@ -243,48 +301,34 @@ export function mount(main, context) {
       parts.push(`<text class="wk-energy-lbl" x="${valX.toFixed(1)}" y="${ry + 3}" text-anchor="end">${row.text}</text>`);
     });
 
-    // 2. Start marker and finish flag
-    const markerTop = Math.max(146, blockTop - 52);
+    parts.push(`<text class="wk-strobe-note" x="14" y="${compact ? 114 : 92}">Hoạt nghiệm · Δt = ${format(strobe.dt)} s</text>`);
+
+    // 2. Start marker and checkered finish line post
     parts.push(`<line class="wk-start-line" x1="${track.startX.toFixed(1)}" x2="${track.startX.toFixed(1)}" y1="${markerTop.toFixed(1)}" y2="${floorTop.toFixed(1)}"/>`);
     parts.push(`<text class="wk-marker-text" x="${track.startX.toFixed(1)}" y="${(markerTop - 6).toFixed(1)}" text-anchor="middle">0 m</text>`);
-    parts.push(`<line class="wk-flag-pole" x1="${track.endX.toFixed(1)}" x2="${track.endX.toFixed(1)}" y1="${markerTop.toFixed(1)}" y2="${floorTop.toFixed(1)}"/>`);
-    parts.push(`<path class="wk-flag" d="M${track.endX.toFixed(1)},${markerTop.toFixed(1)} l16,7 l-16,7 Z"/>`);
     parts.push(`<text class="wk-marker-text" x="${Math.min(stageW - 10, track.endX + 4).toFixed(1)}" y="${(markerTop - 6).toFixed(1)}" text-anchor="${track.endX + 44 > stageW ? 'end' : 'middle'}">s = ${format(params.distance)} m</text>`);
 
-    // 3. Equal-time strobe motion cues strictly from model.at(i * dt)
-    const strobe = computeWorkStrobe(model, state.time, 8);
-    parts.push(`<text class="wk-strobe-note" x="16" y="${(cardY + cardH + 14).toFixed(1)}">Hoạt nghiệm · Δt = ${format(strobe.dt)} s</text>`);
-    const totalMarks = Math.max(1, strobe.marks.length);
-    for (let i = 0; i < strobe.marks.length; i++) {
-      const m = strobe.marks[i];
-      const gx = track.toPx(m.position);
-      const opacity = (0.18 + 0.52 * (i + 1) / totalMarks).toFixed(2);
-      parts.push(`<rect class="wk-strobe-box" x="${(gx - bw / 2).toFixed(1)}" y="${blockTop.toFixed(1)}" width="${bw}" height="${bh}" rx="10" opacity="${opacity}"/>`);
-      parts.push(`<circle class="wk-strobe-dot" cx="${gx.toFixed(1)}" cy="${(floorTop - 1).toFixed(1)}" r="3.5" opacity="${opacity}"/>`);
-    }
-
-    // 4. Calibrated metre ruler right below the track
-    const rulerY = floorTop + 18;
+    // 3. Painted metre marks directly on the warehouse floor
+    const rulerY = floorTop + 20;
     const ruler = computeWorkRulerTicks(track, stageW);
     parts.push(`<line class="wk-ruler-line" x1="${(track.startX - 10).toFixed(1)}" x2="${(track.endX + 10).toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${rulerY.toFixed(1)}"/>`);
     for (const tick of ruler.ticks) {
       parts.push(`<line class="wk-ruler-tick${tick.major ? '' : ' minor'}" x1="${tick.x.toFixed(1)}" x2="${tick.x.toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${(rulerY + (tick.major ? 10 : 5)).toFixed(1)}"/>`);
       if (tick.major) {
         const text = `${tick.value.toLocaleString('vi-VN')}${tick.value === 0 ? ' m' : ''}`;
-        parts.push(`<text class="wk-ruler-text" x="${tick.x.toFixed(1)}" y="${(rulerY + 23).toFixed(1)}" text-anchor="middle">${text}</text>`);
+        parts.push(`<text class="wk-ruler-text" x="${tick.x.toFixed(1)}" y="${(rulerY + 24).toFixed(1)}" text-anchor="middle">${text}</text>`);
       }
     }
-    parts.push(`<text class="wk-ruler-text" x="${Math.min(stageW - 10, track.endX + 22).toFixed(1)}" y="${(rulerY + 23).toFixed(1)}" text-anchor="end">m</text>`);
+    parts.push(`<text class="wk-ruler-text" x="${Math.min(stageW - 10, track.endX + 22).toFixed(1)}" y="${(rulerY + 24).toFixed(1)}" text-anchor="end">m</text>`);
 
-    // 5. Displacement highlight bar along floor top from startX to cx
-    if (cx - track.startX > 6) {
-      const dimY = floorTop + 7;
-      parts.push(`<line class="wk-dim" x1="${track.startX.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${dimY.toFixed(1)}" y2="${dimY.toFixed(1)}"/>`);
-      if (cx - track.startX > 52) {
-      }
+    // 4. Rubber-tired warehouse cart wheels and front tow clevis
+    const wheelY = floorTop - 4.5;
+    for (const frac of [-0.28, 0.28]) {
+      const wx = cx + bw * frac;
+      parts.push(`<circle class="wk-wheel-tire" cx="${wx.toFixed(1)}" cy="${wheelY.toFixed(1)}" r="6"/><circle class="wk-wheel-rim" cx="${wx.toFixed(1)}" cy="${wheelY.toFixed(1)}" r="2.3"/>`);
     }
 
-    // 6. Force vectors (F, F cos α, F_ms) & live velocity vector v above block
+    // 5. Taut pulling rope + Force vectors (F, F cos α, F_ms) & live velocity vector v
     const fx = cx + bw / 2;
     const kForce = Math.min(1.65, (stageW * 0.24) / 100);
     const theta = params.angle * Math.PI / 180;
@@ -292,11 +336,29 @@ export function mount(main, context) {
     if (params.force > 1e-6) {
       const tipX = fx + Math.cos(theta) * fLen;
       const tipY = cy - Math.sin(theta) * fLen;
+      const ropeLen = Math.min(fLen + 26, Math.max(fLen, (stageW - fx - 10) / Math.max(0.25, Math.cos(theta))));
+      const rxEnd = Math.min(stageW - 6, fx + Math.cos(theta) * ropeLen);
+      const ryEnd = Math.max(cardY + cardH + 6, cy - Math.sin(theta) * ropeLen);
+      parts.push(`<line class="wk-rope" x1="${fx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${rxEnd.toFixed(1)}" y2="${ryEnd.toFixed(1)}"/>`);
+      parts.push(`<circle class="wk-clevis" cx="${(fx + 2).toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5"/>`);
+
       const fLabelText = `F = ${format(params.force)} N`;
-      const fFitsRight = tipX + 8 + fLabelText.length * 6.8 < stageW - 8;
+      const estW = fLabelText.length * 6.8;
+      const fFitsRight = tipX + 8 + estW < stageW - 8;
+      let lx = fFitsRight ? tipX + 7 : tipX - 6;
+      let ly = fFitsRight ? tipY + 4 : tipY - 10;
+      let ta = fFitsRight ? 'start' : 'end';
+      // Keep the F label below the upper-right energy card when pulling at steep angles near the finish.
+      if (ly < cardY + cardH + 14 && (ta === 'start' ? lx + estW > cardX - 6 : lx > cardX - 6)) {
+        ly = Math.max(cardY + cardH + 14, tipY + 14);
+        if (lx + estW > stageW - 8 && ta === 'start') {
+          lx = tipX - 8;
+          ta = 'end';
+        }
+      }
       parts.push(arrowMarkup(fx, cy, fLen, theta, 'wk-force', fLabelText, {
-        labelOffset: fFitsRight ? { x: tipX + 7, y: tipY + 4 } : { x: tipX - 6, y: tipY - 10 },
-        anchor: fFitsRight ? 'start' : 'end'
+        labelOffset: { x: lx, y: ly },
+        anchor: ta
       }));
       if (theta > 0.01) {
         const compLen = fLen * Math.cos(theta);
@@ -312,7 +374,7 @@ export function mount(main, context) {
       }
     }
 
-    // Friction arrow at trailing bottom edge with label cleanly clear of block and floor
+    // Friction arrow at trailing bottom edge with label cleanly clear of cart and floor
     if (Math.abs(state.frictionForce) > 1e-6) {
       const fmsX = cx - bw / 2;
       const fmsLen = Math.min(Math.abs(state.frictionForce) * kForce, Math.max(24, fmsX - 18));
@@ -322,13 +384,13 @@ export function mount(main, context) {
       const fitsLeft = fmsTipX - estW > 10;
       parts.push(arrowMarkup(fmsX, floorTop - 2, fmsLen, Math.PI, 'wk-friction', fmsText, {
         labelOffset: fitsLeft
-          ? { x: fmsTipX - 6, y: floorTop - 10 }
+          ? { x: fmsTipX - 6, y: floorTop - 12 }
           : { x: 10, y: blockTop - 36 },
         anchor: fitsLeft ? 'end' : 'start'
       }));
     }
 
-    // Live velocity vector above the block
+    // Live velocity vector above the cart
     if (state.velocity > 1e-4) {
       const vLen = Math.min(Math.max(18, state.velocity * 6.5), Math.min(115, stageW * 0.2));
       const vy = blockTop - 18;

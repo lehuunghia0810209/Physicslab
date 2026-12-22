@@ -916,7 +916,7 @@ body[data-theme='dark'] #plane-visual.inclined-visual.physics-stage {
   filter: none;
 }
 #plane-visual .inclined-gesture-hint {
-  color: var(--scene-muted);
+  color: var(--scene-ink);
   background: var(--inc-bench-front);
   padding: 6px 14px 8px;
   font-size: 12px;
@@ -1344,6 +1344,18 @@ body[data-theme='dark'] #newton-stage.newton-scene.physics-stage {
   body.presentation-mode main #newton-stage #newton-svg .nw-mass,
   body.presentation-mode main #scene-container .projectile-scene .launch-aim-text {
     stroke: none;
+  }
+}
+
+@media (max-width: 760px) {
+  #scene-container.physics-first-projectile-stage .projectile-scene .scene-grid text,
+  #scene-container .projectile-scene .apex-marker text,
+  #scene-container .projectile-scene .landing-marker text,
+  #scene-container .projectile-scene .vector text {
+    font-size: 19px;
+  }
+  #scene-container.physics-first-projectile-stage .projectile-scene .scene-grid .scene-ground-label {
+    font-size: 15px;
   }
 }
 

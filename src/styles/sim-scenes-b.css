@@ -247,7 +247,7 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction .motion-block
   font-weight: 800;
 }
 
-body .mechanics-scene.mechanics-scene--friction .force-arrow {
+body[data-theme] .mechanics-scene.mechanics-scene--friction .force-arrow {
   top: 28px !important;
   left: 14px !important;
   width: 54px !important;
@@ -470,7 +470,7 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--work .motion-block {
   font-weight: 800;
 }
 
-body .mechanics-scene.mechanics-scene--work .force-arrow {
+body[data-theme] .mechanics-scene.mechanics-scene--work .force-arrow {
   top: 28px !important;
   left: 14px !important;
   width: 54px !important;
@@ -936,5 +936,9 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--oscillation .oscillato
   .mechanics-scene.mechanics-scene--collision .collision-separation-handle {
     min-width: 102px;
     font-size: 11.5px;
+  }
+  /* Label sits below the ruler now, clear of velocity arrows even on 320 px screens. */
+  .mechanics-scene.mechanics-scene--collision .momentum-svg .mom-impact-label {
+    display: block;
   }
 }

@@ -112,7 +112,9 @@ export function resolveNewtonForceLabels({
     // Bottom-right surface caption (Mặt bàn · μ = ...)
     { left: W - (W < 500 ? 76 : 165), right: W - 6, top: floorY + 68, bottom: floorY + 92 },
     // Bottom-left direction badge
-    { left: 8, right: Math.min(215, W * 0.45), top: H - 42, bottom: H - 4 }
+    { left: 8, right: Math.min(225, W * 0.62), top: H - 42, bottom: H - 4 },
+    // "x = 0" beside the origin line
+    { left: W / 2 + (forceSign > 0 ? -46 : 4), right: W / 2 + (forceSign > 0 ? -4 : 46), top: floorY - 216, bottom: floorY - 196 }
   ];
 
   const result = {};
@@ -175,11 +177,17 @@ export function resolveNewtonForceLabels({
     const a = arrows.normal;
     const nSide = -(forceSign || 1);
     const ny = Math.min(top - blockD - 10, a.ey - 2);
+    const shafts = ['velocity', 'accel', 'resultant'].map(key => arrows[key]).filter(v => v?.visible)
+      .map(v => ({ left: Math.min(v.x, v.ex), right: Math.max(v.x, v.ex), top: v.y - 4, bottom: v.y + 4 }));
     result.normal = choosePlacement([
       { x: blockX + nSide * 12, y: ny, anchor: nSide > 0 ? 'start' : 'end' },
       { x: blockX - nSide * 12, y: ny, anchor: nSide > 0 ? 'end' : 'start' },
-      { x: blockX, y: Math.max(26, a.ey - 12), anchor: 'middle' }
-    ], a.text, placed, obstacles, W, H);
+      { x: blockX, y: Math.max(26, a.ey - 12), anchor: 'middle' },
+      // Resting on the deck, beside the brass discs.
+      { x: blockX + (nSide > 0 ? blockD * 0.45 : 0) + nSide * 24, y: top - blockD * 0.6 - 7, anchor: nSide > 0 ? 'start' : 'end' },
+      // Beside the block's upper corner, when a kinematic arrow runs through the free space above it.
+      { x: blockX + nSide * (blockW / 2 + (nSide > 0 ? blockD : 0) + 12), y: top + 6, anchor: nSide > 0 ? 'start' : 'end' }
+    ], a.text, placed, [...obstacles, ...shafts], W, H);
   }
 
   // 5. Kinematic / resultant vectors (v, a, ΣF) in their rows above the block.

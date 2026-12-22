@@ -1,9 +1,11 @@
 import '../../styles/mechanics.css';
 import '../simulation-first-half.css';
 import './friction.css';
+import '../../styles/sim-scenes-b.css';
 import { FRICTION_DEFAULTS, createFrictionMotion } from '../../core/friction.js';
 import { format } from '../../core/units.js';
 import { Timeline } from '../../engines/timeline.js';
+import { setMarkupParts } from '../../engines/svg.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
 import { parameterFromDragDelta } from '../../core/hands-on-mechanics.js';
@@ -81,8 +83,9 @@ export function mount(main, context) {
           <div class="mechanics-viewport-top"><span class="tag">${config.sceneLabel}</span><strong id="mechanics-time">t = 0 s</strong></div>
           <div class="mechanics-scene mechanics-scene--friction physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
             <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">ĐỨNG YÊN · MA SÁT NGHỈ</span><span id="stage-right-status">F kéo = 22 N | F mst = 12,26 N</span></div>
+            <svg class="scene-env-svg" id="friction-env-svg" aria-hidden="true"></svg>
             <div class="force-track">
-              <span class="force-label">F tác dụng</span>
+              <span class="force-label">Lực F</span>
               <span class="force-arrow" role="slider" aria-label="Kéo ngang để thay đổi lực tác dụng" tabindex="0" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="${params.force}" title="Kéo mũi tên để đổi lực">⟶</span>
               <span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối để thiết lập lực kéo"><span class="fr-mass">5 kg</span></span>
               <span class="motion-floor"></span>
@@ -124,6 +127,7 @@ export function mount(main, context) {
 
   const $ = selector => main.querySelector(selector);
   const stage = $('.mechanics-scene');
+  const envSvg = $('#friction-env-svg');
   const svg = $('#friction-svg');
   const surfaceLayer = $('#fr-surface-layer');
   const graphLayer = $('#fr-graph-layer');
@@ -174,7 +178,9 @@ export function mount(main, context) {
       stageW = stage.clientWidth;
       stageH = stage.clientHeight;
     }
-    svg.setAttribute('viewBox', `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`);
+    const vb = `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`;
+    envSvg.setAttribute('viewBox', vb);
+    svg.setAttribute('viewBox', vb);
   };
   const resizeObserver = typeof ResizeObserver === 'function'
     ? new ResizeObserver(() => { measureStage(); renderScene(lastState); })
@@ -194,7 +200,8 @@ export function mount(main, context) {
 
     const glyph = params.force < 0 ? '⟵' : '⟶';
     if (forceArrow.textContent !== glyph) forceArrow.textContent = glyph;
-    stage.dataset.surface = params.staticCoefficient <= 0.1 ? 'smooth' : params.staticCoefficient >= 0.7 ? 'rough' : 'wood';
+    const surfaceKind = params.staticCoefficient <= 0.1 ? 'smooth' : params.staticCoefficient >= 0.7 ? 'rough' : 'wood';
+    stage.dataset.surface = surfaceKind;
 
     const cxRaw = stageW * (50 + ratio * 33) / 100;
     const cx = Math.max(bw / 2 + 8, Math.min(stageW - bw / 2 - 8, cxRaw));
@@ -208,6 +215,50 @@ export function mount(main, context) {
     block.style.transform = 'translateX(-50%)';
     block.querySelector('.fr-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
 
+    // 0. Heavy timber workshop workbench + preset-reactive surface plate behind the block
+    const envParts = [
+      '<defs><linearGradient id="fr-apron-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--fr-apron-top)"/><stop offset="100%" stop-color="var(--fr-apron-bot)"/></linearGradient></defs>'
+    ];
+    const wallLineY = Math.max(20, floorTop - 140);
+    envParts.push(`<line class="fr-wall-line" x1="0" y1="${wallLineY.toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${wallLineY.toFixed(1)}"/>`);
+    const plateH = 18;
+    const apronY = floorTop + plateH;
+    const apronH = Math.max(20, stageH - apronY);
+    // Solid timber table apron and recessed leg silhouettes
+    envParts.push(`<rect class="fr-bench-apron" x="0" y="${apronY.toFixed(1)}" width="${stageW.toFixed(1)}" height="${apronH.toFixed(1)}"/>`);
+    envParts.push(`<rect class="fr-bench-leg" x="18" y="${(apronY + apronH * 0.62).toFixed(1)}" width="26" height="${(apronH * 0.42).toFixed(1)}" opacity="0.28"/>`);
+    envParts.push(`<rect class="fr-bench-leg" x="${(stageW - 44).toFixed(1)}" y="${(apronY + apronH * 0.62).toFixed(1)}" width="26" height="${(apronH * 0.42).toFixed(1)}" opacity="0.28"/>`);
+    for (let gy0 = apronY + 14; gy0 < stageH - 6; gy0 += 16) {
+      envParts.push(`<path class="fr-bench-grain" d="M0,${gy0.toFixed(1)} Q${(stageW * 0.32).toFixed(1)},${(gy0 - 3).toFixed(1)} ${(stageW * 0.64).toFixed(1)},${(gy0 + 2).toFixed(1)} T${stageW.toFixed(1)},${gy0.toFixed(1)}"/>`);
+    }
+    envParts.push(`<line class="fr-bench-edge" x1="0" y1="${apronY.toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${apronY.toFixed(1)}"/>`);
+
+    // Interchangeable top test surface plate
+    envParts.push(`<rect class="fr-surf-plate" x="0" y="${floorTop.toFixed(1)}" width="${stageW.toFixed(1)}" height="${plateH}"/>`);
+    envParts.push(`<rect class="fr-surf-plate-bot" x="0" y="${(floorTop + plateH - 5).toFixed(1)}" width="${stageW.toFixed(1)}" height="5"/>`);
+    if (surfaceKind === 'smooth') {
+      // Polished glass/ice slab with diagonal specular streaks
+      for (let sx = 24; sx < stageW; sx += 92) {
+        envParts.push(`<polygon class="fr-surf-sheen" points="${sx},${(floorTop + 1).toFixed(1)} ${sx + 26},${(floorTop + 1).toFixed(1)} ${sx + 14},${(floorTop + plateH - 2).toFixed(1)} ${sx - 12},${(floorTop + plateH - 2).toFixed(1)}"/>`);
+      }
+      envParts.push(`<circle class="fr-surf-pin" cx="14" cy="${(floorTop + 9).toFixed(1)}" r="2.2"/><circle class="fr-surf-pin" cx="${(stageW - 14).toFixed(1)}" cy="${(floorTop + 9).toFixed(1)}" r="2.2"/>`);
+    } else if (surfaceKind === 'rough') {
+      // Coarse abrasive grit / rubberized mat stippling
+      for (let gx0 = 6; gx0 < stageW - 4; gx0 += 10) {
+        const yOff = (gx0 % 20 === 6) ? 5 : 10;
+        envParts.push(`<rect class="fr-surf-grit" x="${gx0}" y="${(floorTop + yOff).toFixed(1)}" width="3" height="2.4" rx="0.8"/>`);
+        envParts.push(`<rect class="fr-surf-grit" x="${gx0 + 5}" y="${(floorTop + (yOff === 5 ? 11 : 4)).toFixed(1)}" width="2.4" height="2.2" rx="0.8"/>`);
+      }
+    } else {
+      // Planed oak plank with joinery seams and wood-grain lines
+      for (let wx = 68; wx < stageW; wx += 84) {
+        envParts.push(`<line class="fr-surf-detail" x1="${wx}" y1="${floorTop.toFixed(1)}" x2="${wx}" y2="${(floorTop + plateH).toFixed(1)}"/>`);
+      }
+      envParts.push(`<path class="fr-surf-detail" d="M0,${(floorTop + 6).toFixed(1)} Q${(stageW * 0.25).toFixed(1)},${(floorTop + 4).toFixed(1)} ${(stageW * 0.5).toFixed(1)},${(floorTop + 7).toFixed(1)} T${stageW.toFixed(1)},${(floorTop + 6).toFixed(1)}"/>`);
+      envParts.push(`<path class="fr-surf-detail" d="M0,${(floorTop + 12).toFixed(1)} Q${(stageW * 0.35).toFixed(1)},${(floorTop + 14).toFixed(1)} ${(stageW * 0.7).toFixed(1)},${(floorTop + 11).toFixed(1)} T${stageW.toFixed(1)},${(floorTop + 12).toFixed(1)}"/>`);
+    }
+    setMarkupParts(envSvg, envParts);
+
     const surfaceParts = [];
     const graphParts = [];
     const apparatusParts = [];
@@ -220,14 +271,17 @@ export function mount(main, context) {
     const narrow = stageW < 500;
 
     // 1. In-scene mini graph of friction force magnitude Fms (N) vs pulling force magnitude |F| (N)
-    const gw = narrow ? Math.min(242, Math.max(150, stageW - 92)) : Math.min(286, Math.round(stageW * 0.42));
-    const gh = narrow ? 104 : 114;
-    const gx = narrow ? stageW - gw - 10 : Math.min(stageW - gw - 14, Math.max(100, Math.round(stageW * 0.62 - gw / 2)));
-    const gy = narrow ? 58 : 54;
+    const gw = narrow ? Math.min(234, Math.max(150, stageW - 88)) : Math.min(296, Math.round(stageW * 0.44));
+    const gh = narrow ? 104 : 116;
+    const gx = narrow ? stageW - gw - 10 : Math.min(stageW - gw - 14, Math.max(96, Math.round(stageW * 0.62 - gw / 2)));
+    const gy = narrow ? 12 : 14;
     const curve = frictionCurveGeometry(model, { x: gx, y: gy, width: gw, height: gh });
     const { plot, origin, peak, dropEnd, plateauEnd, dot, staticLimit, kineticFriction, hasDrop } = curve;
 
-    graphParts.push(`<rect class="fr-curve-bg" x="${gx.toFixed(1)}" y="${gy}" width="${gw.toFixed(1)}" height="${gh}" rx="10"/>`);
+    graphParts.push(`<rect class="fr-curve-bg" x="${gx.toFixed(1)}" y="${gy}" width="${gw.toFixed(1)}" height="${gh}" rx="9"/>`);
+    if (peak.x > plot.left + 2) {
+      graphParts.push(`<rect class="fr-curve-zone" x="${plot.left.toFixed(1)}" y="${plot.top.toFixed(1)}" width="${(peak.x - plot.left).toFixed(1)}" height="${(plot.bottom - plot.top).toFixed(1)}"/>`);
+    }
     graphParts.push(`<line class="fr-curve-axis-line" x1="${plot.left.toFixed(1)}" y1="${plot.bottom.toFixed(1)}" x2="${plot.left.toFixed(1)}" y2="${plot.top.toFixed(1)}"/>`);
     graphParts.push(`<line class="fr-curve-axis-line" x1="${plot.left.toFixed(1)}" y1="${plot.bottom.toFixed(1)}" x2="${plot.right.toFixed(1)}" y2="${plot.bottom.toFixed(1)}"/>`);
     graphParts.push(`<path class="fr-curve-axis-head" d="M${plot.left.toFixed(1)},${(plot.top - 4).toFixed(1)} l-3,6 h6 Z"/>`);
@@ -258,10 +312,10 @@ export function mount(main, context) {
     if (Math.abs(dot.x - origin.x) > 1.5 && Math.abs(plot.bottom - dot.y) > 1.5) {
       graphParts.push(`<line class="fr-curve-guide" x1="${dot.x.toFixed(1)}" y1="${dot.y.toFixed(1)}" x2="${dot.x.toFixed(1)}" y2="${plot.bottom.toFixed(1)}"/>`);
     }
-    graphParts.push(`<circle class="fr-curve-dot ${isHolding ? 'is-holding' : 'is-sliding'}" cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="4.8"/>`);
+    graphParts.push(`<circle class="fr-curve-dot ${isHolding ? 'is-holding' : 'is-sliding'}" cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="5"/>`);
     const gaugeBox = { left: gx - 6, right: gx + gw + 6, top: gy - 6, bottom: gy + gh + 6 };
 
-    // 2. Contact-surface roughness teeth along the floor + magnified contact close-up inset
+    // 2. Contact-surface roughness teeth along the floor + magnified contact close-up loupe
     const rough = contactRoughness(params.staticCoefficient, params.kineticCoefficient);
     if (rough.floorAmp > 0.05) {
       let rd = `M0,${floorTop.toFixed(1)}`;
@@ -272,17 +326,23 @@ export function mount(main, context) {
       surfaceParts.push(`<path class="fr-floor-rough" d="${rd}"/>`);
     }
 
-    const cw = narrow ? 124 : 154;
-    const ch = 54;
+    const cw = narrow ? Math.min(128, Math.max(112, stageW - cx - 24)) : 164; // leaves the P arrow free at 320 px
+    const ch = 58;
     const cx0 = cx > stageW * 0.62 ? 10 : stageW - cw - 10;
-    const cy0 = floorTop + 22;
+    const cy0 = floorTop + 21;
     closeupClipRect.setAttribute('x', (cx0 + 1).toFixed(1));
     closeupClipRect.setAttribute('y', (cy0 + 16).toFixed(1));
     closeupClipRect.setAttribute('width', (cw - 2).toFixed(1));
     closeupClipRect.setAttribute('height', (ch - 17).toFixed(1));
     closeupClipRect.setAttribute('rx', '6');
 
-    const midY = cy0 + 35;
+    // Callout leader connecting block-surface contact interface to the magnifier loupe
+    const contactAnchorX = cx + (cx0 > cx ? bw * 0.25 : -bw * 0.25);
+    const loupeCornerX = cx0 > cx ? cx0 + 8 : cx0 + cw - 8;
+    surfaceParts.push(`<path class="fr-closeup-leader" d="M${contactAnchorX.toFixed(1)},${floorTop.toFixed(1)} L${loupeCornerX.toFixed(1)},${(cy0 + 4).toFixed(1)}"/>`);
+    surfaceParts.push(`<circle class="fr-closeup-pin" cx="${contactAnchorX.toFixed(1)}" cy="${floorTop.toFixed(1)}" r="3"/>`);
+
+    const midY = cy0 + 37;
     const gap = isHolding ? 1.4 : 3.2;
     const teethStep = cw / rough.teethCount;
     const phaseShift = isHolding ? 0 : (state.position * 18) % (teethStep * 2);
@@ -323,7 +383,8 @@ export function mount(main, context) {
     const x0 = s > 0 ? Math.min(face + reach, stageW - bodyLen - 18) : Math.max(face - reach, bodyLen + 18);
     const x1 = x0 + s * bodyLen;
     const lo = Math.min(x0, x1);
-    apparatusParts.push(`<line class="fr-rope" x1="${face.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${cy.toFixed(1)}"/>`);
+    apparatusParts.push(`<circle class="fr-hook" cx="${(face + s * 2).toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5"/>`);
+    apparatusParts.push(`<line class="fr-rope" x1="${(face + s * 4).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${cy.toFixed(1)}"/>`);
     apparatusParts.push(`<rect class="fr-dyn-body" x="${lo.toFixed(1)}" y="${(cy - 9).toFixed(1)}" width="${bodyLen.toFixed(1)}" height="18" rx="9"/>`);
     for (let i = 0; i <= 4; i++) {
       const tx = x0 + s * (10 + (bodyLen - 26) * i / 4);
@@ -401,7 +462,7 @@ export function mount(main, context) {
     }
     apparatusParts.push(`<text class="fr-small" x="12" y="${(stageH - 8).toFixed(1)}">Lực: ${format(k)} px/N · //: rút gọn</text>`);
 
-    surfaceLayer.innerHTML = surfaceParts.join('');
+    setMarkupParts(surfaceLayer, surfaceParts);
     graphLayer.innerHTML = graphParts.join('');
     apparatusLayer.innerHTML = apparatusParts.join('');
     vectorsLayer.innerHTML = vectorParts.join('');

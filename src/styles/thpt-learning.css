@@ -685,7 +685,7 @@
 .learning-home-grade-tabs button { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink); cursor: pointer; padding: 10px 16px; font: inherit; font-weight: 750; display: flex; align-items: center; gap: 12px; justify-content: space-between; }
 .learning-home-grade-tabs button span { font-size: 12px; border-radius: 8px; padding: 2px 7px; background: var(--surface); color: var(--ink); }
 .learning-home-grade-tabs button[aria-pressed="true"] { background: var(--primary); color: var(--surface); border-color: var(--primary); }
-.learning-home-grade-tabs button[aria-pressed="true"] span { background: color-mix(in srgb, var(--surface) 22%, transparent); color: var(--surface); }
+.learning-home-grade-tabs button[aria-pressed="true"] span { background: color-mix(in srgb, var(--surface) 10%, transparent); color: var(--surface); }
 .learning-home-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(200px, 1fr); gap: 12px; }
 .learning-home-filters label { display: grid; gap: 7px; font-weight: 750; color: var(--ink); font-size: 14px; }
 .learning-home-filters input,

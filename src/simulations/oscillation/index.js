@@ -1,9 +1,11 @@
 import '../../styles/mechanics.css';
 import '../simulation-first-half.css';
 import './oscillation.css';
+import '../../styles/sim-scenes-b.css';
 import { OSCILLATION_DEFAULTS, createOscillation } from '../../core/oscillation.js';
 import { format } from '../../core/units.js';
 import { Timeline } from '../../engines/timeline.js';
+import { setMarkupParts } from '../../engines/svg.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
@@ -75,13 +77,15 @@ export function mount(main, context) {
           <div class="mechanics-viewport-top"><span class="tag">${config.sceneLabel}</span><strong id="mechanics-time">t = 0 s</strong></div>
           <div class="mechanics-scene mechanics-scene--oscillation physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
             <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">CHU KỲ T = 1,57 s</span><span id="stage-right-status">x = 0,50 m</span></div>
+            <svg class="scene-env-svg" id="oscillation-env-svg" aria-hidden="true"></svg>
             <div class="oscillator-track">
               <span class="oscillator-rail" aria-hidden="true"></span>
               <span class="oscillator-anchor" aria-hidden="true"></span>
-              <svg class="oscillator-spring" id="spring-coil" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
-                <path class="coil-lead" vector-effect="non-scaling-stroke" d="M0,22 L4,6 M96,6 L100,22"/>
-                <path class="coil-back" vector-effect="non-scaling-stroke" d="M4.00,6 L7.29,38 M10.57,6 L13.86,38 M17.14,6 L20.43,38 M23.71,6 L27.00,38 M30.29,6 L33.57,38 M36.86,6 L40.14,38 M43.43,6 L46.71,38 M50.00,6 L53.29,38 M56.57,6 L59.86,38 M63.14,6 L66.43,38 M69.71,6 L73.00,38 M76.29,6 L79.57,38 M82.86,6 L86.14,38 M89.43,6 L92.71,38"/>
-                <path class="coil-front" vector-effect="non-scaling-stroke" d="M7.29,38 L10.57,6 M13.86,38 L17.14,6 M20.43,38 L23.71,6 M27.00,38 L30.29,6 M33.57,38 L36.86,6 M40.14,38 L43.43,6 M46.71,38 L50.00,6 M53.29,38 L56.57,6 M59.86,38 L63.14,6 M66.43,38 L69.71,6 M73.00,38 L76.29,6 M79.57,38 L82.86,6 M86.14,38 L89.43,6 M92.71,38 L96.00,6"/>
+              <svg class="oscillator-spring" id="spring-coil" viewBox="0 0 180 76" aria-hidden="true">
+                <path class="coil-lead" d=""/>
+                <path class="coil-back" d=""/>
+                <path class="coil-front" d=""/>
+                <path class="coil-spec" d=""/>
               </svg>
               <span class="oscillator-force" id="oscillator-force" aria-hidden="true"><b>F<sub>đh</sub></b></span>
               <span class="oscillator-mass scene-grabbable" id="oscillator-mass" tabindex="0" role="slider" aria-label="Kéo quả nặng sang trái hoặc phải rồi thả để dao động"><span class="osc-mass-val">1,00 kg</span><span class="osc-vel-val">v = 0 m/s</span></span>
@@ -117,9 +121,14 @@ export function mount(main, context) {
 
   const $ = selector => main.querySelector(selector);
   const stage = $('.mechanics-scene');
+  const envSvg = $('#oscillation-env-svg');
   const svg = $('#oscillation-svg');
   const massEl = $('#oscillator-mass');
   const springEl = $('#spring-coil');
+  const coilLeadPath = springEl.querySelector('.coil-lead');
+  const coilBackPath = springEl.querySelector('.coil-back');
+  const coilFrontPath = springEl.querySelector('.coil-front');
+  const coilSpecPath = springEl.querySelector('.coil-spec');
   const anchorEl = $('.oscillator-anchor');
   const railEl = $('.oscillator-rail');
   const forceMirror = $('#oscillator-force');
@@ -165,7 +174,9 @@ export function mount(main, context) {
       stageW = stage.clientWidth;
       stageH = stage.clientHeight;
     }
-    svg.setAttribute('viewBox', `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`);
+    const vb = `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`;
+    envSvg.setAttribute('viewBox', vb);
+    svg.setAttribute('viewBox', vb);
   };
   const resizeObserver = typeof ResizeObserver === 'function'
     ? new ResizeObserver(() => { measureStage(); renderScene(lastState); })
@@ -184,10 +195,10 @@ export function mount(main, context) {
     const massCenterX = track.toPx(state.position);
     const compact = stageW < 500;
 
-    // Vertical layout anchored cleanly to stageH
-    const energyCardH = 82;
-    const energyCardY = stageH - 38 - energyCardH; // sits cleanly above caption
-    const railY = Math.max(216, energyCardY - 46);
+    // Vertical layout anchored cleanly to stageH with dedicated non-overlapping lanes
+    const energyCardH = compact ? 92 : 96;
+    const energyCardY = stageH - 12 - energyCardH;
+    const railY = Math.max(208, energyCardY - 40);
     const centerY = railY - mh / 2 - 6;
     const massTop = centerY - mh / 2;
 
@@ -203,87 +214,142 @@ export function mount(main, context) {
     massEl.querySelector('.osc-vel-val').textContent = `v = ${format(state.velocity)} m/s`;
 
     const springLeft = track.wallRight;
-    const springWidth = Math.max(20, massCenterX - mw / 2 - springLeft);
+    const springWidth = Math.max(24, massCenterX - mw / 2 - springLeft);
     springEl.style.left = `${springLeft.toFixed(1)}px`;
     springEl.style.width = `${springWidth.toFixed(1)}px`;
     springEl.style.top = `${Math.round(centerY - 38)}px`;
+    // Build true pixel-space 3D helical turns (shaded back curves behind bright front curves)
+    const coilH = 76;
+    const midY = 38;
+    const topY = 16;
+    const botY = 60;
+    const turns = 10;
+    const lead = Math.min(12, springWidth * 0.12);
+    const span = Math.max(8, springWidth - lead * 2);
+    const dx = span / turns;
+    const wireW = 3.0 + 2.2 * Math.sqrt(Math.max(0, params.stiffness - 1) / 199);
+    springEl.style.setProperty('--coil-w', wireW.toFixed(2));
+    springEl.setAttribute('viewBox', `0 0 ${springWidth.toFixed(1)} ${coilH}`);
+    const backSegs = [];
+    const frontSegs = [];
+    const specSegs = [];
+    for (let i = 0; i < turns; i++) {
+      const x0 = lead + i * dx;
+      const xm = x0 + dx * 0.5;
+      const x1 = x0 + dx;
+      // Back half-turn (top -> bottom receding behind axis)
+      backSegs.push(`M${x0.toFixed(1)},${topY} C${(x0 + dx * 0.36).toFixed(1)},${topY} ${(x0 + dx * 0.14).toFixed(1)},${botY} ${xm.toFixed(1)},${botY}`);
+      // Front half-turn (bottom -> top crossing in front)
+      frontSegs.push(`M${xm.toFixed(1)},${botY} C${(x0 + dx * 0.86).toFixed(1)},${botY} ${(x0 + dx * 0.64).toFixed(1)},${topY} ${x1.toFixed(1)},${topY}`);
+      specSegs.push(`M${(xm + dx * 0.04).toFixed(1)},${botY - 1.5} C${(x0 + dx * 0.82).toFixed(1)},${botY - 1.5} ${(x0 + dx * 0.62).toFixed(1)},${topY + 1.5} ${(x1 - dx * 0.04).toFixed(1)},${topY + 1.5}`);
+    }
+    coilLeadPath.setAttribute('d', `M0,${midY} L${(lead * 0.5).toFixed(1)},${midY} L${lead.toFixed(1)},${topY} M${(springWidth - lead).toFixed(1)},${topY} L${(springWidth - lead * 0.5).toFixed(1)},${midY} L${springWidth.toFixed(1)},${midY}`);
+    coilBackPath.setAttribute('d', backSegs.join(' '));
+    coilFrontPath.setAttribute('d', frontSegs.join(' '));
+    coilSpecPath.setAttribute('d', specSegs.join(' '));
 
     const restoring = -params.stiffness * state.position;
     forceMirror.dataset.direction = restoring >= 0 ? 'right' : 'left';
     forceMirror.dataset.value = format(Math.abs(restoring));
     forceMirror.title = `F = −kx = ${format(restoring)} N`;
 
+    const envParts = [];
     const parts = [];
-    const bandTop = Math.max(82, massTop - 28);
+    const eqPillY = 12;
+    const ampLabelY = 50;
+    const bandTop = 60;
     const bandBottom = railY;
     const leftAmp = track.leftAmplitudeX;
     const rightAmp = track.rightAmplitudeX;
 
-    // 1. Shaded oscillation range [-A, +A]
-    parts.push(`<rect class="osc-band" x="${leftAmp.toFixed(1)}" y="${bandTop.toFixed(1)}" width="${Math.max(2, rightAmp - leftAmp).toFixed(1)}" height="${(bandBottom - bandTop).toFixed(1)}" rx="6"/>`);
+    // 0. White lab wall seams, steel end-bracket post, bolts, sleeve bearing & reference band (behind bob)
+    const wallStep = compact ? 110 : 160;
+    for (let wx = wallStep; wx < stageW - 40; wx += wallStep) {
+      envParts.push(`<line class="osc-wall-seam" x1="${wx}" y1="0" x2="${wx}" y2="${(energyCardY - 8).toFixed(1)}"/>`);
+    }
+    envParts.push(`<line class="osc-wall-seam" x1="0" y1="${(railY + 9).toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${(railY + 9).toFixed(1)}"/>`);
 
-    // 2. Amplitude limit lines (-A and +A)
-    const ampLabelY = compact ? bandTop - 10 : bandTop - 8;
+    // Shaded oscillation range [-A, +A] and vertical reference lines behind the bob
+    envParts.push(`<rect class="osc-band" x="${leftAmp.toFixed(1)}" y="${bandTop.toFixed(1)}" width="${Math.max(2, rightAmp - leftAmp).toFixed(1)}" height="${(bandBottom - bandTop).toFixed(1)}" rx="5"/>`);
+    envParts.push(`<line class="osc-amp-line" x1="${leftAmp.toFixed(1)}" x2="${leftAmp.toFixed(1)}" y1="${bandTop.toFixed(1)}" y2="${(railY + 12).toFixed(1)}"/>`);
+    envParts.push(`<line class="osc-amp-line" x1="${rightAmp.toFixed(1)}" x2="${rightAmp.toFixed(1)}" y1="${bandTop.toFixed(1)}" y2="${(railY + 12).toFixed(1)}"/>`);
+    envParts.push(`<line class="osc-eq-line" x1="${track.eqX.toFixed(1)}" x2="${track.eqX.toFixed(1)}" y1="${(eqPillY + 20).toFixed(1)}" y2="${(railY + 14).toFixed(1)}"/>`);
+
+    // Right steel end-bracket post completing the steel lab frame
+    const rightPostX = stageW - (compact ? 18 : 26);
+    const postTop = Math.round(centerY - 44);
+    const postH = Math.round(railY + 14 - postTop);
+    envParts.push(`<rect class="osc-frame-post" x="${rightPostX.toFixed(1)}" y="${postTop}" width="${compact ? 10 : 14}" height="${postH}" rx="2"/>`);
+    envParts.push(`<circle class="osc-frame-bolt" cx="${(rightPostX + (compact ? 5 : 7)).toFixed(1)}" cy="${postTop + 10}" r="2.2"/>`);
+    envParts.push(`<circle class="osc-frame-bolt" cx="${(rightPostX + (compact ? 5 : 7)).toFixed(1)}" cy="${(railY + 4).toFixed(1)}" r="2.2"/>`);
+    // Linear sleeve bearing under the cylindrical bob riding on the steel guide rail
+    const bearingW = Math.min(46, mw * 0.52);
+    envParts.push(`<rect class="osc-bearing" x="${(massCenterX - bearingW / 2).toFixed(1)}" y="${(railY - 4).toFixed(1)}" width="${bearingW.toFixed(1)}" height="11" rx="2.5"/>`);
+    setMarkupParts(envSvg, envParts);
+
+    // 1. Amplitude limit labels (−A and +A) guaranteed clear of VTCB pill and each other
     const ampGap = rightAmp - leftAmp;
-    const showDetailedAmp = !compact && ampGap >= 150;
+    const showDetailedAmp = !compact && ampGap >= 165;
     const leftAmpTxt = showDetailedAmp ? `−A = −${format(params.amplitude)} m` : '−A';
     const rightAmpTxt = showDetailedAmp ? `+A = +${format(params.amplitude)} m` : '+A';
-    parts.push(`<line class="osc-amp-line" x1="${leftAmp.toFixed(1)}" x2="${leftAmp.toFixed(1)}" y1="${bandTop.toFixed(1)}" y2="${(railY + 12).toFixed(1)}"/>`);
-    parts.push(`<line class="osc-amp-line" x1="${rightAmp.toFixed(1)}" x2="${rightAmp.toFixed(1)}" y1="${bandTop.toFixed(1)}" y2="${(railY + 12).toFixed(1)}"/>`);
-    parts.push(`<text class="osc-amp-label" x="${Math.max(12, leftAmp - 4).toFixed(1)}" y="${ampLabelY.toFixed(1)}" text-anchor="${ampGap < 120 ? 'end' : 'middle'}">${leftAmpTxt}</text>`);
-    parts.push(`<text class="osc-amp-label" x="${Math.min(stageW - 12, rightAmp + 4).toFixed(1)}" y="${ampLabelY.toFixed(1)}" text-anchor="${ampGap < 120 ? 'start' : 'middle'}">${rightAmpTxt}</text>`);
+    const tightAmp = ampGap < 115;
+    const edgePad = showDetailedAmp ? 48 : 16;
+    const leftAmpX = tightAmp ? Math.max(24, leftAmp - 6) : Math.max(edgePad, Math.min(stageW - edgePad, leftAmp));
+    const rightAmpX = tightAmp ? Math.min(stageW - 24, rightAmp + 6) : Math.max(edgePad, Math.min(stageW - edgePad, rightAmp));
+    parts.push(`<text class="osc-amp-label" x="${leftAmpX.toFixed(1)}" y="${ampLabelY}" text-anchor="${tightAmp ? 'end' : 'middle'}">${leftAmpTxt}</text>`);
+    parts.push(`<text class="osc-amp-label" x="${rightAmpX.toFixed(1)}" y="${ampLabelY}" text-anchor="${tightAmp ? 'start' : 'middle'}">${rightAmpTxt}</text>`);
 
-    // 3. Equilibrium marker (VTCB · x = 0) positioned cleanly above the band and ±A labels
-    const eqPillW = compact ? 78 : 104;
-    const eqPillY = compact ? Math.max(50, bandTop - 52) : Math.max(48, bandTop - 32);
-    parts.push(`<line class="osc-eq-line" x1="${track.eqX.toFixed(1)}" x2="${track.eqX.toFixed(1)}" y1="${(eqPillY + 20).toFixed(1)}" y2="${(railY + 14).toFixed(1)}"/>`);
-    parts.push(`<rect class="osc-eq-pill" x="${(track.eqX - eqPillW / 2).toFixed(1)}" y="${eqPillY.toFixed(1)}" width="${eqPillW}" height="20" rx="10"/>`);
+    // 2. Equilibrium marker pill (VTCB · x = 0) at top lane
+    const eqPillW = compact ? 74 : 104;
+    parts.push(`<rect class="osc-eq-pill" x="${(track.eqX - eqPillW / 2).toFixed(1)}" y="${eqPillY}" width="${eqPillW}" height="20" rx="10"/>`);
     parts.push(`<text class="osc-eq-label" x="${track.eqX.toFixed(1)}" y="${(eqPillY + 13.5).toFixed(1)}" text-anchor="middle">${compact ? 'x = 0' : 'VTCB · x = 0'}</text>`);
 
-    // 4. Calibrated ruler below the rail (-A, 0, +A plus half-amplitude ticks when wide)
+    // 3. Calibrated ruler below the steel rail (suppresses ±A numeric text when ampGap < 76 so 0 never collides)
     const rulerY = railY + 14;
-    parts.push(`<line class="osc-ruler-line" x1="${(track.wallRight + 6).toFixed(1)}" x2="${(stageW - 18).toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${rulerY.toFixed(1)}"/>`);
-    const tickValues = ampGap >= 140
+    parts.push(`<line class="osc-ruler-line" x1="${(track.wallRight + 6).toFixed(1)}" x2="${(rightPostX - 4).toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${rulerY.toFixed(1)}"/>`);
+    const tickValues = ampGap >= 145
       ? [-params.amplitude, -params.amplitude / 2, 0, params.amplitude / 2, params.amplitude]
       : [-params.amplitude, 0, params.amplitude];
     for (const val of tickValues) {
       const tx = track.toPx(val);
-      const isMajor = Math.abs(val) < 1e-6 || Math.abs(Math.abs(val) - params.amplitude) < 1e-6;
+      const isZero = Math.abs(val) < 1e-6;
+      const isAmp = Math.abs(Math.abs(val) - params.amplitude) < 1e-6;
+      const isMajor = isZero || isAmp;
       parts.push(`<line class="osc-ruler-tick" x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${rulerY.toFixed(1)}" y2="${(rulerY + (isMajor ? 8 : 5)).toFixed(1)}"/>`);
-      if (isMajor) {
-        const lbl = Math.abs(val) < 1e-6 ? '0' : `${val > 0 ? '+' : '−'}${format(Math.abs(val))}`;
+      if (isZero || (isAmp && ampGap >= 76)) {
+        const lbl = isZero ? '0' : `${val > 0 ? '+' : '−'}${format(Math.abs(val))}`;
         parts.push(`<text class="osc-ruler-text" x="${tx.toFixed(1)}" y="${(rulerY + 20).toFixed(1)}" text-anchor="middle">${lbl}</text>`);
       }
     }
-    parts.push(`<text class="osc-ruler-text" x="${(stageW - 16).toFixed(1)}" y="${(rulerY + 20).toFixed(1)}" text-anchor="end">m</text>`);
+    parts.push(`<text class="osc-ruler-text" x="${(stageW - 14).toFixed(1)}" y="${(rulerY + 20).toFixed(1)}" text-anchor="end">m</text>`);
 
-    // 5. Restoring force F_đh = -kx (starts at mass edge pointing back to equilibrium)
+    // 4. Restoring force F_đh = -kx (starts at bob edge pointing toward equilibrium; label in lower lane)
     if (Math.abs(state.position) > 1e-3 && Math.abs(restoring) > 1e-4) {
       const fDir = restoring > 0 ? 1 : -1;
       const startX = massCenterX + fDir * (mw / 2 + 2);
       const maxF = Math.max(1e-6, params.stiffness * params.amplitude);
       const maxArrowPx = Math.min(110, track.halfTrackPx * 0.72);
       const fLen = Math.max(18, (Math.abs(restoring) / maxF) * maxArrowPx);
-      const endX = Math.max(track.wallRight + 10, Math.min(stageW - 14, startX + fDir * fLen));
+      const endX = Math.max(track.wallRight + 10, Math.min(rightPostX - 6, startX + fDir * fLen));
       const actualLen = Math.abs(endX - startX);
       if (actualLen > 8) {
-        const fy = centerY - 6;
+        const fy = centerY;
         const head = Math.min(11, actualLen * 0.45);
         parts.push(`<line class="osc-force-line" x1="${startX.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${(endX - fDir * head * 0.75).toFixed(1)}" y2="${fy.toFixed(1)}"/>`);
         parts.push(`<path class="osc-force-head" d="M${endX.toFixed(1)},${fy.toFixed(1)} L${(endX - fDir * head).toFixed(1)},${(fy - 5).toFixed(1)} L${(endX - fDir * head).toFixed(1)},${(fy + 5).toFixed(1)}Z"/>`);
-        const fLabelX = compact ? track.eqX : Math.max(54, Math.min(stageW - 54, (startX + endX) / 2));
-        const fLabelY = compact ? eqPillY - 14 : massTop - 10;
+        const fLabelX = Math.max(58, Math.min(stageW - 58, (startX + endX) / 2));
+        const fLabelY = massTop - 12;
         parts.push(`<text class="osc-force-text" x="${fLabelX.toFixed(1)}" y="${fLabelY.toFixed(1)}" text-anchor="middle">${sub('F', 'đh')} = ${format(Math.abs(restoring))} N</text>`);
       }
     }
 
-    // 6. Live velocity vector v above mass (only when |v| > 0)
+    // 5. Live velocity vector v in dedicated upper lane (28 px clear above F_đh label)
     const vMax = Math.max(1e-6, params.amplitude * model.angularFrequency);
     if (Math.abs(state.velocity) > vMax * 0.02) {
       const vDir = state.velocity > 0 ? 1 : -1;
       const vLen = Math.max(16, (Math.abs(state.velocity) / vMax) * Math.min(92, track.halfTrackPx * 0.55));
-      const vy = massTop - 26;
-      const vxEnd = Math.max(track.wallRight + 12, Math.min(stageW - 14, massCenterX + vDir * vLen));
+      const vy = Math.max(bandTop + 14, massTop - 40);
+      const vxEnd = Math.max(track.wallRight + 14, Math.min(rightPostX - 10, massCenterX + vDir * vLen));
       const head = Math.min(9, Math.abs(vxEnd - massCenterX) * 0.45);
       parts.push(`<line class="osc-vel-line" x1="${massCenterX.toFixed(1)}" y1="${vy.toFixed(1)}" x2="${(vxEnd - vDir * head * 0.75).toFixed(1)}" y2="${vy.toFixed(1)}"/>`);
       parts.push(`<path class="osc-vel-head" d="M${vxEnd.toFixed(1)},${vy.toFixed(1)} L${(vxEnd - vDir * head).toFixed(1)},${(vy - 4.5).toFixed(1)} L${(vxEnd - vDir * head).toFixed(1)},${(vy + 4.5).toFixed(1)}Z"/>`);
@@ -291,32 +357,48 @@ export function mount(main, context) {
       parts.push(`<text class="osc-vel-text" x="${vTxtX.toFixed(1)}" y="${(vy + 4).toFixed(1)}" text-anchor="${vDir > 0 ? 'start' : 'end'}">v</text>`);
     }
 
-    // 7. Live Kinetic & Potential Energy Bar Pair inside the canvas (synced strictly to engine state)
+    // 6. Star: Energy Exchange Panel (combined W = Wđ + Wt split strip + individual bars)
     const energy = computeOscillatorEnergyBars(model, state);
-    const cardPadX = compact ? 12 : 18;
+    const cardPadX = compact ? 10 : 16;
     const cardW = stageW - cardPadX * 2;
-    const lblCol = compact ? 64 : 112;
-    const valCol = compact ? 74 : 104;
+    const lblCol = compact ? 52 : 110;
+    const valCol = compact ? 104 : 106;
     const barX = cardPadX + lblCol;
     const barW = Math.max(60, cardW - lblCol - valCol - 12);
     const valX = cardPadX + cardW - 10;
 
-    parts.push(`<rect class="osc-energy-card" x="${cardPadX}" y="${energyCardY.toFixed(1)}" width="${cardW.toFixed(1)}" height="${energyCardH}" rx="12"/>`);
-    parts.push(`<text class="osc-energy-header" x="${cardPadX + 12}" y="${(energyCardY + 19).toFixed(1)}">${compact ? `W = Wđ + Wt = ${format(energy.totalEnergy)} J` : `TRAO ĐỔI NĂNG LƯỢNG · Cơ năng W = Wđ + Wt = ${format(energy.totalEnergy)} J`}</text>`);
+    parts.push(`<rect class="osc-energy-card" x="${cardPadX}" y="${energyCardY.toFixed(1)}" width="${cardW.toFixed(1)}" height="${energyCardH}" rx="10"/>`);
+    parts.push(`<text class="osc-energy-header" x="${cardPadX + 12}" y="${(energyCardY + 18).toFixed(1)}">${compact ? `W = Wđ + Wt = ${format(energy.totalEnergy)} J` : `TRAO ĐỔI NĂNG LƯỢNG · Cơ năng W = Wđ + Wt = ${format(energy.totalEnergy)} J`}</text>`);
 
-    const row1Y = energyCardY + 41;
+    // Combined 100% conservation strip showing exact Wđ + Wt = W exchange
+    const splitY = energyCardY + 26;
+    const splitW = cardW - 24;
+    const splitX = cardPadX + 12;
+    const keSplitW = splitW * energy.keRatio;
+    parts.push(`<rect class="osc-energy-track" x="${splitX.toFixed(1)}" y="${splitY.toFixed(1)}" width="${splitW.toFixed(1)}" height="6" rx="3"/>`);
+    if (keSplitW > 0.5) {
+      parts.push(`<rect class="osc-energy-fill ke" x="${splitX.toFixed(1)}" y="${splitY.toFixed(1)}" width="${keSplitW.toFixed(1)}" height="6" rx="3"/>`);
+    }
+    if (splitW - keSplitW > 0.5) {
+      parts.push(`<rect class="osc-energy-fill pe" x="${(splitX + keSplitW).toFixed(1)}" y="${splitY.toFixed(1)}" width="${(splitW - keSplitW).toFixed(1)}" height="6" rx="3"/>`);
+    }
+    if (keSplitW > 2 && splitW - keSplitW > 2) {
+      parts.push(`<line class="osc-energy-split" x1="${(splitX + keSplitW).toFixed(1)}" x2="${(splitX + keSplitW).toFixed(1)}" y1="${(splitY - 1).toFixed(1)}" y2="${(splitY + 7).toFixed(1)}"/>`);
+    }
+
+    const row1Y = energyCardY + 51;
     parts.push(`<text class="osc-energy-label ke" x="${cardPadX + 12}" y="${(row1Y + 4).toFixed(1)}">${compact ? 'Wđ' : 'Động năng Wđ'}</text>`);
-    parts.push(`<rect class="osc-energy-track" x="${barX.toFixed(1)}" y="${(row1Y - 6).toFixed(1)}" width="${barW.toFixed(1)}" height="12" rx="6"/>`);
+    parts.push(`<rect class="osc-energy-track" x="${barX.toFixed(1)}" y="${(row1Y - 6).toFixed(1)}" width="${barW.toFixed(1)}" height="11" rx="5.5"/>`);
     if (energy.keRatio > 0.002) {
-      parts.push(`<rect class="osc-energy-fill ke" x="${barX.toFixed(1)}" y="${(row1Y - 6).toFixed(1)}" width="${Math.max(4, barW * energy.keRatio).toFixed(1)}" height="12" rx="6"/>`);
+      parts.push(`<rect class="osc-energy-fill ke" x="${barX.toFixed(1)}" y="${(row1Y - 6).toFixed(1)}" width="${Math.max(4, barW * energy.keRatio).toFixed(1)}" height="11" rx="5.5"/>`);
     }
     parts.push(`<text class="osc-energy-val" x="${valX.toFixed(1)}" y="${(row1Y + 4).toFixed(1)}" text-anchor="end">${format(energy.kineticEnergy)} J (${Math.round(energy.keRatio * 100)}%)</text>`);
 
-    const row2Y = energyCardY + 64;
+    const row2Y = energyCardY + 74;
     parts.push(`<text class="osc-energy-label pe" x="${cardPadX + 12}" y="${(row2Y + 4).toFixed(1)}">${compact ? 'Wt' : 'Thế năng Wt'}</text>`);
-    parts.push(`<rect class="osc-energy-track" x="${barX.toFixed(1)}" y="${(row2Y - 6).toFixed(1)}" width="${barW.toFixed(1)}" height="12" rx="6"/>`);
+    parts.push(`<rect class="osc-energy-track" x="${barX.toFixed(1)}" y="${(row2Y - 6).toFixed(1)}" width="${barW.toFixed(1)}" height="11" rx="5.5"/>`);
     if (energy.peRatio > 0.002) {
-      parts.push(`<rect class="osc-energy-fill pe" x="${barX.toFixed(1)}" y="${(row2Y - 6).toFixed(1)}" width="${Math.max(4, barW * energy.peRatio).toFixed(1)}" height="12" rx="6"/>`);
+      parts.push(`<rect class="osc-energy-fill pe" x="${barX.toFixed(1)}" y="${(row2Y - 6).toFixed(1)}" width="${Math.max(4, barW * energy.peRatio).toFixed(1)}" height="11" rx="5.5"/>`);
     }
     parts.push(`<text class="osc-energy-val" x="${valX.toFixed(1)}" y="${(row2Y + 4).toFixed(1)}" text-anchor="end">${format(energy.potentialEnergy)} J (${Math.round(energy.peRatio * 100)}%)</text>`);
 
