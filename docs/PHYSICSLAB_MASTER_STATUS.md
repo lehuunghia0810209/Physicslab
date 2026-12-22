@@ -72,7 +72,7 @@ Danh sách lập từ ảnh chụp bàn khi đang chạy; chưa có phản hồi
 
 | # | Bàn | Vấn đề | Hướng sửa gọn nhất | Lý do |
 |---|---|---|---|---|
-| 1 | work-energy | Không thấy công hay động năng, chỉ thấy xe chạy | Hai thanh A và ΔWđ lớn dần theo xe | Kết luận A = ΔWđ (lớp 10) phải nhìn thấy được |
+| 1 | work-energy | ĐÃ LÀM (chưa commit): mũi tên F và Fms, quãng đường s, bốn thanh A lực kéo / A ma sát / A tổng / ΔWđ trên canvas; bảng HTML tương đương trên điện thoại | — | Kết luận A tổng = ΔWđ. Còn lại: bảng đo "TRỤC X/Y" bên dưới vẫn dùng thuật ngữ cũ (mục 2) |
 | 2 | 8 bàn canvas | Số đo ghi "TRỤC X · ĐẠI LƯỢNG ĐO", 3 chữ số lẻ, ma sát "−12,25" không giải thích chiều | Ghi tên đại lượng, làm tròn theo dụng cụ, nêu "ngược chiều kéo" | Dễ hiểu |
 | 3 | newton, friction | Chuyển động khó thấy (vạch nền đều, không có mũi tên vận tốc) | Thước mét và vệt vị trí theo thời gian | Quan sát được hiện tượng |
 | 4 | 4 bàn "1.7" | Hai khối tiêu đề, thanh điều khiển khác các bàn còn lại | Bỏ tiêu đề lặp trên mọi cỡ màn | Nhất quán |

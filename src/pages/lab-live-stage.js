@@ -37,6 +37,24 @@ function renderBackdrop(c,id,guide,t,playing){
  pill(c,35,H-57,`t = ${fmt(t)} s`,playing?'#245b58':'#243c4d');
  label(c,W-45,H-29,'KÉO TAY NẮM MÀU XANH ĐỂ TƯƠNG TÁC',palette.muted,13,'right');
 }
+function workEnergyOverlay(c,s,w,x){
+ // Force arrows beside the cart (2.2 px/N, capped), then the A-versus-Wđ comparison panel.
+ const len=v=>clamp(Math.abs(v)*2.2,0,150);
+ arrow(c,x+56,345,x+56+len(w.forceAlong),345,palette.gold);label(c,x+60,333,'F',palette.gold,16);
+ if(w.frictionForce>0.05){arrow(c,x-56,345,x-56-len(w.frictionForce),345,palette.orange);label(c,x-100,333,'Fms',palette.orange,16);}
+ const px=640,py=96,pw=290,full=Math.max(1,Math.abs(s.force)*Math.max(1,Number(s.distance)),Math.abs(w.appliedWork),Math.abs(w.frictionWork),Math.abs(w.energyChange));
+ c.fillStyle='rgba(18,52,63,.92)';c.beginPath();c.roundRect(px,py,pw,200,14);c.fill();
+ label(c,px+14,py+26,'SO SÁNH CÔNG VÀ ĐỘNG NĂNG',palette.muted,13);
+ const bar=(row,name,val,color)=>{const y=py+40+row*34,w0=pw-28,half=w0/2,u=clamp(val/full,-1,1)*half;
+  label(c,px+14,y+10,name,palette.ink,13);c.fillStyle='#0c2230';c.fillRect(px+14,y+16,w0,10);
+  c.fillStyle=color;c.fillRect(px+14+half+Math.min(0,u),y+16,Math.abs(u),10);line(c,px+14+half,y+13,px+14+half,y+29,'#9bb',1.5);
+  label(c,px+pw-14,y+10,`${val.toFixed(1).replace('.',',')} J`,color,13,'right');};
+ bar(0,'A của lực kéo',w.appliedWork,palette.gold);
+ bar(1,'A của ma sát',w.frictionWork,palette.orange);
+ bar(2,'A tổng = ΣF·s',w.netWork,palette.mint);
+ bar(3,'ΔWđ = Wđ − Wđ0',w.energyChange,'#7cc4ff');
+ label(c,px+14,py+190,'A tổng luôn bằng ΔWđ',palette.mint,13);
+}
 function mechanics(c,id,s,t){
  line(c,45,396,916,396,'#8b9eae',8);for(let x=60;x<920;x+=72)line(c,x,412,x+32,412,'#506b77',3);
  const primary=benchHandlePoint(id,s);
@@ -51,17 +69,18 @@ function mechanics(c,id,s,t){
   pill(c,55,154,`p hiện tại = ${fmt(state.momentum)} kg·m/s`);
   label(c,90,460,'ĐƯỜNG RAY KHÔNG MA SÁT',palette.muted,15);
  }else{
-  let x=265;const ppm=550/29,x0=185-ppm;
-  if(id==='work-energy'){const motion=createWorkEnergyMotion(s);x=x0+ppm*clamp(motion.at(Math.min(t,motion.duration)).position,0,30);}
-  else if(id==='newton-second-law'){const motion=createNewtonMotion(s);x+=clamp(motion.at(Math.min(t,motion.duration)).position*18,0,350);}
+  let x=265,we=null,nw=null;const ppm=550/29,x0=185-ppm;
+  if(id==='work-energy'){const motion=createWorkEnergyMotion(s);we=motion.at(Math.min(t,motion.duration));x=x0+ppm*clamp(we.position,0,30);}
+  else if(id==='newton-second-law'){const motion=createNewtonMotion(s);nw=motion.at(Math.min(t,motion.duration));x+=clamp(nw.position*18,0,350);}
   else if(id==='friction'){const motion=createFrictionMotion(s);x+=clamp(motion.at(Math.min(t,motion.duration)).position*18,0,350);}
   (id==='friction'?block:cart)(c,x,360,`${fmt(s.mass)} kg`);
   if(id==='work-energy'){
    ruler(c,x0,436,x0+30*ppm,30);
    const finish=x0+ppm*clamp(Number(s.distance),0,30);
    line(c,finish,310,finish,423,palette.gold,2,[5,5]);label(c,finish,303,'ĐÍCH',palette.gold,13,'center');
-   line(c,x0,391,x,391,palette.gold,6);pill(c,55,110,`Đoạn đường đặt trước: ${fmt(s.distance)} m`);
-   pill(c,55,150,`Lực kéo: ${fmt(s.force)} N`);
+   line(c,x0,391,x,391,palette.gold,6);pill(c,55,110,`Quãng đường đã đi: s = ${fmt(we.position)} m`);
+   pill(c,55,150,`Lực kéo: F = ${fmt(s.force)} N${Number(s.angle)?`, α = ${fmt(s.angle)}°`:''}`);
+   workEnergyOverlay(c,s,we,x);
   }else{
    // The vector is never shortened: near the right edge the dynamometer stays put instead.
    const origin=Math.min(x+56,690),tip=origin+s.force*3;forceScale(c,origin,292);line(c,tip,292,tip,330,palette.gold,1.5,[3,4]);arrow(c,origin,330,tip,330,palette.gold);
@@ -72,7 +91,7 @@ function mechanics(c,id,s,t){
     // Same 3 px/N as the pull, uncapped, so static equilibrium shows equal arrows.
     arrow(c,x,378,x-(stat?s.force:s.mass*s.gravity*s.kineticCoefficient)*3,378,palette.orange);
     pill(c,58,152,stat?'MA SÁT NGHỈ · XE ĐỨNG YÊN':'MA SÁT TRƯỢT · XE ĐANG CHẠY',stat?'#264b47':'#784a35');
-   }else pill(c,58,152,'Gia tốc do lực tổng hợp gây ra');
+   }else pill(c,58,152,`a = ΣF/m = ${fmt(nw.acceleration)} m/s² · v = ${fmt(nw.velocity)} m/s`);
   }
  }
  if(!t||!['newton-second-law','friction'].includes(id))handle(c,primary);
@@ -201,7 +220,7 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  <div class="lab15-toolbar"><div class="lab15-tool-label"><span class="lab15-live-pip"></span><strong>BÀN THÍ NGHIỆM TƯƠNG TÁC</strong><small>${handleInfo?.label||'Kéo vật thể để bắt đầu'}</small></div>
  <div class="lab15-actions"><button type="button" data-lab15-play class="button primary">▶ Chạy</button><button type="button" data-lab15-reset class="button secondary">↺ Thử lại</button><button type="button" data-lab15-probe class="button secondary" aria-pressed="false">◎ Đầu dò</button></div></div>
  <div class="lab15-canvas-frame"><canvas data-lab15-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${experiment.title}: ${handleInfo?.label||'thử và quan sát'}; dùng các phím mũi tên trái và phải để điều chỉnh"></canvas><div data-lab15-badge class="lab15-badge">● Tạm dừng · Thử thao tác kéo vật</div></div>
- <div class="lab15-readouts"><div><small>TRỤC X · ĐẠI LƯỢNG ĐO</small><strong data-lab15-x>—</strong><span>${experiment.xLabel}</span></div><div><small>TRỤC Y · ĐẠI LƯỢNG ĐO</small><strong data-lab15-y>—</strong><span>${experiment.yLabel}</span></div><div><small>THỜI GIAN MÔ PHỎNG</small><strong data-lab15-time>0 s</strong><span>Đồng hồ chạy / dừng</span></div></div>
+ <div class="lab15-readouts"><div><small>TRỤC X · ĐẠI LƯỢNG ĐO</small><strong data-lab15-x>—</strong><span>${experiment.xLabel}</span></div><div><small>TRỤC Y · ĐẠI LƯỢNG ĐO</small><strong data-lab15-y>—</strong><span>${experiment.yLabel}</span></div><div><small>THỜI GIAN MÔ PHỎNG</small><strong data-lab15-time>0 s</strong><span>Đồng hồ chạy / dừng</span></div></div>${experiment.id==='work-energy'?'<div class="lab15-energy" data-lab15-energy></div>':''}
  <div class="lab15-lower"><div class="lab15-guide"><strong>🧪 Hãy tự khám phá</strong><ol>${guide.map(item=>`<li>${item}</li>`).join('')}</ol></div><div class="lab15-guide lab15-measure"><strong>📍 Đầu dò & quan sát</strong><p data-lab15-probe-note>Bấm «Đầu dò», sau đó chạm vùng thí nghiệm để đặt điểm quan sát.</p><button class="button primary" type="button" data-lab15-record>＋ Ghi phép đo vào sổ</button></div></div>
  <details class="lab15-science"><summary>Giới hạn của mô hình và cách đọc kết quả</summary><p>${SCIENCE_NOTE[experiment.id]||'Mô hình Vật lý lí tưởng ở cấp trung học.'} Chuyển động và hình vẽ giúp quan sát hiện tượng; số đo trong sổ được tính bằng mô hình khoa học và làm tròn theo độ chia dụng cụ đã chọn. Đầu dò là công cụ quan sát trong mô hình, không phải cảm biến vật lý thực. Chỉ Sóng và Ném xiên có số liệu khác nhau theo điểm chạm.</p></details></div>`;
  const $=selector=>host.querySelector(selector);
@@ -224,6 +243,7 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
   } catch(error) { pill(c,42,132,'Điều kiện ngoài phạm vi mô hình: mở mục Thông số để điều chỉnh','#6a3c3c'); }
   if(probe){line(c,probe.x,probe.y,probe.x+39,probe.y-46,palette.gold,2);circle(c,probe.x,probe.y,10,'rgba(255,212,120,.4)',palette.gold);pill(c,clamp(probe.x+18,15,720),clamp(probe.y-88,90,452),'◎ Đầu dò đã đặt','#57462d');}
   $('[data-lab15-time]').textContent=`${fmt(time)} s`;
+  const energy=$('[data-lab15-energy]');if(energy)try{const w=createWorkEnergyMotion(setup),e=w.at(Math.min(time,w.duration)),j=v=>`${v.toFixed(1).replace('.',',')} J`;energy.innerHTML=`<b>So sánh công và động năng (s = ${fmt(e.position)} m)</b><span>A của lực kéo</span><em>${j(e.appliedWork)}</em><span>A của ma sát</span><em>${j(e.frictionWork)}</em><span>A tổng</span><em>${j(e.netWork)}</em><span>ΔWđ</span><em>${j(e.energyChange)}</em><small>A tổng luôn bằng ΔWđ.</small>`;}catch{energy.textContent='';}
  }
  function sceneDuration(){
     try {

@@ -81,7 +81,7 @@ export function benchGuidance(id) {
   return ({
     'newton-second-law': ['Dùng chuột kéo mũi tên lực ở đầu xe.', 'Khối lượng không đổi: lực tổng hợp càng lớn thì gia tốc càng lớn.', 'Thử đổi khối lượng để kiểm tra a = ΣF/m.'],
     friction: ['Kéo lực kế, quan sát khi nào xe bắt đầu trượt.', 'Lực ma sát nghỉ tự điều chỉnh cho đến ngưỡng cực đại.', 'So sánh với ma sát trượt khi vật đã chuyển động.'],
-    'work-energy': ['Kéo mốc đích đến trên đường ray.', 'Quan sát quãng đường liên hệ với công của lực.', 'Đối chiếu công tổng với độ biến thiên động năng.'],
+    'work-energy': ['Kéo mốc ĐÍCH để chọn quãng đường, rồi bấm Chạy.', 'Quan sát A tổng và ΔWđ thay đổi và luôn bằng nhau khi xe chạy.', 'Kết luận: A tổng = ΔWđ (định lí động năng).'],
     'momentum-collision': ['Thay đổi vận tốc xe A bằng mũi tên trên xe.', 'Bấm Chạy để thấy hai xe tiến đến và bật ra.', 'Tổng động lượng không đổi nếu hệ cô lập.'],
     'spring-oscillation': ['Kéo vật dọc lò xo để tạo biên độ.', 'Bấm Chạy để xem dao động theo thời gian.', 'Tìm thời điểm gia tốc hướng về vị trí cân bằng.'],
     'projectile-motion': ['Xoay nòng phóng bằng đầu tay nắm phát sáng.', 'Bấm Phóng để theo dõi viên đạn và quỹ đạo.', 'Đổi góc phóng để kiểm chứng tầm xa (khi hai điểm cùng độ cao).'],

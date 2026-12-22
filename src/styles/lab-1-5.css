@@ -58,3 +58,5 @@
 /* Keep the bottom stage reachable above mobile navigation. */
 .lab15-canvas-frame{scroll-margin-block:84px 110px}
 @media(max-width:600px){#lab-generic-workspace{scroll-margin-top:75px}.lab15-canvas-frame{scroll-margin-bottom:112px}}
+.lab15-energy{display:none}
+@media(max-width:760px){.lab15-energy{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface-alt)}.lab15-energy b{grid-column:1/-1;font-size:14px}.lab15-energy em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums;text-align:right}.lab15-energy small{grid-column:1/-1;color:var(--muted)}}
