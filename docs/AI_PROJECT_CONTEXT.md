@@ -97,7 +97,7 @@ Một lesson chỉ được quảng bá khi đạt content contract và mapping 
 
 ## 6. Laboratory và Experiment Studio
 
-`LAB_EXPERIMENTS` chứa 15 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại.
+`LAB_EXPERIMENTS` chứa 15 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại. Hình của 12 bàn canvas nằm ở `src/pages/benches/` (mỗi hiện tượng một cảnh). Ảnh thẻ chụp từ cảnh thật: `public/lab-cards/`, `public/sim-cards/`.
 
 `experiment-store.js` lưu tối đa 30 runs, 100 rows/run và 1 MB; dữ liệu được validate trước khi commit/import. `experiment-session.js` cung cấp store dùng trong phiên. Notebook chỉ dùng bằng chứng đo thật của đúng experiment; không trộn rows khác loại hoặc tự sinh số đo.
 

@@ -111,6 +111,8 @@
 }
 
 .simulation-illustration { width: 100%; height: 100%; display: block; }
+/* The real scene covers the drawing, which stays as the fallback if the picture cannot load. */
+.simulation-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .simulation-illustration .art-main,
 .simulation-illustration .art-vector,
 .simulation-illustration .art-velocity,

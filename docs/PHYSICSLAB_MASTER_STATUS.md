@@ -1,6 +1,74 @@
 # PhysicsLab — Master Status (2026-12-22)
 
-**Trạng thái hiện tại: Release Candidate 2.5**, xem [`PHYSICSLAB_2_5_RELEASE_CANDIDATE.md`](PHYSICSLAB_2_5_RELEASE_CANDIDATE.md). Các mục dưới là lịch sử từng đợt; chỗ nào khác nhau thì theo tài liệu RC.
+**Trạng thái hiện tại: 2.6, PARTIAL** (mã sẵn sàng để đưa lên Preview; phần cần thiết bị thật, học sinh và giáo viên chưa làm). Đọc mục "Đợt 2.6" ngay dưới. Các mục đánh số là lịch sử từng đợt; [`PHYSICSLAB_2_5_RELEASE_CANDIDATE.md`](PHYSICSLAB_2_5_RELEASE_CANDIDATE.md) mô tả bản 2.5.
+
+## Đợt 2.6 (2026-12-22)
+
+Commit local trên `develop/2.5`, chưa push: `65a94bf` (bàn thí nghiệm, bài học, chấm điểm), `86d982d` (7 cảnh cơ học), và commit chứa tệp này (ảnh thật ở thư viện mô phỏng, tài liệu).
+
+Ảnh trước/sau: [`visual-revolution/evidence/2.6/`](visual-revolution/evidence/2.6/).
+
+### 15 bàn Laboratory
+
+Chủ đề và hiện tượng trung tâm lấy từ `src/core/lab-experiments.js`. "Trước" là bản 2.5: 12 bàn canvas cùng một nền tối, cùng bố cục.
+
+| Bàn | Hiện tượng trung tâm | Hạn chế trước đây | Nét riêng đã làm | Kéo trực tiếp |
+| --- | --- | --- | --- | --- |
+| Newton II | cùng lực, khối lượng lớn hơn thì a nhỏ hơn | nền tối chung | ray nhôm, xe, lực kế, đồ thị v–t nhỏ | lực kéo |
+| Ma sát | nghỉ rồi mới trượt | giống bàn Newton | bàn gỗ, kính phóng bề mặt tiếp xúc, đồ thị F ma sát theo F, trạng thái "Sắp trượt" | lực kéo |
+| Công – động năng | A tổng = ΔWđ | công chỉ là con số | công là diện tích dưới đồ thị F–s, cột Wđ bên cạnh | mốc đích (quãng đường) |
+| Va chạm | Σp không đổi | hai xe trên nền chung | đệm khí nhìn ngang, thanh Σp trước/sau | vận tốc xe |
+| Lò xo dao động | li độ, vận tốc, lực đổi theo pha | không thấy quy luật theo thời gian | bút vẽ x–t trên giấy chạy, đồ thị F–x | biên độ |
+| Ném xiên | vₓ đều, vᵧ đổi | cảnh chung | sân ngoài trời, súng xoay theo v, vị trí cách đều Δt | góc phóng |
+| Mặt phẳng nghiêng | hợp lực dọc dốc quyết định a | cảnh chung | ván gỗ, thước đo góc, giá đỡ, cột so sánh lực dọc dốc | góc dốc |
+| Tốc độ sóng | v = quãng đường / thời gian | dây trên nền tối | dây sáng màu, đồng hồ bấm giờ, thước quãng đường | đầu dò |
+| Giao thoa | cực đại, cực tiểu theo hiệu đường đi | ba đường cong rời | bể nước nhìn từ trên, điểm M và hiệu đường đi | pha của nguồn hai |
+| Lorentz | F ⟂ v, quỹ đạo tròn | chấm trên lưới | ống tia điện tử trong cuộn Helmholtz, quỹ đạo phát sáng | hướng vận tốc hạt |
+| Cảm ứng | kim lệch khi từ thông đổi | đã có cuộn dây | cuộn dây đồng, nam châm quay, điện kế và dao động kí | tay quay nam châm |
+| Thấu kính | ảnh rõ khi màn đúng d′ | bàn quang nền chung | phòng tối, ngọn nến, ảnh thật hiện trên màn (rõ/nhòe) | vật sáng |
+| Hooke | F tỉ lệ Δl | đã có bàn riêng | **giữ nguyên hình**; chỉ sửa chữ và ảnh thẻ | quả nặng |
+| Mạch điện (Ohm) | I theo U và R | đã có bàn riêng | **giữ nguyên hình** | linh kiện, dây |
+| Khí lí tưởng | p, V, T | đã có bàn riêng | **giữ nguyên hình** | pit-tông |
+
+Kiểm: `labcheck` 15/15 máy tính và điện thoại, 0 lỗi (mở bằng link, 3 bước, ghi số đo, tải lại còn). Kéo, chạy và "Xem toàn cảnh" 12 bàn canvas: Chromium chuột, Chromium cảm ứng 390, Firefox, WebKit, 0 lỗi. Ba bàn riêng do `check:browser` kiểm. Quỹ đạo phát sáng ở bàn Lorentz mô tả hiện tượng thật của ống tia điện tử, không phải hiệu ứng trang trí.
+
+### 13 mô phỏng
+
+| Mô phỏng | Đợt 2.6 | Dấu hiệu nhận ra |
+| --- | --- | --- |
+| Ném xiên | cảnh mới | sân cỏ, súng phóng, bóng cách đều Δt |
+| Mặt phẳng nghiêng | cảnh mới | ván gỗ, thước đo góc đồng, giá thép |
+| Newton | cảnh mới | ray nhôm, xe chở đĩa cân, đầu đo lực |
+| Ma sát | cảnh mới | bàn gỗ, lực kế, kính phóng tiếp xúc |
+| Công – động năng | cảnh mới | sàn kho, vạch đích, thanh Wđ/A |
+| Va chạm | cảnh mới | đệm khí, cổng quang, thẻ động lượng |
+| Lò xo | cảnh mới | quả nặng đồng trên ray, thanh Wđ/Wt |
+| Sóng, Mạch điện, Điện trường, Từ trường, Thấu kính, Khí | giữ cảnh đợt 4 | mỗi cảnh đã khác nhau sẵn |
+
+Kiểm: tham số nhỏ nhất và lớn nhất ở 1366/390/320 px: không chữ nào ra khỏi cảnh, không NaN, 0 lỗi console. Còn nhãn chạm nhẹ ở hai điểm cực hạn (dốc 80° với 30 kg; ném thẳng đứng từ 30 m). Tay nắm của 12 mô phỏng kéo được trên Chromium, Firefox, WebKit; mạch điện do `check:browser` kiểm. Nút Chạy luôn nằm trên thanh điều hướng ở 6 cỡ điện thoại. CPU chậm 4 lần: 29–44 khung hình/giây, ngang bản trước.
+
+Thư viện mô phỏng dùng ảnh chụp cảnh thật (`public/sim-cards/<id>.webp`), hình vẽ cũ là dự phòng khi ảnh lỗi. Đổi hình của một cảnh thì phải chụp lại ảnh thẻ (cả `public/lab-cards/`).
+
+### Learning và ngân hàng câu hỏi
+
+Chi tiết: [`PHYSICSLAB_LEARNING_INTEGRATION_AUDIT.md`](PHYSICSLAB_LEARNING_INTEGRATION_AUDIT.md). Đã tích hợp sẵn; 245/245 câu và 98/98 ví dụ được đọc và giải lại (Claude, INTERNAL REVIEW), không có đáp án sai; 0 câu đối chiếu SGK gốc; 6 câu cần giáo viên xem.
+
+### Toàn trang
+
+- `npm run check:release` EXIT 0 (425/425 unit, 76 PASS). 34 trang × 5 bề rộng: 0 cuộn ngang, 0 lỗi console, 0 control thiếu tên.
+- axe WCAG A/AA mọi trang, sáng/tối, máy tính/điện thoại: lần quét cuối còn 1 lỗi tương phản (gợi ý ở Mặt phẳng nghiêng), đã sửa rồi quét lại trang đó.
+- Giảm chuyển động: không hoạt ảnh lặp, nút Chạy vẫn chạy (10 mô phỏng).
+- Trình chiếu 3 độ phân giải, 13/13 mô phỏng.
+
+### NOT RUN
+
+Điện thoại/máy tính bảng thật, Safari thật (chỉ WebKit của Playwright), máy chiếu, trình đọc màn hình, học sinh dùng thử, đối chiếu SGK gốc, giáo viên duyệt câu hỏi, Preview Cloudflare của các commit này. Blender không dùng trong đợt 2.6.
+
+### Ai làm gì
+
+- Anti High: 12 bàn canvas (`src/pages/benches/`) và 7 cảnh cơ học (`sim-scenes-a.css`, `sim-scenes-b.css`, các `index.js`).
+- Anti Balanced: trang chọn thí nghiệm (`lab-library.css`, một phần `lab.js`).
+- Claude: khung chung của bàn, khung nhìn điện thoại, sửa khoa học và nhãn, Learning, bộ chấm điểm, ảnh thẻ, kiểm thử, tích hợp.
 
 ## 1. Workspace chính thức
 - Chỉ phát triển tại `D:\EduLab\PhysicsLab`. Không tạo bản sao dự án thứ hai.
@@ -55,7 +123,7 @@ Mọi thay đổi mã đã được commit local trên `develop/2.5`. Không dù
 
 ## 8. Kiến trúc Laboratory
 - `src/pages/lab.js` điều phối; bàn riêng Hooke, mạch điện, khí; 12 bàn chung.
-- Bàn canvas: `lab-live-stage.js`; bốn bàn "1.7": `lab-16-workbench.js` + `lab-16-scenes.js`.
+- Bàn canvas: `lab-live-stage.js`; bốn bàn "1.7": `lab-16-workbench.js`. Hình của 12 bàn nằm ở `src/pages/benches/`.
 - Hình học và tay nắm: `src/core/lab-workbench-model.js`. Gợi ý Thử → Quan sát → Kết luận: `lab-guide.js`.
 
 ## 9. Blender assets

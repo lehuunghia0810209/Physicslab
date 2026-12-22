@@ -226,7 +226,7 @@ function renderSimulationCard(simulation, topicTitle) {
     : '<p class="planned-label">Dự kiến phát triển trong các phiên bản tiếp theo</p>';
 
   return `<article class="simulation-card ${ready ? 'ready' : ''}">
-    <div class="simulation-art art-${simulation.category}">${simulationIllustration(simulation)}${badge}</div>
+    <div class="simulation-art art-${simulation.category}">${simulationIllustration(simulation)}${ready ? `<img class="simulation-photo" src="/sim-cards/${simulation.id}.webp" width="640" height="360" loading="lazy" decoding="async" alt="">` : ''}${badge}</div>
     <div class="simulation-body">
       <p class="eyebrow">${escapeHtml(topicTitle)} · LỚP ${simulation.grade}</p>
       <h3>${escapeHtml(simulation.title)}</h3>
