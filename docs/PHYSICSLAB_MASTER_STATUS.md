@@ -66,9 +66,9 @@ Chi tiết: [`PHYSICSLAB_LEARNING_INTEGRATION_AUDIT.md`](PHYSICSLAB_LEARNING_INT
 
 ### Ai làm gì
 
-- Anti High: 12 bàn canvas (`src/pages/benches/`) và 7 cảnh cơ học (`sim-scenes-a.css`, `sim-scenes-b.css`, các `index.js`).
-- Anti Balanced: trang chọn thí nghiệm (`lab-library.css`, một phần `lab.js`).
-- Claude: khung chung của bàn, khung nhìn điện thoại, sửa khoa học và nhãn, Learning, bộ chấm điểm, ảnh thẻ, kiểm thử, tích hợp.
+- Anti High: 8 bàn canvas (`mechanics.js`, `fields.js`, `ripple-tank.js`, `optical-bench.js` trong `src/pages/benches/`) và 7 cảnh cơ học (`sim-scenes-a.css`, `sim-scenes-b.css`, các `index.js`).
+- Anti Balanced: giao diện bài học và câu hỏi (`lesson-assessment.js`, `lesson-reader.js`), trang chọn thí nghiệm (`lab-library.css`, một phần `lab.js`).
+- Claude: 4 bàn canvas (lò xo, ném xiên, mặt phẳng nghiêng, tốc độ sóng; `motion.js`), khung chung của bàn, khung nhìn điện thoại, sửa khoa học và nhãn, Learning, bộ chấm điểm, ảnh thẻ, kiểm thử, tích hợp.
 
 ## 1. Workspace chính thức
 - Chỉ phát triển tại `D:\EduLab\PhysicsLab`. Không tạo bản sao dự án thứ hai.
