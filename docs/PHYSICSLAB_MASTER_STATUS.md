@@ -91,3 +91,5 @@ Không thêm bài hoặc thí nghiệm mới chỉ để tăng số lượng; kh
 Claude là lead developer; Antigravity Balanced/High được trực tiếp viết code trong phạm vi file được giao (`agy --mode accept-edits`, không shell), Claude review diff và kiểm thử. Được commit local sau khi kiểm thử; không push, merge, deploy.
 
 Đợt 1: Anti High — ảnh cách đều thời gian, thước mét, mũi tên v cho bàn Newton/Ma sát (`motionCues`, `tests/lab-motion-cues.test.js`). Anti Balanced — bố cục bàn thí nghiệm trên điện thoại (`lab-1-5.css`). Claude — thấu kính (nhãn, d′ theo cm), dấu phẩy thập phân ở `lab-16-scenes.js`, tiêu đề ô số đo, tích hợp và QA. Đợt này đóng mục 3 (chuyển động khó thấy) trong bảng ưu tiên.
+
+Đợt 2 (`0910596`): Anti High — mũi tên v, a ở bàn Lò xo (`springCues`, `tests/lab-spring-cues.test.js`). Anti Balanced — bỏ tiêu đề lặp và nhãn phiên bản ở các bàn `lab16`, gọn trên điện thoại. Đóng mục 4 (tiêu đề đôi) trong bảng ưu tiên. Gate 389/389, 76 PASS. Còn mở: mục 2 (thuật ngữ, số lẻ, dấu ma sát ở bảng số đo).
