@@ -13,6 +13,7 @@ import {
   BLOCK_H,
   rampLengthForAngle,
   computeRampGeometry,
+  inclinedMassPlate,
   clampLabelPoint
 } from './scene-layout.js';
 
@@ -36,7 +37,7 @@ export function mount(main, context) {
       <defs><linearGradient id="ramp-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#318e81"/><stop offset="1" stop-color="#14575d"/></linearGradient></defs>
       <g id="inclined-grid"></g><path id="ramp-face" class="ramp-face"/><path id="ramp-surface" class="ramp-surface"/><g id="inclined-ticks"></g><path id="inclined-stop" class="inclined-stop"/>
       <path id="inclined-angle-arc" class="inclined-angle-arc"/><text id="inclined-angle-arc-label" class="inclined-angle-arc-label"></text><line id="inclined-angle-leader" class="inclined-angle-leader"/>
-      <g id="inclined-moving-block"><rect x="${-BLOCK_HALF_W}" y="${-BLOCK_H}" width="${BLOCK_HALF_W * 2}" height="${BLOCK_H}" rx="8" class="inclined-block"/><text id="inclined-block-mass" x="0" y="-16" text-anchor="middle" class="inclined-block-text">m</text></g><g id="inclined-vector-markers"></g>
+      <g id="inclined-moving-block"><rect x="${-BLOCK_HALF_W}" y="${-BLOCK_H}" width="${BLOCK_HALF_W * 2}" height="${BLOCK_H}" rx="8" class="inclined-block"/><rect id="inclined-block-plate" class="inclined-block-plate" rx="4"/><text id="inclined-block-mass" text-anchor="middle" class="inclined-block-text">m</text></g><g id="inclined-vector-markers"></g>
       <g id="inclined-cart-grip" tabindex="0" role="slider" aria-label="Di chuyển xe đến vị trí thả trên máng" aria-valuemin="0" aria-valuemax="9.5" aria-valuenow="0"><circle r="56" class="inclined-cart-hit"/><circle r="10" class="inclined-cart-ring"/></g>
       <g id="inclined-grip" tabindex="0" role="slider" aria-label="Kéo lên hoặc xuống để đổi góc dốc" aria-valuemin="5" aria-valuemax="80" aria-valuenow="30"><circle r="56" class="inclined-grip-hit"/><circle r="19" class="inclined-grip-ring"/><path d="M-8 0H8M0 -8V8"/></g>
       <text id="inclined-angle-text" class="inclined-angle-text"></text><text x="18" y="24" class="inclined-info">Dốc 10 m · không cản KK</text>
@@ -77,14 +78,31 @@ export function mount(main, context) {
       const ty = end.y + (stop.y - end.y) * f;
       const ox = -nx * 7, oy = -ny * 7;
       return `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(tx + ox).toFixed(1)}" y2="${(ty + oy).toFixed(1)}" class="inclined-tick"/>`
-        + (m !== 0 && (m !== 5 || geom.length >= 280) ? `<text x="${(tx + ox * 2.5).toFixed(1)}" y="${(ty + oy * 2.5 + 3).toFixed(1)}" text-anchor="middle" class="inclined-tick-label">${m} m</text>` : '');
+        + (m !== 0 && (m !== 5 || (geom.length >= 280 && !showVectors)) ? `<text x="${(tx + ox * 2.5).toFixed(1)}" y="${(ty + oy * 2.5 + 3).toFixed(1)}" text-anchor="middle" class="inclined-tick-label">${m} m</text>` : '');
     }).join('');
     main.querySelector('#inclined-ticks').innerHTML = ticks;
 
     const sx = stop.x - BLOCK_HALF_W * cos, sy = stop.y + BLOCK_HALF_W * sin;
     main.querySelector('#inclined-stop').setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)}L${(sx - 42 * sin).toFixed(1)} ${(sy - 42 * cos).toFixed(1)}`);
     main.querySelector('#inclined-moving-block').setAttribute('transform', `translate(${block.x.toFixed(1)} ${(block.y - 2).toFixed(1)}) rotate(${-params.angle})`);
-    main.querySelector('#inclined-block-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
+    const massText = `${params.mass.toLocaleString('vi-VN')} kg`;
+    const plate = inclinedMassPlate(massText);
+    const plateEl = main.querySelector('#inclined-block-plate');
+    plateEl.setAttribute('x', plate.x.toFixed(1));
+    plateEl.setAttribute('y', plate.y.toFixed(1));
+    plateEl.setAttribute('width', plate.width.toFixed(1));
+    plateEl.setAttribute('height', plate.height.toFixed(1));
+    const massEl = main.querySelector('#inclined-block-mass');
+    massEl.setAttribute('x', plate.textX.toFixed(1));
+    massEl.setAttribute('y', plate.textY.toFixed(1));
+    massEl.textContent = massText;
+    if (plate.textLength) {
+      massEl.setAttribute('textLength', plate.textLength.toFixed(1));
+      massEl.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    } else {
+      massEl.removeAttribute('textLength');
+      massEl.removeAttribute('lengthAdjust');
+    }
 
     grip.setAttribute('transform', `translate(${gripPt.x.toFixed(1)} ${gripPt.y.toFixed(1)})`);
     main.querySelector('#inclined-angle-leader').setAttribute('x1', end.x.toFixed(1));

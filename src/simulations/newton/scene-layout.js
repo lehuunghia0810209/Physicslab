@@ -1,8 +1,48 @@
 /**
- * Deterministic 2D label de-collision for the Newton II force workbench.
+ * Deterministic 2D label de-collision and block/plate geometry for the Newton II force workbench.
  * Guarantees that P, F_ms (F_mst / F_msn), F, N, v, a, ΣF and the handle/ruler/bench
- * annotations never overlap across desktop, tablet, and narrow phone widths.
+ * annotations never overlap across desktop, tablet, and narrow phone widths, and that the
+ * mass plate stays strictly left of the central N/P arrows for every mass.
  */
+
+export function newtonBlockSize(mass) {
+  const m = Math.max(1, Number(mass) || 5);
+  const w = 64 + 13 * Math.sqrt(m);
+  return { w, h: w * 0.68, d: Math.min(16, w * 0.12) };
+}
+
+/**
+ * Computes block-local coordinates for Newton's left-side mass plate.
+ * Block front spans x in [-w/2, +w/2], y in [top, floorY], while N and P run along x = 0
+ * and the CG dot sits at (0, top + h/2). The plate always stays strictly to the left of x = -5.5
+ * and above the CG dot so no arrow crosses it even at m = 1 kg.
+ */
+export function newtonMassPlate(w, h, massText) {
+  const compact = h < 58;
+  const fontSize = compact ? 13.5 : 15;
+  const charW = compact ? 7.4 : 8.2;
+  const padX = compact ? 3 : 4;
+  const padY = compact ? 3 : 5;
+  const height = compact ? 19.5 : 22;
+  const clearanceFromCenter = 5.5;
+  const maxWidth = Math.max(20, w / 2 - padX - clearanceFromCenter);
+  const natural = String(massText || '').length * charW;
+  const width = Math.min(maxWidth, Math.max(24, natural + 10));
+  const x = -w / 2 + padX;
+  const textBudget = Math.max(12, width - 6);
+  return {
+    x,
+    localY: padY,
+    right: x + width,
+    width,
+    height,
+    textX: x + width / 2,
+    textOffsetY: padY + (compact ? 14.5 : 16),
+    fontSize,
+    compact,
+    textLength: natural > textBudget ? textBudget : null
+  };
+}
 
 export function estimateTextBox(x, y, text, anchor = 'start', charW = 8.4, height = 17) {
   const width = Math.max(16, text.length * charW);
@@ -70,7 +110,7 @@ export function resolveNewtonForceLabels({
     // Ruler numbers band along the bench face
     { left: 20, right: W - 20, top: floorY + 34, bottom: floorY + 56 },
     // Bottom-right surface caption (Mặt bàn · μ = ...)
-    { left: W - 165, right: W - 6, top: floorY + 68, bottom: floorY + 92 },
+    { left: W - (W < 500 ? 76 : 165), right: W - 6, top: floorY + 68, bottom: floorY + 92 },
     // Bottom-left direction badge
     { left: 8, right: Math.min(215, W * 0.45), top: H - 42, bottom: H - 4 }
   ];
@@ -100,7 +140,7 @@ export function resolveNewtonForceLabels({
     const pSide = frictionSign ? -frictionSign : 1;
     const lowY = Math.min(H - 12, Math.max(floorY + 75, a.ey + 2));
     const midY = floorY + 26; // between bench top and ruler numbers if arrowhead is short
-    const candidates = a.ey >= floorY + 54
+    const candidates = a.ey >= floorY + 54 || W < 500 // narrow stage: the free row is under the ruler
       ? [
         { x: blockX + pSide * 12, y: lowY, anchor: pSide > 0 ? 'start' : 'end' },
         { x: blockX - pSide * 12, y: lowY, anchor: pSide > 0 ? 'end' : 'start' },
@@ -113,7 +153,7 @@ export function resolveNewtonForceLabels({
         { x: blockX + pSide * 12, y: lowY, anchor: pSide > 0 ? 'start' : 'end' },
         { x: blockX - pSide * 12, y: lowY, anchor: pSide > 0 ? 'end' : 'start' }
       ];
-    result.weight = choosePlacement(candidates, a.text, placed, obstacles, W, H);
+    result.weight = choosePlacement(candidates, a.text, placed, obstacles, W, H, { charW: 7.2 });
   }
 
   // 3. Applied force label (F): sits cleanly above the shaft (away from floor & F_ms).
@@ -125,6 +165,7 @@ export function resolveNewtonForceLabels({
       { x: midX, y: cy - 12, anchor: 'middle' },
       // Past the grip, when a short arrow leaves no room between block and grip.
       { x: handleX + forceSign * 32, y: handleY + 5, anchor: forceSign > 0 ? 'start' : 'end' },
+      { x: handleX, y: handleY + 42, anchor: 'middle' }, // at the stage edge: under the grip
       { x: a.x + forceSign * 14, y: cy - 14, anchor: forceSign > 0 ? 'start' : 'end' }
     ], a.text, placed, obstacles, W, H);
   }

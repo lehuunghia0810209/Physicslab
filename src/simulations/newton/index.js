@@ -8,7 +8,7 @@ import { Timeline } from '../../engines/timeline.js';
 import { quantizeParameter } from '../../core/direct-manipulation.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
 import { VisualScene, bindDragHandle } from '../../engines/visual-engine.js';
-import { resolveNewtonForceLabels } from './scene-layout.js';
+import { newtonBlockSize, newtonMassPlate, resolveNewtonForceLabels } from './scene-layout.js';
 
 const LIMITS = { mass: [1,30,.5], force: [-80,80,1], friction: [0,1,.05], gravity: [1,25,.1] };
 const fmt = number => format(Math.abs(number) < .0005 ? 0 : number);
@@ -64,11 +64,11 @@ export function mount(main, context) {
         <g data-pve-layer="measurements" aria-hidden="true"><g id="nw-ruler" class="nw-ruler"></g></g>
         <g data-pve-layer="interaction"><g id="newton-force-handle" class="newton-force-handle" role="slider" tabindex="0" aria-label="Kéo tay nắm để thay đổi lực tác dụng" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="22"><rect class="nw-hit" x="-34" y="-34" width="68" height="68"/><circle class="nw-grip" r="17"/><path class="nw-grip-arrows" d="M-9,0 h18 M-9,0 l5,-5 M-9,0 l5,5 M9,0 l-5,-5 M9,0 l-5,5"/><text id="newton-force-label" class="nw-handle-label" y="-27"></text></g></g>
       </svg>
-      <div class="nw-legend" data-pve-layer="annotations" aria-hidden="true"><span class="k-force">F lực tác dụng</span><span class="k-friction">F<sub>ms</sub> ma sát</span><span class="k-weight">P trọng lực</span><span class="k-normal">N phản lực</span><span class="k-velocity">v</span><span class="k-accel">a</span></div>
+      <div class="nw-legend" data-pve-layer="annotations" aria-hidden="true"><span class="k-resultant">ΣF hợp lực</span><span class="k-accel">a</span><span class="k-force">F lực</span><span class="k-friction">F<sub>ms</sub> ma sát</span><span class="k-weight">P</span><span class="k-normal">N</span><span class="k-velocity">v</span></div>
       <div class="newton-direction" id="newton-direction" data-pve-layer="measurements" role="status">Hãy kéo lực để thử.</div>
     </div>
     <div class="newton-quick physics-first-quick" role="group" aria-label="Tình huống thử nhanh"><button type="button" class="button secondary" data-newton-preset="0">Cân bằng</button><button type="button" class="button secondary" data-newton-preset="25">Đẩy phải</button><button type="button" class="button secondary" data-newton-preset="-45">Đẩy trái</button><label class="physics-first-check"><input id="newton-show-forces" type="checkbox" checked> Hiện vectơ</label></div>
-    <div class="playback-row physics-first-play"><button class="button primary" id="play">▶ Chạy</button><button class="button secondary" id="newton-restart" title="Giữ thông số hiện tại, đưa vật về trạng thái nghỉ tại t = 0">⏮ Thả lại từ đầu</button><button class="button secondary" id="reset">↺ Đặt lại</button><label class="speed-control">Tốc độ <select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+    <div class="playback-row physics-first-play"><button class="button primary" id="play">▶ Chạy</button><button class="button secondary" id="newton-restart" title="Giữ thông số hiện tại, đưa vật về trạng thái nghỉ tại t = 0">Thả lại từ đầu</button><button class="button secondary" id="reset">↺ Đặt lại</button><label class="speed-control">Tốc độ <select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
     <label class="timeline-label" for="scrubber">Tua thời gian <span id="newton-duration"></span></label><input id="scrubber" class="timeline-slider" type="range" min="0" max="1000" value="0" aria-label="Thời điểm mô phỏng">
     <div class="measurement-strip physics-first-meters">${readouts.map(([key,label,unit])=>`<div><span>${label}</span><strong data-newton-value="${key}">0</strong><small>${unit}</small></div>`).join('')}</div>
     <p id="result-state" class="physics-first-feedback" role="status"></p>
@@ -83,7 +83,7 @@ export function mount(main, context) {
   let W=1000,pxPerUnit=1,sceneReady=false,layoutKey='';
   const node=id=>svgRoot.querySelector(id),attr=(el,values)=>{for(const k in values)el.setAttribute(k,values[k]);};
   const vec=Object.fromEntries([['force','#newton-force-vector'],['friction','#newton-friction-vector'],['weight','#nw-weight'],['normal','#nw-normal'],['velocity','#nw-velocity'],['accel','#nw-accel'],['resultant','#nw-resultant']].map(([k,id])=>{const g=node(id);return [k,{g,line:g.querySelector('line'),head:g.querySelector('path'),label:g.querySelector('text'),brk:g.querySelector('.nw-break')}];}));
-  const blockSize=()=>{const w=64+13*Math.sqrt(params.mass);return {w,h:w*.68,d:Math.min(16,w*.12)};};
+  const blockSize=()=>newtonBlockSize(params.mass);
   const forceScale=()=>clamp((W*.5-110)/80,.8,2.1); // viewport-only scale, independent of mass and force
   const extent=()=>Math.max(model.maxDistance,Math.abs(model.at(model.duration).position)); // drawn track always covers the full run
   const niceStep=span=>{const raw=span/4,mag=10**Math.floor(Math.log10(raw)),n=raw/mag;return (n<1.5?1:n<3.5?2:n<7.5?5:10)*mag;};
@@ -94,7 +94,7 @@ export function mount(main, context) {
     const amp=params.friction*4.2;let d=`M0,${FLOOR}`;
     if(amp>.05)for(let x=0;x<W;x+=7)d+=` L${(x+2.3).toFixed(1)},${(FLOOR-amp*(.55+.45*Math.sin(x*1.7))).toFixed(2)} L${(x+4.6).toFixed(1)},${FLOOR} L${x+7},${FLOOR}`;else d+=` L${W},${FLOOR}`;
     attr(node('#nw-rough'),{d});
-    const mu=node('#nw-mu-label');attr(mu,{x:W-14,y:FLOOR+84,'text-anchor':'end'});attr(node('#nw-strobe'),{x:14,y:132});mu.textContent=params.friction<.005?'Mặt nhẵn · μ = 0':`Mặt bàn · μ = ${fmt(params.friction)}`;
+    const mu=node('#nw-mu-label');attr(mu,{x:W-14,y:FLOOR+84,'text-anchor':'end'});attr(node('#nw-strobe'),{x:14,y:76});mu.textContent=params.friction<.005?'Mặt nhẵn · μ = 0':`${W<500?'':'Mặt bàn · '}μ = ${fmt(params.friction)}`;
     const cx=W/2,travel=.31*W,perMeter=travel/span,step=niceStep(span),ruler=node('#nw-ruler');
     const parts=[`<line x1="${cx-travel-20}" x2="${cx+travel+20}" y1="${FLOOR+16}" y2="${FLOOR+16}" class="nw-ruler-base"/>`];
     const first=-Math.floor(span/step)*step;
@@ -111,26 +111,46 @@ export function mount(main, context) {
     attr(node('#nw-front'),{x:-w/2,y:top,width:w,height:h,rx:3});
     node('#nw-top').setAttribute('points',`${-w/2},${top} ${-w/2+d},${top-d*.6} ${w/2+d},${top-d*.6} ${w/2},${top}`);
     node('#nw-side').setAttribute('points',`${w/2},${FLOOR} ${w/2+d},${FLOOR-d*.6} ${w/2+d},${top-d*.6} ${w/2},${top}`);
-    const massText=`${params.mass.toLocaleString('vi-VN')} kg`,natural=massText.length*8.6,plateW=Math.min(12+natural,w/2-11),massEl=node('#nw-mass');
-    attr(node('#nw-plate'),{x:-w/2+5,y:top+5,width:plateW,height:22,rx:4});
-    attr(massEl,{x:-w/2+5+plateW/2,y:top+21,'text-anchor':'middle'});massEl.textContent=massText;
-    if(natural>plateW-8)attr(massEl,{textLength:plateW-8,lengthAdjust:'spacingAndGlyphs'});else{massEl.removeAttribute('textLength');massEl.removeAttribute('lengthAdjust');}
+    const massText=`${params.mass.toLocaleString('vi-VN')} kg`,plate=newtonMassPlate(w,h,massText),massEl=node('#nw-mass');
+    attr(node('#nw-plate'),{x:plate.x.toFixed(1),y:(top+plate.localY).toFixed(1),width:plate.width.toFixed(1),height:plate.height.toFixed(1),rx:4});
+    attr(massEl,{x:plate.textX.toFixed(1),y:(top+plate.textOffsetY).toFixed(1),'text-anchor':'middle'});
+    massEl.classList.toggle('is-compact',plate.compact);
+    massEl.textContent=massText;
+    if(plate.textLength)attr(massEl,{textLength:plate.textLength.toFixed(1),lengthAdjust:'spacingAndGlyphs'});else{massEl.removeAttribute('textLength');massEl.removeAttribute('lengthAdjust');}
     const hitW=Math.max(w+d,50/pxPerUnit),hitH=Math.max(h+d,50/pxPerUnit);attr(node('#nw-block-hit'),{x:-hitW/2,y:FLOOR-hitH,width:hitW,height:hitH});
     block.setAttribute('aria-valuenow',String(Math.round(100*time/Math.max(model.duration,.001))));
     block.setAttribute('aria-valuetext',`t = ${fmt(time)} s, x = ${fmt(s.position)} m`);
-    // Ghost outlines at equal time steps: growing spacing makes the acceleration visible.
-    const ghosts=node('#nw-ghosts'),dt=model.duration/10,count=s.moving?Math.min(10,Math.floor(time/dt+1e-9)):0;
-    while(ghosts.childElementCount<10)ghosts.append(document.createElementNS(SVGNS,'rect'));
-    [...ghosts.children].forEach((r,i)=>{if(i>=count){r.setAttribute('visibility','hidden');return;}const gx=cx+clamp(model.at(i*dt).position*perMeter,-travel,travel);attr(r,{x:gx-w/2,y:top,width:w,height:h,rx:3,visibility:'visible',opacity:(.25+.45*(i+1)/Math.max(count,1)).toFixed(2)});});
+    // Equal-time stroboscopic ghosts: growing spacing between snapshots makes acceleration the main picture.
+    const ghosts=node('#nw-ghosts'),dt=model.duration/10,count=s.moving&&time>1e-6?Math.min(10,Math.floor(time/dt+1e-9)+1):0;
+    if(!count){
+      ghosts.replaceChildren();
+    }else{
+      const gParts=[],pts=[];
+      for(let i=0;i<count;i++){
+        const gx=cx+clamp(model.at(i*dt).position*perMeter,-travel,travel);
+        pts.push(gx);
+        const op=(.36+.48*(i+1)/Math.max(count,1)).toFixed(2);
+        gParts.push(`<rect class="nw-ghost-box" x="${(gx-w/2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" opacity="${op}"/>`);
+      }
+      if(pts.length){
+        const x0=pts[0];
+        gParts.push(`<line class="nw-ghost-track" x1="${x0.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x.toFixed(1)}" y2="${cy.toFixed(1)}"/>`);
+        pts.forEach((gx,i)=>{
+          const op=(.5+.48*(i+1)/Math.max(count,1)).toFixed(2);
+          gParts.push(`<circle class="nw-ghost-dot" cx="${gx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" opacity="${op}"/>`);
+        });
+      }
+      ghosts.innerHTML=gParts.join('');
+    }
     $('#nw-strobe').textContent=count?`Hoạt nghiệm · Δt = ${fmt(dt)} s`:'';
-    // Free-body diagram: one scale (units per newton) for F, Fms, P, N so their lengths compare honestly.
+    // Free-body diagram: one scale (units per newton) for F, Fms, P, N, ΣF so lengths compare honestly.
     const k=forceScale(),sign=s.force>=0?1:-1,face=x+sign*(w/2+(sign>0?d*.5:0)),vmax=Math.min(140,H-cy-14);
-    const drawVec=(item,ax,ay,len,angle,text,sub='',maxLen=Infinity)=>{
+    const drawVec=(item,ax,ay,len,angle,text,sub='',maxLen=Infinity,headMax=15)=>{
       const shown=Math.min(len,maxLen);
       if(!(shown>1.5)){item.g.setAttribute('visibility','hidden');return {visible:false};}
       item.g.setAttribute('visibility','visible');
-      const dx=Math.cos(angle),dy=-Math.sin(angle),ex=ax+dx*shown,ey=ay+dy*shown,head=Math.min(15,shown*.45),hw=head*.5;
-      attr(item.line,{x1:ax,y1:ay,x2:ex-dx*head*.8,y2:ey-dy*head*.8});
+      const dx=Math.cos(angle),dy=-Math.sin(angle),ex=ax+dx*shown,ey=ay+dy*shown,head=Math.min(headMax,shown*.48),hw=head*.5;
+      attr(item.line,{x1:ax,y1:ay,x2:ex-dx*head*.78,y2:ey-dy*head*.78});
       item.head.setAttribute('d',`M${ex},${ey} L${ex-dx*head-dy*hw},${ey-dy*head+dx*hw} L${ex-dx*head+dy*hw},${ey-dy*head-dx*hw} Z`);
       const html=`${text}${sub?`<tspan class="nw-sub">${sub}</tspan>`:''}`;if(item.html!==html){item.label.innerHTML=html;item.html=html;}
       if(item.brk){if(len>maxLen){const mx=ax+dx*shown*.55,my=ay+dy*shown*.55;item.brk.setAttribute('d',`M${mx-8},${my-3} l16,-5 M${mx-8},${my+4} l16,-5`);item.brk.setAttribute('visibility','visible');}else item.brk.setAttribute('visibility','hidden');}
@@ -139,14 +159,15 @@ export function mount(main, context) {
     const fs=s.frictionSign??-sign; // friction opposes v while sliding, F while held
     const weight=params.mass*params.gravity;
     const gx=clamp(face+sign*(Math.abs(s.force)*k+22),26,W-26);
+    const domMax=Math.min(W*.34,Math.max(w*1.6,150));
     const arrowGeom={
-      force:drawVec(vec.force,face,cy,Math.abs(s.force)*k,sign>0?0:Math.PI,'F',''),
-      friction:drawVec(vec.friction,x+fs*w/2,FLOOR,s.frictionForce*k,fs>0?0:Math.PI,'F',`${s.moving?'mst':'msn'} = ${fmt(s.frictionForce)} N`),
-      weight:drawVec(vec.weight,x,cy,weight*k,-Math.PI/2,'P',` = ${fmt(weight)} N`,Math.max(60,vmax)),
-      normal:drawVec(vec.normal,x,FLOOR,weight*k,Math.PI/2,'N',` = ${fmt(weight)} N`,Math.max(60,vmax)),
-      velocity:drawVec(vec.velocity,x+sign*14,top-d-30,Math.abs(s.velocity)*7,s.velocity>=0?0:Math.PI,'v',` = ${fmt(Math.abs(s.velocity))} m/s`,w*1.5),
-      accel:drawVec(vec.accel,x+sign*14,top-d-58,s.moving?Math.abs(s.acceleration)*14:0,s.acceleration>=0?0:Math.PI,'a',` = ${fmt(Math.abs(s.acceleration))} m/s²`,w*1.5),
-      resultant:drawVec(vec.resultant,x+sign*14,top-d-86,Math.abs(s.netForce)*k,s.netForce>=0?0:Math.PI,'ΣF',` = ${fmt(s.netForce)} N`,w*1.5)
+      force:drawVec(vec.force,face,cy,Math.abs(s.force)*k,sign>0?0:Math.PI,'F','',Infinity,14),
+      friction:drawVec(vec.friction,x+fs*w/2,FLOOR,s.frictionForce*k,fs>0?0:Math.PI,'F',`${s.moving?'mst':'msn'} = ${fmt(s.frictionForce)} N`,Infinity,13),
+      weight:drawVec(vec.weight,x,cy,weight*k,-Math.PI/2,'P',` = ${fmt(weight)} N`,Math.max(60,vmax),10),
+      normal:drawVec(vec.normal,x,FLOOR,weight*k,Math.PI/2,'N',` = ${fmt(weight)} N`,Math.max(60,vmax),10),
+      velocity:drawVec(vec.velocity,x+sign*14,top-d-28,Math.abs(s.velocity)*7,s.velocity>=0?0:Math.PI,'v',` = ${fmt(s.velocity)} m/s`,w*1.4,12),
+      accel:drawVec(vec.accel,x+sign*14,top-d-58,s.moving?Math.abs(s.acceleration)*18:0,s.acceleration>=0?0:Math.PI,'a',` = ${fmt(s.acceleration)} m/s²`,domMax,18),
+      resultant:drawVec(vec.resultant,x+sign*14,top-d-88,Math.abs(s.netForce)*k,s.netForce>=0?0:Math.PI,'ΣF',` = ${fmt(s.netForce)} N`,domMax,18)
     };
     const placedLabels=resolveNewtonForceLabels({
       W,H,floorY:FLOOR,blockX:x,blockW:w,blockH:h,blockD:d,
@@ -156,7 +177,7 @@ export function mount(main, context) {
       if(pos&&vec[key])attr(vec[key].label,{x:pos.x.toFixed(1),y:pos.y.toFixed(1),'text-anchor':pos.anchor});
     }
     attr(node('#nw-cg'),{cx:x,cy});
-    scaleNote.textContent='Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.';
+    scaleNote.textContent='Mọi vectơ lực cùng một tỉ lệ; ΣF và a (đậm) thể hiện a = ΣF/m; P và N cân bằng. Dấu //: rút gọn cho vừa khung.';
     // Grip sits just beyond the F arrow head, clamped inside the scene.
     handle.setAttribute('transform',`translate(${gx.toFixed(2)},${cy.toFixed(2)})`);
     const gripLabel=$('#newton-force-label');attr(gripLabel,gx<70?{x:-19,'text-anchor':'start'}:gx>W-70?{x:19,'text-anchor':'end'}:{x:0,'text-anchor':'middle'});
