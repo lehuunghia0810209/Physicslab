@@ -48,7 +48,7 @@ const config = {
     { key: 'kineticEnergy', label: 'Động năng · Wđ–t', unit: 'J', role: 'blue' }
   ],
   graphHeading: 'Công và biến đổi năng lượng',
-  explain: model => `A hợp lực = ΔWđ = ${Number(model.at(model.duration).energyChange.toFixed(2))} J. Lực song song chuyển dời bằng F cos α; công ma sát âm.`,
+  explain: model => `A hợp lực = ΔWđ = ${Number(model.at(model.duration).energyChange.toFixed(2)).toLocaleString('vi-VN')} J. Lực song song chuyển dời bằng F cos α; công ma sát âm.`,
   assumptions: [
     'Lực kéo hợp với chuyển dời góc α không đổi.',
     'Mặt phẳng ngang, lực kéo hướng lên góc α; N = mg − F sinα và lực ma sát trượt có độ lớn μN.',
@@ -118,6 +118,7 @@ export function mount(main, context) {
   const stage = $('.mechanics-scene');
   const svg = $('#work-svg');
   const block = $('#motion-block');
+  const forceLabel = $('.force-label');
   const forceArrow = $('.force-arrow');
   const play = $('#play');
   const scrubber = $('#scrubber');
@@ -213,6 +214,7 @@ export function mount(main, context) {
     // 1. Live Work & Kinetic Energy summary card (upper-right, clear of force handle on left)
     const bars = computeWorkEnergyBars(model, state);
     const compact = stageW < 500;
+    if (forceLabel) forceLabel.textContent = compact ? 'Lực F' : 'Kéo đổi lực F';
     const cardW = compact ? Math.min(205, stageW - 96) : 238;
     const cardH = 82;
     const cardX = stageW - cardW - 14;
@@ -310,18 +312,18 @@ export function mount(main, context) {
       }
     }
 
-    // Friction arrow at trailing bottom edge with label cleanly ABOVE floor (never on bench line)
+    // Friction arrow at trailing bottom edge with label cleanly clear of block and floor
     if (Math.abs(state.frictionForce) > 1e-6) {
       const fmsX = cx - bw / 2;
       const fmsLen = Math.min(Math.abs(state.frictionForce) * kForce, Math.max(24, fmsX - 18));
       const fmsTipX = fmsX - fmsLen;
       const fmsText = sub('F', `${model.atRest ? 'msn' : 'mst'} = ${format(Math.abs(state.frictionForce))} N`);
-      const estW = 84;
+      const estW = compact ? 86 : 98;
       const fitsLeft = fmsTipX - estW > 10;
       parts.push(arrowMarkup(fmsX, floorTop - 2, fmsLen, Math.PI, 'wk-friction', fmsText, {
         labelOffset: fitsLeft
           ? { x: fmsTipX - 6, y: floorTop - 10 }
-          : { x: Math.max(10, fmsTipX), y: floorTop - 20 },
+          : { x: 10, y: blockTop - 36 },
         anchor: fitsLeft ? 'end' : 'start'
       }));
     }

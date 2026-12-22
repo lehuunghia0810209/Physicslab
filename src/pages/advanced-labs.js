@@ -100,7 +100,7 @@ export function mountAdvancedLab(host, initialMode = 'induction'){
    display();svg.focus();},{signal:abort.signal});
   refreshRows();display();
  }
- function refreshRows(){const panel=host.querySelector('[data-rows]');if(panel)panel.innerHTML=rows.length?`<div class="table-scroll"><table><thead><tr>${cols[mode].map(([_,label])=>`<th>${h(label)}</th>`).join('')}</tr></thead><tbody>${rows.slice(-5).map(r=>`<tr>${cols[mode].map(([k])=>`<td>${f(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="subtle">Chưa ghi mẫu nào. Chọn “Ghi phép đo” khi đã điều chỉnh thiết bị.</p>';}
+ function refreshRows(){const panel=host.querySelector('[data-rows]');if(panel)panel.innerHTML=rows.length?`<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><thead><tr>${cols[mode].map(([_,label])=>`<th>${h(label)}</th>`).join('')}</tr></thead><tbody>${rows.slice(-5).map(r=>`<tr>${cols[mode].map(([k])=>`<td>${f(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="subtle">Chưa ghi mẫu nào. Chọn “Ghi phép đo” khi đã điều chỉnh thiết bị.</p>';}
  hydrate(Object.hasOwn(ADVANCED_META,initialMode)?initialMode:mode);render();
  function tick(now){if(abort.signal.aborted)return;if(last&&playing&&!drag){const dt=Math.min(.1,(now-last)/1000);time+=dt*playbackSpeed;const max=mode==='calorimetry'?600:Math.max(1,3/params.frequency);if(time>=max){time=max;playing=false;}if(now-lastDraw>32||!playing){lastDraw=now;display();}}last=now;frame=requestAnimationFrame(tick);}frame=requestAnimationFrame(tick);
  return ()=>{abort.abort();cancelAnimationFrame(frame);};

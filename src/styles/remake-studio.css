@@ -148,7 +148,7 @@ body[data-theme=dark] .vector-handle {fill:#223b41;}
 .sim-hide-hints :is(.wave-gesture-hint,.physics-stage-tip,.inclined-gesture-hint,.em-gesture-hint,.optics-bottom-label,.inclined-info,.gas-scene-label,.wave-drag-label,.launch-aim-hint) {display:none!important;}
 @media(max-width:780px){.sim-stage-toolbar{display:grid;grid-template-columns:1fr auto}.sim-stage-toolbar .sim-mode-switch{width:auto}}
 /* Below ~370 px the mode switch and hint toggle no longer fit side by side without wrapping words. */
-@media(max-width:369px){.sim-stage-toolbar{grid-template-columns:1fr}.sim-stage-toolbar .sim-mode-switch{width:100%}.sim-stage-toolbar .sim-mode-switch button{flex:1}}
+@media(max-width:339px){.sim-stage-toolbar{grid-template-columns:1fr}.sim-stage-toolbar .sim-mode-switch{width:100%}.sim-stage-toolbar .sim-mode-switch button{flex:1}}
 
 /* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
 body[data-theme='light'] .vector-label-a{fill:#137563}body[data-theme='light'] .vector-label-b{fill:#955300}body[data-theme='light'] .vector-label-r{fill:#2c5fae}

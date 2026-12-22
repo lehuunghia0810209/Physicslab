@@ -79,7 +79,7 @@
   justify-content: center;
   gap: 2px;
   padding: 6px 8px;
-  background: linear-gradient(155deg, #27a78e, #116b5d);
+  background: linear-gradient(155deg, #1a8270, #116b5d);
   border: 2.5px solid #a8f0e4;
   box-shadow: 0 14px 28px rgba(4, 24, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   color: #fff;
@@ -108,6 +108,7 @@
 }
 
 .mechanics-scene--oscillation #scene-caption {
+  transform: none;
   bottom: 8px !important;
   left: 12px;
   right: 12px;
@@ -248,7 +249,7 @@
     right: 14px !important;
   }
   .mechanics-scene--oscillation .oscillator-mass .osc-mass-val { font-size: 13px; }
-  .mechanics-scene--oscillation .oscillator-mass .osc-vel-val { font-size: 9.5px; }
-  .oscillation-svg .osc-energy-header { font-size: 10px; }
-  .oscillation-svg .osc-energy-label, .oscillation-svg .osc-energy-val { font-size: 10.5px; }
+  .mechanics-scene--oscillation .oscillator-mass .osc-vel-val { font-size: 11px; }
+  .oscillation-svg .osc-energy-header { font-size: 11px; }
+  .oscillation-svg .osc-energy-label, .oscillation-svg .osc-energy-val { font-size: 11px; }
 }

@@ -65,7 +65,17 @@ export function installPhoneTransport(main, signal) {
   row.before(home);
   // The scene may since have been wrapped in the sideways-scrolling box.
   const apply = () => { if (phone.matches) (stage.closest('.phone-stage') || stage).after(row); else home.after(row); };
-  phone.addEventListener('change', apply, { signal });
-  signal.addEventListener('abort', () => { home.after(row); home.remove(); });
+  // On a short screen the first line of buttons (Run) stays pinned just above the bottom navigation.
+  const pin = () => {
+    const run = row.querySelector('button'), nav = document.querySelector('.sidebar');
+    if (!phone.matches || !run || !nav) return;
+    const line = run.getBoundingClientRect().bottom - row.getBoundingClientRect().top + 8;
+    row.style.setProperty('--pin', `${Math.round(nav.offsetHeight - Math.max(0, row.offsetHeight - line))}px`);
+  };
+  const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(pin) : null;
+  watch?.observe(row);
+  phone.addEventListener('change', () => { apply(); pin(); }, { signal });
+  signal.addEventListener('abort', () => { watch?.disconnect(); home.after(row); home.remove(); });
   apply();
+  pin();
 }

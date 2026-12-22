@@ -90,6 +90,7 @@ body[data-theme='light'] .mechanics-scene--work .force-arrow {
 }
 
 .mechanics-scene--work #scene-caption {
+  transform: none;
   bottom: 8px !important;
   left: 12px;
   right: 12px;
@@ -184,6 +185,8 @@ body[data-theme='light'] .mechanics-scene--work .force-arrow {
 @media (max-width: 600px) {
   .mechanics-scene--work { min-height: 390px !important; }
   .mechanics-scene--work .motion-block .work-mass { font-size: 13px; }
-  .mechanics-scene--work .motion-block .work-speed { font-size: 10px; }
+  .mechanics-scene--work .motion-block .work-speed { font-size: 11px; }
   .work-svg .wk-label { font-size: 11px; }
+  .work-svg .wk-energy-title,
+  .work-svg .wk-energy-lbl { font-size: 11px; }
 }

@@ -60,7 +60,7 @@
 .em-direct-control input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--primary)}
 /* Lorentz: charged particle with sign, tangent velocity ⟂ force. Faraday: ⊗/⊙ flip with Φ, galvanometer needle ∝ I/Imax. */
 .em-particle.is-pos{fill:#148069;stroke:#fff;stroke-width:2.6}.em-particle.is-neg{fill:#c23b5a;stroke:#fff;stroke-width:2.6}
-.em-particle-sign{fill:#fff;font-size:15px;font-weight:900;pointer-events:none}
+#em-scene .em-particle-sign{fill:#fff;font-size:15px;font-weight:900;pointer-events:none}
 .em-velocity{stroke:#1d6fd6;stroke-width:4;stroke-linecap:round}.em-velocity-head{fill:#1d6fd6}
 .em-force{stroke:#d46b08;stroke-width:4;stroke-linecap:round;fill:none}.em-force-head{fill:#d46b08}
 body[data-theme='dark'] .em-force{stroke:#ffb84d}body[data-theme='dark'] .em-force-head{fill:#ffb84d}

@@ -61,8 +61,8 @@ export function mountHookeWorkbench(root, { progress } = {}) {
   root.innerHTML = `<section class="hw" aria-label="Bàn thí nghiệm lò xo Hooke">
     <header class="hw-heading"><div><p class="hw-eyebrow">CƠ HỌC · LỚP 10/12 · PHÒNG THÍ NGHIỆM TƯƠNG TÁC</p><h2>Lò xo & định luật Hooke</h2><p>Tự treo quả cân, kéo lò xo rồi thả. Quan sát lực, dao động và đọc thước ngay trên bàn thực nghiệm.</p></div><span class="hw-badge">Bàn thực nghiệm</span></header>
     <div class="hw-steps"><span><b>01</b> Gắn quả cân vào lò xo</span><span><b>02</b> Kéo vật xuống và thả</span><span><b>03</b> Đọc thước · Ghi kết quả</span></div>
-    <div class="hw-layout"><section class="hw-bench" aria-label="Bàn treo lò xo"><div class="hw-bench-top"><div><strong>GIÁ TREO LÒ XO</strong><small id="hw-stage-status">Đang ở vị trí cân bằng</small></div><div class="hw-toolbar"><button type="button" id="hw-play">⏸ Tạm dừng</button><button type="button" id="hw-equilibrate">⊙ Về cân bằng</button><label class="hw-toggle"><input type="checkbox" id="hw-vectors"> Vectơ lực</label></div></div>
-      <div class="hw-scene"><svg id="hw-svg" viewBox="0 0 800 510" role="img" aria-label="Bàn thí nghiệm. Kéo quả cân dọc theo lò xo để làm vật dao động. Dùng các nút quả cân phía dưới để thêm khối lượng.">
+    <div class="hw-layout"><section class="hw-bench" aria-label="Bàn treo lò xo"><div class="hw-bench-top"><div><strong>GIÁ TREO LÒ XO</strong><small id="hw-stage-status">Đang ở vị trí cân bằng</small></div><div class="hw-toolbar"><button type="button" id="hw-play">Tạm dừng</button><button type="button" id="hw-equilibrate">⊙ Về cân bằng</button><label class="hw-toggle"><input type="checkbox" id="hw-vectors"> Vectơ lực</label></div></div>
+      <div class="hw-scene"><svg id="hw-svg" viewBox="0 0 800 510" role="group" aria-label="Bàn thí nghiệm. Kéo quả cân dọc theo lò xo để làm vật dao động. Dùng các nút quả cân phía dưới để thêm khối lượng.">
         <defs><pattern id="hw-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="currentColor" stroke-opacity=".05"/></pattern><linearGradient id="hw-mass-gradient" x1="0" x2=".6" y1="0" y2="1"><stop stop-color="#7ee7d3"/><stop offset="1" stop-color="#229d9b"/></linearGradient></defs>
         <rect width="800" height="510" fill="url(#hw-grid)"/>
         <path d="M116 76V455M116 76H325M67 455H179" fill="none" stroke="var(--muted)" stroke-width="13" stroke-linecap="round"/>
@@ -86,7 +86,7 @@ export function mountHookeWorkbench(root, { progress } = {}) {
       <details class="hw-settings"><summary><strong>⚙ Cấu hình lò xo & dụng cụ</strong><span>Đổi lò xo, trọng trường, độ chia</span></summary><div class="hw-settings-content"><label>Lò xo<select id="spring-select">${SPRINGS.map(s=>`<option value="${s.id}">${s.label}</option>`).join('')}</select></label><label>Trọng trường<select id="gravity-select"><option value="9.81">Trái Đất · 9,81 m/s²</option><option value="1.62">Mặt Trăng · 1,62 m/s²</option><option value="3.71">Sao Hỏa · 3,71 m/s²</option></select></label><label>Thước<select id="ruler-select">${EQUIPMENT_CATALOG.filter(e=>e.type==='ruler').map(e=>`<option value="${e.id}">${e.label}</option>`).join('')}</select></label><label>Lực kế<select id="force-sensor-select">${EQUIPMENT_CATALOG.filter(e=>e.type==='force-sensor').map(e=>`<option value="${e.id}">${e.label}</option>`).join('')}</select></label><details><summary>Hiệu chuẩn điểm 0</summary><label>Lực kế<select id="force-zero-offset"><option value="-2">−2 độ chia</option><option value="-1">−1 độ chia</option><option value="0">Không lệch</option><option value="1">+1 độ chia</option><option value="2">+2 độ chia</option></select></label><label>Thước<select id="ruler-zero-offset"><option value="-2">−2 độ chia</option><option value="-1">−1 độ chia</option><option value="0">Không lệch</option><option value="1">+1 độ chia</option><option value="2">+2 độ chia</option></select></label><label class="hw-check"><input type="checkbox" id="calibration-compensate" checked> Bù lệch điểm 0 khi ghi số đo</label><p id="calibration-status" role="status" aria-live="polite"></p></details><button class="button secondary" id="hw-reset">Đặt lại điều kiện ban đầu</button></div></details>
       <details class="hw-help"><summary>❔ Vì sao vật dao động?</summary><p>Trọng lực kéo vật xuống, lực đàn hồi kéo vật lên. Hai lực bằng nhau tại <strong>x = mg/k</strong>. Khi kéo vật lệch khỏi vị trí đó và thả, hợp lực hướng vật trở lại. Mô hình có lực cản nên biên độ giảm dần. Sau khi vật đứng yên, đo độ dãn và lập đồ thị.</p><p><strong>Lưu ý:</strong> chiều dài lò xo trên hình được phóng đại để dễ thấy; độ dãn và lực hiển thị theo mô hình SI.</p></details>
     </aside></div>
-    <section class="hw-notebook"><div class="hw-notebook-header"><div><p class="hw-eyebrow">SỔ THÍ NGHIỆM</p><h3>Đo nhiều quả cân để tìm độ cứng k</h3><p>Chỉ kết nối những điểm đo của cùng một lò xo. Thay quả cân, chờ cân bằng rồi ghi lại.</p></div><span id="hw-count">0 phép đo</span></div><div class="hw-notebook-grid"><div class="hw-chart"><div id="hooke-graph"></div><p id="graph-summary"></p></div><div class="hw-data"><div class="table-scroll"><table><thead><tr><th>Lần</th><th>Lò xo</th><th>m (kg)</th><th>F (N)</th><th>Δℓ (m)</th><th>k (N/m)</th><th>u(k)</th></tr></thead><tbody id="hooke-table-body"></tbody></table></div></div></div></section>
+    <section class="hw-notebook"><div class="hw-notebook-header"><div><p class="hw-eyebrow">SỔ THÍ NGHIỆM</p><h3>Đo nhiều quả cân để tìm độ cứng k</h3><p>Chỉ kết nối những điểm đo của cùng một lò xo. Thay quả cân, chờ cân bằng rồi ghi lại.</p></div><span id="hw-count">0 phép đo</span></div><div class="hw-notebook-grid"><div class="hw-chart"><div id="hooke-graph"></div><p id="graph-summary"></p></div><div class="hw-data"><div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><thead><tr><th>Lần</th><th>Lò xo</th><th>m (kg)</th><th>F (N)</th><th>Δℓ (m)</th><th>k (N/m)</th><th>u(k)</th></tr></thead><tbody id="hooke-table-body"></tbody></table></div></div></div></section>
   </section>`;
   const svg = by(root, '#hw-svg');
   const weight = by(root, '#hw-mass');
@@ -107,7 +107,7 @@ export function mountHookeWorkbench(root, { progress } = {}) {
     state.motion = { mass: state.mass, stiffness: stiffness(), gravity: state.gravity, initialExtension: extension, initialVelocity: velocity, damping: .85 };
     state.elapsed = 0;
     state.playing = true;
-    setText('#hw-play', '⏸ Tạm dừng');
+    setText('#hw-play', 'Tạm dừng');
   }
   function renderScene() {
     const attached = state.mass > 0;
@@ -256,7 +256,7 @@ export function mountHookeWorkbench(root, { progress } = {}) {
     listen(button,'click',()=>{if(suppressClick){suppressClick=false;return;}addMass(amount);});
   });
   listen(by(root,'#hw-detach'),'click',()=>{state.mass=0;state.extension=0;stopMotion();renderScene();persist();setText('#equipment-status','Đã tháo tất cả quả cân. Chọn quả cân từ khay để treo lên lò xo.');});
-  listen(by(root,'#hw-play'),'click',()=>{state.playing=!state.playing;lastTick=0;setText('#hw-play',state.playing?'⏸ Tạm dừng':'▶ Tiếp tục');renderScene();});
+  listen(by(root,'#hw-play'),'click',()=>{state.playing=!state.playing;lastTick=0;setText('#hw-play',state.playing?'Tạm dừng':'▶ Tiếp tục');renderScene();});
   listen(by(root,'#hw-equilibrate'),'click',()=>{settle();setText('#equipment-status','Vật đã về trạng thái cân bằng; có thể đo và ghi kết quả.');});
   listen(by(root,'#hw-vectors'),'change',event=>{state.vectors=event.target.checked;renderScene();});
   for(const [id,key] of [['#spring-select','springId'], ['#gravity-select','gravity'], ['#ruler-select','rulerId'], ['#force-sensor-select','forceGaugeId'], ['#force-zero-offset','forceSteps'], ['#ruler-zero-offset','rulerSteps']]) {
@@ -272,7 +272,7 @@ export function mountHookeWorkbench(root, { progress } = {}) {
   listen(by(root,'#calibration-compensate'),'change',event=>{state.compensated=event.target.checked;renderCalibrationStatus();persist();});
   listen(by(root,'#hw-reset'),'click',()=>{
     Object.assign(state,{springId:defaultSettings.springId,mass:defaultSettings.mass,gravity:defaultSettings.gravity,rulerId:defaultSettings.rulerId,forceGaugeId:defaultSettings.forceGaugeId,forceSteps:0,rulerSteps:0,compensated:true,playing:true});
-    settle();syncConfig();persist();renderNotebook();setText('#hw-play','⏸ Tạm dừng');setText('#equipment-status','Đã đặt lại điều kiện ban đầu. Các số liệu đã ghi được giữ lại.');
+    settle();syncConfig();persist();renderNotebook();setText('#hw-play','Tạm dừng');setText('#equipment-status','Đã đặt lại điều kiện ban đầu. Các số liệu đã ghi được giữ lại.');
   });
   listen(by(root,'#record-measurement'),'click',()=>{
     if(!stable()){setText('#equipment-status','Chờ lò xo đứng yên hoặc nhấn “Về cân bằng” để đo chính xác.');return;}

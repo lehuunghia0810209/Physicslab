@@ -951,6 +951,13 @@ async function ensureBrowserServer() {
     await phone.goto(`${base}/#/simulation/newton`); await phone.locator('#newton-stage').waitFor(); await phone.waitForTimeout(300);
     assert.ok(await phone.evaluate(() => document.querySelector('#newton-stage').nextElementSibling?.matches('.playback-row')), 'phone: transport follows the scene');
     assert.ok(await phone.evaluate(() => { const block = document.querySelector('#newton-block'); block.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = document.querySelector('#nw-front').getBoundingClientRect(); return block.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'phone: the block centre is draggable');
+    // Run is above the bottom navigation on arrival, even on a short screen.
+    await phone.setViewportSize({ width: 360, height: 640 });
+    for (const id of ['ideal-gas', 'inclined-plane', 'friction', 'projectile-motion']) {
+      await phone.goto(`${base}/#/simulation/${id}`); await phone.locator('.sim-stage-toolbar').waitFor(); await phone.waitForTimeout(400);
+      const gap = await phone.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); return document.querySelector('.sidebar').getBoundingClientRect().top - document.querySelector('.playback-row,.mechanics-playback,.gas-playback').querySelector('button').getBoundingClientRect().bottom; });
+      assert.ok(gap >= 4, `phone 360x640 ${id}: Run is not covered (${Math.round(gap)} px free)`);
+    }
     await context.close();
   }
   ok('Phone: scenes keep readable labels, offer the whole view, and lab links open on the bench');

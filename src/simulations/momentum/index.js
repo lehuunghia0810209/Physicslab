@@ -50,7 +50,7 @@ const config = {
   ],
   graphHeading: 'Bảo toàn động lượng và biến thiên động năng',
   explain: model => model.approaching
-    ? `Va chạm tại t = ${Number(model.collisionTime.toFixed(2))} s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1.`
+    ? `Va chạm tại t = ${Number(model.collisionTime.toFixed(2)).toLocaleString('vi-VN')} s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1.`
     : 'Hai vật không tiến lại gần nhau với các vận tốc hiện tại nên không xảy ra va chạm trong mô phỏng.',
   assumptions: [
     'Va chạm thẳng một chiều, thời gian va chạm coi như tức thời.',
@@ -261,6 +261,7 @@ export function mount(main, context) {
 
     const sepPct = 18 + ((params.separation - 2) / 10) * 64;
     sepHandle.style.left = `${sepPct.toFixed(1)}%`;
+    sepHandle.style.top = `${stageW < 540 ? 174 : 178}px`;
     sepHandle.setAttribute('aria-valuenow', String(params.separation));
 
     const floorTop = stageH - 78;
@@ -286,7 +287,7 @@ export function mount(main, context) {
       svgParts.push(`<text class="mom-strobe-note" x="16" y="${(comp.before.y + comp.before.height + 16).toFixed(1)}">${strobeText}</text>`);
       svgParts.push(`<text class="mom-e-badge" x="${(stageW - 16).toFixed(1)}" y="${(comp.before.y + comp.before.height + 16).toFixed(1)}" text-anchor="end">${eLabel}</text>`);
     } else {
-      svgParts.push(`<text class="mom-strobe-note" x="${(stageW - 10).toFixed(1)}" y="${(comp.before.y + comp.before.height + 14).toFixed(1)}" text-anchor="end">Δt = ${format(strobe.dt)} s · e = ${format(params.restitution)}</text>`);
+      svgParts.push(`<text class="mom-strobe-note" x="${(stageW - 10).toFixed(1)}" y="${(comp.before.y + comp.before.height + 18).toFixed(1)}" text-anchor="end">Δt = ${format(strobe.dt)} s · e = ${format(params.restitution)}</text>`);
     }
 
     // 3. Equal-time strobe ghost outlines + rail dots (makes velocity change directly visible)

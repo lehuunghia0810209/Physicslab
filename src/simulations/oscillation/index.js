@@ -43,7 +43,7 @@ const config = {
     { key: 'velocity', label: 'Vận tốc · v–t', unit: 'm/s', role: 'blue' }
   ],
   graphHeading: 'Đồ thị dao động điều hòa',
-  explain: model => `ω = √(k/m) = ${Number(model.angularFrequency.toFixed(2))} rad/s; chu kỳ T = ${Number(model.period.toFixed(2))} s. Cơ năng không đổi khi bỏ qua ma sát.`,
+  explain: model => `ω = √(k/m) = ${Number(model.angularFrequency.toFixed(2)).toLocaleString('vi-VN')} rad/s; chu kỳ T = ${Number(model.period.toFixed(2)).toLocaleString('vi-VN')} s. Cơ năng không đổi khi bỏ qua ma sát.`,
   assumptions: [
     'Lò xo tuân theo định luật Hooke trong miền đàn hồi.',
     'Dao động không tắt dần; bỏ qua ma sát và lực cản.',
@@ -223,7 +223,7 @@ export function mount(main, context) {
     parts.push(`<rect class="osc-band" x="${leftAmp.toFixed(1)}" y="${bandTop.toFixed(1)}" width="${Math.max(2, rightAmp - leftAmp).toFixed(1)}" height="${(bandBottom - bandTop).toFixed(1)}" rx="6"/>`);
 
     // 2. Amplitude limit lines (-A and +A)
-    const ampLabelY = bandTop - 8;
+    const ampLabelY = compact ? bandTop - 10 : bandTop - 8;
     const ampGap = rightAmp - leftAmp;
     const showDetailedAmp = !compact && ampGap >= 150;
     const leftAmpTxt = showDetailedAmp ? `−A = −${format(params.amplitude)} m` : '−A';
@@ -233,9 +233,9 @@ export function mount(main, context) {
     parts.push(`<text class="osc-amp-label" x="${Math.max(12, leftAmp - 4).toFixed(1)}" y="${ampLabelY.toFixed(1)}" text-anchor="${ampGap < 120 ? 'end' : 'middle'}">${leftAmpTxt}</text>`);
     parts.push(`<text class="osc-amp-label" x="${Math.min(stageW - 12, rightAmp + 4).toFixed(1)}" y="${ampLabelY.toFixed(1)}" text-anchor="${ampGap < 120 ? 'start' : 'middle'}">${rightAmpTxt}</text>`);
 
-    // 3. Equilibrium marker (VTCB · x = 0) positioned cleanly above the band
+    // 3. Equilibrium marker (VTCB · x = 0) positioned cleanly above the band and ±A labels
     const eqPillW = compact ? 78 : 104;
-    const eqPillY = Math.max(48, bandTop - 32);
+    const eqPillY = compact ? Math.max(50, bandTop - 52) : Math.max(48, bandTop - 32);
     parts.push(`<line class="osc-eq-line" x1="${track.eqX.toFixed(1)}" x2="${track.eqX.toFixed(1)}" y1="${(eqPillY + 20).toFixed(1)}" y2="${(railY + 14).toFixed(1)}"/>`);
     parts.push(`<rect class="osc-eq-pill" x="${(track.eqX - eqPillW / 2).toFixed(1)}" y="${eqPillY.toFixed(1)}" width="${eqPillW}" height="20" rx="10"/>`);
     parts.push(`<text class="osc-eq-label" x="${track.eqX.toFixed(1)}" y="${(eqPillY + 13.5).toFixed(1)}" text-anchor="middle">${compact ? 'x = 0' : 'VTCB · x = 0'}</text>`);
@@ -271,8 +271,9 @@ export function mount(main, context) {
         const head = Math.min(11, actualLen * 0.45);
         parts.push(`<line class="osc-force-line" x1="${startX.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${(endX - fDir * head * 0.75).toFixed(1)}" y2="${fy.toFixed(1)}"/>`);
         parts.push(`<path class="osc-force-head" d="M${endX.toFixed(1)},${fy.toFixed(1)} L${(endX - fDir * head).toFixed(1)},${(fy - 5).toFixed(1)} L${(endX - fDir * head).toFixed(1)},${(fy + 5).toFixed(1)}Z"/>`);
-        const fLabelX = Math.max(54, Math.min(stageW - 54, (startX + endX) / 2));
-        parts.push(`<text class="osc-force-text" x="${fLabelX.toFixed(1)}" y="${(massTop - 10).toFixed(1)}" text-anchor="middle">${sub('F', 'đh')} = ${format(Math.abs(restoring))} N</text>`);
+        const fLabelX = compact ? track.eqX : Math.max(54, Math.min(stageW - 54, (startX + endX) / 2));
+        const fLabelY = compact ? eqPillY - 14 : massTop - 10;
+        parts.push(`<text class="osc-force-text" x="${fLabelX.toFixed(1)}" y="${fLabelY.toFixed(1)}" text-anchor="middle">${sub('F', 'đh')} = ${format(Math.abs(restoring))} N</text>`);
       }
     }
 

@@ -1,7 +1,7 @@
 :root {
   --ink: #183a40; --muted: #647b7d; --primary: #176a60; --primary-dark: #104d46;
   --mint: #a1e8ce; --bg: #f6f8f7; --surface: #fff; --surface-alt: #eef5f2; --line: #e2e9e6;
-  --amber: #b36c20; --blue: #356baf; --purple: #8553b0;
+  --amber: #a05d18; --blue: #356baf; --purple: #8553b0;
   --pve-force: #e39a31; --pve-friction: #6f91d8; --pve-velocity: #268f7e;
   --pve-field: #7d62b3; --pve-ray: #db7b43; --pve-measurement: #176a60; --pve-highlight: #f0b84f;
   --pve-positive: #c94f45; --pve-negative: #356baf; --pve-apparatus: #496a70; --pve-grid: #b9cbc7; --pve-focus: #126fbd;

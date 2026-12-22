@@ -33,6 +33,8 @@ body.presentation-mode :is(.viewport-panel, .mechanics-viewport, .wave-viewport,
   body.presentation-mode .mechanics-scene :is(.motion-block, .collision-block, .oscillator-mass, .force-label, #scene-caption, .oscillator-force b) { font-size: 17px; }
   /* A halo keeps letters readable where they cross grid lines, field symbols or rays; positions stay physical. */
   body.presentation-mode main :is(#inclined-scene, .projectile-scene, .mech-apparatus, .newton-svg) text { paint-order: stroke; stroke: #102a33; stroke-width: calc(var(--u) * 3.5); stroke-linejoin: round; }
+  /* Dark text on the light bench needs a light outline. */
+  body.presentation-mode main .newton-svg.newton-svg :is(.nw-ruler text, .nw-vec--weight text, #nw-mu-label) { stroke: #dcc49c; }
   body.presentation-mode main :is(#field-stage, #em-scene) text:not([font-size], .em-particle-sign) { paint-order: stroke; stroke: var(--surface, #fff); stroke-width: calc(var(--u) * 4); stroke-linejoin: round; }
   body.presentation-mode .mechanics-scene--oscillation .oscillator-center::before { font-size: 17px; }
 }

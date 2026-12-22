@@ -5,14 +5,18 @@ main:has(.sim-stage-toolbar) > .page-heading h1 { font-size: clamp(22px, 2.3vw, 
 main:has(.sim-stage-toolbar) > .page-heading h1 + p { margin-top: 4px; }
 main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
 
+/* Dragging across a scene must not paint its labels as selected text. */
+:is(#scene-container, #inclined-scene, .mechanics-scene, #newton-stage, #wave-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, .hw-scene, .lab15-canvas-frame) { -webkit-user-select: none; user-select: none; }
+
 @media (max-width: 599px) {
   main:has(.sim-stage-toolbar) > .page-heading { align-items: center; margin-bottom: 8px; }
   main:has(.sim-stage-toolbar) > .page-heading .eyebrow { display: none; }
   main:has(.sim-stage-toolbar) > .page-heading h1 { font-size: 19px; line-height: 1.25; }
   /* One short line on what to try; the full instructions stay under the stage. */
   main:has(.sim-stage-toolbar) > .page-heading p:not(.eyebrow) { font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  /* The bottom navigation already leads back to the library. */
-  main:has(.sim-stage-toolbar) > .page-heading a[href="#/simulations"] { display: none; }
+  /* The bottom navigation already leads to the library and the lessons. */
+  main:has(.sim-stage-toolbar) > .page-heading a:is([href="#/simulations"], [href="#/learning"]),
+  main:has(.sim-stage-toolbar) > .back-link { display: none; }
 
   /* Scene before the buttons that change it. */
   :is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }
@@ -39,4 +43,19 @@ main:has(.sim-stage-toolbar) .cwb-heading :is(.cwb-eyebrow, h2) { display: none;
   /* The page title already says this is the ideal gas model. */
   .gas-topline > .tag { display: none; }
   .gas-topline { justify-content: flex-end; margin: 0; min-height: 0; }
+}
+
+/* Short phones: Run stays above the bottom navigation (offset measured in phone-stage.js). `clip` keeps rounded corners without trapping sticky. */
+@media (max-width: 599px) {
+  main:has(.sim-stage-toolbar) :is(.playback-row, .mechanics-playback, .wave-playback, .em-playback, .gas-playback) { position: sticky; bottom: var(--pin, 0px); z-index: 6; background: var(--surface); }
+  main:has(.sim-stage-toolbar) :is(.viewport-panel, .inclined-visual, .mechanics-viewport, .gas-workbench, .em-workbench) { overflow: clip; }
+  .phone-stage-toggle { padding: 0 10px; white-space: nowrap; }
+  .sim-stage-toolbar { gap: 8px; }
+  .sim-stage-toolbar :is(.sim-mode-switch button, .sim-hint-toggle) { font-size: 13px; padding-inline: 9px; white-space: nowrap; }
+}
+
+/* The same numbers are already drawn in the scene; on phones and projectors the pill covered the ruler and energy bars. */
+body.presentation-mode .mechanics-scene:is(.mechanics-scene--collision, .mechanics-scene--oscillation, .mechanics-scene--work) #scene-caption { display: none; }
+@media (max-width: 599px) {
+  .mechanics-scene:is(.mechanics-scene--collision, .mechanics-scene--oscillation, .mechanics-scene--work) #scene-caption { display: none; }
 }

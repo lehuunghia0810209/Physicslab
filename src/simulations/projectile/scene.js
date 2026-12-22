@@ -80,13 +80,14 @@ export class ProjectileScene {
     this.position = p => [60 + p.x * this.scale, 354 - p.y * this.scale];
     const xmax = 790 / this.scale; const ymax = 285 / this.scale;
     this.grid.replaceChildren();
+    // The two zeros would sit behind the launcher, which stands at the origin.
     for (let x = 0, step = nice(xmax / 6); x <= xmax; x += step) {
       const px = 60 + x * this.scale;
-      this.grid.append(svg('line', { class: 'coordinate-grid', x1: px, x2: px, y1: 56, y2: 354 }), svg('text', { x: px, y: 378, 'text-anchor': 'middle' }, format(x, 0)));
+      this.grid.append(svg('line', { class: 'coordinate-grid', x1: px, x2: px, y1: 56, y2: 354 }), ...(x ? [svg('text', { x: px, y: 378, 'text-anchor': 'middle' }, format(x, 0))] : []));
     }
     for (let y = 0, step = nice(ymax / 4); y <= ymax; y += step) {
       const py = 354 - y * this.scale;
-      this.grid.append(svg('line', { class: 'coordinate-grid', x1: 60, x2: 855, y1: py, y2: py }), svg('text', { x: 46, y: py + 4, 'text-anchor': 'end' }, format(y, 0)));
+      this.grid.append(svg('line', { class: 'coordinate-grid', x1: 60, x2: 855, y1: py, y2: py }), ...(y ? [svg('text', { x: 46, y: py + 4, 'text-anchor': 'end' }, format(y, 0))] : []));
     }
     this.grid.append(
       svg('rect', { class: 'scene-ground-bar', x: 60, y: 354, width: 795, height: 14 }),

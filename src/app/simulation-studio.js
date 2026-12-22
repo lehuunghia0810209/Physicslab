@@ -98,7 +98,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  if(play&&scrubber&&scrubber.max==='1000'){
   const stepButton=document.createElement('button');
   stepButton.type='button';stepButton.className='button secondary';stepButton.dataset.simStep='';
-  stepButton.textContent='⏭ Bước';stepButton.title='Dừng và tiến một bước thời gian (1% quá trình)';
+  stepButton.textContent='Bước';stepButton.title='Dừng và tiến một bước thời gian (1% quá trình)';
   stepButton.setAttribute('aria-label','Tiến một bước thời gian');
   play.insertAdjacentElement('afterend',stepButton);
   stepButton.addEventListener('click',()=>{
@@ -139,7 +139,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
    }
    teacherStatus.textContent=`Đã khôi phục ${restored} thiết lập.`;
  },{signal:abort.signal});
- const topPause=document.createElement('button');topPause.type='button';topPause.className='button secondary teacher-top-pause';topPause.textContent='⏸ Dừng để phân tích';
+ const topPause=document.createElement('button');topPause.type='button';topPause.className='button secondary teacher-top-pause';topPause.textContent='Dừng để phân tích';
  topPause.title='Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)';
  toolbar.append(topPause);topPause.addEventListener('click',()=>teacher.querySelector('[data-teacher-pause]').click(),{signal:abort.signal});
  teacher.querySelector('[data-teacher-pause]').addEventListener('click',()=>{
