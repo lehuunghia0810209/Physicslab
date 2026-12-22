@@ -1,4 +1,5 @@
 /** Dark optics room bench for a thin convex lens, with principal rays and defocused screen front view. */
+import { still, wallLight, worktop } from './bench-kit.js';
 import { opticalBench } from '../../core/lab-16-physics.js';
 import { placeApparatus, contactShadow, whenApparatusReady } from '../../engines/apparatus.js';
 import { W, H, vi, clamp, line, dot, grip } from './bench-kit.js';
@@ -184,17 +185,21 @@ export function drawOpticalBench(c, P, opts = {}) {
   const C_RAY2 = '#f0e7d6';
 
   // 1) Calm neutral dark room + dark laboratory bench surface.
-  const room = c.createLinearGradient(0, 0, 0, 456);
-  room.addColorStop(0, '#14181a');
-  room.addColorStop(1, '#0d1011');
-  c.fillStyle = room;
-  c.fillRect(0, 0, W, 456);
+  still(c, 'breadboard 456', c => {
+    const room = c.createLinearGradient(0, 0, 0, 456);
+    room.addColorStop(0, '#14181a');
+    room.addColorStop(1, '#0d1011');
+    c.fillStyle = room;
+    c.fillRect(0, 0, W, 456);
 
-  const bench = c.createLinearGradient(0, 456, 0, H);
-  bench.addColorStop(0, '#1a1f21');
-  bench.addColorStop(1, '#121618');
-  c.fillStyle = bench;
-  c.fillRect(0, 456, W, H - 456);
+    const bench = c.createLinearGradient(0, 456, 0, H);
+    bench.addColorStop(0, '#1a1f21');
+    bench.addColorStop(1, '#121618');
+    c.fillStyle = bench;
+    c.fillRect(0, 456, W, H - 456);
+    const lit = wallLight(c, true, 456);
+    return worktop(c, 'breadboard', 456, .3) && lit;
+  });
   line(c, 0, 456, W, 456, '#2b3235', 1);
 
   // One quiet live status line at top-left (no title; strictly clear of badge x > 690, y < 48).

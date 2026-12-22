@@ -92,23 +92,57 @@ export function dot(c, x, y, r, fill, stroke, width = 1.5) {
   if (fill) { c.fillStyle = fill; c.fill(); }
   if (stroke) { c.strokeStyle = stroke; c.lineWidth = width; c.stroke(); }
 }
+const stills = new Map();
+/** Scenery that does not change between frames: painted once per theme and pixel scale, then stamped.
+    `paint` returns true once its Blender images have arrived; until then it paints straight to the bench. */
+export function still(c, key, paint) {
+  const m = c.getTransform?.(), scale = m ? Math.hypot(m.a, m.b) : 0, id = `${key} ${scale.toFixed(3)}`;
+  if (stills.has(id)) { c.drawImage(stills.get(id), 0, 0, W, H); return; }
+  if (!paint(c) || !scale || typeof document === 'undefined') return;
+  const layer = document.createElement('canvas');
+  layer.width = Math.round(W * scale); layer.height = Math.round(H * scale);
+  const g = layer.getContext('2d');
+  g.scale(layer.width / W, layer.height / H); paint(g);
+  if (stills.size > 5) stills.clear();
+  stills.set(id, layer);
+}
+/** Window light (day) or a lamp pool (night) on the plaster wall, rendered in Blender and kept faint: labels sit on it. */
+export function wallLight(c, dark, bottom = H) {
+  c.save(); c.beginPath(); c.rect(0, 0, W, bottom); c.clip(); c.globalAlpha = dark ? .8 : .34;
+  const placed = placeApparatus(c, dark ? 'wall-night' : 'wall-day', W / 2, H / 2);
+  c.restore();
+  return placed;
+}
+/** Worktop from its rear edge at `y` down to the bottom of the picture. */
+export function worktop(c, name, y, shade = 0) {
+  c.save(); c.beginPath(); c.rect(0, y, W, H - y); c.clip();
+  const placed = placeApparatus(c, name, W / 2, y);
+  if (placed && shade) { c.fillStyle = `rgba(16,21,20,${shade})`; c.fillRect(0, y, W, H - y); }
+  c.restore();
+  return placed;
+}
 /** Calm neutral wall (soft vertical tone) with an optional flat laboratory bench surface below `benchY`. */
 export function backdrop(c, P, benchY = null) {
+  still(c, `backdrop ${P.dark} ${benchY}`, layer => paintBackdrop(layer, P, benchY));
+}
+function paintBackdrop(c, P, benchY) {
   const wallH = benchY ?? H;
   const wall = c.createLinearGradient(0, 0, 0, wallH);
   wall.addColorStop(0, P.wallTop);
   wall.addColorStop(1, P.wallBottom);
   c.fillStyle = wall;
   c.fillRect(0, 0, W, wallH);
+  let ready = wallLight(c, P.dark, wallH);
   if (benchY !== null) {
     const lipH = 14;
     c.fillStyle = P.bench;
     c.fillRect(0, benchY, W, lipH);
     c.fillStyle = P.benchFront;
     c.fillRect(0, benchY + lipH, W, H - benchY - lipH);
+    ready = worktop(c, 'bench-grey', benchY, P.dark ? .84 : 0) && ready;
     line(c, 0, benchY, W, benchY, P.benchEdge, 1);
-    line(c, 0, benchY + lipH, W, benchY + lipH, P.edge, 1);
   }
+  return ready;
 }
 /** Straight vector with a crisp filled head; the tip is exactly (x2, y2). Shorter than 2 px draws nothing. */
 export function arrow(c, x, y, x2, y2, color, width = 2.5) {

@@ -28,6 +28,16 @@ Use `src/engines/apparatus.js`: `placeApparatus` (canvas), `apparatusMarkup` (SV
 Anything that is a reading (needles, scales, pointers, labels, rays, field lines, particles, the flame) is drawn live over the sprite, never baked in.
 `scripts/blender/render-hero.py` renders the home still life.
 
+Signature Edition additions (Dec 2026):
+
+- Cart wheels are separate sprites. Draw carts with `placeCart` / `cartMarkup`; the wheel angle comes from the distance travelled, never from a timer.
+- Bench tops and wall light are rendered plates. Paint them inside `still(c, key, paint)` (`bench-kit.js`) so static scenery is drawn once; put everything that changes the picture in the key.
+- Laboratory reset plays the scene back to the start (`benches/rewind.js`). Model time is already 0; each shown frame is a true state.
+- Equal-time marks sit on the rail or board, as dots. No ghost outlines of the object.
+- A close-up that is not to scale says so ("phóng to, minh họa"). Friction surfaces touch and never interpenetrate (`contactProfiles`).
+- A readout keeps value and unit on one line.
+- After changing how a scene looks, retake its cards in `public/sim-cards/` and `public/lab-cards/`, light and dark.
+
 ## Files
 
 `fonts.css` → `tokens.css` → `base.css` (elements, controls, instrument slider) → `shell.css` (header, phone tabs, search) → `stage.css` (parts shared by all simulations). Pages own their own file.

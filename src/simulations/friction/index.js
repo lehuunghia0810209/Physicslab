@@ -9,9 +9,10 @@ import { normalizePointerX, quantizeParameter } from '../../core/direct-manipula
 import { parameterFromDragDelta } from '../../core/hands-on-mechanics.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
 import { apparatusMarkup } from '../../engines/apparatus.js';
+import { contactProfiles } from './scene-layout.js';
 
 const sym = s => `<tspan class="fr-sym">${s}</tspan>`;
-const sub = (base, small) => `${sym(base)}<tspan class="fr-sub" dy="3">${small}</tspan><tspan dy="-3"></tspan>`;
+const sub = (base, small) => `${sym(base)}<tspan class="fr-sub" dy="3">${small}</tspan><tspan dy="-3">&#8203;</tspan>`;
 
 const SURFACE_NAMES = { smooth: 'Thép nhẵn', wood: 'Gỗ bào', rough: 'Nỉ thô' };
 
@@ -112,7 +113,7 @@ export function mount(main, context) {
               <span class="motion-floor" aria-hidden="true"></span>
             </div>
             <svg class="friction-svg" id="friction-svg" aria-hidden="true">
-              <defs><radialGradient id="fr-shadow"><stop offset="0" stop-color="#0b1211" stop-opacity=".34"/><stop offset="1" stop-color="#0b1211" stop-opacity="0"/></radialGradient></defs>
+              <defs><radialGradient id="fr-shadow"><stop offset="0" stop-color="#0b1211" stop-opacity=".34"/><stop offset="1" stop-color="#0b1211" stop-opacity="0"/></radialGradient><clipPath id="fr-loupe-clip"><circle/></clipPath></defs>
               <g id="fr-surface-layer"></g>
               <g id="fr-apparatus-layer"></g>
               <g id="fr-vectors-layer" data-pve-layer="vectors"></g>
@@ -153,6 +154,7 @@ export function mount(main, context) {
   const apparatusLayer = $('#fr-apparatus-layer');
   const vectorsLayer = $('#fr-vectors-layer');
   const scaleLayer = $('#fr-scale-layer');
+  const loupeClip = $('#fr-loupe-clip circle');
   const block = $('#motion-block');
   const forceArrow = $('.force-arrow');
   const play = $('#play');
@@ -211,6 +213,33 @@ export function mount(main, context) {
     progress.session(config.id, { parameters: { ...params }, time: timeline.state.get().time });
   }
 
+  // Magnified contact: two rough profiles that mesh at rest and ride over each other when sliding.
+  // The lift is solved from the profiles, so they touch without ever passing through each other.
+  function drawContactLoupe(parts, surfaceParts, state, { cx, s, bw, restY, blockTop, isHolding, narrow, surfaceKind }) {
+    const r = narrow ? 34 : clamp(stageH * 0.16, 48, 76);
+    const lx = s > 0 ? stageW - r - 18 : r + 18;
+    const ly = narrow ? r + 14 : Math.max(r + 14, blockTop - r * 0.2);
+    const limit = model.staticFrictionLimit;
+    // At rest only the elastic give of the asperities, growing with the pull (exaggerated).
+    const shift = isHolding ? s * 1.6 * (limit > 0 ? Math.min(1, Math.abs(params.force) / limit) : 0) : state.position * 60;
+    const contact = contactProfiles(r, { smooth: 1.4, wood: 5, rough: 9 }[surfaceKind] * r / 60, shift);
+    const outline = key => contact.map(p => `${(lx + p.x).toFixed(1)},${(ly - p[key]).toFixed(1)}`).join(' L');
+    const dots = contact.filter((p, i) => p.upper - p.lower < 0.22 && (i % 4 === 0 || !(contact[i - 1]?.upper - contact[i - 1]?.lower < 0.22)));
+    const edge = cx + s * bw * 0.36;
+    surfaceParts.push(`<path class="fr-loupe-lead" d="M${edge.toFixed(1)},${restY} L${(lx - s * r * 0.72).toFixed(1)},${(ly + r * 0.7).toFixed(1)}"/>`);
+    parts.push(`<circle class="fr-loupe-spot" cx="${edge.toFixed(1)}" cy="${restY}" r="5"/>`
+      + `<g clip-path="url(#fr-loupe-clip)"><circle class="fr-loupe-air" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/>`
+      + `<path class="fr-loupe-slab" d="M${outline('lower')} L${(lx + r).toFixed(1)},${(ly + r).toFixed(1)} L${(lx - r).toFixed(1)},${(ly + r).toFixed(1)} Z"/>`
+      + `<path class="fr-loupe-block" d="M${outline('upper')} L${(lx + r).toFixed(1)},${(ly - r).toFixed(1)} L${(lx - r).toFixed(1)},${(ly - r).toFixed(1)} Z"/>`
+      + dots.map(p => `<circle class="fr-loupe-touch" cx="${(lx + p.x).toFixed(1)}" cy="${(ly - p.lower).toFixed(1)}" r="2"/>`).join('') + '</g>'
+      + `<circle class="fr-loupe-rim" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/>`);
+    loupeClip.setAttribute('cx', lx.toFixed(1));
+    loupeClip.setAttribute('cy', ly.toFixed(1));
+    loupeClip.setAttribute('r', r.toFixed(1));
+    if (!narrow) parts.push(`<text class="fr-loupe-note" x="${(lx - s * (r + 10)).toFixed(1)}" y="${(ly - r + 16).toFixed(1)}" text-anchor="${s > 0 ? 'end' : 'start'}">${isHolding ? 'Các gờ nhám cài vào nhau' : 'Các gờ nhám trượt qua nhau'}</text>`
+      + `<text class="fr-loupe-note" x="${(lx - s * (r + 10)).toFixed(1)}" y="${(ly - r + 33).toFixed(1)}" text-anchor="${s > 0 ? 'end' : 'start'}">(phóng to, minh họa)</text>`);
+  }
+
   function renderScene(state) {
     lastState = state;
     const travel = Math.max(model.maxDistance, Math.abs(model.at(model.duration).position));
@@ -234,8 +263,12 @@ export function mount(main, context) {
     const force = params.force;
     const s = force >= 0 ? 1 : -1;
 
-    const maxTravel = Math.max(36, stageW * 0.30);
-    const cx = clamp(stageW * 0.5 + ratio * maxTravel, bw / 2 + 14, stageW - bw / 2 - 14);
+    // The lane is sized so the whole dynamometer, ring included, stays in frame at the end of the run.
+    const dynScale = clamp((stageW - bw - 44) / 530, 0.58, 1.18);
+    const laneEnd = stageW - 67.5 * blockScale - 262 * dynScale;
+    const laneStart = Math.min(laneEnd, Math.max(bw / 2 + (narrow ? 44 : 64), laneEnd - stageW * 0.30));
+    const lane = laneStart + Math.abs(ratio) * (laneEnd - laneStart);
+    const cx = s > 0 ? lane : stageW - lane;
     const cy = restY - bh * 0.5;
     const blockTop = restY - bh;
 
@@ -294,7 +327,6 @@ export function mount(main, context) {
     // Dynamometer hooked to the block's brass ring, pulling along direction s.
     const hookX = cx + s * 67.5 * blockScale;
     const hookY = restY - 30.6 * blockScale;
-    const dynScale = clamp((stageW - bw - 44) / 530, 0.58, 1.18);
     apparatusParts.push(apparatusMarkup('dynamometer', hookX.toFixed(1), hookY.toFixed(1), {
       scaleX: Number((s * dynScale).toFixed(4)),
       scaleY: Number(dynScale.toFixed(4))
@@ -439,11 +471,11 @@ export function mount(main, context) {
     }
 
     // Friction vector along the block–slab contact interface.
-    const fStart = cx + fSign * bw * 0.35;
+    const fStart = cx + fSign * bw * 0.5;
     const fMaxFric = Math.max(18, fSign > 0 ? stageW - fStart - 24 : fStart - 24);
     const vFric = buildVec(fStart, restY, fMag * k, fSign > 0 ? 0 : Math.PI, isHolding ? 'fr-friction is-static' : 'fr-friction', fMaxFric, 11);
     if (vFric.visible) {
-      const fx = clamp(vFric.ex + fSign * 8, 14, stageW - 14);
+      const fx = fSign > 0 ? Math.min(vFric.ex + 8, stageW - 42) : Math.max(vFric.ex - 8, 42);
       vectorParts.push(`<text class="fr-label fr-friction" x="${fx.toFixed(1)}" y="${(restY - 8).toFixed(1)}" text-anchor="${fSign > 0 ? 'start' : 'end'}">${sub('F', isHolding ? 'msn' : 'mst')}</text>`);
     }
 
@@ -461,6 +493,8 @@ export function mount(main, context) {
       const pSide = -fSign;
       vectorParts.push(`<text class="fr-label fr-weight" x="${(cx + pSide * 10).toFixed(1)}" y="${(vWeight.ey + 2).toFixed(1)}" text-anchor="${pSide > 0 ? 'start' : 'end'}">${sym('P')}</text>`);
     }
+
+    drawContactLoupe(apparatusParts, surfaceParts, state, { cx, s, bw, restY, blockTop, isHolding, narrow, surfaceKind });
 
     // Parallel ΣF and a arrows above the block when sliding.
     if (!isHolding && Math.abs(state.netForce) > 1e-6) {

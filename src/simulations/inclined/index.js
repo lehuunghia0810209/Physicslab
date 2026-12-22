@@ -18,6 +18,8 @@ import {
   clampLabelPoint
 } from './scene-layout.js';
 
+const STROBE_STEPS = 8;
+
 function labelBox(x, y, anchor, plainLen) {
   const w = Math.max(18, plainLen * 7.6);
   const left = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
@@ -65,13 +67,14 @@ export function mount(main, context) {
     <svg id="inclined-scene" viewBox="0 0 ${INCLINED_VIEW.width} ${INCLINED_VIEW.height}" role="group" aria-label="Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt">
       <defs>
         <radialGradient id="inc-shadow"><stop offset="0" stop-color="#0b1211" stop-opacity=".30"/><stop offset="1" stop-color="#0b1211" stop-opacity="0"/></radialGradient>
+        <linearGradient id="inc-dock-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1211" stop-opacity=".26"/><stop offset=".16" stop-color="#0b1211" stop-opacity=".04"/><stop offset="1" stop-color="#0b1211" stop-opacity=".12"/></linearGradient>
       </defs>
       <g id="inclined-workshop-env" aria-hidden="true">
-        <rect x="0" y="318" width="${INCLINED_VIEW.width}" height="42" class="inc-floor"/>
-        <line x1="0" y1="318" x2="${INCLINED_VIEW.width}" y2="318" class="inc-floor-line"/>
+        <rect x="-600" y="318" width="${INCLINED_VIEW.width + 1200}" height="300" class="inc-floor"/>
+        <line x1="-600" y1="318" x2="${INCLINED_VIEW.width + 600}" y2="318" class="inc-floor-line"/>
       </g>
       <g id="inclined-dock" aria-hidden="true"></g>
-      <path id="ramp-face" class="ramp-face"/><g id="inclined-structure" aria-hidden="true"></g><path id="ramp-surface" class="ramp-surface"/><g id="inclined-ticks"></g><path id="inclined-stop" class="inclined-stop"/><path id="inclined-stop-pad" class="inc-stop-pad" aria-hidden="true"/>
+      <path id="ramp-face" class="ramp-face"/><g id="inclined-structure" aria-hidden="true"></g><path id="ramp-surface" class="ramp-surface"/><g id="inclined-ticks"></g><g id="inclined-strobe" aria-hidden="true"></g><path id="inclined-stop" class="inclined-stop"/><path id="inclined-stop-pad" class="inc-stop-pad" aria-hidden="true"/>
       <path id="inclined-angle-arc" class="inclined-angle-arc"/><text id="inclined-angle-arc-label" class="inclined-angle-arc-label"></text><line id="inclined-angle-leader" class="inclined-angle-leader"/>
       <g id="inclined-moving-block">
         <ellipse cx="0" cy="1.5" rx="45" ry="4.5" fill="url(#inc-shadow)"/>
@@ -81,7 +84,7 @@ export function mount(main, context) {
       <g id="inclined-vector-markers"></g>
       <g id="inclined-cart-grip" tabindex="0" role="slider" aria-label="Di chuyển thùng gỗ đến vị trí thả trên ván" aria-valuemin="0" aria-valuemax="9.5" aria-valuenow="0"><circle r="28" class="inclined-cart-hit"/><circle r="9" class="inclined-cart-ring"/><circle r="2.2" class="inclined-grip-dot"/></g>
       <g id="inclined-grip" tabindex="0" role="slider" aria-label="Kéo lên hoặc xuống để đổi góc dốc" aria-valuemin="5" aria-valuemax="80" aria-valuenow="30"><circle r="28" class="inclined-grip-hit"/><circle r="10" class="inclined-grip-ring"/><circle r="2.5" class="inclined-grip-dot"/></g>
-      <text id="inclined-angle-text" class="inclined-angle-text"></text><text x="16" y="22" class="inclined-info">Ván 10 m, bỏ qua lực cản khí</text>
+      <text id="inclined-angle-text" class="inclined-angle-text"></text><text x="16" y="22" class="inclined-info">Ván 10 m, bỏ qua lực cản khí</text><text id="inclined-strobe-label" x="16" y="40" class="inclined-info"></text>
     </svg>
     <p class="inclined-gesture-hint">Kéo vòng ở mép bục để chỉnh góc dốc · kéo vòng trên thùng gỗ để chọn vị trí thả.</p>
   </div>
@@ -115,7 +118,7 @@ export function mount(main, context) {
 
     // Simple quiet loading dock / delivery-truck bed whose deck height follows the plank's upper end.
     const dockX = end.x;
-    const dockW = INCLINED_VIEW.width - dockX + 2;
+    const dockW = INCLINED_VIEW.width - dockX + 600; // runs past the frame on wide stages
     const deckH = Math.min(14, Math.max(8, start.y - end.y));
     const wallY = end.y + deckH;
     const wallH = Math.max(0, start.y - wallY);
@@ -124,9 +127,11 @@ export function mount(main, context) {
       + (wallH > 1
         ? `<rect class="inc-dock-wall" x="${(dockX + 6).toFixed(1)}" y="${wallY.toFixed(1)}" width="${Math.max(0, dockW - 6).toFixed(1)}" height="${wallH.toFixed(1)}"/>`
           + `<rect class="inc-dock-bumper" x="${(dockX + 1).toFixed(1)}" y="${wallY.toFixed(1)}" width="5" height="${Math.min(30, wallH).toFixed(1)}" rx="1"/>`
+          + `<rect x="${(dockX + 6).toFixed(1)}" y="${wallY.toFixed(1)}" width="${Math.max(0, dockW - 6).toFixed(1)}" height="${wallH.toFixed(1)}" fill="url(#inc-dock-shade)"/>`
+          + [62, 124, 186, 248].map(x => `<path class="inc-dock-joint" d="M${(dockX + x).toFixed(1)} ${wallY.toFixed(1)}V${start.y}"/>`).join('')
         : '')
       + `<rect class="inc-dock-deck" x="${(dockX - 2).toFixed(1)}" y="${end.y.toFixed(1)}" width="${(dockW + 2).toFixed(1)}" height="${deckH.toFixed(1)}" rx="1"/>`
-      + `<line class="inc-dock-edge" x1="${(dockX - 2).toFixed(1)}" y1="${end.y.toFixed(1)}" x2="${INCLINED_VIEW.width}" y2="${end.y.toFixed(1)}"/>`;
+      + `<line class="inc-dock-edge" x1="${(dockX - 2).toFixed(1)}" y1="${end.y.toFixed(1)}" x2="${INCLINED_VIEW.width + 600}" y2="${end.y.toFixed(1)}"/>`;
     setMarkup(main.querySelector('#inclined-dock'), dockMarkup);
 
     // Blender beech ramp board scaled to the exact ramp length.
@@ -152,6 +157,16 @@ export function mount(main, context) {
       return `<line x1="${(tx + ox).toFixed(1)}" y1="${(ty + oy).toFixed(1)}" x2="${tickEndX.toFixed(1)}" y2="${tickEndY.toFixed(1)}" class="inclined-tick"/>` + labelMarkup;
     }).join('');
     setMarkup(main.querySelector('#inclined-ticks'), ticks);
+
+    // Positions at equal time steps: the gaps widen because the crate speeds up.
+    const slideTime = model.moving ? animation.duration : 0;
+    let strobe = '';
+    for (let i = 0; slideTime > 0 && i <= STROBE_STEPS && i * slideTime / STROBE_STEPS < time - 1e-6; i++) {
+      const f = animation.at(i * slideTime / STROBE_STEPS).position / TRACK_LENGTH;
+      strobe += `<circle cx="${(end.x + (stop.x - end.x) * f - nx * 7).toFixed(1)}" cy="${(end.y + (stop.y - end.y) * f - ny * 7).toFixed(1)}" r="3" class="inclined-strobe-dot"/>`;
+    }
+    setMarkup(main.querySelector('#inclined-strobe'), strobe);
+    main.querySelector('#inclined-strobe-label').textContent = strobe ? `Dấu vị trí mỗi Δt = ${format(slideTime / STROBE_STEPS)} s` : '';
 
     // End-stop at foot of track (10 m).
     const sx = stop.x - BLOCK_HALF_W * cos, sy = stop.y + BLOCK_HALF_W * sin;
@@ -237,16 +252,16 @@ export function mount(main, context) {
         { left: gripPt.x - 18, right: gripPt.x + 18, top: gripPt.y - 18, bottom: gripPt.y + 18 },
         { left: cartPt.x - 14, right: cartPt.x + 14, top: cartPt.y - 14, bottom: cartPt.y + 14 },
         { left: INCLINED_VIEW.width - 78, right: INCLINED_VIEW.width - 6, top: 6, bottom: 34 },
-        { left: 8, right: 215, top: 6, bottom: 32 }
+        { left: 8, right: 215, top: 6, bottom: 48 }
       ];
       if (traveled <= .72) obstacles.push(labelBox(arcLabelX, arcLabelY, 'start', 2));
 
       const specs = [
-        { key: 'px', x: cx, y: cy, dx: ux, dy: uy, len: pxLen, cls: 'inclined-component', label: '<tspan class="inc-sym">P</tspan><tspan class="it-sub" dy="3">x</tspan><tspan dy="-3"></tspan>', plain: 'Px' },
-        { key: 'py', x: cx, y: cy, dx: ix, dy: iy, len: pyLen, cls: 'inclined-component', label: '<tspan class="inc-sym">P</tspan><tspan class="it-sub" dy="3">y</tspan><tspan dy="-3"></tspan>', plain: 'Py' },
+        { key: 'px', x: cx, y: cy, dx: ux, dy: uy, len: pxLen, cls: 'inclined-component', label: '<tspan class="inc-sym">P</tspan><tspan class="it-sub" dy="3">x</tspan><tspan dy="-3">&#8203;</tspan>', plain: 'Px' },
+        { key: 'py', x: cx, y: cy, dx: ix, dy: iy, len: pyLen, cls: 'inclined-component', label: '<tspan class="inc-sym">P</tspan><tspan class="it-sub" dy="3">y</tspan><tspan dy="-3">&#8203;</tspan>', plain: 'Py' },
         { key: 'p', x: cx, y: cy, dx: 0, dy: 1, len: pLen, cls: 'inclined-gravity', label: '<tspan class="inc-sym">P</tspan>', plain: 'P' },
         { key: 'n', x: block.x, y: block.y, dx: nx, dy: ny, len: pyLen, cls: 'inclined-normal', label: '<tspan class="inc-sym">N</tspan>', plain: 'N' },
-        { key: 'f', x: block.x, y: block.y, dx: -ux, dy: -uy, len: state.friction * k, cls: state.frictionKind === 'static' ? 'inclined-friction is-static' : 'inclined-friction', label: `<tspan class="inc-sym">F</tspan><tspan class="it-sub" dy="3">ms${state.frictionKind === 'kinetic' ? 't' : 'n'}</tspan><tspan dy="-3"></tspan>`, plain: 'Fmsn' },
+        { key: 'f', x: block.x, y: block.y, dx: -ux, dy: -uy, len: state.friction * k, cls: state.frictionKind === 'static' ? 'inclined-friction is-static' : 'inclined-friction', label: `<tspan class="inc-sym">F</tspan><tspan class="it-sub" dy="3">ms${state.frictionKind === 'kinetic' ? 't' : 'n'}</tspan><tspan dy="-3">&#8203;</tspan>`, plain: 'Fmsn' },
         { key: 'q', x: block.x + ux * BLOCK_HALF_W + nx * 12, y: block.y + uy * BLOCK_HALF_W + ny * 12, dx: -ux, dy: -uy, len: state.stopForce * k, cls: 'inclined-stop-force', label: '<tspan class="inc-sym">Q</tspan>', plain: 'Q' }
       ];
 

@@ -8,7 +8,9 @@
 .simulation-measurement-panel .table-scroll{max-width:100%;overflow:auto;border-block:1px solid var(--line-strong);max-height:300px}
 .simulation-measurement-panel table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
 .simulation-measurement-panel :is(th,td){padding:10px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.simulation-measurement-panel td{min-width:7ch}
 .simulation-measurement-panel th{position:sticky;top:0;background:var(--bg);color:var(--muted);font-weight:500}
+.simulation-measurement-panel th var{font-family:var(--font-science);font-style:italic}
 .simulation-measurement-panel .empty-cell{text-align:center;white-space:normal;color:var(--muted);padding:22px}
 .simulation-measurement-panel>details{margin:0;min-width:0;border-top:1px solid var(--line)}
 .simulation-measurement-panel summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:500}

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public" / "kit"
@@ -23,7 +23,7 @@ R90 = math.radians(90)
 
 
 # ── studio ────────────────────────────────────────────────────────────────
-def studio(samples=96):
+def studio(samples=160):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = "CYCLES"
@@ -64,8 +64,8 @@ def studio(samples=96):
     for p, v in ((0.44, 0.13), (0.5, 0.36), (0.56, 0.8), (0.68, 0.34), (0.82, 0.66)):
         e = els.new(p)
         e.color = (v, v * 1.01, v * 1.03, 1)
-    bg.inputs["Strength"].default_value = 0.75
-    for loc, energy, size in (((-22, -30, 38), 11000, 14), ((30, -10, 16), 2600, 10), ((4, 26, 26), 3000, 12), ((-6, -70, 14), 16000, 34)):
+    bg.inputs["Strength"].default_value = 0.6
+    for loc, energy, size in (((-24, -26, 40), 15000, 9), ((34, -8, 14), 2200, 8), ((10, 30, 24), 5200, 10), ((-6, -70, 14), 9500, 30)):
         light = bpy.data.lights.new("softbox", "AREA")
         light.energy, light.size = energy, size
         ob = bpy.data.objects.new("softbox", light)
@@ -125,7 +125,7 @@ def mat(colour, metal=0.0, rough=0.4, coat=0.0, bump=0.0, bump_scale=6.0, grain=
 
 alu = lambda: mat("c9ced1", 1, 0.3, bump=0.05, bump_scale=3, stretch=(0.05, 4, 8))
 steel = lambda: mat("b4babd", 1, 0.16)
-dark = lambda: mat("23282a", 0.1, 0.34, 0.4)
+dark = lambda: mat("23282a", 0.35, 0.44, 0.1)
 enamel = lambda: mat("66716f", 0.1, 0.36, 0.5, bump=0.35, bump_scale=2.2)      # hammertone instrument grey
 brass = lambda: mat("e6bc62", 1, 0.24)
 copper = lambda: mat("c96f3a", 1, 0.22)
@@ -133,11 +133,35 @@ rubber = lambda: mat("191b1c", 0, 0.75)
 cream = lambda: mat("f4f2ea", 0, 0.5)
 beech = lambda: mat("d6a871", 0, 0.45, 0.25, grain="b07c45", bump_scale=1.1, stretch=(0.1, 1.2, 2.6), bump=0.05)
 walnut = lambda: mat("9a6a42", 0, 0.45, 0.3, grain="66411f", bump_scale=1.0, stretch=(0.14, 1.2, 2.6), bump=0.05)
-teal = lambda: mat("1c8a79", 0.35, 0.3, 0.5)
-orange = lambda: mat("d8582b", 0.25, 0.32, 0.5)
+teal = lambda: mat("1c8a79", 0.6, 0.4, bump=0.03, bump_scale=9)      # bead-blasted anodising, not gloss paint
+orange = lambda: mat("d8582b", 0.5, 0.42, bump=0.03, bump_scale=9)
 red = lambda: mat("c2321f", 0.05, 0.3, 0.6)
 blue = lambda: mat("22559c", 0.05, 0.3, 0.6)
 glass = lambda: mat("f2fbfb", 0, 0.22, glass=1.0)
+
+
+def clear_glass(tint="eaf4f3", body=0.1):
+    """Thin laboratory glass: see-through, brighter and more reflective towards the rim."""
+    key = ("clear", tint, body)
+    if key in MATS:
+        return MATS[key]
+    m = bpy.data.materials.new("clear")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out, mix, tr, gl = (nt.nodes.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeMixShader", "ShaderNodeBsdfTransparent", "ShaderNodeBsdfGlossy"))
+    lw, mr = nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
+    tr.inputs[0].default_value = lin(tint)
+    gl.inputs["Roughness"].default_value = 0.07
+    lw.inputs["Blend"].default_value = 0.35
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = body, 0.85
+    nt.links.new(lw.outputs["Facing"], mr.inputs[0])
+    nt.links.new(mr.outputs[0], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(gl.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    MATS[key] = m
+    return m
 
 
 # ── primitives ────────────────────────────────────────────────────────────
@@ -227,7 +251,7 @@ def lathe(profile, m, x=0.0, y=0.0, z=0.0, axis="z"):
 
 
 # ── render ────────────────────────────────────────────────────────────────
-def shoot(name, pitch=9, shadow=False, pad=0.25):
+def shoot(name, pitch=9, shadow=False, pad=0.25, scale=SCALE, frame=None):
     s = bpy.context.scene
     bpy.context.view_layer.update()
     p = math.radians(pitch)
@@ -247,6 +271,8 @@ def shoot(name, pitch=9, shadow=False, pad=0.25):
         bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
         bpy.context.object.is_shadow_catcher = True
         x0, x1, y0 = x0 - 1.4, x1 + 1.8, y0 - 0.5
+    if frame:
+        x0, x1, y0, y1 = frame
     w, h = x1 - x0, y1 - y0
     cam = bpy.data.cameras.new("cam")
     cam.type, cam.ortho_scale, cam.clip_end = "ORTHO", max(w, h), 500
@@ -256,7 +282,7 @@ def shoot(name, pitch=9, shadow=False, pad=0.25):
     ob.location = centre + Vector((0, -math.cos(p), math.sin(p))) * 120
     ob.rotation_euler = (R90 - p, 0, 0)
     s.camera = ob
-    s.render.resolution_x, s.render.resolution_y = round(w * 10 * SCALE), round(h * 10 * SCALE)
+    s.render.resolution_x, s.render.resolution_y = round(w * 10 * scale), round(h * 10 * scale)
     OUT.mkdir(parents=True, exist_ok=True)
     s.render.filepath = str(OUT / f"{name}.webp")
     bpy.ops.render.render(write_still=True)
@@ -268,36 +294,56 @@ def shoot(name, pitch=9, shadow=False, pad=0.25):
 
 # ── instruments ───────────────────────────────────────────────────────────
 def cart(body):
-    """Dynamics cart, 120 px long; origin between the wheels on the rail. The front plate is left clear for the mass."""
-    box(0, 0, 1.5, 11.6, 5.2, 3.0, body, 0.45)
-    box(0, 0, 4.5, 10.6, 4.4, 0.5, alu(), 0.12)
+    """Dynamics cart, 120 px long; origin between the wheels on the rail. The front plate is left clear for the mass.
+    The turning wheels are the separate sprite "cart-wheel", laid over the front pair."""
+    box(0, 0, 1.7, 11.2, 4.7, 2.8, body, 0.3)
+    for z in (1.95, 4.05):                                              # extrusion ribs along the sides
+        box(0, -2.4, z, 11.2, 0.16, 0.2, body, 0.05)
+    for x in (-5.55, 5.55):                                             # end plates
+        box(x, 0, 1.5, 0.45, 5.0, 3.15, dark(), 0.12)
+        screw(x, -2.5, 2.1, r=0.17), screw(x, -2.5, 4.1, r=0.17)
+    box(0, 0, 4.5, 10.8, 4.6, 0.32, alu(), 0.08)                        # tray with a milled channel
+    for y in (-2.1, 2.1):
+        box(0, y, 4.8, 10.8, 0.28, 0.42, alu(), 0.06)
     for x in (-4.6, 4.6):
-        box(x, 0, 5.0, 0.7, 4.4, 1.1, alu(), 0.12)
-    box(0, -2.62, 1.9, 7.4, 0.12, 2.2, dark(), 0.05)
+        box(x, 0, 4.8, 0.55, 4.0, 1.15, alu(), 0.1)
+        screw(x, -2.02, 5.4, r=0.17)
+    box(0, -2.52, 1.95, 7.4, 0.14, 2.2, dark(), 0.06)
+    for x in (-3.35, 3.35):
+        screw(x, -2.62, 2.25, r=0.13), screw(x, -2.62, 3.85, r=0.13)
     for x in (-5.95, 5.95):
-        cyl(x, 0, 2.7, 0.55, 0.5, rubber(), "x", 0.15)
+        cyl(x, 0, 2.7, 0.3, 0.7, steel(), "x", 0.05)
+        cyl(x * 1.02, 0, 2.7, 0.58, 0.34, rubber(), "x", 0.12)
     for x in (-3.9, 3.9):
+        box(x, 0, 0.75, 1.5, 4.3, 1.3, dark(), 0.12)
         for y in (-2.1, 2.1):
-            cyl(x, y, 1.25, 1.25, 0.6, rubber(), "y", 0.2)
-            cyl(x, y - 0.32, 1.25, 0.78, 0.12, steel(), "y", 0.05)
-            cyl(x, y - 0.42, 1.25, 0.22, 0.12, dark(), "y", 0.03)
+            wheel(x, y)
 
 
 def weight(w, h):
-    cyl(0, 0, 0, w, h, brass(), bevel=0.16)
-    cyl(0, 0, h, w * 0.34, 0.4, brass(), bevel=0.08)
+    cyl(0, 0, 0, w, h, brass(), bevel=0.14)
+    cyl(0, 0, h * 0.46, w + 0.02, h * 0.1, mat("a57f35", 1, 0.4), bevel=0)
+    cyl(0, 0, h - 0.02, w * 0.8, 0.05, mat("c79c47", 1, 0.36), bevel=0)
+    knurl(0, 0, h, w * 0.34, 0.5, brass(), "z", 22)
 
 
 def glider(body):
     """Air-track glider: straddles the triangular rail; origin on the rail ridge line."""
     for s in (-1, 1):
-        box(0, s * 1.35, -0.4, 11.4, 0.3, 4.0, body, 0.08, rot=(s * math.radians(42), 0, 0))
-    box(0, 0, 2.7, 11.4, 1.5, 0.4, body, 0.12)
-    box(0, 0, 3.1, 2.2, 0.16, 3.6, dark(), 0.04)
-    for x in (-6.2, 6.2):
-        ring(x, 0, 1.7, 0.75, 0.13, steel(), "y")
+        box(0, s * 1.35, -0.4, 11.4, 0.26, 4.0, body, 0.07, rot=(s * math.radians(42), 0, 0))
+    box(0, 0, 2.7, 11.4, 1.5, 0.42, body, 0.12)
+    box(0, 0, 3.1, 2.6, 1.2, 0.4, alu(), 0.06)
+    box(0, 0, 3.4, 2.2, 0.16, 3.3, dark(), 0.05)
+    for x in (-1.0, 1.0):
+        screw(x, -0.62, 3.3, r=0.13)
+    for x in (-5.55, 5.55):
+        box(x, 0, 0.9, 0.35, 2.2, 1.9, dark(), 0.08)
+    for x in (-6.2, 6.2):                                               # sprung bumper loops
+        ring(x, 0, 1.7, 0.75, 0.1, steel(), "y")
+        cyl(x * 0.93, 0, 1.7, 0.2, 0.5, brass(), "x", 0.04)
     for x in (-3.6, 3.6):
-        cyl(x, 0, 3.0, 0.22, 1.1, steel())
+        cyl(x, 0, 3.0, 0.2, 1.2, steel())
+        knurl(x, 0, 2.95, 0.42, 0.35, steel(), "z", 18)
 
 
 def air_track():
@@ -320,24 +366,32 @@ def air_track():
 
 def dynamics_track(length=92):
     a = alu()
-    box(0, 0, -1.5, length, 6.6, 1.5, a, 0.12)
+    box(0, 0, -1.5, length, 6.6, 1.5, a, 0.1)
     for y in (-2.1, 2.1):
         box(0, y, -0.02, length, 0.55, 0.1, dark(), 0.02)
-    box(0, -3.34, -1.0, length, 0.06, 0.45, dark(), 0.02)
+    box(0, -3.31, -0.98, length - 1, 0.06, 0.42, rubber(), 0.0)          # T-slot in the front face
+    for z in (-0.5, -1.08):
+        box(0, -3.34, z, length - 1, 0.08, 0.07, steel(), 0.02)
     for x in (-length / 2, length / 2):
-        box(x, 0, -1.7, 0.7, 7.0, 1.9, dark(), 0.15)
+        box(x, 0, -1.75, 0.75, 7.0, 2.0, dark(), 0.18)
+        screw(x, -3.52, -0.35, r=0.17), screw(x, -3.52, -1.2, r=0.17)
     for x in (-length * 0.4, length * 0.4):
-        box(x, 0, -2.9, 5, 7.4, 1.4, enamel(), 0.25)
-        for y in (-2.8,):
-            cyl(x, y, -3.7, 0.75, 0.9, rubber(), bevel=0.15)
+        box(x, 0, -2.7, 5, 7.0, 1.2, enamel(), 0.2)
+        screw(x - 1.7, -3.52, -2.1, r=0.2), screw(x + 1.7, -3.52, -2.1, r=0.2)
+        cyl(x, -2.8, -3.3, 0.28, 0.8, steel(), bevel=0.03)
+        knurl(x, -2.8, -3.2, 0.72, 0.28, steel(), "z", 26)
+        cyl(x, -2.8, -3.75, 0.85, 0.42, rubber(), bevel=0.1)
 
 
 def ramp_board():
     """62-unit beech board hinged at the origin (its lower end); no shadow: it is drawn rotated."""
     box(31, 0, -1.3, 62, 6.2, 1.3, beech(), 0.12)
-    for y in (-2.9,):
-        box(31, y, 0, 62, 0.35, 0.3, alu(), 0.05)
+    box(31, -2.9, 0, 62, 0.35, 0.3, alu(), 0.05)
+    box(31, -3.13, -0.42, 61, 0.05, 0.16, alu(), 0.0)
+    for x in (4, 16, 28, 40, 52):
+        screw(x, -3.14, -0.86, r=0.14)
     cyl(0, 0, -0.65, 0.95, 6.8, steel(), "y", 0.1)
+    screw(0, -3.45, -0.65, r=0.5)
     box(61.7, 0, -1.4, 0.7, 6.5, 2.4, alu(), 0.12)
 
 
@@ -347,16 +401,23 @@ def bench_top():
 
 
 def stand(height=44):
-    box(3, 0, 0, 17, 9, 1.1, enamel(), 0.35)
-    cyl(-3, 0, 1.0, 0.95, 0.9, dark(), bevel=0.12)
-    cyl(-3, 0, 1.0, 0.42, height, steel(), bevel=0.12)
+    box(3, 0, 0.2, 17, 9, 0.95, enamel(), 0.35)
+    box(3, 0, 1.05, 14.6, 6.8, 0.16, enamel(), 0.08)
+    for x in (-3.9, 9.9):
+        cyl(x, -3.4, 0, 0.7, 0.4, rubber(), bevel=0.08)
+    cyl(-3, 0, 1.0, 1.15, 0.5, dark(), bevel=0.12)
+    cyl(-3, 0, 1.4, 0.8, 0.9, steel(), bevel=0.1, verts=6)
+    cyl(-3, 0, 1.0, 0.42, height, steel(), bevel=0.16)
 
 
 def stand_arm():
     """Boss head with a 16-unit arm; origin = hook point under the arm's end."""
     cyl(-8, 0, 0.9, 0.36, 17, steel(), "x", 0.1)
-    box(-15.6, 0, 0.0, 2.2, 2.4, 1.9, enamel(), 0.25)
-    cyl(-15.6, -1.7, 0.95, 0.62, 1.1, dark(), "y", 0.15)
+    box(-15.6, 0, -0.1, 2.3, 2.4, 2.1, enamel(), 0.3)
+    box(-14.1, 0, 0.2, 0.9, 1.6, 1.4, enamel(), 0.2)
+    cyl(-15.6, -1.5, 0.95, 0.3, 1.0, steel(), "y", 0.04)
+    knurl(-15.6, -2.0, 0.95, 0.8, 0.6, dark(), "y", 20)
+    cyl(0.35, 0, 0.9, 0.5, 0.3, dark(), "x", 0.08)
     ring(0, 0, 0.35, 0.42, 0.12, steel(), "y")
 
 
@@ -368,49 +429,70 @@ def spring(length, radius, turns, r):
 
 def slotted(w, h):
     """Hanging brass mass; origin = the hook point above it."""
-    wire([(0, 0, 0), (0.55, 0, -0.35), (0.45, 0, -1.0), (0, 0, -1.3), (0, 0, -2.6)], 0.14, steel())
-    cyl(0, 0, -2.6 - h, w, h, brass(), bevel=0.2)
-    cyl(0, 0, -2.7, w * 0.4, 0.45, brass(), bevel=0.1)
-    cyl(0, 0, -2.65 - h * 0.5, w + 0.02, 0.12, mat("8d6a25", 1, 0.4), bevel=0)
+    hook = [(0.5 * math.sin(t), 0, -0.5 + 0.5 * math.cos(t)) for t in [k / 14 * math.pi for k in range(15)]]
+    wire(hook + [(0, 0, -1.4), (0, 0, -2.6)], 0.13, steel())
+    cyl(0, 0, -2.6 - h, w, h, brass(), bevel=0.18)
+    cyl(0, 0, -2.62, w * 0.76, 0.05, mat("c79c47", 1, 0.36), bevel=0)
+    knurl(0, 0, -2.62, w * 0.38, 0.42, brass(), "z", 22)
+    for t in (0.36, 0.64):
+        cyl(0, 0, -2.6 - h * t - 0.06, w + 0.02, 0.12, mat("8d6a25", 1, 0.42), bevel=0)
 
 
 def wood_block():
-    box(0, 0, 0, 12.4, 7.0, 6.6, walnut(), 0.22)
-    box(0, -3.52, 2.2, 6.2, 0.1, 2.4, cream(), 0.05)
+    box(0, 0, 0.16, 12.4, 7.0, 6.44, walnut(), 0.2)
+    box(0, 0, 0, 12.2, 6.8, 0.3, mat("4a2c17", 0, 0.8), 0.05)           # the rubbing sole
+    box(0, -3.52, 2.1, 6.6, 0.1, 2.6, brass(), 0.08)
+    box(0, -3.57, 2.3, 6.0, 0.1, 2.2, cream(), 0.04)
+    cyl(6.24, 0, 3.1, 0.8, 0.14, brass(), "x", 0.03)
+    cyl(6.35, 0, 3.1, 0.24, 0.4, brass(), "x", 0.05)
     ring(6.75, 0, 3.1, 0.5, 0.13, brass(), "y")
-    cyl(6.25, 0, 3.1, 0.3, 0.3, brass(), "x", 0.05)
 
 
 def dynamometer():
     """Spring balance, 26 units, pulls to +x; origin = left hook. The white scale window is left clear."""
-    wire([(0.0, 0, 0.0), (0.5, 0, 0.55), (1.1, 0, 0.3), (1.2, 0, 0), (3, 0, 0)], 0.16, steel())
-    cyl(12.6, 0, 0, 1.7, 19.6, enamel(), "x", 0.3)
-    cyl(3.0, 0, 0, 1.85, 1.0, dark(), "x", 0.15)
-    cyl(22.6, 0, 0, 1.85, 1.0, dark(), "x", 0.15)
-    box(12.6, -1.55, -0.95, 16.8, 0.4, 1.9, cream(), 0.1)
+    wire([(0.0, 0, 0.0), (0.12, 0, 0.35), (0.5, 0, 0.55), (0.9, 0, 0.42), (1.15, 0, 0.12), (1.5, 0, 0), (3, 0, 0)], 0.16, steel())
+    cyl(1.9, 0, 0, 0.34, 0.5, brass(), "x", 0.05, verts=6)
+    cyl(12.6, 0, 0, 1.7, 19.6, enamel(), "x", 0.2)
+    for x, s in ((3.0, 1), (22.6, -1)):
+        knurl(x, 0, 0, 1.92, 1.1, dark(), "x", 40)
+        cyl(x + s * 0.75, 0, 0, 1.78, 0.18, steel(), "x", 0.04)
+    box(12.6, -1.5, -1.12, 17.4, 0.4, 2.24, steel(), 0.12)
+    box(12.6, -1.6, -0.95, 16.8, 0.35, 1.9, cream(), 0.06)
+    cyl(23.6, 0, 0, 0.42, 1.0, steel(), "x", 0.06)
     ring(24.4, 0, 0, 1.1, 0.2, steel(), "y")
 
 
 def magnet():
     """Bar magnet, 17 units, N (red) at +x; origin at its centre."""
-    box(-4.25, 0, -1.7, 8.5, 3.4, 3.4, blue(), 0.2)
-    box(4.25, 0, -1.7, 8.5, 3.4, 3.4, red(), 0.2)
-    box(0, -1.74, -1.7, 0.35, 0.06, 3.4, cream(), 0.01)
+    box(-4.2, 0, -1.7, 8.6, 3.4, 3.4, mat("22559c", 0.1, 0.46, 0.15, bump=0.12, bump_scale=3), 0.28)
+    box(4.2, 0, -1.7, 8.6, 3.4, 3.4, mat("b32d1c", 0.1, 0.46, 0.15, bump=0.12, bump_scale=3), 0.28)
+    box(0, 0, -1.72, 0.5, 3.44, 3.44, alu(), 0.1)
+    for s in (-1, 1):
+        box(s * 8.35, 0, -1.55, 0.36, 3.1, 3.1, steel(), 0.12)
 
 
 def induction_coil():
     """Solenoid seen from the side, open end facing the magnet at +x; origin at its axis centre."""
-    n = 17
+    n = 27
     for i in range(n):
-        ring(-5.6 + i * 0.7, 0, 0, 6.4, 0.34, copper(), "x")
-    for x in (-6.5, 6.5):
-        ring(x, 0, 0, 6.5, 0.62, dark(), "x")
+        ring(-5.6 + i * 11.2 / (n - 1), 0, 0, 6.4, 0.235, mat("b8602f", 1, 0.3), "x")
+    for x in (-6.4, 6.4):
+        s = 1 if x > 0 else -1
+        lathe([(5.5, -0.35), (7.05, -0.35), (7.15, -0.2), (7.15, 0.2), (7.05, 0.35), (5.5, 0.35), (5.5, -0.35)], dark(), x=x, axis="x")
+        for k in range(6):
+            a = k / 6 * math.tau + 0.5
+            screw(x + s * 0.4, 6.75 * math.cos(a), 6.75 * math.sin(a), "x", 0.2)
     lathe([(5.9, -6.4), (5.9, 6.4)], mat("30383a", 0, 0.6), axis="x")
-    box(0, 0, -9.7, 15.5, 9, 1.3, walnut(), 0.25)
+    lathe([(5.5, -6.6), (5.5, 6.6)], mat("3a4345", 0, 0.5), axis="x")
+    box(0, 0, -9.7, 15.5, 9, 1.2, walnut(), 0.25)
+    box(0, 0, -8.55, 14.2, 7.8, 0.14, walnut(), 0.06)
     for x in (-4.6, 4.6):
-        box(x, 0, -8.5, 1.2, 6.5, 2.4, dark(), 0.2)
+        box(x, 0, -8.5, 1.0, 6.5, 2.4, dark(), 0.2)
+        screw(x, -3.28, -7.7, r=0.2)
     for x in (-5.6, 5.6):
-        cyl(x, -3.4, -8.4, 0.6, 1.1, brass(), bevel=0.12)
+        cyl(x, -3.4, -8.4, 0.62, 0.35, dark(), bevel=0.06)
+        cyl(x, -3.4, -8.1, 0.22, 1.1, brass(), bevel=0.04)
+        knurl(x, -3.4, -7.75, 0.55, 0.6, brass(), "z", 20)
 
 
 def lens_holder():
@@ -418,238 +500,374 @@ def lens_holder():
     ax = 14.0
     prof = [(0.02, -1.25)] + [(7.4 * math.sin(t), -1.25 * (1 - (7.4 * math.sin(t) / 7.4) ** 2) - 0.12) for t in [k / 14 * R90 for k in range(1, 15)]]
     prof += [(r, -h) for r, h in reversed(prof)]
-    lens = lathe(prof, mat("dff4f6", 0, 0.0, glass=1.0), axis="x", z=ax)
-    edge = ring(0, 0, ax, 7.55, 0.42, brass(), "x")
-    for ob in (lens, edge):
-        ob.rotation_euler[2] = math.radians(-24)
-    foot(ax - 7.7)
+    parts = [lathe(prof, mat("dff4f6", 0, 0.0, glass=1.0), axis="x", z=ax),
+             lathe([(7.25, -0.75), (7.9, -0.75), (8.0, -0.6), (8.0, 0.6), (7.9, 0.75), (7.25, 0.75), (7.25, -0.75)], dark(), axis="x", z=ax),
+             ring(0, 0, ax, 7.98, 0.13, brass(), "x")]
+    parts += [ring(x, 0, ax, 7.5, 0.18, brass(), "x") for x in (-0.72, 0.72)]
+    bpy.context.view_layer.update()
+    spin = Matrix.Rotation(math.radians(-24), 4, "Z")
+    for ob in parts:
+        ob.matrix_world = spin @ ob.matrix_world
+    knurl(0, 0, ax + 7.9, 0.5, 0.9, brass(), "z", 18)
+    foot(ax - 7.9)
 
 
 def foot(top):
+    """Rail carriage with a post socket and a clamping thumb-screw."""
     cyl(0, 0, 1.8, 0.4, top - 1.8, steel(), bevel=0.05)
-    cyl(0, 0, 1.6, 0.85, 2.4, dark(), bevel=0.15)
-    box(0, 0, 0, 5.2, 6.0, 1.7, enamel(), 0.3)
-    cyl(0, -3.3, 0.9, 0.6, 0.9, dark(), "y", 0.12)
+    cyl(0, 0, 1.5, 1.05, 0.5, enamel(), bevel=0.1)
+    cyl(0, 0, 1.9, 0.78, 2.1, dark(), bevel=0.12)
+    knurl(1.35, -0.2, 3.1, 0.42, 0.7, steel(), "x", 16)
+    cyl(0.9, -0.2, 3.1, 0.16, 0.6, steel(), "x", 0.02)
+    box(0, 0, 0, 5.2, 6.0, 1.55, enamel(), 0.22)
+    for x in (-2.0, 2.0):
+        screw(x, -3.05, 0.95, r=0.2)
+    knurl(0, -3.35, 0.7, 0.62, 0.7, dark(), "y", 22)
 
 
 def candle_foot():
     foot(8.0)
-    cyl(0, 0, 7.8, 2.0, 0.5, brass(), bevel=0.1)
+    lathe([(0.3, 0), (2.0, 0.05), (2.3, 0.3), (2.25, 0.42), (1.9, 0.24), (0.3, 0.2)], brass(), z=7.8)
+    cyl(0, 0, 7.9, 1.25, 0.55, brass(), bevel=0.06)
 
 
 def candle():
     """Wax candle body, 9 units; origin at its base. The flame is drawn live."""
-    cyl(0, 0, 0, 1.05, 9.0, mat("f3ead6", 0, 0.42, 0.2), bevel=0.25)
-    cyl(0, 0, 9.0, 0.09, 0.8, dark(), bevel=0)
+    wax = mat("f3ead6", 0, 0.5, 0.1)
+    lathe([(0.02, 0), (1.0, 0), (1.05, 0.15), (1.02, 4.0), (1.0, 8.6), (0.9, 8.95), (0.7, 8.9), (0.35, 8.7), (0.02, 8.68)], wax)
+    for a, h, r in ((-1.9, 6.6, 0.2), (-1.1, 7.6, 0.16)):
+        x, y = math.cos(a), math.sin(a)
+        cyl(x, y, h, r, 8.8 - h, wax, bevel=0.1, verts=24)
+        ball(x, y, h, r * 1.25, wax)
+    cyl(0, 0, 8.7, 0.09, 1.1, dark(), bevel=0)
 
 
 def optical_screen():
     """White screen in a frame, turned to face the lens; origin on the rail."""
     foot(6.4)
     a = math.radians(-66)
-    box(0, 0, 6.2, 15.5, 0.5, 15.6, enamel(), 0.15, rot=(0, 0, a))
-    s = box(0.0, 0, 6.9, 14.0, 0.62, 14.2, cream(), 0.05, rot=(0, 0, a))
-    return s
+    box(0, 0, 6.2, 15.5, 0.5, 15.6, dark(), 0.12, rot=(0, 0, a))
+    box(0, 0, 6.9, 14.0, 0.62, 14.2, cream(), 0.05, rot=(0, 0, a))
+    box(0, 0, 5.6, 1.6, 1.6, 0.9, enamel(), 0.15)
 
 
 def optical_rail():
-    box(0, 0, -1.4, 92, 5.4, 1.4, dark(), 0.2)
-    box(0, -2.74, -1.15, 91, 0.08, 0.95, alu(), 0.02)
+    box(0, 0, -0.55, 92, 3.8, 0.55, alu(), 0.06)                         # dovetail top
+    box(0, 0, -1.4, 92, 5.4, 0.9, dark(), 0.12)
+    box(0, -2.72, -1.12, 91, 0.06, 0.5, alu(), 0.01)
+    for x in (-46, 46):
+        box(x, 0, -1.45, 0.5, 5.6, 1.5, enamel(), 0.12)
     for x in (-40, 40):
-        box(x, 0, -2.7, 8, 8, 1.4, enamel(), 0.3)
+        box(x, 0, -2.5, 8, 7.4, 1.1, enamel(), 0.25)
+        for d in (-3, 3):
+            screw(x + d, -3.72, -1.95, r=0.2)
+            cyl(x + d, -2.6, -2.75, 0.7, 0.4, rubber(), bevel=0.08)
 
 
 def dial(r):
     """Instrument dial seen from the front (pitch 0). Face left blank: the scale and needle are live. Origin at the pivot."""
-    lathe([(r - 0.3, -0.9), (r + 0.55, -0.9), (r + 0.62, -0.5), (r + 0.62, 0.9), (r + 0.3, 1.3), (r - 0.05, 1.3), (r - 0.18, 0.6), (r - 0.18, 0.0)], steel(), axis="y")
+    lathe([(r - 0.3, -0.9), (r + 0.55, -0.9), (r + 0.62, -0.5), (r + 0.62, 0.7), (r + 0.5, 0.82), (r + 0.3, 0.86), (r + 0.26, 1.24), (r - 0.05, 1.3), (r - 0.18, 0.6), (r - 0.18, 0.0)], steel(), axis="y")
+    ring(0, -0.84, 0, r + 0.42, 0.05, dark(), "y")
     cyl(0, 0.4, 0, r - 0.05, 0.4, cream(), "y", 0)
 
 
 def pressure_gauge():
     dial(5.0)
     cyl(0, 0.4, -7.7, 0.8, 2.4, brass(), bevel=0.1)
+    for k in range(5):
+        ring(0, 0.4, -7.3 + k * 0.32, 0.8, 0.07, brass(), "z")
     cyl(0, 0.4, -8.6, 1.15, 1.0, brass(), bevel=0.12, verts=6)
 
 
 def stopwatch():
     dial(6.4)
     cyl(0, 0, 6.9, 0.7, 1.4, steel(), bevel=0.12)
-    cyl(0, 0, 8.2, 1.15, 1.1, steel(), bevel=0.2)
+    knurl(0, 0, 8.1, 1.15, 1.2, steel(), "z", 24)
+    ring(0, 0, 9.6, 0.9, 0.16, steel(), "y")
     for s in (-1, 1):
-        ob = cyl(s * 5.2, 0, 5.2, 0.55, 1.6, steel(), bevel=0.12)
-        ob.rotation_euler[1] = s * math.radians(45)
+        for d, r, h in ((5.2, 0.42, 1.6), (5.85, 0.72, 0.7)):
+            cyl(s * d, 0, d, r, h, steel(), bevel=0.08).rotation_euler[1] = s * math.radians(45)
 
 
 def meter():
     """Moving-coil meter in a bakelite case, 19 x 17 units; window blank. Origin at the bottom centre."""
-    box(0, 0, 0, 19, 4, 17, dark(), 0.9)
-    box(0, -2.0, 5.6, 16.6, 0.3, 10.2, cream(), 0.3)
+    box(0, 0, 0.3, 19, 4, 16.7, mat("1f2425", 0.05, 0.4, 0.25, bump=0.1, bump_scale=5), 0.9)
+    for x in (-7, 7):
+        cyl(x, -0.6, 0, 0.9, 0.5, rubber(), bevel=0.08)
+    box(0, -1.95, 5.35, 17.1, 0.3, 10.7, steel(), 0.3)
+    box(0, -2.05, 5.6, 16.6, 0.3, 10.2, cream(), 0.26)
     box(0, -2.05, 0.9, 16.6, 0.2, 4.0, enamel(), 0.2)
+    for x in (-7.7, 7.7):
+        for z in (1.3, 4.5):
+            screw(x, -2.18, z, r=0.2)
+    cyl(0, -2.2, 3.9, 0.5, 0.2, dark(), "y", 0.05)
+    box(0, -2.32, 3.82, 0.8, 0.05, 0.14, steel(), 0)
     for x in (-6.2, 6.2):
-        cyl(x, -2.5, 2.9, 1.0, 1.0, brass(), "y", 0.15)
-        cyl(x, -3.1, 2.9, 0.65, 0.7, red() if x > 0 else rubber(), "y", 0.12)
+        cyl(x, -2.4, 2.9, 1.15, 0.4, brass(), "y", 0.08)
+        knurl(x, -3.0, 2.9, 0.95, 0.9, red() if x > 0 else dark(), "y", 24)
+        cyl(x, -3.5, 2.9, 0.34, 0.2, brass(), "y", 0.03)
 
 
 def gas_cylinder():
     """Glass cylinder lying on two cradles, closed end at x=0, bore 44 units long and 17 high; origin = axis at the closed end."""
-    lathe([(8.5, 0), (8.9, 0), (8.9, 46), (8.5, 46)], glass(), axis="x")
-    cyl(-0.7, 0, 0, 9.6, 1.5, enamel(), "x", 0.25)
-    ring(46, 0, 0, 8.9, 0.5, enamel(), "x")
+    lathe([(8.9, 0), (8.9, 46)], clear_glass(), axis="x")
+    cyl(-0.7, 0, 0, 9.6, 1.5, enamel(), "x", 0.22)
+    cyl(-1.5, 0, 0, 5.4, 0.3, enamel(), "x", 0.1)
+    lathe([(8.55, -0.6), (9.45, -0.6), (9.55, -0.45), (9.55, 0.45), (9.45, 0.6), (8.55, 0.6), (8.55, -0.6)], enamel(), x=46, axis="x")
+    for a in (0.62, 2.52, -0.62, -2.52):                                 # tie rods clamp the glass between the flanges
+        y, z = 9.15 * math.cos(a), 9.15 * math.sin(a)
+        cyl(23, y, z, 0.2, 47.4, steel(), "x", 0.02)
+        for x in (-1.6, 46.9):
+            cyl(x, y, z, 0.42, 0.4, steel(), "x", 0.05, verts=6)
     for x in (8, 38):
-        box(x, 0, -11.6, 3.4, 13, 3.4, dark(), 0.3)
+        box(x, 0, -11.6, 3.4, 13, 3.0, dark(), 0.3)
+        box(x, 0, -9.3, 3.0, 9, 0.5, rubber(), 0.15)
+        screw(x - 1.0, -6.52, -10.6, r=0.24), screw(x + 1.0, -6.52, -10.6, r=0.24)
     box(23, 0, -12.8, 50, 15, 1.4, enamel(), 0.3)
+    for x in (0.5, 45.5):
+        screw(x, -7.52, -12.1, r=0.24)
 
 
 def piston():
     """Piston head with its rod to +x; origin = the face touching the gas."""
-    cyl(1.2, 0, 0, 8.35, 2.4, alu(), "x", 0.18)
-    for x in (0.7, 1.7):
-        ring(x, 0, 0, 8.36, 0.16, rubber(), "x")
+    cyl(1.2, 0, 0, 8.35, 2.4, alu(), "x", 0.14)
+    for x in (0.55, 1.2, 1.85):
+        ring(x, 0, 0, 8.3, 0.15, rubber(), "x")
+    cyl(2.7, 0, 0, 2.2, 0.7, alu(), "x", 0.15)
+    cyl(3.3, 0, 0, 1.25, 0.8, steel(), "x", 0.08, verts=6)
     cyl(17, 0, 0, 0.75, 30, steel(), "x", 0.1)
-    cyl(32.3, 0, 0, 2.6, 1.4, dark(), "x", 0.35)
+    knurl(32.3, 0, 0, 2.6, 1.4, dark(), "x", 34)
+    cyl(33.1, 0, 0, 1.5, 0.3, steel(), "x", 0.08)
 
 
 def helmholtz():
-    """One field coil standing on its foot, axis along x turned 20 degrees; origin at the coil centre."""
-    for i in range(5):
-        for rr in (13.0, 13.55, 14.1):
-            ring(-0.9 + i * 0.45, 0, 0, rr, 0.27, copper(), "x")
+    """One field coil standing on its foot, axis along x turned 18 degrees; origin at the coil centre."""
+    for i in range(7):
+        for rr in (12.95, 13.35, 13.75, 14.12):
+            ring(-0.96 + i * 0.32, 0, 0, rr, 0.18, mat("b8602f", 1, 0.3), "x")
     for x in (-1.35, 1.35):
-        ring(x, 0, 0, 13.55, 0.75, dark(), "x")
-    for ob in list(bpy.context.scene.objects):
-        if ob.type == "MESH":
-            ob.rotation_euler[2] = math.radians(18)
-    box(0, 0, -16.6, 5, 9, 2.4, enamel(), 0.35)
+        s = 1 if x > 0 else -1
+        lathe([(12.55, -0.22), (14.6, -0.22), (14.7, -0.1), (14.7, 0.1), (14.6, 0.22), (12.55, 0.22), (12.55, -0.22)], dark(), x=x, axis="x")
+        for k in range(10):
+            a = k / 10 * math.tau
+            screw(x + s * 0.26, 13.6 * math.cos(a), 13.6 * math.sin(a), "x", 0.26)
+    lathe([(12.55, -1.35), (12.55, 1.35)], dark(), axis="x")
+    turn(18)
+    box(0, 0, -16.6, 5, 9, 1.6, enamel(), 0.3)
+    box(0, 0, -15.1, 3.6, 4.4, 1.4, enamel(), 0.25)
+    for x in (-1.8, 1.8):
+        screw(x, -4.55, -15.8, r=0.24)
+        cyl(x * 0.55, -2.9, -15.0, 0.3, 1.2, brass(), bevel=0.05)
+        knurl(x * 0.55, -2.9, -14.4, 0.5, 0.6, red() if x > 0 else dark(), "z", 16)
 
 
 def electron_tube():
     """Spherical deflection tube with its electron gun; origin at the sphere centre."""
-    lathe([(0.02, -10.9)] + [(10.9 * math.sin(t), -10.9 * math.cos(t)) for t in [k / 40 * math.pi for k in range(1, 40)]] + [(0.02, 10.9)], glass())
-    cyl(0, 0, -14.4, 1.9, 4.2, glass(), bevel=0.2)
-    cyl(0, 0, -16.6, 2.5, 3.0, dark(), bevel=0.3)
-    box(0, 0, -18.0, 12, 9, 1.6, enamel(), 0.35)
+    clear = clear_glass()
+    ball(0, 0, 0, 10.9, clear)
+    cyl(0, 0, -14.4, 1.9, 4.2, clear, bevel=0.2)
+    for z in (-13.6, -12.6, -11.6):
+        cyl(0, 0, z, 1.1, 0.18, steel(), bevel=0.02)
+    for a in range(3):
+        cyl(0.8 * math.cos(a * 2.1), 0.8 * math.sin(a * 2.1), -14.0, 0.09, 3.2, steel(), bevel=0, verts=12)
+    cyl(0, 0, -16.6, 2.5, 2.6, dark(), bevel=0.3)
+    for z in (-15.9, -15.2):
+        ring(0, 0, z, 2.5, 0.09, steel(), "z")
+    box(0, 0, -18.0, 12, 9, 1.5, enamel(), 0.35)
+    for x in (-5, 5):
+        screw(x, -4.55, -17.2, r=0.24)
+    for x in (-3.6, 3.6):
+        cyl(x, -3.4, -16.6, 0.25, 0.8, brass(), bevel=0.04)
+        knurl(x, -3.4, -16.2, 0.5, 0.6, red() if x > 0 else dark(), "z", 16)
 
 
 def launcher_barrel():
     """Origin = the pivot; bore along +x, muzzle at x = 11."""
-    cyl(3.6, 0, 0, 1.75, 14.8, alu(), "x", 0.2)
-    cyl(10.4, 0, 0, 2.05, 1.2, brass(), "x", 0.2)
+    cyl(3.6, 0, 0, 1.7, 14.8, alu(), "x", 0.15)
+    for z in (-0.75, 0.75):                                              # milled grooves
+        box(3.5, -1.42, z - 0.14, 6.4, 0.3, 0.28, dark(), 0.05)
+    cyl(10.4, 0, 0, 2.05, 1.2, brass(), "x", 0.16)
+    cyl(9.6, 0, 0, 1.86, 0.4, brass(), "x", 0.06)
     cyl(11.02, 0, 0, 1.35, 0.1, rubber(), "x", 0)
-    cyl(-4.3, 0, 0, 2.05, 1.8, dark(), "x", 0.25)
-    cyl(-6.3, 0, 0, 0.45, 2.6, steel(), "x", 0.1)
+    knurl(-4.3, 0, 0, 2.05, 1.8, dark(), "x", 34)
+    cyl(-5.4, 0, 0, 1.2, 0.5, steel(), "x", 0.1)
+    cyl(-6.3, 0, 0, 0.42, 2.6, steel(), "x", 0.08)
     ball(-7.9, 0, 0, 0.95, red())
-    for x in (1.4, 5.6):
-        cyl(x, 0, 0, 1.86, 0.5, dark(), "x", 0.1)
+    for x in (-1.9, 1.6, 8.2):
+        cyl(x, 0, 0, 1.84, 0.42, dark(), "x", 0.08)
 
 
 def launcher_stand():
     """Origin = the pivot, 7.5 units above the table."""
-    box(0, 0, -7.5, 17, 9, 1.1, enamel(), 0.35)
+    box(0, 0, -7.3, 17, 9, 0.95, enamel(), 0.35)
+    for x in (-7.2, 7.2):
+        cyl(x, -3.4, -7.5, 0.7, 0.4, rubber(), bevel=0.06)
+        knurl(x, -3.2, -6.4, 0.62, 0.5, brass(), "z", 22)
     for y in (-2.6, 2.6):
         box(0, y, -6.5, 4.2, 0.6, 8.0, dark(), 0.25)
-    cyl(0, -3.1, 0, 1.15, 0.8, brass(), "y", 0.15)
-    for x in (-7, 7):
-        cyl(x, -3.2, -6.5, 0.45, 0.5, brass(), bevel=0.08)
+        box(0, y, -6.5, 6.4, 0.6, 1.4, dark(), 0.2)
+    for x in (-2.4, 2.4):
+        screw(x, -2.95, -5.8, r=0.24)
+    knurl(0, -3.2, 0, 1.25, 0.9, brass(), "y", 28)
+    screw(0, -3.72, 0, r=0.4)
 
 
 def photogate():
     """Origin on the rail; the beam sits 9 units up."""
-    box(0, 2.9, 0, 2.6, 1.2, 13, dark(), 0.25)
-    box(0, 0, 12, 2.6, 7.0, 1.6, dark(), 0.3)
-    box(0, -2.9, 8.0, 2.2, 1.1, 4.4, dark(), 0.25)
-    cyl(0, -3.55, 9.4, 0.38, 0.2, mat("ff5a36", 0, 0.3, emit=2.5), "y", 0.03)
+    body = mat("23282a", 0.1, 0.5, 0.1, bump=0.08, bump_scale=6)
+    box(0, 0.6, 0, 3.6, 6.4, 0.7, enamel(), 0.15)
+    box(0, 2.9, 0, 2.6, 1.2, 13, body, 0.25)
+    box(0, 0, 12, 2.6, 7.0, 1.6, body, 0.3)
+    box(0, -2.9, 7.6, 2.3, 1.1, 5.2, body, 0.25)
+    box(0, -3.46, 11.2, 1.5, 0.06, 0.8, alu(), 0.02)
+    cyl(0, -3.5, 9.4, 0.62, 0.14, steel(), "y", 0.03)
+    cyl(0, -3.58, 9.4, 0.38, 0.12, mat("ff5a36", 0, 0.3, emit=2.0), "y", 0.03)
+    screw(0, -3.5, 8.2, r=0.16)
 
 
 def pulley():
-    lathe([(0.5, -0.7), (2.6, -0.7), (2.1, 0), (2.6, 0.7), (0.5, 0.7)], alu(), axis="y")
+    lathe([(0.5, -0.7), (2.5, -0.7), (2.6, -0.55), (2.1, 0), (2.6, 0.55), (2.5, 0.7), (0.5, 0.7)], alu(), axis="y")
+    for k in range(5):
+        a = k / 5 * math.tau + R90
+        cyl(1.35 * math.cos(a), -0.7, 1.35 * math.sin(a), 0.38, 0.06, rubber(), "y", 0, verts=32)
     cyl(0, -0.75, 0, 0.55, 0.5, brass(), "y", 0.1)
+    screw(0, -1.02, 0, r=0.26)
 
 
 def crank_wheel():
     """Hand wheel, front view; origin at the hub. The handle is live."""
-    ring(0, 0, 0, 5.4, 0.55, enamel(), "y")
+    lathe([(4.85, -0.45), (5.7, -0.55), (5.95, -0.3), (5.95, 0.3), (5.7, 0.55), (4.85, 0.45), (4.85, -0.45)], enamel(), axis="y")
+    ring(0, -0.5, 0, 5.35, 0.12, steel(), "y")
     for k in range(5):
         a = k / 5 * math.tau + R90
-        ob = cyl(2.7 * math.cos(a), 0, 2.7 * math.sin(a), 0.36, 5.0, steel(), "x", 0.05)
+        ob = cyl(2.9 * math.cos(a), 0, 2.9 * math.sin(a), 0.42, 4.6, enamel(), "x", 0.05)
         ob.rotation_euler = (0, R90 - a, 0)
-    cyl(0, -0.3, 0, 1.3, 1.6, brass(), "y", 0.2)
+    cyl(0, -0.3, 0, 1.45, 1.4, enamel(), "y", 0.2)
+    knurl(0, -1.1, 0, 0.85, 0.5, brass(), "y", 24)
+    screw(0, -1.42, 0, r=0.34)
 
 
 def wave_driver():
     """Vibration generator; origin = the top of its driving rod."""
-    box(0, 0, -13.4, 13, 9, 9.4, enamel(), 0.6)
-    cyl(0, 0, -4.0, 2.8, 0.7, dark(), bevel=0.15)
+    box(0, 0, -13.2, 13, 9, 9.2, enamel(), 0.6)
+    for x in (-5, 5):
+        cyl(x, -3, -13.4, 0.8, 0.5, rubber(), bevel=0.08)
+    lathe([(3.4, 0), (3.5, 0.15), (3.4, 0.5), (2.7, 0.55), (2.2, 0.3), (1.2, 0.45), (0.9, 0.8), (0.02, 0.8)], dark(), z=-4.05)
+    ring(0, 0, -3.6, 3.05, 0.14, steel(), "z")
     cyl(0, 0, -3.4, 0.4, 3.4, steel(), bevel=0.05)
-    cyl(-3.4, -4.6, -9.0, 1.3, 0.8, dark(), "y", 0.2)
-    for x in (1.6, 4.4):
-        cyl(x, -4.7, -9.0, 0.55, 0.9, red() if x > 3 else rubber(), "y", 0.12)
+    cyl(0, 0, -0.9, 0.62, 0.5, brass(), bevel=0.06, verts=6)
+    box(0, -4.52, -12.0, 11.4, 0.12, 6.6, dark(), 0.15)
+    for x in (-5.2, 5.2):
+        for z in (-11.6, -5.9):
+            screw(x, -4.64, z, r=0.17)
+    knurl(-2.9, -5.0, -8.6, 1.5, 0.9, dark(), "y", 30)
+    box(-2.9, -5.5, -8.4, 0.16, 0.08, 1.1, cream(), 0.02)
+    for x in (1.4, 4.0):
+        cyl(x, -4.7, -8.6, 0.8, 0.3, brass(), "y", 0.05)
+        cyl(x, -5.0, -8.6, 0.55, 0.7, red() if x > 3 else rubber(), "y", 0.1)
 
 
 def end_post():
     """Clamp post for a rope end; origin = the clamp jaw."""
-    cyl(2.2, 0, -13.4, 0.5, 21, steel(), bevel=0.12)
+    cyl(2.2, 0, -13.4, 0.5, 21, steel(), bevel=0.16)
     box(1.2, 0, -0.9, 3.6, 2.4, 1.8, dark(), 0.25)
-    box(2.2, 0, -14.4, 10, 8, 1.2, enamel(), 0.35)
+    knurl(2.2, -1.5, 0, 0.72, 0.6, steel(), "y", 20)
+    screw(0.2, -1.28, 0, r=0.2)
+    box(2.2, 0, -14.2, 10, 8, 1.0, enamel(), 0.35)
+    cyl(2.2, 0, -13.3, 0.95, 0.7, steel(), bevel=0.08, verts=6)
+    for x in (-1.8, 6.2):
+        cyl(x, -3.0, -14.4, 0.7, 0.4, rubber(), bevel=0.06)
 
 
 def wall_block():
     """Fixed end for a horizontal spring; origin = the hook on its right face."""
     box(-2.4, 0, -6, 2.6, 8, 13, enamel(), 0.3)
+    for z in (-4.8, 5.8):
+        screw(-2.4, -4.05, z, r=0.34)
+    cyl(-0.95, 0, 0, 1.2, 0.25, steel(), "x", 0.05)
     ring(-0.6, 0, 0, 0.6, 0.18, steel(), "y")
 
 
 def oscillator_mass():
     """Block on a guide rod; origin = its centre."""
-    box(0, 0, -3.4, 9.0, 6.6, 6.8, orange(), 0.35)
-    box(0, -3.34, -1.3, 5.6, 0.1, 2.6, cream(), 0.05)
-    for x in (-4.7, 4.7):
-        cyl(x, 0, 0, 1.0, 0.5, steel(), "x", 0.1)
+    box(0, 0, -3.4, 8.4, 6.6, 6.8, orange(), 0.3)
+    for x in (-4.3, 4.3):
+        box(x, 0, -3.3, 0.4, 6.4, 6.6, dark(), 0.12)
+        cyl(x * 1.09, 0, 0, 1.1, 0.4, steel(), "x", 0.08)
+    box(0, -3.34, -1.45, 6.0, 0.1, 2.9, steel(), 0.08)
+    box(0, -3.4, -1.3, 5.6, 0.1, 2.6, cream(), 0.04)
+    for x in (-3.5, 3.5):
+        for z in (-2.7, 2.7):
+            screw(x, -3.34, z, r=0.2)
 
 
 def charge(positive):
+    """Charged sphere on an insulating glass stem."""
     cyl(0, 0, -5.2, 0.4, 3.6, mat("e7f2f3", 0, 0.05, glass=0.7), bevel=0.05)
-    cyl(0, 0, -6.0, 2.2, 0.8, dark(), bevel=0.2)
-    ball(0, 0, 0, 2.3, red() if positive else blue())
+    lathe([(0.02, 0.75), (0.9, 0.75), (1.1, 0.5), (2.1, 0.3), (2.3, 0.15), (2.3, 0)], dark(), z=-6.0)
+    cyl(0, 0, -2.6, 0.6, 0.5, brass(), bevel=0.05)
+    ball(0, 0, 0, 2.3, mat("b32d1c", 0.35, 0.36) if positive else mat("22559c", 0.35, 0.36))
 
 
 def battery():
     """Two-cell holder seen from above, 12 x 6 units; origin at its centre. + at +x."""
     box(0, 0, -1.2, 12, 6.4, 1.2, dark(), 0.35)
+    for x in (-5.6, 5.6):
+        box(x, 0, -0.2, 0.7, 6.2, 1.7, dark(), 0.15)
     for y in (-1.45, 1.45):
-        cyl(0, y, 0.55, 1.25, 9.6, mat("26302f", 0.3, 0.3, 0.6), "x", 0.12)
-        cyl(3.4, y, 0.55, 1.27, 2.9, copper(), "x", 0.1)
-        cyl(5.0, y, 0.55, 0.45, 0.6, steel(), "x", 0.08)
+        cyl(-1.0, y, 0.55, 1.25, 6.4, mat("26302f", 0.2, 0.42, 0.3), "x", 0.06)
+        cyl(3.2, y, 0.55, 1.25, 2.9, mat("c07a3c", 1, 0.32), "x", 0.1)
+        cyl(1.76, y, 0.55, 1.265, 0.12, cream(), "x", 0)
+        cyl(4.8, y, 0.55, 0.45, 0.5, steel(), "x", 0.08)
+        helix(0.9, 0.75, 3, 0.09, steel(), x=-5.2, y=y, z=0.55)
 
 
 def bulb(lit):
     """Lamp in a round holder seen from above at 35 degrees; origin at its centre."""
-    cyl(0, 0, -1.6, 3.6, 1.2, dark(), bevel=0.3)
-    cyl(0, 0, -0.5, 1.5, 1.6, brass(), bevel=0.15)
-    if lit:
-        ball(0, 0, 3.0, 2.2, mat("ffd98a", 0, 0.2, emit=2.2))
-    else:
-        ball(0, 0, 3.0, 2.2, glass())
-        wire([(-0.7, 0, 1.4), (-0.7, 0, 3.0), (-0.35, 0, 3.4), (0, 0, 3.0), (0.35, 0, 3.4), (0.7, 0, 3.0), (0.7, 0, 1.4)], 0.09, copper())
+    cyl(0, 0, -1.6, 3.6, 1.1, dark(), bevel=0.25)
+    cyl(0, 0, -0.6, 2.6, 0.3, mat("d9d6cb", 0, 0.35, 0.3), bevel=0.08)
+    for x in (-3.05, 3.05):
+        screw(x, 0, -0.52, "z", 0.3)
+    cyl(0, 0, -0.5, 1.45, 1.6, brass(), bevel=0.12)
+    for k in range(4):
+        ring(0, 0, -0.15 + k * 0.36, 1.46, 0.1, brass(), "z")
+    ball(0, 0, 3.0, 2.2, clear_glass("ffcf70", 0.16) if lit else clear_glass())
+    if lit:                                                              # the filament lights its own holder
+        light = bpy.data.lights.new("filament", "POINT")
+        light.energy, light.color, light.shadow_soft_size = 420, (1, 0.72, 0.34), 0.4
+        ob = bpy.data.objects.new("filament", light)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location = (0, 0, 3.2)
+    wire([(-0.7, 0, 1.4), (-0.7, 0, 3.0), (-0.35, 0, 3.4), (0, 0, 3.0), (0.35, 0, 3.4), (0.7, 0, 3.0), (0.7, 0, 1.4)], 0.17 if lit else 0.09, mat("ffe0a0", 0, 0.5, emit=18) if lit else copper())
 
 
 def resistor():
     box(0, 0, -1.6, 12, 5, 1.0, dark(), 0.3)
-    cyl(0, 0, 0.2, 1.35, 7.6, mat("dcc7a0", 0, 0.5, 0.2), "x", 0.3)
-    for x, c in ((-2.4, "7a3b16"), (-1.0, "1c1c1c"), (0.4, "1c1c1c"), (2.4, "c9a23a")):
-        cyl(x, 0, 0.2, 1.38, 0.6, mat(c, 0, 0.45), "x", 0.02)
+    body = [(0.02, -3.9), (1.0, -3.85), (1.4, -3.5), (1.45, -3.0), (1.3, -2.5), (1.22, -2.2), (1.22, 2.2), (1.3, 2.5), (1.45, 3.0), (1.4, 3.5), (1.0, 3.85), (0.02, 3.9)]
+    lathe(body, mat("d8c199", 0, 0.55, 0.15), z=0.2, axis="x")
+    for x, c, r in ((-3.0, "7a3b16", 1.47), (-1.2, "1c1c1c", 1.24), (0.2, "1c1c1c", 1.24), (3.0, "c9a23a", 1.47)):
+        cyl(x, 0, 0.2, r, 0.6, mat(c, 0, 0.5), "x", 0.02)
     for x in (-4.6, 4.6):
-        cyl(x, 0, 0.2, 0.18, 2.2, steel(), "x", 0.02)
+        cyl(x, 0, 0.2, 0.17, 1.6, steel(), "x", 0.02)
+        cyl(x * 1.09, 0, -0.65, 0.62, 0.9, brass(), bevel=0.06, verts=6)
+        screw(x * 1.09, 0, 0.2, "z", 0.36)
 
 
 def knife_switch(closed):
     box(0, 0, -1.6, 12, 5, 1.0, dark(), 0.3)
+    for x in (-5.0, 5.0):
+        for y in (-1.8, 1.8):
+            screw(x, y, -0.62, "z", 0.22)
     for x in (-3.6, 3.6):
-        box(x, 0, -0.6, 1.2, 1.8, 1.7, brass(), 0.12)
+        box(x, 0, -0.6, 1.7, 2.4, 0.3, brass(), 0.06)
+        for y in (-0.62, 0.62):
+            box(x, y, -0.4, 1.1, 0.24, 1.6, brass(), 0.06)
+    cyl(-3.6, 0, 0.7, 0.26, 1.9, steel(), "y", 0.04)
     a = 0 if closed else math.radians(-32)
     cx, cz = -3.6 + 4.2 * math.cos(a), 0.7 - 4.2 * math.sin(a)
-    ob = box(cx, 0, cz - 0.15, 8.4, 0.9, 0.3, copper(), 0.06, rot=(0, a, 0))
-    ex, ez = -3.6 + 8.6 * math.cos(a), 0.7 - 8.6 * math.sin(a)
-    k = cyl(ex, 0, ez, 0.7, 2.0, red(), "x", 0.25)
+    box(cx, 0, cz - 0.15, 8.4, 0.7, 0.3, copper(), 0.05, rot=(0, a, 0))
+    ex, ez = -3.6 + 8.9 * math.cos(a), 0.7 - 8.9 * math.sin(a)
+    k = cyl(ex, 0, ez, 0.72, 2.4, mat("b32d1c", 0, 0.42, 0.2), "x", 0.3)
     k.rotation_euler[1] = R90 + a
 
 
@@ -658,10 +876,111 @@ def panel_meter():
     dial(4.2)
 
 
+def screw(x, y, z, axis="y", r=0.26):
+    """Socket-head cap screw; the head faces -y (front) or +z (top)."""
+    if axis == "y":
+        cyl(x, y, z, r, 0.16, steel(), "y", 0.04, verts=32)
+        cyl(x, y - 0.07, z, r * 0.52, 0.06, rubber(), "y", 0, verts=6)
+    elif axis == "x":
+        cyl(x, y, z, r, 0.16, steel(), "x", 0.04, verts=32)
+    else:
+        cyl(x, y, z, r, 0.16, steel(), "z", 0.04, verts=32)
+        cyl(x, y, z + 0.13, r * 0.52, 0.06, rubber(), "z", 0, verts=6)
+
+
+def knurl(x, y, z, r, depth, m, axis="y", teeth=30):
+    """Thumb-knob with a grooved rim, for anything a hand turns."""
+    cyl(x, y, z, r * 0.93, depth, m, axis, 0.06)
+    for k in range(teeth):
+        a = k / teeth * math.tau
+        u, v = r * 0.93 * math.cos(a), r * 0.93 * math.sin(a)
+        p = {"y": (x + u, y, z + v), "x": (x, y + u, z + v), "z": (x + u, y + v, z + depth * 0.08)}[axis]
+        cyl(*p, r * 0.075, depth * 0.84, m, axis, 0, verts=8)
+
+
+def wheel(x=0.0, y=0.0, z=1.25):
+    """Rubber-tyred alloy wheel, radius 1.25 units; seen from the front."""
+    cyl(x, y, z, 1.25, 0.62, rubber(), "y", 0.16)
+    lathe([(0.98, 0.33), (0.98, 0.4), (0.86, 0.42), (0.8, 0.3)], alu(), x, y, z, "y")
+    cyl(x, y - 0.26, z, 0.84, 0.14, mat("6f787b", 1, 0.42), "y", 0.02)
+    for k in range(5):
+        a = k / 5 * math.tau + R90
+        cyl(x + 0.52 * math.cos(a), y - 0.31, z + 0.52 * math.sin(a), 0.19, 0.1, rubber(), "y", 0, verts=28)
+    cyl(x, y - 0.38, z, 0.25, 0.16, steel(), "y", 0.05, verts=6)
+
+
+def surface(m, depth):
+    """Worktop running out of the picture towards the viewer; origin on its rear edge."""
+    box(0, -depth / 2, -1.5, 104, depth, 1.5, m, 0.1)
+
+
+def puck(body):
+    """Air puck seen from straight above: spring-steel bumper ring of radius 5, exactly the collision radius. Origin at its centre."""
+    lathe([(4.5, 0.2), (5.0, 0.35), (5.0, 1.3), (4.5, 1.45), (4.5, 0.2)], steel())
+    cyl(0, 0, 0.3, 4.45, 1.3, body, bevel=0.2)
+    lathe([(3.55, 1.61), (3.45, 1.52), (3.25, 1.52), (3.15, 1.61)], dark())
+    for k in range(6):
+        a = k / 6 * math.tau + R90
+        screw(3.95 * math.cos(a), 3.95 * math.sin(a), 1.6, "z", 0.2)
+
+
+def bench_beech():
+    """Beech bench with its front apron; origin on the front top edge."""
+    box(0, 9.5, -2.0, 104, 19, 2.0, beech(), 0.25)
+    box(0, 10, -6.4, 104, 18.4, 4.4, mat("8f6a40", 0, 0.55, 0.1, grain="6f4d2a", bump_scale=1.1, stretch=(0.1, 1.2, 2.6)), 0.05)
+
+
+def wall(night):
+    """Plaster wall of the laboratory with window light (day) or a lamp pool (night). Kept low in contrast: labels sit on it."""
+    for ob in [o for o in bpy.context.scene.objects if o.type == "LIGHT"]:
+        bpy.data.objects.remove(ob)
+    next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == "BACKGROUND").inputs["Strength"].default_value = 0.3 if night else 1.5
+    box(0, 0.5, -27, 96, 1, 54, mat("343b39" if night else "dfe4e1", 0, 0.85, bump=0.1, bump_scale=0.7), 0)
+
+    def lamp(loc, target, energy, size):
+        light = bpy.data.lights.new("l", "AREA")
+        light.energy, light.size = energy, size
+        ob = bpy.data.objects.new("l", light)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location = loc
+        ob.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    if night:
+        lamp((-14, -34, 44), (-6, 0, 2), 17000, 18)
+        return
+    lamp((-20, -60, 50), (0, 0, 0), 16000, 40)
+    lamp((-74, -88, 62), (-14, 0, 4), 52000, 9)
+    m, c, f = mat("222222", 0, 1), Vector((-44, -44, 33)), 9
+    frame = []
+    for u in (-3 * f, -f, f, 3 * f):                                     # window frame between the sun and the wall
+        frame.append(box(c.x + u * 0.55, c.y, c.z - 24, 1.6 if abs(u) == f else f * 1.4, 0.4, 48, m, 0))
+    for v in (-19, 0, 19):
+        frame.append(box(c.x, c.y, c.z + v - (0.5 if v == 0 else 5), 70, 0.4, 1.0 if v == 0 else 10, m, 0))
+    for ob in frame:
+        ob.visible_camera = False
+
+
+def breadboard():
+    """Black anodised optical table with its grid of tapped holes; origin on the rear edge."""
+    surface(mat("23292a", 0.6, 0.5, bump=0.05, bump_scale=8), 40)
+    for i in range(33):
+        for j in range(12):
+            x, y = -48 + i * 3, -1.6 - j * 3
+            cyl(x, y, -0.03, 0.34, 0.05, rubber(), bevel=0, verts=20)
+            ring(x, y, 0.01, 0.38, 0.05, mat("7d8789", 1, 0.35), "z")
+
+
 JOBS = {
     "cart-teal": (lambda: cart(teal()), {}),
     "cart-orange": (lambda: cart(orange()), {}),
     "cart-grey": (lambda: cart(enamel()), {}),
+    "cart-wheel": (lambda: wheel(z=0), {"pitch": 0}),
+    "wall-day": (lambda: wall(False), {"pitch": 0, "scale": 1.5, "frame": (-48, 48, -27, 27)}),
+    "wall-night": (lambda: wall(True), {"pitch": 0, "scale": 1.5, "frame": (-48, 48, -27, 27)}),
+    "bench-grey": (lambda: surface(mat("cdd4d1", 0, 0.62, grain="c4ccc9", bump=0.02, bump_scale=9), 60), {"pitch": 18, "scale": 2, "frame": (-48, 48, -16, 0.4)}),
+    "bench-beech": (bench_beech, {"scale": 2, "frame": (-48, 48, -6, 3.2)}),
+    "breadboard": (breadboard, {"pitch": 24, "scale": 2, "frame": (-48, 48, -14, 0.4)}),
+    "puck-teal": (lambda: puck(teal()), {"pitch": 90}),
+    "puck-orange": (lambda: puck(orange()), {"pitch": 90}),
     "weight-1": (lambda: weight(2.3, 1.3), {}),
     "weight-2": (lambda: weight(3.1, 1.9), {}),
     "glider-teal": (lambda: glider(teal()), {}),
@@ -718,7 +1037,7 @@ JOBS = {
 
 def turn(deg):
     """Turn everything built so far about the vertical axis through the origin."""
-    m = __import__("mathutils").Matrix.Rotation(math.radians(deg), 4, "Z")
+    m = Matrix.Rotation(math.radians(deg), 4, "Z")
     bpy.context.view_layer.update()
     for ob in bpy.context.scene.objects:
         if ob.type in {"MESH", "CURVE"}:

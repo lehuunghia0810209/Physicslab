@@ -19,7 +19,7 @@ main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
   main:has(.sim-stage-toolbar) > .page-heading .eyebrow { display: none; }
   main:has(.sim-stage-toolbar) > .page-heading h1 { font-size: 19px; line-height: 1.25; }
   /* One short line on what to try; the full instructions stay under the stage. */
-  main:has(.sim-stage-toolbar) > .page-heading p:not(.eyebrow) { font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  main:has(.sim-stage-toolbar) > .page-heading p:not(.eyebrow) { font-size: 13px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   /* The bottom navigation already leads to the library and the lessons. */
   main:has(.sim-stage-toolbar) > .page-heading a:is([href="#/simulations"], [href="#/learning"]),
   main:has(.sim-stage-toolbar) > .back-link { display: none; }

@@ -7,6 +7,7 @@ import { drawRippleTank } from './benches/ripple-tank.js';
 import { drawOpticalBench } from './benches/optical-bench.js';
 import { clockRate, slowMotionNote } from './benches/motion-cues.js';
 import { phoneFrame } from './benches/phone-frame.js';
+import { createRewind } from './benches/rewind.js';
 import { onThemeChange, darkTheme } from './benches/theme.js';
 import { onApparatusLoaded } from '../engines/apparatus.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -54,11 +55,12 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  function status(text){$('[data-lab16-chip]').textContent=text;}
  function pointer(e){const b=canvas.getBoundingClientRect();return{x:(e.clientX-b.left)*960/b.width,y:(e.clientY-b.top)*540/b.height};}
  function format(num){return Number(num).toLocaleString('vi-VN',{maximumFractionDigits:3});}
- function render(){if(disposed)return; const P=benchPalette(darkTheme());c.clearRect(0,0,W,H);
-   try {result=id==='inclined-plane'?drawRampBench(c,P,{setup,time,release,vectors})
+ const rewind=createRewind();
+ function render(){if(disposed)return; const shownTime=rewind.shown??time;const P=benchPalette(darkTheme());c.clearRect(0,0,W,H);
+   try {result=id==='inclined-plane'?drawRampBench(c,P,{setup,time:shownTime,release,vectors})
      :id==='thin-lens'?drawOpticalBench(c,P,{setup,screenDistance})
-     :id==='wave-interference'?drawRippleTank(c,P,{setup,time})
-     :drawWaveSpeedBench(c,P,{setup,time,probe,waveMode,boundary});
+     :id==='wave-interference'?drawRippleTank(c,P,{setup,time:shownTime})
+     :drawWaveSpeedBench(c,P,{setup,time:shownTime,probe,waveMode,boundary});
     if(id!=='inclined-plane'||!playing)result.handles.forEach(h=>grip(c,P,h));
     if(playing)phone.follow(result.focus);
     result.readouts.forEach(([label,val],i)=>{$(`[data-lab16-r${i}]`).textContent=label;$(`[data-lab16-v${i}]`).textContent=val;});
@@ -75,8 +77,8 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  function tick(now){if(!playing||disposed)return;if(last)time+=Math.min(.05,(now-last)/1000)*clockRate(id,setup,1)*($('[data-lab16-slow]').getAttribute('aria-pressed')==='true'?.5:1);last=now;
   if(time>=maxTime()){time=maxTime();pause();}else render();if(playing)raf=requestAnimationFrame(tick);
  }
- function play(){if(id==='thin-lens')return;if(playing){pause();return;}if(time>=maxTime())time=0;playing=true;phone.start();last=0;$('[data-lab16-play]').textContent='Ⅱ Tạm dừng';status(slowMotionNote(clockRate(id,setup,1)));raf=requestAnimationFrame(tick);}
- function restart(){pause();time=0;release=0;render();info(id==='thin-lens'?'Hãy kéo vật sáng và màn hứng.':'Đã đặt lại thời gian và vị trí ban đầu.');}
+ function play(){if(id==='thin-lens')return;if(playing){pause();return;}if(time>=maxTime())time=0;rewind.stop();playing=true;phone.start();last=0;$('[data-lab16-play]').textContent='Ⅱ Tạm dừng';status(slowMotionNote(clockRate(id,setup,1)));raf=requestAnimationFrame(tick);}
+ function restart(){pause();const from=time,slid=release;time=0;release=0;rewind.run(slid?0:from,render);info(id==='thin-lens'?'Hãy kéo vật sáng và màn hứng.':'Đã đặt lại thời gian và vị trí ban đầu.');}
  function hit(p){const items=result?.handles||[];const away=h=>Math.hypot(p.x-h.x,p.y-h.y);
   return items.filter(h=>away(h)<h.r).sort((a,b)=>away(a)-away(b))[0]?.id||null;}
  function dragTo(p,which){
@@ -132,5 +134,5 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  // On narrow touch screens, reveal the apparatus instead of an empty edge of the 960px scene.
  requestAnimationFrame(()=>{if(!disposed)phone.center(id==='wave-interference'||id==='wave-speed'?250:id==='thin-lens'?495:420);});
  const offApparatus=onApparatusLoaded(render);
- return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;pause();offTheme();offApparatus();events.abort();host.replaceChildren();}};
+ return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;rewind.stop();pause();offTheme();offApparatus();events.abort();host.replaceChildren();}};
 }

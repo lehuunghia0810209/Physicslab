@@ -55,8 +55,8 @@ body[data-theme='dark'] #newton-stage.newton-scene.physics-stage {
 .nw-bench-edge { stroke: var(--nw-bench-line); stroke-width: 1; }
 .nw-origin { stroke: var(--line-strong); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 4 5; }
 .nw-small-label { fill: var(--scene-muted); font-size: 13px; }
-.nw-ghost-tick { stroke: var(--primary); stroke-width: 1.5; stroke-linecap: round; }
-.nw-ghost-dot { fill: var(--primary); }
+.nw-ghost-tick { stroke: #f4f1e8; stroke-width: 1.5; stroke-linecap: round; }
+.nw-ghost-dot { fill: #f4f1e8; }
 .nw-rough { fill: var(--line-strong); stroke: none; opacity: .55; }
 .nw-ruler line { stroke: var(--nw-tick); stroke-width: 1.1; opacity: .75; }
 .nw-ruler .nw-ruler-base { stroke-width: 1.2; opacity: .55; }

@@ -1,73 +1,114 @@
 /* Simulation Workspace — one visual language across all 13 scientific models. */
-.graph-card .graph-svg, .graph-svg { display:block; width:100%; height:auto; max-height:280px; color:var(--primary); overflow:visible; }
-.graph-svg .graph-line { fill:none !important; stroke:currentColor !important; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+
+/* Instrument controls: tactile 90ms press, engraved scale pointer lengthening on hover/drag. */
+.button { transition: background-color 90ms var(--ease-standard), border-color 90ms var(--ease-standard), translate 90ms var(--ease-standard); }
+.button:active:not(:disabled) { translate: 0 1px; border-color: var(--ink); transform: none; box-shadow: none; }
+.button.primary:active:not(:disabled) { border-color: color-mix(in srgb, var(--button-bg) 72%, var(--ink)); }
+
+input[type=range] { accent-color: var(--primary); touch-action: pan-y; }
+input[type=range]::-webkit-slider-thumb {
+  background: linear-gradient(90deg, transparent 6px, var(--needle) 6px 8px, transparent 8px) 0 3px / 100% calc(100% - 6px) no-repeat, var(--surface);
+  transition: background-size 90ms var(--ease-standard), background-position 90ms var(--ease-standard), background-color 90ms var(--ease-standard);
+}
+input[type=range]::-moz-range-thumb {
+  background: linear-gradient(90deg, transparent 6px, var(--needle) 6px 8px, transparent 8px) 0 3px / 100% calc(100% - 6px) no-repeat, var(--surface);
+  transition: background-size 90ms var(--ease-standard), background-position 90ms var(--ease-standard), background-color 90ms var(--ease-standard);
+}
+input[type=range]:is(:hover:not(:disabled), :active, :focus-visible)::-webkit-slider-thumb {
+  background-color: var(--surface-alt);
+  background-position: 0 0;
+  background-size: 100% 100%;
+  border-color: var(--ink);
+}
+input[type=range]:is(:hover:not(:disabled), :active, :focus-visible)::-moz-range-thumb {
+  background-color: var(--surface-alt);
+  background-position: 0 0;
+  background-size: 100% 100%;
+  border-color: var(--ink);
+}
+@media (min-resolution: 2dppx) {
+  input[type=range] {
+    background-image:
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(90deg, var(--ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
+  }
+}
+
+/* Tooltips and hints: one quiet style, no arrow decoration. */
+[role=tooltip], .tooltip {
+  max-width: 60ch;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: none;
+}
+
+.graph-card .graph-svg, .graph-svg { display:block; width:100%; height:auto; max-height:280px; color:var(--primary); overflow:visible; touch-action:pan-y; }
+.graph-svg .graph-line { fill:none !important; stroke:currentColor !important; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .graph-svg .graph--blue .graph-line, .graph--blue .graph-line { stroke:var(--blue) !important; }
 .graph-svg .graph--purple .graph-line, .graph--purple .graph-line { stroke:var(--purple) !important; }
-.graph-svg .graph-comparison-line { fill:none !important; stroke:var(--amber); stroke-width:2.2; stroke-dasharray:7 5; }
-.graph-svg .graph-grid, .graph-svg .graph-zero { fill:none; stroke:var(--line); stroke-width:1.15; }
-.graph-svg .graph-zero { stroke:color-mix(in srgb,var(--muted) 70%,var(--line)); stroke-width:1.6; }
-.graph-svg .graph-cursor { fill:none; stroke:var(--primary); stroke-width:1.6; stroke-dasharray:4 5; opacity:.8; }
-.graph-svg .graph-dot { fill:var(--primary); stroke:var(--surface); stroke-width:2; }
-.graph-svg text { fill:var(--muted); font-family:var(--font); font-size:11px; }
-.graph-svg .graph-fit { fill:none; stroke:var(--amber); stroke-width:2.4; stroke-dasharray:6 4; }
-.graph-svg .graph-error-bar { fill:none; stroke:var(--amber); stroke-width:1.6; }
-.graph-svg .graph-measurement-point { fill:var(--primary); stroke:var(--surface); stroke-width:2.3; }
-.graphs-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-.graph-card { min-width:0; padding:clamp(15px,1.5vw,24px); border-radius: var(--radius); background:var(--surface) !important; border:1px solid var(--line); overflow:hidden; }
-.graph-card .graph-title { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-.graph-card .graph-title h3 { color:var(--ink); font-size:clamp(16px,1.2vw,19px); }
-.graph-card .graph-title span { color: var(--muted); font-family: var(--font-science); }
-.graph-card .graph-value { margin: 6px 0 0; color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.graph-svg .graph-comparison-line { fill:none !important; stroke:var(--amber); stroke-width:2; stroke-dasharray:7 5; }
+.graph-svg .graph-grid { fill:none; stroke:color-mix(in srgb, var(--line) 50%, transparent); stroke-width:1; }
+.graph-svg .graph-zero { fill:none; stroke:var(--line-strong); stroke-width:1; }
+.graph-svg .graph-cursor { fill:none; stroke:var(--needle); stroke-width:1; stroke-dasharray:3 4; opacity:.8; }
+.graph-svg .graph-dot { fill:var(--needle); stroke:var(--surface); stroke-width:1.5; }
+.graph-svg text { fill:var(--muted); font-family:var(--font); font-size:12px; }
+.graph-svg .graph-axis-title { font-family:var(--font-science); font-style:italic; fill:var(--ink); font-size:13px; }
+.graph-svg .graph-fit { fill:none; stroke:var(--amber); stroke-width:2.2; stroke-dasharray:6 4; }
+.graph-svg .graph-error-bar { fill:none; stroke:var(--amber); stroke-width:1.4; }
+.graph-svg .graph-measurement-point { fill:var(--needle); stroke:var(--surface); stroke-width:2; }
+.graphs-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.graph-card { min-width:0; padding:clamp(14px,1.5vw,22px); border-radius:var(--radius); background:var(--surface) !important; border:1px solid var(--line); overflow:hidden; }
+.graph-card .graph-title { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.graph-card .graph-title h3 { color:var(--ink); font-size:clamp(16px,1.2vw,18px); }
+.graph-card .graph-title span { color:var(--muted); font-family:var(--font-science); font-style:italic; font-size:14px; }
+.graph-card .graph-value { margin:6px 0 0; color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums; }
 .viewport-panel, .mechanics-viewport, .panel, .graph-card { scroll-margin-top:100px; }
 .viewport-panel, .mechanics-viewport, .wave-stage, .field-workbench, .em-workbench, .gas-workbench, .optics-workbench { overflow:hidden; }
 #scene-container, .mechanics-scene, .newton-scene, .inclined-visual, .wave-stage, .gas-workbench, .em-workbench, .optics-stage, .field-workbench { isolation:isolate; }
-input[type=range] { accent-color:var(--primary); touch-action:pan-y; }
 button, .button, select { min-height:44px; }
 .parameter, .mechanics-parameter, .em-parameter, .wave-parameter, .gas-parameter, .optics-parameter, .field-control { padding-block:3px; }
 .control-panel h2, .mechanics-panel h2, .panel h2 { line-height:1.28; }
-body[data-theme=dark] .graph-card { background:var(--surface) !important; }
-body[data-theme=dark] .graph-svg text { fill:#afc8c9; }
-body[data-theme=dark] .graph-grid { stroke:#355058; }
-@media(max-width:1100px) { .graphs-grid, .mechanics-graphs .graphs-grid, .graphs-section .graphs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:780px) { .graphs-grid, .mechanics-graphs .graphs-grid, .graphs-section .graphs-grid { grid-template-columns:1fr; } .graph-card .graph-svg { max-height:255px; } }
 @media(prefers-reduced-motion:reduce) { .graph-card,
 .simulation-card,
 .motion-block,
-.oscillator-mass { transition:none !important; animation:none !important; } }
+.oscillator-mass,
+.button { transition:none !important; animation:none !important; } }
 
-.scene-gesture-hint { color:var(--muted); font-size:13px; line-height:1.5; padding:11px 5px 4px; }
+.scene-gesture-hint,
+.launch-aim-hint,
+.wave-gesture-hint,
+.optics-gesture-hint,
+.gas-gesture-hint,
+.em-gesture-hint { color:var(--muted); font-size:13px; line-height:1.45; padding:6px 4px; margin:0; }
 
 /* Direct launch aim — original controls remain accessible alternatives. */
-.launch-aim-line { stroke:var(--amber); stroke-width:4; stroke-dasharray:5 6; opacity:.8; pointer-events:none; }
+.launch-aim-line { stroke:var(--amber); stroke-width:3.5; stroke-dasharray:5 6; opacity:.85; pointer-events:none; }
 .launch-aim-hit { fill:transparent; stroke:transparent; }
-.launch-aim-point { fill:var(--amber); stroke:var(--surface); stroke-width:3; cursor:grab; touch-action:none; filter:drop-shadow(0 3px 5px rgba(0,0,0,.24)); }
+.launch-aim-point { fill:var(--amber); stroke:var(--surface); stroke-width:2.5; cursor:grab; touch-action:none; }
 .launch-aim-handle { cursor:grab; outline:0; }
-.launch-aim-handle:focus-visible .launch-aim-point, .launch-aim-handle:hover .launch-aim-point { stroke:#fff; stroke-width:5; filter:drop-shadow(0 0 12px rgba(240,181,87,.75)); }
-.launch-aim-hint { font-size:13px; color:var(--muted); padding:5px 3px 8px; margin:0; }
+.launch-aim-handle:focus-visible .launch-aim-point, .launch-aim-handle:hover .launch-aim-point { stroke:var(--ink); stroke-width:3.5; }
 .projectile-scene { touch-action:pan-y; }
-body[data-theme=dark] .projectile-scene .coordinate-grid { stroke:#355058; }
-body[data-theme=dark] .projectile-scene .scene-grid text { fill:#b2c9ca; }
+body[data-theme=dark] .projectile-scene .coordinate-grid { stroke:var(--pve-grid); }
+body[data-theme=dark] .projectile-scene .scene-grid text { fill:var(--muted); }
 body[data-theme=dark] .projectile-scene .predicted-path { stroke:#87d7b5; }
 body[data-theme=dark] .projectile-scene .traced-path { stroke:#7ae4c3; }
-@media(max-width:600px) { .launch-aim-hint { font-size:12px; } }
 
 /* Wave rope is directly pluckable; amplitude stays constrained by its slider. */
-#wave-scene { cursor:ns-resize; touch-action:pan-y; border-radius: var(--radius); background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface-alt)); }
-.wave-gesture-hint { padding:8px 4px 4px; color:var(--muted); font-size:13px; }
-.wave-profile { stroke-width:3.8; stroke-linecap:round; fill:none; }
-.wave-probe { stroke:var(--surface); stroke-width:3; r:9; }
-body[data-theme=dark] #wave-scene { background:linear-gradient(180deg,#1a343b,#14292f); }
+#wave-scene { cursor:ns-resize; touch-action:pan-y; border-radius:var(--radius); background:var(--surface-alt); }
+.wave-profile { stroke-width:3.6; stroke-linecap:round; fill:none; }
+.wave-probe { stroke:var(--surface); stroke-width:2.5; r:9; }
 
 /* Lens object can be repositioned by dragging directly in the ray diagram. */
 .optics-object-handle { cursor:ew-resize; touch-action:none; }
-.optics-object-handle:hover .optics-object, .optics-object-handle:focus-visible .optics-object { stroke-width:5; filter:drop-shadow(0 0 5px var(--amber)); }
-#optics-scene { touch-action:pan-y; border-radius: var(--radius); }
-.optics-gesture-hint { margin:4px 0 12px; padding:0 6px; color:var(--muted); font-size:13px; }
-
-/* Thermodynamics: controllable piston with visually honest qualitative scale. */
-.gas-gesture-hint { padding:0 4px 10px; font-size:13px; color:var(--muted); line-height:1.5; }
-
-.em-gesture-hint { margin:8px 4px 14px; font-size:13px; color:var(--muted); }
+.optics-object-handle:hover .optics-object, .optics-object-handle:focus-visible .optics-object { stroke:var(--ink); stroke-width:4; }
+#optics-scene { touch-action:pan-y; border-radius:var(--radius); }
 
 .graph-svg[tabindex='0'] { touch-action:pan-y; }
 /* Unified three-step exploration aid, explicitly optional during teacher presentation. */
@@ -80,26 +121,23 @@ body[data-theme=dark] #wave-scene { background:linear-gradient(180deg,#1a343b,#1
 .experiment-guide li strong { display: block; }
 body.presentation-mode .experiment-guide { display: none; }
 .graph-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
-.graph-tools-hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.graph-tools-hint { color: var(--muted); font-size: 13px; line-height: 1.45; }
 .graph-tools [role=group] { display: flex; flex-wrap: wrap; gap: 5px; }
 .graph-tools button { min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--primary); font: 500 13.5px var(--font); cursor: pointer; }
 .graph-tools button:hover:not(:disabled), .graph-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 .graph-tools button:disabled { display: none; }
 .generic-lab-graph:has([data-graph-action="csv"]:disabled) :is(.graph-svg, .graph-tools) { display: none; }
-.graph-svg { touch-action: pan-y; }
 @media(max-width:780px) {.experiment-guide ol { grid-template-columns: 1fr; } .graph-tools-hint { flex-basis: 100%; } }
 
 /* 2.5 mobile: scenes let the page scroll vertically; only the drag handles capture touch. */
 #wave-scene [data-wave-drag] { touch-action:none; }
-/* Shared playback dock and measurement strip: Newton, Waves, Magnetism and Gas use these too, so they
-   load globally instead of with Projectile's chunk (opening those first left them unstyled). */
-.playback-row { border-top: 1px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 16px 0 12px; }
-.playback-row .button { font-size: 14px; padding: 8px 12px; } .playback-row .icon { width: 17px; }
-.speed-control { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; margin-left: auto; }
-.speed-control select { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 6px; border-radius: var(--radius-s); min-height: 44px; }
-.time-display { flex-basis: 100%; font-variant-numeric: tabular-nums; text-align: right; font-size: 12px; font-weight: 600; margin-top: 2px; }
-.timeline-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; gap: 10px; }
+/* Shared playback dock: Newton, Waves, Magnetism and Gas use this too, so it loads globally. */
+.playback-row .button { font-size: 14px; padding: 8px 12px; white-space: nowrap; }
+.playback-row .icon { width: 17px; }
+.speed-control { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; margin-left: auto; }
+.speed-control select { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); padding: 4px 8px; border-radius: var(--radius-s); min-height: 44px; }
+.time-display { flex-basis: 100%; font-variant-numeric: tabular-nums; text-align: right; font-size: 13px; font-weight: 600; min-width: 7ch; margin-top: 2px; }
+.timeline-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; gap: 10px; font-variant-numeric: tabular-nums; }
 .timeline-slider { width: 100%; min-height: 44px; cursor: pointer; margin: 0; }
-.measurement-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; margin-top: 16px; }
-.measurement-strip > div { display: flex; flex-direction: column; padding: 15px 12px; background: var(--surface); }
-.measurement-strip span { font-size: 12px; color: var(--muted); } .measurement-strip strong { font-size: clamp(17px, 1.7vw, 24px); line-height: 1.4; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; } .measurement-strip small { font-size: 12px; color: var(--muted); }
+.measurement-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 12px; }
+.measurement-strip > div { display: flex; flex-direction: column; }

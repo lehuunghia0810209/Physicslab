@@ -1,3 +1,4 @@
+import { apparatusMarkup } from '../../engines/apparatus.js';
 import '../../styles/mechanics.css';
 import './momentum.css';
 import { COLLISION_DEFAULTS, createCollision } from '../../core/momentum.js';
@@ -17,7 +18,7 @@ import {
 } from './scene-layout.js';
 
 const sym = (letter, sub = '') =>
-  `<tspan class="mom-sym">${letter}</tspan>${sub ? `<tspan class="mom-sub" dy="3">${sub}</tspan><tspan dy="-3"></tspan>` : ''}`;
+  `<tspan class="mom-sym">${letter}</tspan>${sub ? `<tspan class="mom-sub" dy="3">${sub}</tspan><tspan dy="-3">&#8203;</tspan>` : ''}`;
 
 const config = {
   id: 'momentum-collision',
@@ -98,21 +99,6 @@ export function mount(main, context) {
                   <stop offset="0%" stop-color="rgba(10, 14, 14, 0.34)"/>
                   <stop offset="72%" stop-color="rgba(10, 14, 14, 0.14)"/>
                   <stop offset="100%" stop-color="rgba(10, 14, 14, 0)"/>
-                </radialGradient>
-                <linearGradient id="mom-metal-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e3e7e6"/>
-                  <stop offset="48%" stop-color="#a5b0ad"/>
-                  <stop offset="100%" stop-color="#5d6865"/>
-                </linearGradient>
-                <radialGradient id="mom-enamel-teal" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#2ea894"/>
-                  <stop offset="58%" stop-color="#1c8a79"/>
-                  <stop offset="100%" stop-color="#125c50"/>
-                </radialGradient>
-                <radialGradient id="mom-enamel-orange" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#ec7649"/>
-                  <stop offset="58%" stop-color="#d8582b"/>
-                  <stop offset="100%" stop-color="#963918"/>
                 </radialGradient>
               </defs>
               <g id="mom-env-layer"></g>
@@ -215,17 +201,13 @@ export function mount(main, context) {
     progress.session(config.id, { parameters: { ...params }, time: timeline.state.get().time });
   }
 
-  function puckMarkup(cx, cy, r, mass, index, fillGrad) {
-    const rim = Math.max(3.5, Math.min(5.5, r * 0.11));
-    const innerR = Math.max(12, r - rim);
+  function puckMarkup(cx, cy, r, mass, index, sprite) {
     const massTxt = `${format(mass, mass % 1 ? 1 : 0)} kg`;
     const massY = cy + Math.min(20, r * 0.48);
     const idxY = cy - Math.min(16, r * 0.36);
     return `<g class="mom-puck">`
       + `<circle cx="${(cx + 3).toFixed(1)}" cy="${(cy + 5).toFixed(1)}" r="${(r * 1.07).toFixed(1)}" fill="url(#mom-puck-shadow)"/>`
-      + `<circle class="mom-puck-rim" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#mom-metal-rim)"/>`
-      + `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${innerR.toFixed(1)}" fill="url(#${fillGrad})"/>`
-      + `<circle class="mom-puck-groove" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(innerR * 0.74).toFixed(1)}"/>`
+      + apparatusMarkup(sprite, cx.toFixed(1), cy.toFixed(1), { scale: (r / 50).toFixed(4) }) // the rendered bumper ring has radius 50
       + `<circle class="mom-puck-pin" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2"/>`
       + `<text class="mom-puck-idx" x="${cx.toFixed(1)}" y="${idxY.toFixed(1)}" text-anchor="middle">${index}</text>`
       + `<text class="mom-puck-mass" x="${cx.toFixed(1)}" y="${massY.toFixed(1)}" text-anchor="middle">${massTxt}</text>`
@@ -341,8 +323,8 @@ export function mount(main, context) {
     }
 
     // 4. Two round enamel pucks seen from above
-    envParts.push(puckMarkup(cx1, tableCy, r1, params.mass1, '1', 'mom-enamel-teal'));
-    envParts.push(puckMarkup(cx2, tableCy, r2, params.mass2, '2', 'mom-enamel-orange'));
+    envParts.push(puckMarkup(cx1, tableCy, r1, params.mass1, '1', 'puck-teal'));
+    envParts.push(puckMarkup(cx2, tableCy, r2, params.mass2, '2', 'puck-orange'));
     setMarkupParts(envLayer, envParts);
 
     // 5. Initial-separation dimension line and readout beside the grip
@@ -376,6 +358,13 @@ export function mount(main, context) {
       if (Math.abs(v) < 1e-9) return 0;
       return Math.sign(v) * Math.max(18, Math.min(maxVelPx, Math.abs(v) * (stageW * 0.14 / 12)));
     };
+    // After the impact the starting velocities stay as thin dashed references above the solid arrows.
+    if (state.collided) {
+      for (const [cx, v] of [[cx1, params.velocity1], [cx2, params.velocity2]]) {
+        const end = Math.max(plateX + 10, Math.min(plateX + plateW - 10, cx + velPx(v)));
+        if (Math.abs(end - cx) >= 2) svgParts.push(`<g class="mom-vel-before">${horizontalArrow(cx, end, tableCy - 12, 'mom-vel-line', 'mom-vel-head', { headSize: 7 })}</g>`);
+      }
+    }
     const drawVel = (cx, v, subLabel, labelY) => {
       const dx = velPx(v);
       const endX = Math.max(plateX + 10, Math.min(plateX + plateW - 10, cx + dx));

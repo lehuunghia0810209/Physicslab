@@ -13,6 +13,7 @@ import { drawSpringBench, drawProjectileBench } from './benches/motion.js';
 import { drawLorentz, drawInduction } from './benches/fields.js';
 import { clockRate, slowMotionNote } from './benches/motion-cues.js';
 import { phoneFrame } from './benches/phone-frame.js';
+import { createRewind } from './benches/rewind.js';
 import { onThemeChange, darkTheme } from './benches/theme.js';
 
 const { width: W, height: H } = BENCH_SIZE;
@@ -55,15 +56,16 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  const $=selector=>host.querySelector(selector);
  const canvas=$('[data-lab15-canvas]'),c=canvas.getContext('2d');
  const phone=phoneFrame($('.bench-scroll'),canvas,$('[data-bench-fit]'));
+ const rewind=createRewind();
  const getPoint=e=>{const box=canvas.getBoundingClientRect();return {x:(e.clientX-box.left)*W/box.width,y:(e.clientY-box.top)*H/box.height};};
  function draw(){
   if(!active)return;
   const P=benchPalette(darkTheme());c.clearRect(0,0,W,H);
   try{
-   const {readouts,focus}=bench.draw(c,P,{id:experiment.id,setup,time,playing});
+   const {readouts,focus}=bench.draw(c,P,{id:experiment.id,setup,time:rewind.shown??time,playing});
    if(playing)phone.follow(focus);
    readouts.forEach(([name,value],i)=>{$(`[data-lab15-name="${i}"]`).textContent=name;$(`[data-lab15-value="${i}"]`).textContent=value;});
-   if(time===0||bench.live)grip(c,P,benchHandlePoint(experiment.id,setup));
+   if((time===0&&rewind.shown===null)||bench.live)grip(c,P,benchHandlePoint(experiment.id,setup));
   }catch(error){$('[data-lab15-probe-note]').textContent='Điều kiện ngoài phạm vi mô hình: mở mục Thông số để điều chỉnh.';console.warn(error);}
   if(probe){line(c,probe.x,0,probe.x,H,P.force,1.5,[5,5]);dot(c,probe.x,probe.y,8,P.force,P.panel);}
  }
@@ -82,9 +84,9 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
   }
  function tick(now){if(!playing||!active)return;const limit=sceneDuration();if(last)time=Math.min(time+Math.min((now-last)/1000,.05)*clockRate(experiment.id,setup),limit);last=now;draw();if(time>=limit)pause();else raf=requestAnimationFrame(tick);}
  function pause(){playing=false;cancelAnimationFrame(raf);last=0;$('[data-lab15-play]').textContent=`▶ ${bench.run}`;$('[data-lab15-badge]').textContent=time>=sceneDuration()?'Đã xong':'Tạm dừng';}
- function start(){phone.start();if(time>=sceneDuration())time=0;playing=true;last=0;$('[data-lab15-play]').textContent='Ⅱ Tạm dừng';$('[data-lab15-badge]').textContent=slowMotionNote(clockRate(experiment.id,setup));raf=requestAnimationFrame(tick);}
+ function start(){rewind.stop();phone.start();if(time>=sceneDuration())time=0;playing=true;last=0;$('[data-lab15-play]').textContent='Ⅱ Tạm dừng';$('[data-lab15-badge]').textContent=slowMotionNote(clockRate(experiment.id,setup));raf=requestAnimationFrame(tick);}
  $('[data-lab15-play]').addEventListener('click',()=>playing?pause():start(),{signal:abort.signal});
- $('[data-lab15-reset]').addEventListener('click',()=>{pause();time=0;probe=null;draw();$('[data-lab15-probe-note]').textContent='';$('[data-lab15-badge]').textContent='Sẵn sàng';},{signal:abort.signal});
+ $('[data-lab15-reset]').addEventListener('click',()=>{pause();const from=time;time=0;probe=null;rewind.run(from,draw);$('[data-lab15-probe-note]').textContent='';$('[data-lab15-badge]').textContent='Sẵn sàng';},{signal:abort.signal});
  $('[data-lab15-probe]')?.addEventListener('click',e=>{mode=mode==='probe'?'move':'probe';e.currentTarget.setAttribute('aria-pressed',String(mode==='probe'));e.currentTarget.textContent=mode==='probe'?'Kéo nòng phóng':'Đo độ cao';},{signal:abort.signal});
  $('[data-lab15-record]').addEventListener('click',onCapture,{signal:abort.signal});
  canvas.addEventListener('pointerdown',e=>{
@@ -116,5 +118,5 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  canvas.addEventListener('keydown',e=>{if(!handleInfo||!['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))return;e.preventDefault();if(e.key===' '||e.key==='Enter'){playing?pause():start();return;}const p=handleInfo.parameter;const direction=e.key==='ArrowRight'?1:-1;onParameterChange(p.key,Number(clamp(Number(setup[p.key])+p.step*direction,p.min,p.max).toFixed(6)));time=0;draw();},{signal:abort.signal});
  // Reduced motion: all motion remains opt-in via explicit Play, not automatic.
  const offTheme=onThemeChange(draw),offApparatus=onApparatusLoaded(draw);draw();
- return { pause, update(nextSetup){setup=nextSetup;draw();},destroy(){active=false;pause();offTheme();offApparatus();abort.abort();host.replaceChildren();} };
+ return { pause, update(nextSetup){setup=nextSetup;draw();},destroy(){active=false;rewind.stop();pause();offTheme();offApparatus();abort.abort();host.replaceChildren();} };
 }

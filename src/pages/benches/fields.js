@@ -1,4 +1,5 @@
 /** Electromagnetic benches: Lorentz electron-beam tube with Helmholtz coils, and hand generator with meter & trace. */
+import { still, wallLight, worktop } from './bench-kit.js';
 import { createElectromagneticModel } from '../../core/electromagnetism.js';
 import { lorentzView, benchHandlePoint } from '../../core/lab-workbench-model.js';
 import { placeApparatus, contactShadow, whenApparatusReady } from '../../engines/apparatus.js';
@@ -7,7 +8,7 @@ import { W, H, vi, clamp, line, curve, box, dot, grip } from './bench-kit.js';
 const FONT_UI = "'Archivo', 'Segoe UI', sans-serif";
 const FONT_SCI = "'STIX Two Text', Cambria, serif";
 const LORENTZ_SPRITES = ['helmholtz', 'electron-tube'];
-const INDUCTION_SPRITES = ['bench-top', 'induction-coil', 'magnet', 'crank-wheel', 'meter'];
+const INDUCTION_SPRITES = ['bench-beech', 'induction-coil', 'magnet', 'crank-wheel', 'meter'];
 
 const isDark = P => parseInt(P.bg.slice(1, 3), 16) < 128;
 
@@ -122,17 +123,21 @@ export function drawLorentz(c, P, opts = {}) {
   const C_BEAM = '#74cdbb';
 
   // 1) Calm neutral dark room + dark laboratory bench surface.
-  const room = c.createLinearGradient(0, 0, 0, 468);
-  room.addColorStop(0, '#14181a');
-  room.addColorStop(1, '#0d1011');
-  c.fillStyle = room;
-  c.fillRect(0, 0, W, 468);
+  still(c, 'breadboard 468', c => {
+    const room = c.createLinearGradient(0, 0, 0, 468);
+    room.addColorStop(0, '#14181a');
+    room.addColorStop(1, '#0d1011');
+    c.fillStyle = room;
+    c.fillRect(0, 0, W, 468);
 
-  const bench = c.createLinearGradient(0, 468, 0, H);
-  bench.addColorStop(0, '#1a1f21');
-  bench.addColorStop(1, '#121618');
-  c.fillStyle = bench;
-  c.fillRect(0, 468, W, H - 468);
+    const bench = c.createLinearGradient(0, 468, 0, H);
+    bench.addColorStop(0, '#1a1f21');
+    bench.addColorStop(1, '#121618');
+    c.fillStyle = bench;
+    c.fillRect(0, 468, W, H - 468);
+    const lit = wallLight(c, true, 468);
+    return worktop(c, 'breadboard', 468, .3) && lit;
+  });
   line(c, 0, 468, W, 468, '#2b3235', 1);
 
   // 2) Apparatus geometry: two mirrored Helmholtz coils framing the spherical electron tube.
@@ -393,31 +398,34 @@ export function drawInduction(c, P, opts = {}) {
   const C_INK = dark ? '#edf1ef' : '#151c1b';
   const C_MUTED = dark ? '#a8b3af' : '#505b58';
   const C_LINE = dark ? '#38413e' : '#b7c0bd';
+  const C_APRON = '#f6efe3', C_APRON_MUTED = '#d9cdbb'; // on the dark wooden front, both themes
   const C_NEEDLE = '#d5381a';
   const C_EMF = '#74cdbb';
   const C_FLUX = '#8fbcff';
 
   // 1) Calm neutral room wall + bench surface.
+  still(c, `induction ${dark}`, c => {
   const wall = c.createLinearGradient(0, 0, 0, 444);
   wall.addColorStop(0, dark ? '#14181a' : '#e6e9e7');
   wall.addColorStop(1, dark ? '#0d1011' : '#d8dcda');
   c.fillStyle = wall;
   c.fillRect(0, 0, W, 444);
+  const lit = wallLight(c, dark, 444);
 
-  c.fillStyle = dark ? '#191e20' : '#cdd2cf';
+  c.fillStyle = dark ? '#191e20' : '#2f2318'; // the cabinet under the beech top
   c.fillRect(0, 444, W, H - 444);
   line(c, 0, 444, W, 444, dark ? '#2c3336' : '#aeb6b3', 1);
 
-  const okBench = !dark && placeApparatus(c, 'bench-top', W / 2, 452, { scale: 1 });
-  if (dark) {
-    c.fillStyle = '#14181a';
-    c.fillRect(0, 474, W, H - 474);
-    line(c, 0, 474, W, 474, '#2a3134', 1);
-  } else if (!okBench) {
+  const placed = placeApparatus(c, 'bench-beech', W / 2, 458);
+  if (placed) {
+    if (dark) { c.fillStyle = 'rgba(14,15,14,.5)'; c.fillRect(0, 427, W, H - 427); }
+  } else {
     c.fillStyle = '#cbb08a';
     c.fillRect(0, 438, W, 36);
     line(c, 0, 474, W, 474, '#9b8260', 1);
   }
+  return lit && placed;
+  });
 
   // 2) Wide dark oscilloscope screen strip with hairline graticule (top-left, clear of badge x > 690).
   const sx = 24, sy = 18, sw = 644, sh = 132;
@@ -579,9 +587,9 @@ export function drawInduction(c, P, opts = {}) {
   dot(c, handleX, handleY, 7, C_NEEDLE, '#f8f9f8', 1.6);
 
   drawRuns(c, dialX, 492, [
-    ['Tay quay · ', C_INK, 'ui', 500],
-    ['f', C_INK, 'sci', 500],
-    [` = ${vi(setup.frequency, 1)} Hz`, C_INK, 'ui', 500]
+    ['Tay quay · ', C_APRON, 'ui', 500],
+    ['f', C_APRON, 'sci', 500],
+    [` = ${vi(setup.frequency, 1)} Hz`, C_APRON, 'ui', 500]
   ], { align: 'center', size: 13 });
 
   // 7) Moving-coil meter (blank cream window: draw scale, unit and red needle live).
@@ -619,8 +627,8 @@ export function drawInduction(c, P, opts = {}) {
   dot(c, pivotX, pivotY, 4.5, '#23282a', '#f4f2ea', 1.2);
 
   drawRuns(c, meterCX, 492, [
-    ['e', C_INK, 'sci', 500],
-    [` = ${vi(state.emf, peakEmf < 0.05 ? 3 : 2)} V`, C_INK, 'ui', 500]
+    ['e', C_APRON, 'sci', 500],
+    [` = ${vi(state.emf, peakEmf < 0.05 ? 3 : 2)} V`, C_APRON, 'ui', 500]
   ], { align: 'center', size: 13.5 });
 
   // 8) Smooth curved leads from the induction coil brass terminals to the meter binding posts.
@@ -644,7 +652,7 @@ export function drawInduction(c, P, opts = {}) {
   c.lineWidth = 2.4;
   c.stroke();
 
-  if ((!okCoil || !okMag || !okWheel || !okMeter || (!dark && !okBench)) && !playing) {
+  if ((!okCoil || !okMag || !okWheel || !okMeter) && !playing) {
     repaintOnReady(c, INDUCTION_SPRITES, () => {
       c.clearRect(0, 0, W, H);
       drawInduction(c, P, opts);
@@ -657,14 +665,14 @@ export function drawInduction(c, P, opts = {}) {
   // 9) No info card: the few constants go in one quiet line along the bottom bench apron.
   const curAbs = Math.abs(state.current);
   drawRuns(c, 24, 524, [
-    ['B', C_MUTED, 'sci'], [` = ${vi(setup.magneticField, 2)} T · `, C_MUTED, 'ui'],
-    ['S', C_MUTED, 'sci'], [` = ${vi(setup.area * 1e4, 1)} cm² · `, C_MUTED, 'ui'],
-    ['R', C_MUTED, 'sci'], [` = ${vi(setup.resistance, 0)} Ω · `, C_MUTED, 'ui'],
-    ['I', C_INK, 'sci'], [` = ${vi(state.current, curAbs > 0 && curAbs < 0.05 ? 3 : 2)} A`, C_INK, 'ui']
+    ['B', C_APRON_MUTED, 'sci'], [` = ${vi(setup.magneticField, 2)} T · `, C_APRON_MUTED, 'ui'],
+    ['S', C_APRON_MUTED, 'sci'], [` = ${vi(setup.area * 1e4, 1)} cm² · `, C_APRON_MUTED, 'ui'],
+    ['R', C_APRON_MUTED, 'sci'], [` = ${vi(setup.resistance, 0)} Ω · `, C_APRON_MUTED, 'ui'],
+    ['I', C_APRON, 'sci'], [` = ${vi(state.current, curAbs > 0 && curAbs < 0.05 ? 3 : 2)} A`, C_APRON, 'ui']
   ], { align: 'left', size: 13 });
 
   drawRuns(c, W - 24, 524, [
-    ['e', C_MUTED, 'sci'], [' cực đại khi ', C_MUTED, 'ui'], ['Φ', C_MUTED, 'ui'], [' = 0', C_MUTED, 'ui']
+    ['e', C_APRON_MUTED, 'sci'], [' cực đại khi ', C_APRON_MUTED, 'ui'], ['Φ', C_APRON_MUTED, 'ui'], [' = 0', C_APRON_MUTED, 'ui']
   ], { align: 'right', size: 13 });
 
   return {

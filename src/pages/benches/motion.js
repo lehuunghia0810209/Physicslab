@@ -1,20 +1,21 @@
 /** Spring + chart recorder, projectile range, ramp + protractor, rope + stopwatch. Drawing only; numbers come from the core models. */
+import { wallLight } from './bench-kit.js';
 import { createOscillation } from '../../core/oscillation.js';
 import { createProjectile } from '../../core/projectile.js';
 import { rampState, ropeDisplacement, waveSpeed, ROPE_LENGTH } from '../../core/lab-16-physics.js';
 import { createInclinedPlane } from '../../core/inclined.js';
 import { projectileView } from '../../core/lab-workbench-model.js';
-import { placeApparatus } from '../../engines/apparatus.js';
+import { placeApparatus, placeCart } from '../../engines/apparatus.js';
 import { springCues } from './motion-cues.js';
 import { darkTheme } from './theme.js';
 import { room, stand, quantity, rod, TEXT } from './room.js';
-import { W, H, vi, clamp, line, curve, label, dot, arrow, graph } from './bench-kit.js';
+import { W, H, still, vi, clamp, line, curve, label, dot, arrow, graph } from './bench-kit.js';
 const NEEDLE = '#d5381a';
 
 /** The mass writes its own x–t record on paper pulled downwards, so motion and graph share one horizontal axis. */
 export function drawSpringBench(c, P, { setup, time }) {
   const model = createOscillation(setup), cue = springCues(model, time), { massX, state } = cue, A = setup.amplitude, T = model.period, dark = darkTheme();
-  const wall = c.createLinearGradient(0, 0, 0, H); wall.addColorStop(0, dark ? '#1b201f' : '#e3e7e5'); wall.addColorStop(1, dark ? '#252b29' : '#eef0ef'); c.fillStyle = wall; c.fillRect(0, 0, W, H);
+  still(c, `spring ${dark}`, g => { const wall = g.createLinearGradient(0, 0, 0, H); wall.addColorStop(0, dark ? '#1b201f' : '#e3e7e5'); wall.addColorStop(1, dark ? '#252b29' : '#eef0ef'); g.fillStyle = wall; g.fillRect(0, 0, W, H); return wallLight(g, dark); });
   const top = 268, bottom = 530, left = 96, right = 704, perSecond = (bottom - top) / (1.6 * T), rule = dark ? '#46504d' : '#c6cecb', paper = dark ? '#e4e2da' : '#fdfdfb', ink = '#26302e';
   // Recorder paper with time lines that travel with it, fed from a roller.
   c.save(); c.shadowColor = 'rgba(10,16,16,.22)'; c.shadowBlur = 14; c.shadowOffsetY = 3; c.fillStyle = paper; c.fillRect(left, top, right - left, H - top); c.restore();
@@ -112,7 +113,7 @@ export function drawRampBench(c, P, { setup, time, release = 0, vectors = true }
   const tip = [hx + (R - 3) * ux, hy + (R - 3) * uy], back = [hx + (R - 24) * ux, hy + (R - 24) * uy];
   c.fillStyle = dark ? '#ff6b45' : NEEDLE; c.beginPath(); c.moveTo(...tip); c.lineTo(back[0] + nx * 6, back[1] + ny * 6); c.lineTo(back[0] - nx * 6, back[1] - ny * 6); c.fill();
   quantity(c, setup.angle >= 18 ? hx + 62 * Math.cos(a / 2) : hx + 150, setup.angle >= 18 ? hy - 62 * Math.sin(a / 2) + 8 : hy + 40, 'α', ` = ${vi(setup.angle, 0)}°`, mark, 17, 'left', 600);
-  const [px, py] = [st.x + nx * 8, st.y + ny * 8]; placeApparatus(c, 'cart-teal', px, py, { rotate: -a, scale: .92 });
+  const [px, py] = [st.x + nx * 8, st.y + ny * 8]; placeCart(c, 'cart-teal', px, py, { rotate: -a, scale: .92, travel: (st.x - hx) * ux + (st.y - hy) * uy });
   const model = createInclinedPlane(setup), k = 84 / (setup.mass * setup.gravity);
   if (vectors) { // common scale: P is always 84 px
     const [cx, cy] = [st.x + nx * 40, st.y + ny * 40];

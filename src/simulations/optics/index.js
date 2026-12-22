@@ -73,6 +73,12 @@ function lensRayMarkup(p, state, scale, screenX = Infinity) {
     if (stopX < rightEnd) markup += svgLine(stopX, yLens3, rightEnd, yLens3, 'optics-ray tertiary blocked');
   }
 
+  // The pencil of light itself, between the outermost drawn rays: it closes to a point at the image
+  // and opens again beyond it, which is why the spot on the screen blurs off focus.
+  const drawn = [[oy, out1Stop], [AXIS_Y, out2Stop], ...(hasRay3 ? [[yLens3, yLens3]] : [])].sort((a, b) => a[0] - b[0]);
+  const top = drawn[0], bottom = drawn.at(-1);
+  markup = `<polygon class="optics-pencil" points="${ox.toFixed(1)},${oy.toFixed(1)} ${LENS_X},${top[0].toFixed(1)} ${stopX.toFixed(1)},${top[1].toFixed(1)} ${stopX.toFixed(1)},${bottom[1].toFixed(1)} ${LENS_X},${bottom[0].toFixed(1)}"/>` + markup;
+
   // Small direction arrowheads on real light travel segments only
   markup += rayArrow(ox, oy, LENS_X, oy, '', .52);
   markup += rayArrow(ox, oy, LENS_X, AXIS_Y, 'secondary', .56);

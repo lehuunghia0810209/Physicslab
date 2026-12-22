@@ -271,3 +271,12 @@ export function resolveFrictionLabels({
 
   return out;
 }
+
+/** Two identical rough profiles, the upper one shifted sideways and lifted just enough to rest on the lower one. */
+export function contactProfiles(radius, roughness, shift) {
+  const height = x => roughness * (0.62 * Math.sin(x / 7.3) + 0.38 * Math.sin(x / 3.1 + 1.3));
+  const points = [];
+  for (let x = -radius; x <= radius; x += 1.5) points.push({ x, lower: height(x), upper: height(x - shift) });
+  const lift = Math.max(...points.map(p => p.lower - p.upper));
+  return points.map(p => ({ ...p, upper: p.upper + lift }));
+}

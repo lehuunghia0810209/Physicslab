@@ -22,13 +22,14 @@ body[data-theme=dark] .vector-stage-area { --sheet: #1b201f; }
 .vector-handle-hit:focus-visible + .vector-handle { stroke: var(--focus); stroke-width: 5; }
 .vector-label { font: italic 600 21px var(--font-science); pointer-events: none; }
 .vector-label:not([id]) { fill: var(--ink); }
-.vector-stage-hint { margin-top: auto; padding: 10px 20px; font-size: 14px; color: var(--muted); }
+.vector-stage-hint { margin-top: auto; padding: 10px 20px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .vector-controls { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 20px; border-left: 1px solid var(--line-strong); }
 .vector-input-group { margin: 0; padding: 0; border: 0; min-width: 0; }
 .vector-input-group legend { padding: 0; font-size: 16px; font-weight: 600; }
 .vector-input-group label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px; margin: 6px 0 0; font-size: 15px; }
-.vector-input-group input { grid-column: 1 / -1; width: 100%; min-height: 40px; }
-.vector-input-group output { font: 500 18px var(--font-science); font-variant-numeric: tabular-nums; }
+.vector-input-group input { grid-column: 1 / -1; width: 100%; min-height: 44px; }
+.vector-input-group output { font: 500 18px var(--font-science); font-variant-numeric: tabular-nums; text-align: right; min-width: 7ch; }
+.vector-input-group label:has(input[type=range]:is(:active, :focus-visible)) output { font-weight: 600; color: var(--ink); }
 .vector-result { padding: 10px 0; border-block: 1px solid var(--line-strong); }
 .vector-result span { font-size: 15px; color: var(--muted); }
 .vector-result strong { display: block; font: 500 34px/1.15 var(--font-science); font-variant-numeric: tabular-nums; }

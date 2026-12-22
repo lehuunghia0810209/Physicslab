@@ -98,6 +98,7 @@ body[data-theme='dark'] #optics-scene {
 
 /* Three restrained construction rays */
 .optics-ray { stroke: var(--ray-1); stroke-width: 1.85; fill: none; stroke-linecap: round; }
+.optics-pencil { fill: #f0b429; opacity: .2; stroke: none; }
 .optics-ray.secondary { stroke: var(--ray-2); }
 .optics-ray.tertiary { stroke: var(--ray-3); }
 .optics-ray.virtual { stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .78; }

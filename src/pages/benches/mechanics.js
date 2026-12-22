@@ -3,6 +3,7 @@
  * 2. friction — walnut block on beech bench-top, dynamometer, round contact loupe, wall Fms–F graph
  * 3. work-energy — aligned F–s work area directly over dynamics track, cart and start/finish photogates
  * 4. momentum-collision — air track, teal/orange gliders, velocity vectors, head-to-tail momentum bars under track */
+import { placeCart } from '../../engines/apparatus.js';
 import { createNewtonMotion } from '../../core/newton.js';
 import { createFrictionMotion } from '../../core/friction.js';
 import { createWorkEnergyMotion } from '../../core/work-energy.js';
@@ -197,7 +198,7 @@ export function drawNewton(c, P, opts) {
   const deckY = railY - 49.5 * cartScale;
   if (!drawCartWeights(c, x, deckY, setup.mass)) allReady = false;
   contactShadow(c, x, railY, 78, 0.28);
-  if (!placeApparatus(c, 'cart-teal', x, railY, { scale: cartScale })) {
+  if (!placeCart(c, 'cart-teal', x, railY, { scale: cartScale, travel: x - x0 })) {
     allReady = false;
     box(c, x - 86, railY - 66, 172, 50, 6, '#1c8a79', '#0f574b', 1.5);
   }
@@ -440,6 +441,9 @@ export function drawFriction(c, P, opts) {
     c.fillRect(0, 369, W, 29);
     c.fillStyle = dark ? '#563e28' : '#b88b58';
     c.fillRect(0, benchLipY, W, benchBottomY - benchLipY);
+  } else if (dark) {
+    c.fillStyle = 'rgba(14,15,14,.45)';
+    c.fillRect(0, 367, W, benchBottomY - 367);
   }
   // Subtle scrolling distance ticks on the table underside when the block slides.
   const tickScroll = model.moving ? (state.position * 48) % 60 : 0;
@@ -699,7 +703,7 @@ export function drawWorkEnergy(c, P, opts) {
   // Orange dynamics cart on the rail.
   const cartScale = 1.28;
   contactShadow(c, cartX, railY, 68, 0.28);
-  if (!placeApparatus(c, 'cart-orange', cartX, railY, { scale: cartScale })) {
+  if (!placeCart(c, 'cart-orange', cartX, railY, { scale: cartScale, travel: cartX - x0 })) {
     allReady = false;
     box(c, cartX - 74, railY - 58, 148, 44, 5, '#d8582b', '#8d3618', 1.5);
   }

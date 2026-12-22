@@ -125,7 +125,6 @@ body[data-theme='dark'] #scene-container.physics-first-projectile-stage {
 .proj-star { fill: #e7eef8; }
 .proj-moon-far { fill: #252a32; }
 .proj-crater-rim { fill: #3b4048; stroke: #8d959f; stroke-width: 1.2; }
-.proj-launch-bay { fill: color-mix(in srgb, var(--proj-soil-deep) 55%, var(--proj-stratum)); stroke: none; }
 .proj-launch-pad { stroke: var(--proj-ground-edge); stroke-width: 2; }
 .proj-column-foot { fill: #515a5c; stroke: #2c3335; stroke-width: 1; }
 

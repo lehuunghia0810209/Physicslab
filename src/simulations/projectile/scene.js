@@ -412,12 +412,11 @@ export class ProjectileScene {
     this.standShadow.setAttribute('cx', lx.toFixed(1));
     this.standShadow.setAttribute('cy', (standBaseY - 2).toFixed(1));
 
-    // Support column (when h₀ > 0) or neat recessed launch pad (when at ground level).
+    // Support column (when h₀ > 0) or a launch pad on the nearer ground (when at ground level).
     this.platform.replaceChildren();
     if (standBaseY > GROUND_Y + 1) {
       const padY = Math.min(454, standBaseY - 2);
       this.platform.append(
-        svg('rect', { class: 'proj-launch-bay', x: Math.max(12, lx - 60), y: GROUND_Y, width: 120, height: padY - GROUND_Y + 6, rx: 2 }),
         svg('line', { class: 'proj-launch-pad', x1: Math.max(12, lx - 60), y1: padY, x2: lx + 60, y2: padY })
       );
     } else if (model.parameters.height > 0) {

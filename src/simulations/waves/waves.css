@@ -55,17 +55,16 @@ body[data-theme='dark'] .wave-bench-rim { stroke: rgba(255, 255, 255, 0.14); }
 #wave-scene .wave-rule-num { fill: var(--wave-rule-ink); font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
 #wave-scene .wave-rule-unit { fill: var(--wave-rule-ink); font-size: 12.5px; font-weight: 600; }
 
-/* Rope, beads, envelope, and followed-bead faint vertical path */
+/* Rope, beads, envelope, and marked-particle range + vertical velocity */
 .wave-axis { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.65; }
-.wave-profile-shadow { fill: none; stroke: rgba(14, 18, 17, 0.18); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.wave-profile-core { fill: none; stroke: var(--wave-rope-core); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-#wave-scene .wave-profile { fill: none; stroke: var(--wave-rope-hi); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: none; }
-.wave-profile-twist { fill: none; stroke: var(--wave-rope-twist); stroke-width: 7; stroke-dasharray: 2 5.5; stroke-linecap: butt; pointer-events: none; }
+#wave-scene .wave-profile { fill: none; stroke: var(--wave-rope-core); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; filter: none; }
 .wave-ring { fill: none; stroke: #c9a046; stroke-width: 4; }
 .wave-bead { fill: var(--pve-velocity); stroke: var(--surface); stroke-width: 1.6; }
 .wave-bead.is-followed { fill: var(--pve-force); stroke: var(--surface); stroke-width: 2; }
-.wave-follow-axis { stroke: var(--pve-force); stroke-width: 1.1; stroke-dasharray: 3 4; opacity: 0.34; }
-.wave-follow-span { stroke: var(--pve-force); stroke-width: 2.6; stroke-linecap: round; opacity: 0.32; }
+.wave-follow-span { stroke: var(--pve-force); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0.58; pointer-events: none; }
+.wave-follow-cap { stroke: var(--pve-force); stroke-width: 1.5; stroke-linecap: round; opacity: 0.72; pointer-events: none; }
+.wave-vel-line { stroke: var(--pve-velocity); stroke-width: 2.1; stroke-linecap: round; pointer-events: none; }
+.wave-vel-head { fill: var(--pve-velocity); stroke: none; pointer-events: none; }
 .wave-envelope { fill: none; stroke: var(--line-strong); stroke-width: 1.1; stroke-dasharray: 5 5; opacity: 0.62; }
 
 /* Wavelength, amplitude, nodes, and probe */

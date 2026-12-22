@@ -862,6 +862,10 @@ input:checked + .lesson-radio-mark::after {
   font-size: 18px;
   line-height: 1.5;
 }
+.lesson-answer:has(input:checked) {
+  font-weight: 600;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
 .lesson-answer:has(input:checked) .lesson-option-letter { color: var(--primary); }
 .lesson-answer:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
 .lesson-answer:has(input:disabled) { cursor: default; }
@@ -989,15 +993,15 @@ input:checked + .lesson-radio-mark::after {
   color: var(--muted);
 }
 
-/* Row feedback & grading marks (mark + word, not colour only) */
+/* Row feedback & grading marks (solid vs dashed border + symbol, distinguishable without colour) */
 .lesson-option-item.is-correct,
 .lesson-statement-item.is-correct {
-  border-left: 2px solid var(--primary);
+  border-left: 3px solid var(--primary);
   padding-left: 10px;
 }
 .lesson-option-item.is-wrong,
 .lesson-statement-item.is-wrong {
-  border-left: 2px solid var(--amber);
+  border-left: 3px dashed var(--amber);
   padding-left: 10px;
 }
 .lesson-row-feedback {
@@ -1014,11 +1018,14 @@ input:checked + .lesson-radio-mark::after {
 .lesson-mark {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   font-size: 13px;
   font-weight: 600;
 }
 .lesson-mark.is-correct { color: var(--primary); }
+.lesson-mark.is-correct::before { content: '✓'; font-weight: 700; }
 .lesson-mark.is-wrong { color: var(--amber); }
+.lesson-mark.is-wrong::before { content: '×'; font-weight: 700; }
 .lesson-row-explain { flex: 1 1 200px; color: var(--muted); }
 
 /* Question summary feedback right under the answer */

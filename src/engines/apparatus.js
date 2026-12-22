@@ -25,6 +25,25 @@ export function apparatusMarkup(name, x, y, { scale = 1, scaleX = scale, scaleY 
   const m = manifest[name];
   return `<image href="${source(name)}" x="${-m.x}" y="${-m.y}" width="${m.w}" height="${m.h}" preserveAspectRatio="none" transform="translate(${x} ${y}) rotate(${rotate}) scale(${scaleX} ${scaleY})" pointer-events="none" ${attrs}/>`;
 }
+/** Cart wheels turn by the distance the engine says was travelled: angle = travel / radius, no slipping. */
+const WHEEL = { x: 39, y: -8.6, r: 12.5 };
+export const wheelAngle = (travel, scale = 1) => travel / (WHEEL.r * scale);
+/** A cart with its two front wheels turned; `travel` is the distance covered along the rail in scene px. */
+export function placeCart(c, name, x, y, { scale = 1, rotate = 0, travel = 0 } = {}) {
+  if (!placeApparatus(c, name, x, y, { scale, rotate })) return false;
+  c.save(); c.translate(x, y); c.rotate(rotate);
+  for (const side of [-1, 1]) placeApparatus(c, 'cart-wheel', side * WHEEL.x * scale, WHEEL.y * scale, { scale, rotate: wheelAngle(travel, scale) });
+  c.restore();
+  return true;
+}
+/** SVG twin of placeCart, wheel centres relative to the cart anchor. Turn it with rollWheels(). */
+export function cartMarkup(name, x, y, { scale = 1, attrs = '' } = {}) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})" ${attrs}>${apparatusMarkup(name, 0, 0)}${[-1, 1].map(side => `<g transform="translate(${side * WHEEL.x} ${WHEEL.y})"><g data-wheel>${apparatusMarkup('cart-wheel', 0, 0)}</g></g>`).join('')}</g>`;
+}
+export function rollWheels(root, travel, scale = 1) {
+  const turn = `rotate(${(wheelAngle(travel, scale) * 180 / Math.PI % 360).toFixed(1)})`;
+  root.querySelectorAll('[data-wheel]').forEach(wheel => wheel.setAttribute('transform', turn));
+}
 /** Soft contact shadow under an instrument that stands on (x, y); draw it before the instrument. */
 export function contactShadow(c, x, y, halfWidth, strength = 0.3) {
   c.save(); c.translate(x, y); c.scale(1, 0.1);

@@ -52,7 +52,15 @@ put(lambda: kit.ball(0, 0, 1.1, 1.1, kit.steel()), 22.5, -17)
 put(lambda: kit.weight(3.1, 1.9), 71, -9)
 put(lambda: kit.weight(2.3, 1.3), 71, -9, 2.2)
 
-s.view_settings.exposure = 0.12 if dark else 0.42
+s.view_settings.exposure = 0.0 if dark else 0.1
+# The kit lights sit close to one instrument; a whole table needs them broad and far.
+for ob in s.objects:
+    if ob.type == "LIGHT" and ob.data.energy == 15000:
+        ob.location, ob.data.size, ob.data.energy = (-60, -40, 90), 34, 52000
+        ob.rotation_euler = (Vector((38, 4, 8)) - ob.location).to_track_quat("-Z", "Y").to_euler()
+    elif ob.type == "LIGHT" and ob.data.energy == 5200:
+        ob.location, ob.data.size, ob.data.energy = (62, 40, 74), 24, 30000
+        ob.rotation_euler = (Vector((44, 2, 4)) - ob.location).to_track_quat("-Z", "Y").to_euler()
 if dark:
     next(n for n in s.world.node_tree.nodes if n.type == "BACKGROUND").inputs["Strength"].default_value = 0.3
     for ob in s.objects:

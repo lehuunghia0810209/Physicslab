@@ -52,8 +52,10 @@ body[data-theme='dark'] #plane-visual.inclined-visual.physics-stage {
 .inc-dock-deck { fill: var(--inc-dock-deck); stroke: var(--inc-dock-edge); stroke-width: 1; }
 .inc-dock-wall { fill: var(--inc-dock-wall); stroke: var(--inc-dock-edge); stroke-width: 1; }
 .inc-dock-bumper { fill: var(--inc-dock-bumper); }
+.inc-dock-joint { fill: none; stroke: var(--inc-dock-edge); stroke-width: 1; opacity: .55; }
 .inc-dock-edge { stroke: var(--inc-dock-edge); stroke-width: 1.4; }
 .ramp-face, .ramp-surface { fill: none; stroke: none; }
+.inclined-strobe-dot { fill: #f4f1e8; stroke: #2b2118; stroke-width: 1; }
 .inclined-tick { stroke: var(--line-strong); stroke-width: 1.2; }
 #inclined-scene .inclined-tick-label { fill: var(--scene-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .inclined-stop { stroke: var(--pve-apparatus); stroke-width: 5.5; stroke-linecap: butt; }

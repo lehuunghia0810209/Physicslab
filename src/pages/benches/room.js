@@ -1,22 +1,26 @@
 /** The room a bench stands in, and quantity labels set as in the textbook. Drawing only. */
 import { apparatusSize, contactShadow, placeApparatus } from '../../engines/apparatus.js';
-import { W, H } from './bench-kit.js';
+import { W, H, still, wallLight } from './bench-kit.js';
 
 export const SCIENCE = "'STIX Two Text', Cambria, serif";
 export const TEXT = "'Archivo', 'Segoe UI', sans-serif";
 
 /** Neutral wall and a beech bench whose front edge starts at `edge`; instruments stand on y = edge - 12. */
-export function room(c, dark, edge) {
+export function room(c, dark, edge) { still(c, `room ${dark} ${edge}`, layer => paintRoom(layer, dark, edge)); }
+function paintRoom(c, dark, edge) {
   const wall = c.createLinearGradient(0, 0, 0, edge);
   wall.addColorStop(0, dark ? '#1b201f' : '#dfe3e1'); wall.addColorStop(1, dark ? '#272d2b' : '#eef0ef');
   c.fillStyle = wall; c.fillRect(0, 0, W, H);
+  const lit = wallLight(c, dark, edge);
   const top = c.createLinearGradient(0, edge - 30, 0, edge);
   top.addColorStop(0, dark ? '#4b3b29' : '#c9a273'); top.addColorStop(1, dark ? '#5d4932' : '#dbb585');
   c.fillStyle = top; c.fillRect(0, edge - 30, W, 30);
   const front = c.createLinearGradient(0, edge, 0, H);
   front.addColorStop(0, dark ? '#3d2f20' : '#b98f5f'); front.addColorStop(1, dark ? '#2a2117' : '#a67d50');
   c.fillStyle = front; c.fillRect(0, edge, W, H - edge);
-  c.fillStyle = dark ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.5)'; c.fillRect(0, edge - 1, W, 1.5);
+  const placed = placeApparatus(c, 'bench-beech', W / 2, edge);
+  if (placed && dark) { c.fillStyle = 'rgba(14,15,14,.5)'; c.fillRect(0, edge - 31, W, H - edge + 31); }
+  return lit && placed;
 }
 /** An instrument standing on the bench, with its contact shadow. */
 export function stand(c, name, x, y, scale = 1, options = {}) {

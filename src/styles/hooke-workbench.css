@@ -7,6 +7,10 @@
 .hw-wall-top { stop-color: #dfe3e1; }
 .hw-wall-low { stop-color: #eef0ef; }
 .hw-table { fill: #d2ab7b; }
+.hw-wall-day { opacity: .34; }
+.hw-wall-night, body[data-theme=dark] .hw-wall-day { display: none; }
+body[data-theme=dark] .hw-wall-night { display: inline; opacity: .8; }
+body[data-theme=dark] .hw-table-top { filter: brightness(.5); }
 .hw-rule { fill: #f3f5f4; stroke: #7d8784; }
 .hw-rule-marks path { stroke: #232b29; stroke-width: 1.2; }
 .hw-rule-marks text { font-size: 14px; fill: #232b29; font-variant-numeric: tabular-nums; }

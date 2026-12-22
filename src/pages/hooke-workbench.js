@@ -75,7 +75,7 @@ export function mountHookeWorkbench(root, { progress } = {}) {
     <div class="bench hw-layout"><section class="bench-stage hw-bench" aria-label="Bàn treo lò xo">
       <div class="hw-scene"><svg id="hw-svg" viewBox="0 0 800 510" role="group" aria-label="Bàn thí nghiệm. Kéo quả cân dọc theo lò xo để làm vật dao động. Dùng các nút quả cân phía dưới để thêm khối lượng.">
         <defs><linearGradient id="hw-wall" x2="0" y2="1"><stop class="hw-wall-top"/><stop offset="1" class="hw-wall-low"/></linearGradient><radialGradient id="hw-contact"><stop offset=".3" stop-color="#0c1010" stop-opacity=".34"/><stop offset="1" stop-color="#0c1010" stop-opacity="0"/></radialGradient></defs>
-        <rect width="800" height="470" fill="url(#hw-wall)"/><rect class="hw-table" y="462" width="800" height="48"/>
+        <rect width="800" height="470" fill="url(#hw-wall)"/>${apparatusMarkup('wall-day', 400, 270, { attrs: 'class="hw-wall-day"' })}${apparatusMarkup('wall-night', 400, 270, { attrs: 'class="hw-wall-night"' })}<rect class="hw-table" y="462" width="800" height="48"/>${apparatusMarkup('bench-beech', 400, 490, { attrs: 'class="hw-table-top"' })}
         <ellipse cx="204" cy="480" rx="92" ry="9" fill="url(#hw-contact)"/><ellipse cx="461" cy="473" rx="42" ry="5" fill="url(#hw-contact)"/>
         ${sheetMarkup()}
         ${apparatusMarkup('stand', 174, 478, { scaleX: .95, scaleY: 1 })}${apparatusMarkup('stand-arm', 304, 76)}

@@ -34,6 +34,7 @@
 .student-notebook-table-scroll{max-height:280px;overflow:auto;border-block:1px solid var(--ink)}
 .student-notebook-table-scroll table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .student-notebook-table-scroll :is(th,td){text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:15px}
+.student-notebook-table-scroll td{min-width:7ch}
 .student-notebook-table-scroll th{background:var(--bg);color:var(--muted);font-weight:550;position:sticky;top:0}
 .notebook-print-value,.notebook-print-assessment{display:none}
 @media(max-width:600px){.student-notebook-table-scroll :is(th,td){padding:9px 10px}}

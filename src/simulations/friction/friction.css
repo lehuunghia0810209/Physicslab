@@ -247,3 +247,13 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction[data-surface=
   .friction-svg .fr-label { font-size: 12.5px; }
   .friction-svg .fr-notch-label, .friction-svg .fr-scale-ptr-label, .friction-svg .fr-slab-caption { font-size: 11.5px; }
 }
+
+/* Magnified contact zone */
+.fr-loupe-air { fill: var(--surface); }
+.fr-loupe-slab { fill: var(--fr-slab-mid); }
+.fr-loupe-block { fill: #7a5338; }
+.fr-loupe-rim { fill: none; stroke: var(--ink); stroke-width: 2; }
+.fr-loupe-touch { fill: var(--needle); }
+.fr-loupe-lead { fill: none; stroke: var(--muted); stroke-width: 1; }
+.fr-loupe-spot { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.fr-loupe-note { fill: var(--muted); font: 400 13px var(--font); }
