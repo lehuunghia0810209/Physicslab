@@ -20,15 +20,15 @@ export function mountMeasurementPanel(root, { columns, state, filename, signal, 
   let notebook;
   let comparison;
   root.className = 'simulation-measurement-panel panel';
-  root.innerHTML = `<div class="simulation-measurement-heading"><div><span class="tag">EXPERIMENT STUDIO · 2.2</span><h2>Thực nghiệm và sổ đo</h2><p>Giả thuyết → Thiết lập → Đo lường → Phân tích → Kết luận. Số đo lấy từ mô hình lý tưởng.</p></div></div>
+  root.innerHTML = `<div class="simulation-measurement-heading"><div><h2>Thực nghiệm và sổ đo</h2><p>Dừng ở thời điểm cần đo rồi ghi lại. Số đo lấy từ mô hình lí tưởng.</p></div></div>
     <label class="experiment-name">Tên lần chạy<input data-run-name maxlength="120" aria-label="Tên lần chạy"></label>
     <details><summary>Thiết lập và giới hạn mô hình</summary><p data-experiment-setup></p><p>${escapeHtml(experiment.assumptions)}</p><p>Hiển thị 6 chữ số thập phân; đây không phải độ chính xác của dụng cụ vật lý.</p></details>
-    <div class="simulation-measurement-actions"><button class="button primary" type="button" data-measure-capture>＋ Ghi phép đo</button><button class="button secondary" type="button" data-run-save>Lưu lần chạy</button><button class="button secondary" type="button" data-run-new>Thí nghiệm mới</button><button class="button secondary" type="button" data-measure-export disabled>Xuất CSV</button><button class="button ghost" type="button" data-measure-clear disabled>Xóa bảng</button></div>
+    <div class="simulation-measurement-actions"><button class="button primary" type="button" data-measure-capture>Ghi phép đo</button><button class="button secondary" type="button" data-run-save>Lưu lần chạy</button><button class="button secondary" type="button" data-run-new>Thí nghiệm mới</button><button class="button secondary" type="button" data-measure-export disabled>Xuất CSV</button><button class="button ghost" type="button" data-measure-clear disabled>Xóa bảng</button></div>
     <p data-measure-status role="status" aria-live="polite"></p>
-    <details open><summary>Bảng đo · chọn hàng đưa vào Notebook</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><caption class="sr-only">Số đo mô hình và lựa chọn bằng chứng</caption><thead><tr><th>Notebook</th>${columns.map(c => `<th>${escapeHtml(c.label)}${c.unit ? ` (${escapeHtml(c.unit)})` : ''}</th>`).join('')}</tr></thead><tbody data-measure-body></tbody></table></div></details>
+    <details open><summary>Bảng đo</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><caption class="sr-only">Số đo mô hình và lựa chọn bằng chứng</caption><thead><tr><th>Vào sổ</th>${columns.map(c => `<th>${escapeHtml(c.label)}${c.unit ? ` (${escapeHtml(c.unit)})` : ''}</th>`).join('')}</tr></thead><tbody data-measure-body></tbody></table></div></details>
     <details class="experiment-runs"><summary>Các lần chạy đã lưu <span data-run-count></span></summary><p>Tối đa 30 lần chạy, 100 mẫu/lần và 1 MB toàn kho. “Thí nghiệm mới” lưu bảng hiện tại trước khi đặt lại thời gian.</p><div data-run-list></div><div data-run-preview></div><div class="simulation-measurement-actions"><button type="button" class="button secondary" data-run-backup>Sao lưu toàn bộ JSON</button><button type="button" class="button secondary" data-run-import>Nhập bản sao JSON</button><button type="button" class="button secondary" data-run-rescue hidden>Tải kho gốc để cứu hộ</button><input type="file" accept="application/json,.json" data-run-file hidden aria-label="Bản sao thí nghiệm JSON"></div></details>
     <details class="experiment-comparison"><summary>So sánh 2–3 lần chạy</summary><div data-experiment-comparison></div></details>
-    <details class="experiment-notebook"><summary>Student Notebook · giả thuyết, nhận xét và kết luận</summary><div data-experiment-notebook></div></details>`;
+    <details class="experiment-notebook"><summary>Sổ thực hành: giả thuyết, nhận xét và kết luận</summary><div data-experiment-notebook></div></details>`;
   const $ = selector => root.querySelector(selector);
   const body = root.querySelector('[data-measure-body]');
   const status = root.querySelector('[data-measure-status]');
@@ -47,7 +47,7 @@ export function mountMeasurementPanel(root, { columns, state, filename, signal, 
     $('[data-run-name]').value = draft.name;
     $('[data-experiment-setup]').textContent = Object.entries(draft.parameters).map(([key,value]) => `${key} = ${value}`).join(' · ');
     body.innerHTML = draft.rows.length
-      ? draft.rows.map((row,i) => `<tr><td><label class="experiment-select"><input type="checkbox" data-measure-select="${i}" aria-label="Đưa mẫu ${i+1} vào Notebook" ${draft.selected.includes(i) ? 'checked' : ''}><span>${i+1}</span></label></td>${columns.map(({ key }) => `<td>${Number.isFinite(row[key]) ? format(row[key],6) : 'Thiếu'}</td>`).join('')}</tr>`).join('')
+      ? draft.rows.map((row,i) => `<tr><td><label class="experiment-select"><input type="checkbox" data-measure-select="${i}" aria-label="Đưa mẫu ${i+1} vào sổ thực hành" ${draft.selected.includes(i) ? 'checked' : ''}><span>${i+1}</span></label></td>${columns.map(({ key }) => `<td>${Number.isFinite(row[key]) ? format(row[key],6) : 'Thiếu'}</td>`).join('')}</tr>`).join('')
       : `<tr><td colspan="${columns.length+1}" class="empty-cell">Chạy hoặc tua tới điểm cần khảo sát rồi chọn “Ghi phép đo”.</td></tr>`;
     exportButton.disabled = clearButton.disabled = !measurements.rows.length;
     $('[data-run-save]').disabled = !draft.rows.length;
@@ -141,7 +141,7 @@ export function mountMeasurementPanel(root, { columns, state, filename, signal, 
   }
   render();mountNotebook();
   comparison=mountRunComparison($('[data-experiment-comparison]'),{getRuns:()=>store.get().runs.filter(run=>run.simulationId===experiment.id),experiment,signal});
-  message(draft.rows.length?`Đã khôi phục ${draft.rows.length} mẫu và thiết lập bản nháp.`:'Bắt đầu bằng mục tiêu và giả thuyết trong Notebook bên dưới.');
+  message(draft.rows.length?`Đã khôi phục ${draft.rows.length} mẫu và thiết lập bản nháp.`:'Bắt đầu bằng mục tiêu và giả thuyết trong sổ thực hành bên dưới.');
   window.addEventListener('physicslab:before-backup', () => {
     notebook?.flush();
     persist();

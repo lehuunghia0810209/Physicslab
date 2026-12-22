@@ -1,63 +1,258 @@
-.field-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,.85fr);gap:18px;align-items:start}
-.field-workbench,.field-controls{min-width:0}
-.field-stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-#field-status{font-size:13px;color:var(--muted)}
-.field-stage{width:100%;display:block;height:auto;max-height:600px;overflow:visible;border:1px solid var(--line);border-radius:13px;background:var(--surface-alt);touch-action:none;user-select:none}
-.field-charge,.field-probe{cursor:grab;touch-action:none}
-.field-charge:active,.field-probe:active{cursor:grabbing}
-.field-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:14px 0;font-size:13px;color:var(--muted)}
-.field-legend>span{display:inline-flex;align-items:center;gap:7px}
-.field-legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.field-legend-dot.positive{background:#16836d}.field-legend-dot.negative{background:#bb4b64}.field-legend-dot.probe{background:#477dbf}.field-legend-dot.vec-e1{background:#0f7b65}.field-legend-dot.vec-e2{background:#c4375a}.field-legend-dot.vec-sum{background:#d4820a}
-.field-assumption{font-size:13px;line-height:1.65}
-.field-controls h2{font-size:20px;margin-bottom:16px}.field-controls h3{font-size:15px;margin:18px 0 8px}
-.field-control{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:14px;margin:15px 0}
-.field-control strong{color:var(--primary);font-variant-numeric:tabular-nums}.field-control input{grid-column:1/-1;width:100%;min-height:44px}
-.field-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:13px;overflow:hidden;gap:1px;background:var(--line);margin:16px 0}
-.field-readouts>div{background:var(--surface);padding:13px;display:flex;flex-direction:column;gap:3px;min-width:0}
-.field-readouts span,.field-readouts small{font-size:12px;color:var(--muted)}.field-readouts strong{font-size:19px;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.field-theory{margin-top:15px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
-.field-theory summary{min-height:44px;cursor:pointer;font-weight:650;color:var(--ink)}
-.field-theory p{margin:6px 0 12px;font-size:13px}
-@media(max-width:1050px){.field-layout{grid-template-columns:1fr}}
-@media(max-width:600px){.field-workbench,.field-controls{padding:16px}.field-readouts strong{font-size:17px}.field-legend{gap:9px}.field-stage{margin-inline:-7px;width:calc(100% + 14px)}}
-/* Simulation remake: physical streamlines, direct-manipulation presets, focus-safe controls. */
-.field-scene-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:9px 0 2px}
-.field-scene-actions button{min-height:44px;padding:9px 12px;background:var(--surface-alt);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:600 13px var(--font);cursor:pointer}
-.field-scene-actions button:hover,.field-scene-actions button:focus-visible{border-color:var(--primary)}
-.field-scene-actions label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);min-height:44px;padding:0 5px;cursor:pointer}
-.field-scene-actions input{width:18px;height:18px;accent-color:var(--primary)}
-.field-flow-line{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linecap:round;opacity:.65;pointer-events:none}
-.field-live-vector{stroke:#d98409;stroke-width:4.4;pointer-events:none;stroke-linecap:round}
-.field-live-head{fill:#d98409;pointer-events:none}
-.field-live-caption{font-size:15px;font-weight:800;fill:#8a5200;pointer-events:none;paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;stroke-linejoin:round}
-.field-sum-guide{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;opacity:.75;pointer-events:none}
-.field-comp-vector{stroke-width:2.8;stroke-linecap:round;pointer-events:none}
-.field-comp-vector.is-e1{stroke:#0f7b65}.field-comp-head.is-e1{fill:#0f7b65;pointer-events:none}
-.field-comp-vector.is-e2{stroke:#c4375a}.field-comp-head.is-e2{fill:#c4375a;pointer-events:none}
-.field-comp-label{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.field-comp-label.is-e1{fill:#0b6653}.field-comp-label.is-e2{fill:#a82447}
-body[data-theme='dark'] .field-live-vector{stroke:#ffc95c}
-body[data-theme='dark'] .field-live-head,body[data-theme='dark'] .field-live-caption{fill:#ffd26e}
-body[data-theme='dark'] .field-comp-vector.is-e1{stroke:#5de2c6}
-body[data-theme='dark'] .field-comp-head.is-e1,body[data-theme='dark'] .field-comp-label.is-e1{fill:#73ecd2}
-body[data-theme='dark'] .field-comp-vector.is-e2{stroke:#ff85a3}
-body[data-theme='dark'] .field-comp-head.is-e2,body[data-theme='dark'] .field-comp-label.is-e2{fill:#ff9eb5}
-.field-hit{fill:transparent;stroke:transparent;stroke-width:2}
-.field-charge:focus-visible .field-hit,.field-probe:focus-visible .field-hit{stroke:var(--amber);stroke-width:3}
-.field-stage [role=slider]{outline:none}
-@media(max-width:600px){.field-scene-actions button{flex:1 1 110px}.field-scene-actions label{flex:1 1 92px;justify-content:center}}
-/* Charges as shaded spheres with a halo ∝ |q|; direction heads on field lines from the real E. */
-.field-halo{fill:none;stroke-width:6;opacity:.22;pointer-events:none}
-.field-charge[data-sign=pos] .field-halo{stroke:#16836d}.field-charge[data-sign=neg] .field-halo{stroke:#bb4b64}.field-charge[data-sign=zero] .field-halo{stroke:none}
-.field-body{stroke:#fff;stroke-width:2;filter:drop-shadow(0 3px 4px #0005)}
-.field-q-label{font-size:13px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px;pointer-events:none}
-.field-line-head{fill:var(--primary);opacity:.85;pointer-events:none}
-.field-flow-line{stroke-width:1.9;opacity:.75}
-.field-live-caption{paint-order:stroke;stroke:var(--surface-alt);stroke-width:4px}
+/* Electric field simulation: field map on an enamel/slate plate. */
+.field-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, .82fr);
+}
+.field-workbench {
+  padding: clamp(14px, 1.5vw, 20px);
+}
+.field-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+#field-status {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 
-/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
-body[data-theme='light'] .field-live-caption,body[data-theme='light'] .field-live-head{fill:#8a5200}
+/* Wide plate: pale enamel in light theme, dark slate glass in dark theme */
+.field-stage {
+  --plate-top: #f2f4f2;
+  --plate-edge: #e4e9e6;
+  --plate-rim: var(--line-strong);
+  --plate-grid: rgba(45, 58, 55, .10);
+  --plate-axis: rgba(45, 58, 55, .28);
+  --plate-halo: #edf0ee;
+  --field-line: var(--primary);
+  --field-e1: var(--pve-measurement);
+  --field-e2: var(--pve-field);
+  --field-sum: var(--pve-force);
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  border: 1px solid var(--plate-rim);
+  border-radius: var(--radius);
+  background: var(--plate-edge);
+  touch-action: none;
+  user-select: none;
+}
+body[data-theme='dark'] .field-stage {
+  --plate-top: #1a2122;
+  --plate-edge: #111617;
+  --plate-rim: #3b4644;
+  --plate-grid: rgba(210, 224, 220, .08);
+  --plate-axis: rgba(210, 224, 220, .24);
+  --plate-halo: #151b1c;
+}
 
-/* Teacher Studio "Vectơ" also covers the probe vectors and the velocity / force arrows. */
-.teacher-hide-vectors :is(.field-live-vector, .field-live-head, .field-comp-vector, .field-comp-head, .field-comp-label, .field-sum-guide, .field-magnitude) { display: none !important; }
+.field-grid-line { stroke: var(--plate-grid); stroke-width: 1; }
+.field-axis-line { stroke: var(--plate-axis); stroke-width: 1.2; }
+.field-scale-text {
+  font: 500 12px var(--font);
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.field-scale-axis {
+  font: italic 500 13px var(--font-science);
+  fill: var(--muted);
+  pointer-events: none;
+}
+
+.field-flow-line {
+  fill: none;
+  stroke: var(--field-line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .68;
+  pointer-events: none;
+}
+.field-line-head {
+  fill: var(--field-line);
+  opacity: .84;
+  pointer-events: none;
+}
+.field-lattice-arrow {
+  stroke: var(--field-line);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.field-lattice-head {
+  fill: var(--field-line);
+  pointer-events: none;
+}
+
+/* Probe superposition vectors */
+.field-sum-guide {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  opacity: .72;
+  pointer-events: none;
+}
+.field-comp-vector { stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
+.field-comp-vector.is-e1 { stroke: var(--field-e1); }
+.field-comp-head.is-e1 { fill: var(--field-e1); pointer-events: none; }
+.field-comp-vector.is-e2 { stroke: var(--field-e2); }
+.field-comp-head.is-e2 { fill: var(--field-e2); pointer-events: none; }
+.field-live-vector { stroke: var(--field-sum); stroke-width: 3.1; stroke-linecap: round; pointer-events: none; }
+.field-live-head { fill: var(--field-sum); pointer-events: none; }
+
+.field-comp-label,
+.field-live-caption {
+  font: 600 14px var(--font);
+  paint-order: stroke;
+  stroke: var(--plate-halo);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.field-comp-label.is-e1 { fill: var(--field-e1); }
+.field-comp-label.is-e2 { fill: var(--field-e2); }
+.field-live-caption { font-size: 15px; fill: var(--field-sum); }
+.field-sci { font-family: var(--font-science); font-style: italic; font-weight: 600; font-size: 1.08em; }
+
+/* Charges & calm probe handle */
+.field-charge,
+.field-probe { cursor: grab; touch-action: none; outline: none; }
+.field-charge:active,
+.field-probe:active { cursor: grabbing; }
+.field-hit { fill: transparent; stroke: transparent; stroke-width: 2; }
+.field-charge:focus-visible .field-hit,
+.field-probe:focus-visible .field-hit { stroke: var(--focus); stroke-width: 2.5; }
+
+.field-neutral-sphere { fill: var(--line-strong); stroke: var(--surface); stroke-width: 1.5; }
+.field-neutral-stem { stroke: var(--line-strong); stroke-width: 5; stroke-linecap: round; opacity: .55; }
+.field-neutral-base { fill: var(--pve-apparatus); }
+.field-charge-sign {
+  font: 500 21px var(--font);
+  fill: #fff;
+  opacity: .92;
+  pointer-events: none;
+}
+.field-q-label {
+  font: 500 13.5px var(--font);
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--plate-halo);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.field-probe-ring {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 2.2;
+}
+.field-probe-dot {
+  fill: var(--primary);
+  pointer-events: none;
+}
+
+/* Actions, legend & right controls */
+.field-scene-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.field-scene-actions button {
+  min-height: 44px;
+  padding: 8px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  font: 500 13.5px var(--font);
+  cursor: pointer;
+}
+.field-scene-actions button:hover,
+.field-scene-actions button:focus-visible {
+  background: var(--surface-alt);
+  border-color: var(--primary);
+}
+.field-scene-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 0 6px;
+  cursor: pointer;
+}
+.field-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.field-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.field-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.field-legend-dot.positive { background: var(--pve-positive); }
+.field-legend-dot.negative { background: var(--pve-negative); }
+.field-legend-dot.probe { background: var(--surface); border: 2px solid var(--primary); }
+.field-legend-dot.vec-e1 { background: var(--pve-measurement); }
+.field-legend-dot.vec-e2 { background: var(--pve-field); }
+.field-legend-dot.vec-sum { background: var(--pve-force); }
+.field-assumption { font-size: 13px; line-height: 1.6; }
+
+.field-controls h3 { font-size: 14.5px; margin: 16px 0 6px; color: var(--muted); }
+.field-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.field-control strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+.field-control input { grid-column: 1 / -1; width: 100%; }
+
+.field-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0;
+}
+.field-readouts > div { display: flex; flex-direction: column; gap: 2px; }
+.field-readouts > div:nth-child(odd) { border-left: 0; }
+.field-readouts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+
+.field-theory {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 13px;
+}
+.field-theory summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ink); }
+.field-theory p { margin: 4px 0 10px; font-size: 13px; line-height: 1.55; }
+
+.teacher-hide-vectors :is(
+  .field-live-vector, .field-live-head, .field-live-caption,
+  .field-comp-vector, .field-comp-head, .field-comp-label,
+  .field-sum-guide, .field-magnitude
+) { display: none !important; }
+
+@media (max-width: 1050px) {
+  .field-layout { grid-template-columns: minmax(0, 1fr); }
+  .field-layout > :nth-child(2) { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .field-workbench, .field-controls { padding: 14px; }
+  .field-legend { gap: 8px 12px; }
+  .field-scene-actions button { flex: 1 1 110px; }
+  .field-scene-actions label { flex: 1 1 92px; justify-content: center; }
+}

@@ -1,6 +1,5 @@
 import { EXPLORATION_MISSIONS, applyExplorationPreset } from '../data/exploration-missions.js';
 import { guideForSimulation } from '../data/experiment-guides.js';
-import '../styles/remake-studio.css';
 import '../styles/exploration-studio.css';
 import '../styles/sim-compact.css';
 import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
@@ -41,13 +40,13 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  const guide=guideForSimulation(id);
  const bar=document.createElement('section');
  bar.className='simulation-studio-bar';bar.setAttribute('aria-label','Điều khiển bàn mô phỏng');
- bar.innerHTML=`<div class="simulation-studio-caption"><span class="simulation-studio-kicker">PHYSICSLAB · BÀN KHÁM PHÁ</span><p>${hints[id]||guide?.[0]||'Thử thay đổi một đại lượng và quan sát hiện tượng.'}</p></div><div class="simulation-studio-actions">${returnHash?`<a class="button secondary" data-return-lesson href="${returnHash}">← Quay lại bài học</a>`:''}<button type="button" class="button secondary" data-studio-focus aria-pressed="false">⛶ Tập trung quan sát</button><button type="button" class="button secondary" data-studio-graphs>↗ Xem đồ thị</button><button type="button" class="button secondary" data-studio-help>ⓘ Hướng dẫn</button></div>`;
+ bar.innerHTML=`<div class="simulation-studio-caption"><p>${hints[id]||guide?.[0]||'Thử thay đổi một đại lượng và quan sát hiện tượng.'}</p></div><div class="simulation-studio-actions">${returnHash?`<a class="button secondary" data-return-lesson href="${returnHash}">Quay lại bài học</a>`:''}<button type="button" class="button ghost" data-studio-graphs>Xem đồ thị</button><button type="button" class="button ghost" data-studio-help>Các bước khám phá</button></div>`;
  const mission=EXPLORATION_MISSIONS[id];
  if(mission){
    const missionSection=document.createElement('section');
    missionSection.className='studio-discovery';
    missionSection.setAttribute('aria-label','Thử thách khám phá vật lý');
-   missionSection.innerHTML=`<div class="studio-discovery-title"><span class="studio-discovery-index">01 / KHÁM PHÁ</span><h2>Thử một tình huống thực tế</h2><p>Chạm vào một tình huống để chuẩn bị thí nghiệm, sau đó thao tác trên cảnh và quan sát.</p></div><div class="studio-presets" role="group" aria-label="Tình huống thí nghiệm">${mission.presets.map(([label],i)=>`<button class="studio-preset" type="button" data-scenario="${i}" aria-pressed="false"><span class="studio-preset-number">0${i+1}</span>${label}</button>`).join('')}</div><details class="studio-prediction"><summary>💡 Dự đoán trước khi thử</summary><p class="studio-question">${mission.question}</p><div class="studio-choices" role="group" aria-label="Chọn dự đoán">${mission.choices.map((answer,i)=>`<button type="button" data-answer="${i}">${answer}</button>`).join('')}</div><p class="studio-feedback" role="status" aria-live="polite">Hãy chọn dự đoán, rồi kiểm chứng trên mô phỏng.</p></details>${mission.labLink?'<a href="#/lab" class="studio-lab-link">↗ Đến phòng thí nghiệm lắp mạch tự do</a>':''}`;
+   missionSection.innerHTML=`<h2>Thử một tình huống</h2><div class="studio-presets" role="group" aria-label="Tình huống thí nghiệm">${mission.presets.map(([label],i)=>`<button class="studio-preset" type="button" data-scenario="${i}" aria-pressed="false">${label}</button>`).join('')}</div><details class="studio-prediction"><summary><span>Dự đoán trước khi thử</span> <b class="studio-question">${mission.question}</b></summary><div class="studio-choices" role="group" aria-label="Chọn dự đoán">${mission.choices.map((answer,i)=>`<button type="button" data-answer="${i}">${answer}</button>`).join('')}</div><p class="studio-feedback" role="status" aria-live="polite">Hãy chọn dự đoán, rồi kiểm chứng trên mô phỏng.</p></details>${mission.labLink?'<a href="#/lab" class="studio-lab-link">Sang phòng thí nghiệm để lắp mạch tự do</a>':''}`;
    bar.append(missionSection);
    missionSection.addEventListener('click',event=>{
      const preset=event.target.closest('[data-scenario]');
@@ -75,7 +74,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  // Mode switch sits directly above the scene so it is reachable on phones without scrolling past it.
  const toolbar=document.createElement('div');
  toolbar.className='sim-stage-toolbar';
- toolbar.innerHTML=`<div class="sim-mode-switch" role="group" aria-label="Chế độ mô phỏng"><button type="button" data-sim-mode="explore" aria-pressed="true" title="Không gian lớn, ít bảng số">Khám phá</button><button type="button" data-sim-mode="analyze" aria-pressed="false" title="Đồ thị, bảng dữ liệu, phép đo và so sánh">Phân tích</button></div><button type="button" class="sim-hint-toggle" data-sim-hints aria-pressed="true" title="Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị">Nhãn gợi ý</button><span class="sim-stage-toolbar-hint">Khám phá: thao tác trực tiếp · Phân tích: đồ thị, số đo, so sánh</span>`;
+ toolbar.innerHTML=`<div class="sim-mode-switch" role="group" aria-label="Chế độ mô phỏng"><button type="button" data-sim-mode="explore" aria-pressed="true" title="Không gian lớn, ít bảng số">Khám phá</button><button type="button" data-sim-mode="analyze" aria-pressed="false" title="Đồ thị, bảng dữ liệu, phép đo và so sánh">Phân tích</button></div><button type="button" class="sim-hint-toggle" data-sim-hints aria-pressed="true" title="Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị">Nhãn gợi ý</button><button type="button" class="sim-focus-toggle" data-studio-focus aria-pressed="false">Chỉ xem cảnh</button>`;
  const stage=main.querySelector(SIMULATION_STAGE_SELECTORS[id]||'.page-heading');
  const legacyScene=!context.visualScene&&stage?new VisualScene({root:stage,id:`${id}-adapter`}).mount():null;
  if(legacyScene){
@@ -110,7 +109,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  }
  const teacher=document.createElement('section');
  teacher.className='teacher-studio';teacher.setAttribute('aria-label','Teacher Studio');
- teacher.innerHTML=`<div class="teacher-studio-heading"><div><span class="simulation-studio-kicker">TEACHER STUDIO</span><h2>Điều phối tiết học</h2><p>Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.</p></div><div class="teacher-studio-actions"><button type="button" class="button secondary" data-teacher-save>Lưu cấu hình</button><button type="button" class="button secondary" data-teacher-restore>Khôi phục</button><button type="button" class="button primary" data-teacher-pause>Dừng để phân tích</button></div></div><fieldset class="teacher-visibility"><legend>Lớp hiển thị</legend>${[['measurements','Số đo'],['vectors','Vectơ'],['graphs','Đồ thị'],['explanations','Giải thích']].map(([key,label])=>`<label><input type="checkbox" data-teacher-layer="${key}" checked> ${label}</label>`).join('')}</fieldset><p class="teacher-studio-status" data-teacher-status role="status" aria-live="polite">Cấu hình được lưu riêng trên trình duyệt này.</p>`;
+ teacher.innerHTML=`<div class="teacher-studio-heading"><div><h2>Điều phối tiết học</h2><p>Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.</p></div><div class="teacher-studio-actions"><button type="button" class="button secondary" data-teacher-save>Lưu cấu hình</button><button type="button" class="button secondary" data-teacher-restore>Khôi phục</button><button type="button" class="button primary" data-teacher-pause>Dừng để phân tích</button></div></div><fieldset class="teacher-visibility"><legend>Lớp hiển thị</legend>${[['measurements','Số đo'],['vectors','Vectơ'],['graphs','Đồ thị'],['explanations','Giải thích']].map(([key,label])=>`<label><input type="checkbox" data-teacher-layer="${key}" checked> ${label}</label>`).join('')}</fieldset><p class="teacher-studio-status" data-teacher-status role="status" aria-live="polite">Cấu hình được lưu riêng trên trình duyệt này.</p>`;
  bar.insertAdjacentElement('afterend',teacher);
  const teacherStatus=teacher.querySelector('[data-teacher-status]');
  const setupId=`teacher-${id}`;
@@ -140,7 +139,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
    teacherStatus.textContent=`Đã khôi phục ${restored} thiết lập.`;
  },{signal:abort.signal});
  const topPause=document.createElement('button');topPause.type='button';topPause.className='button secondary teacher-top-pause';topPause.textContent='Dừng để phân tích';
- topPause.title='Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong Teacher Studio)';
+ topPause.title='Giáo viên: dừng mô hình tại thời điểm hiện tại (cùng nút trong phần Điều phối tiết học)';
  toolbar.append(topPause);topPause.addEventListener('click',()=>teacher.querySelector('[data-teacher-pause]').click(),{signal:abort.signal});
  teacher.querySelector('[data-teacher-pause]').addEventListener('click',()=>{
    const state=context.activeSimulation?.()?.state;
@@ -178,12 +177,12 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  try{if(localStorage.getItem(MODE_KEY)==='analyze')savedMode='analyze';}catch{/* storage unavailable */}
  setMode(savedMode,false);
  toolbar.querySelector('.sim-mode-switch').addEventListener('click',event=>{const mode=event.target.closest('[data-sim-mode]')?.dataset.simMode;if(mode)setMode(mode);},{signal:abort.signal});
- const focusBtn=bar.querySelector('[data-studio-focus]');
+ const focusBtn=toolbar.querySelector('[data-studio-focus]');
  function focus(on) {
   main.classList.toggle('sim-studio-focus',on);
   context.visualScene?.setPresentationMode(on);
   focusBtn.setAttribute('aria-pressed',String(on));
-  focusBtn.textContent=on?'⤡ Hiện đầy đủ điều khiển':'⛶ Tập trung quan sát';
+  focusBtn.textContent=on?'Hiện lại điều khiển':'Chỉ xem cảnh';
   window.dispatchEvent(new Event('resize'));
  }
  focusBtn.addEventListener('click',()=>focus(!main.classList.contains('sim-studio-focus')),{signal:abort.signal});

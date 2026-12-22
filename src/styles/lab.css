@@ -1,150 +1,142 @@
-.lab-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 18px; }
-.lab-grid .field { min-width: 0; font-size: 14px; }
-.lab-grid select { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); background: var(--surface); }
-.virtual-lab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(220px,.8fr); gap: 18px; margin: 12px 0 24px; }
-.virtual-lab > div { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb,var(--primary) 4%,var(--surface)); }
-.virtual-lab h3 { font-size: 16px; margin-bottom: 5px; }
-.virtual-lab p { font-size: 13px; }
-.hooke-apparatus { display: grid; place-items: center; min-height: 240px; }
-.hooke-apparatus svg { width: min(100%,480px); height: auto; overflow: visible; }
-.equipment-inventory ul { padding-left: 18px; margin: 14px 0; color: var(--muted); font-size: 13px; }
-.equipment-inventory li { margin: 8px 0; }
-.equipment-inventory li strong { color: var(--ink); }
-#instrument-info { border-top: 1px solid var(--line); padding-top: 12px; font-variant-numeric: tabular-nums; }
-#equipment-status { color: var(--amber); margin-top: 8px; }
+/* Laboratory: a bench on the left, the student's worksheet on the right, results underneath. */
+#hooke-workspace[hidden], #lab-generic-workspace[hidden], #circuit-workspace[hidden], #gas-workspace[hidden] { display: none !important; }
+.lab-heading-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.lab-page-heading h1 { font-size: clamp(22px, 2vw, 28px); }
+.generic-lab { display: grid; gap: 16px; min-width: 0; }
+
+/* Title of the open bench */
+.lab-title { display: flex; align-items: end; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+.lab-title h2 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.12; }
+.lab-title p { color: var(--muted); max-width: 72ch; margin-top: 4px; }
+.lab-title .field { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--muted); }
+.lab-title .field > span { white-space: nowrap; }
+.lab-title select { min-height: 44px; max-width: 260px; }
+
+/* Three steps on one engraved rule; the pointer stands at the current step. */
+.lab-guide { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 28px; margin: 0 0 16px; border-top: 1px solid var(--line-strong); }
+.generic-lab > .lab-guide { margin: 0; }
+.lab-guide ol { display: flex; margin: 0; padding: 0; list-style: none; }
+.lab-guide li { position: relative; display: flex; align-items: center; gap: 8px; padding: 13px 26px 9px 0; color: var(--muted); }
+.lab-guide li::before { content: ''; position: absolute; left: 0; top: 0; height: 6px; border-left: 1px solid var(--line-strong); }
+.lab-guide li span { font: 500 15px/1 var(--font-science); }
+.lab-guide li strong { font-size: 15px; font-weight: 500; white-space: nowrap; }
+.lab-guide li[data-step-state=done] span { color: var(--primary); font-family: var(--font); }
+.lab-guide li[data-step-state=current] { color: var(--ink); }
+.lab-guide li[data-step-state=current] strong { font-weight: 600; }
+.lab-guide li[data-step-state=current]::before { left: -4px; top: -1px; width: 9px; height: 11px; border: 0; background: var(--needle); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.lab-guide-hint { margin: 0; padding: 12px 0 8px; font-size: 15px; line-height: 1.45; }
+
+/* Bench: one frame, two parts */
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 336px); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; min-width: 0; }
+.bench :is(button, summary, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.bench-stage { position: relative; min-width: 0; background: var(--bench-room); display: grid; align-content: center; scroll-margin-block: 84px 110px; }
+:root { --bench-room: #dfe3e2; }
+body[data-theme='dark'] { --bench-room: #171c1b; }
+.bench-scroll { min-width: 0; }
+.bench-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16/9; cursor: grab; touch-action: none; outline-offset: -4px; }
+.bench-stage canvas:is(:active, [data-dragging]) { cursor: grabbing; }
+.bench-stage canvas:focus-visible { outline: 3px solid var(--focus); }
+.bench-status { position: absolute; right: 14px; top: 12px; max-width: 45%; padding: 4px 9px; font-size: 13px; line-height: 1.35; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-s); pointer-events: none; }
+
+.bench-sheet { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 20px 18px; border-left: 1px solid var(--line-strong); }
+.bench-task { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.bench-run, .bench-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.bench-run .button { padding-inline: 14px; }
+.bench-run .primary { flex: 1 1 auto; }
+.bench-run [hidden] { display: none !important; }
+.bench-options:empty { display: none; }
+.bench-chip, .bench-field { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 11px; border: 1px solid var(--line); border-radius: var(--radius-s); background: transparent; color: var(--ink); font: 500 14px/1.3 var(--font); cursor: pointer; }
+.bench-chip:hover { border-color: var(--ink); }
+.bench-toggle input { accent-color: var(--primary); width: 18px; height: 18px; }
+.bench-field { flex: 1 1 130px; min-width: 0; padding: 4px 0 0; border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0; flex-direction: column; align-items: stretch; gap: 0; font-size: 13px; color: var(--muted); }
+.bench-field select { min-height: 44px; padding-left: 0; border: 0; background: transparent; font: 500 15px var(--font); color: var(--ink); cursor: pointer; }
+.bench :is(button)[aria-pressed=true] { border-color: var(--ink); background: var(--surface-alt); }
+/* Readings set like a table of values, not three cards */
+.bench-readouts { display: grid; border-top: 1px solid var(--line-strong); }
+.bench-readouts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.bench-readouts small { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.bench-readouts strong { font: 500 23px/1.1 var(--font-science); text-align: right; overflow-wrap: anywhere; }
+.bench-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+.bench-steps li::marker { color: var(--muted); font-family: var(--font-science); }
+.bench-feedback { font-size: 14px; line-height: 1.5; color: var(--primary); }
+.bench-feedback:empty { display: none; }
+.bench-time { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bench-record { margin-top: auto; width: 100%; border-color: var(--primary); color: var(--primary); }
+.bench-limits { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 0 20px; font-size: 14px; }
+.bench-limits summary, .lab-apparatus-details summary { cursor: pointer; padding: 12px 0; font-weight: 500; }
+.bench-limits p { max-width: 90ch; line-height: 1.6; padding-bottom: 14px; color: var(--muted); }
+.lab-apparatus-details { font-size: 14px; }
+.lab-apparatus-details ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0 0 10px 18px; }
+
+/* Parameters and instrument resolution */
+.lab15-advanced { border-block: 1px solid var(--line); }
+.lab15-advanced > summary, .lab-advanced-stations > summary { min-height: 48px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+.lab15-advanced > summary::before, .lab-advanced-stations > summary::before { content: ''; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; rotate: -45deg; transition: rotate var(--motion-fast) var(--ease-standard); }
+:is(.lab15-advanced, .lab-advanced-stations)[open] > summary::before { rotate: 45deg; }
+.lab15-advanced-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 8px 48px; padding: 4px 0 20px; }
+.generic-parameters { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 32px; align-content: start; min-width: 0; }
+.generic-instruments { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.generic-parameters .field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; margin: 0; font-size: 14px; }
+.generic-parameters .field input[type=range], .generic-parameters .field select { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+.generic-parameters .field strong { font: 500 17px/1.2 var(--font-science); white-space: nowrap; }
+.generic-instruments .field { margin: 0; font-size: 14px; min-width: 0; }
+:is(.generic-parameters, .generic-instruments) select { min-height: 44px; max-width: 100%; }
+
+/* Results */
+.lab-results { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; margin-top: 12px; }
+.lab-results h3 { font-size: 20px; }
+.lab-record { min-width: 0; }
+#generic-lab-status { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; min-height: 21px; }
 .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.lab-actions .button { min-height: 44px; }
-.lab-grid + .summary-grid { margin-top: 12px; }
 .table-scroll { max-width: 100%; overflow-x: auto; }
-.generic-lab { display: grid; gap: 18px; }
-.generic-lab-setup { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-.generic-lab-setup > .field, .generic-apparatus, .generic-parameters, .generic-instruments { min-width: 0; }
-.generic-lab-setup select { min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-.generic-apparatus { grid-column: 1/-1; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb,var(--primary) 4%,var(--surface)); }
-.generic-apparatus ul { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-left: 20px; margin: 8px 0; color: var(--ink); }
-.generic-apparatus p { font-size: 13px; }
-.generic-parameters, .generic-instruments { display: grid; align-content: start; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
-.generic-parameters .field, .generic-instruments .field { min-width: 0; }
-.generic-parameters input[type=range] { width: 100%; min-height: 44px; }
-.generic-parameters strong { display: block; color: var(--primary); font-variant-numeric: tabular-nums; }
-#generic-lab-status { min-height: 24px; color: var(--primary); overflow-wrap: anywhere; }
-.generic-lab-graph .graph-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.generic-lab-graph .graph-title h3, .generic-lab-graph .graph-title span, .generic-lab-graph .graph-value { font-size: 13px; }
-.generic-lab-graph .graph-svg { display: block; width: 100%; margin-top: 8px; color: var(--blue); }
+.generic-lab-graph { min-width: 0; }
+.generic-lab-graph .graph-card { min-width: 0; margin-top: 8px; }
+.generic-lab-graph .graph-svg { display: block; width: 100%; color: var(--blue); }
 .generic-lab-graph .graph-svg text { fill: var(--muted); font: 12px var(--font); }
 .generic-lab-graph .graph-grid { stroke: var(--line); }
 .generic-lab-graph .graph-zero { stroke: var(--muted); }
 .generic-lab-graph .graph-fit { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
 .generic-lab-graph .graph-measurement-point { fill: var(--primary); stroke: var(--surface); stroke-width: 1.5; }
 .generic-lab-graph .graph-error-bar { stroke: var(--primary); stroke-width: 1.25; opacity: .7; }
-.generic-table-heading { margin-top: 4px; }
-@media (max-width: 800px) { .generic-lab-setup { grid-template-columns: 1fr; } .generic-apparatus { grid-column: auto; } }
-@media (max-width: 950px) { .lab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 650px) { .lab-grid, .virtual-lab { grid-template-columns: 1fr; } .hooke-apparatus { min-height: 210px; } }
-/* Virtual measurement calibration: instructional zero error, not invented sensor data. */
-.calibration-workbench { margin: 18px 0 24px; border: 1px solid color-mix(in srgb,var(--primary) 32%,var(--line)); border-radius: 16px; background: color-mix(in srgb,var(--primary) 5%,var(--surface)); padding: 18px 20px; }
-.calibration-workbench h3 { font-size: 18px; margin: 0 0 5px; }
-.calibration-workbench p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 6px 0; }
-.calibration-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: center; }
-.calibration-controls .field { min-width: 0; font-size: 14px; }
-.calibration-controls select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px; }
-.calibration-toggle { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--ink); }
-.calibration-toggle input { width: 20px; height: 20px; accent-color: var(--primary); }
-#calibration-status { font-weight: 550; color: var(--ink); }
-@media(max-width:760px){.calibration-controls { grid-template-columns: 1fr; gap: 0; }}
-/* Each experiment is its own workspace, not a 15-in-1 form. */
-#hooke-workspace[hidden], #lab-generic-workspace[hidden] { display:none !important; }
-.lab-discovery { background:var(--surface); border:1px solid var(--line); padding:clamp(16px,2vw,26px); border-radius:22px; margin:18px 0 28px; }
-.lab-discovery-head { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:18px; }
-.lab-discovery-head strong { font-size:19px; }
-.lab-discovery-head span { color:var(--muted); font-size:13px; }
-.lab-discovery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:11px; max-height:380px; overflow-y:auto; padding:2px; }
-.lab-discovery-card { min-height:114px; display:flex; flex-direction:column; text-align:left; gap:7px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-alt); color:var(--ink); cursor:pointer; }
-.lab-discovery-card[aria-pressed=true] { border-color:var(--primary); background:color-mix(in srgb,var(--primary) 9%,var(--surface)); box-shadow:0 0 0 1px var(--primary), var(--elevation-2); }
-.lab-discovery-card:hover { border-color:var(--primary); }
-.lab-discovery-card strong { font-size:14px; line-height:1.25; }
-.lab-discovery-card small { color:var(--muted); font-size:12px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.lab-discovery-icon { font-size:20px; color:var(--primary); line-height:1; }
-.lab-workspace-header { margin-bottom:10px; }
-.lab-workspace-header p { color:var(--muted); }
-.lab-figure { border-radius:16px; background:linear-gradient(145deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface-alt)); overflow:hidden; border:1px solid var(--line); }
-.lab-figure svg { display:block; width:100%; height:auto; min-height:190px; }
-.lab-figure-note { color:var(--muted); font-size:11px; letter-spacing:.05em; display:block; text-align:center; padding:0 10px 11px; }
-.lab-figure-label { fill:var(--ink); font-size:15px; font-weight:600; }
-.lab-ground, .lab-stroke, .lab-highlight, .lab-measure, .lab-light { fill:none; stroke-linecap:round; stroke-linejoin:round; }
-.lab-ground { stroke:var(--muted); stroke-width:5; }
-.lab-stroke { stroke:var(--primary); stroke-width:3; }
-.lab-highlight { stroke:var(--amber); stroke-width:4; }
-.lab-measure { stroke:var(--muted); stroke-width:2; stroke-dasharray:5 5; }
-.lab-light { stroke:var(--amber); stroke-width:2.5; }
-.lab-object { fill:color-mix(in srgb,var(--primary) 44%,var(--surface)); stroke:var(--primary); stroke-width:3; }
-.lab-wheel { fill:var(--surface); stroke:var(--muted); stroke-width:2; }
-.lab-ramp { fill:color-mix(in srgb,var(--primary) 12%,var(--surface)); stroke:var(--primary); stroke-width:4; }
-.lab-vessel { fill:color-mix(in srgb,var(--blue) 12%,var(--surface)); stroke:var(--muted); stroke-width:3; }
-.lab-gas-dot { fill:var(--amber); }
-.lab-field-dot { fill:var(--blue); }
-.lab-apparatus-details { margin-top:15px; font-size:13px; }
-.lab-apparatus-details summary { cursor:pointer; color:var(--ink); font-weight:650; padding:8px; }
-.lab-apparatus-details ul { margin:4px 0 10px; line-height:1.8; }
-.generic-lab-setup { grid-template-columns:minmax(0,1.3fr) minmax(260px,.75fr); }
-.generic-lab-setup > .field { grid-column:1/-1; max-width:550px; }
-.generic-apparatus { grid-column:1/-1; padding:18px; }
-.generic-parameters, .generic-instruments { align-content:start; }
-@media(max-width:800px){.generic-lab-setup{grid-template-columns:1fr}.lab-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:320px}.lab-discovery-card{padding:11px}.generic-apparatus{grid-column:auto}}
-@media(max-width:480px){.lab-discovery-grid{grid-template-columns:1fr 1fr;gap:8px}.lab-discovery-card strong{font-size:13px}.lab-figure-note{font-size:10px}}
-.lab-drag-track { stroke:var(--line); stroke-width:11; stroke-linecap:round; fill:none; }
-.lab-drag-fill { stroke:var(--primary); stroke-width:9; stroke-linecap:round; fill:none; }
-.lab-drag-dot { fill:var(--mint); stroke:var(--primary); stroke-width:4; cursor:ew-resize; }
-[data-lab-drag-handle] { cursor:ew-resize; touch-action:none; }
-[data-lab-drag-handle]:focus-visible .lab-drag-dot { stroke:var(--amber); stroke-width:6; }
-#hooke-workspace > .panel:first-child { display:flex; flex-direction:column; }
-#hooke-workspace > .panel:first-child > .virtual-lab { order:1; }
-#hooke-workspace > .panel:first-child > .lab-grid { order:2; }
-#hooke-workspace > .panel:first-child > .summary-grid { order:3; }
-#hooke-workspace > .panel:first-child > .lab-actions { order:4; }
-#hooke-workspace > .panel:first-child > #equilibrium-text { order:5; }
-#hooke-workspace > .panel:first-child > .calibration-workbench { order:6; }
-#hooke-apparatus { min-height:330px; border-radius:16px; background:linear-gradient(145deg,color-mix(in srgb,var(--primary) 10%,var(--surface)),var(--surface-alt)); border:1px solid var(--line); overflow:hidden; }
-#hooke-apparatus svg { max-width:580px; }
-#hooke-apparatus [data-hooke-weight] { outline:none; }
-#hooke-apparatus [data-hooke-weight]:focus-visible { stroke:var(--amber);stroke-width:5; }
-/* Hands-on lab worksheet: observation comes before the theoretical answer. */
-.lab-activity-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0 17px;}
-.lab-activity-flow>div{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:12px;min-width:0;}
-.lab-activity-flow b{font-size:11px;letter-spacing:.08em;color:var(--primary);display:block;line-height:1.5;margin-bottom:5px;}
-.lab-activity-flow span{font-size:13px;line-height:1.6;color:var(--ink);display:block;}
-.lab-prediction-detail{min-width:0;flex:1 1 280px;}
-.lab-prediction-detail summary{cursor:pointer;font-weight:700;font-size:13px;line-height:1.6;min-height:36px;}
-.lab-prediction-detail output{display:block;font-size:14px;font-weight:720;line-height:1.6;overflow-wrap:anywhere;margin:8px 0;}
-.gas-lab-preview{margin:0 0 3px;}
-.gas-lab-preview svg{width:100%;height:95px;display:block;}
-@media(max-width:700px){.lab-activity-flow{grid-template-columns:1fr}.lab-activity-flow>div{padding:9px}.lab-live-strip .lab-prediction-detail{flex:1 1 100%;}}
 
-/* R4: Gas is a complete, independent workbench within the laboratory shell. */
-#gas-workspace .page-heading{display:none}
-#gas-workspace .gas-layout{margin-top:0}
-#gas-workspace .gas-apparatus-actions button{min-height:48px}
-/* 2.5 Guided Lab: step rail driven by real workbench evidence. */
-#lab-generic-workspace > .header-row {align-items:flex-start;gap:14px;flex-wrap:wrap;}
-.lab-guide {margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--surface),var(--surface-alt));box-shadow:var(--elevation-1);}
-.lab-guide ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;}
-.lab-guide li {display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center;padding:10px;border-radius:12px;border:1px solid transparent;transition:background var(--motion-panel) var(--ease-out),border-color var(--motion-panel) var(--ease-out),transform var(--motion-panel) var(--ease-out);}
-.lab-guide li span {grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:800;font-size:14px;background:var(--surface-alt);color:var(--muted);border:1px solid var(--line);}
-.lab-guide li strong {font-size:14px;line-height:1.3;color:var(--ink);}
-.lab-guide li small {font-size:12px;color:var(--muted);}
-.lab-guide li[data-step-state=done] span {background:var(--primary);color:#fff;border-color:var(--primary);}
-.lab-guide li[data-step-state=current] {background:var(--surface);border-color:color-mix(in srgb,var(--primary) 45%,var(--line));box-shadow:var(--elevation-2);transform:translateY(-1px);}
-.lab-guide li[data-step-state=current] span {color:var(--primary);border-color:var(--primary);}
-.lab-guide-hint {margin:12px 2px 0;font-size:15px;line-height:1.55;color:var(--ink);}
-@media(max-width:900px){.lab-guide ol{grid-template-columns:1fr}.lab-guide li{padding:8px}}
-.lab-heading-tools {display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+.lab-advanced-stations { margin-top: 24px; border-block: 1px solid var(--line); }
+#gas-workspace .page-heading { display: none; }
+#gas-workspace .gas-layout { margin-top: 0; }
 
-/* 2.5 contrast: --primary is light in dark theme, so the done tick needs dark ink */
-body[data-theme='dark'] .lab-guide li[data-step-state=done] span{color:#062b26}
+/* Line-drawn fallback when a bench photograph cannot load */
+.lab-figure-label { fill: var(--ink); font-size: 20px; font-weight: 600; }
+.lab-ground, .lab-stroke, .lab-highlight, .lab-measure, .lab-light { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lab-stroke { stroke: var(--primary); }
+.lab-highlight, .lab-light { stroke: var(--amber); }
+.lab-measure { stroke-width: 2; stroke-dasharray: 5 5; }
+.lab-object, .lab-ramp, .lab-vessel, .lab-wheel { fill: var(--surface-alt); stroke: var(--primary); stroke-width: 3; }
+.lab-gas-dot { fill: var(--amber); }
+.lab-field-dot { fill: var(--blue); }
 
-.lab-advanced-stations{margin-top:18px}
-.lab-advanced-stations>summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700}
-.lab-advanced-stations>summary::before{content:"▸"}
-.lab-advanced-stations[open]>summary::before{content:"▾"}
-@media(max-width:900px){.lab-guide ol{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-guide li small{display:none}}
-@media(max-width:600px){.lab-guide{padding:8px}.lab-guide ol{gap:4px}.lab-guide li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px}.lab-guide li strong{white-space:nowrap;font-size:13px}.lab-guide-hint{margin:6px 2px 0}}
+@media (max-width: 1080px) {
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  .bench-sheet { border-left: 0; border-top: 1px solid var(--line-strong); }
+  .bench-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+  .bench-readouts > div { flex-direction: column; gap: 2px; border-bottom: 0; }
+  .bench-readouts strong { text-align: left; }
+  .lab-results, .lab15-advanced-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .lab-guide { grid-template-columns: minmax(0, 1fr); }
+  .lab-guide li { flex: 1; padding-right: 8px; }
+  .lab-guide-hint { padding-top: 0; }
+}
+@media (max-width: 599px) {
+  .generic-lab { gap: 12px; }
+  .lab-title p { display: none; }
+  .lab-title .field { width: 100%; }
+  .lab-title .field > span { display: none; }
+  .lab-title select { max-width: none; width: 100%; }
+  /* The bench runs edge to edge; the page gutter would only make it smaller. */
+  .bench { margin-inline: -16px; border-inline: 0; border-radius: 0; }
+  .bench-sheet { padding: 12px 16px 16px; gap: 12px; }
+  .bench-readouts { gap: 0 12px; }
+  .bench-readouts strong { font-size: 19px; }
+  .bench-readouts small { font-size: 13px; }
+  .bench-status { left: 10px; right: auto; top: 8px; font-size: 12px; }
+}

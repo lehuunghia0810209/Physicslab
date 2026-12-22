@@ -6,7 +6,13 @@ main:has(.sim-stage-toolbar) > .page-heading h1 + p { margin-top: 4px; }
 main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
 
 /* Dragging across a scene must not paint its labels as selected text. */
-:is(#scene-container, #inclined-scene, .mechanics-scene, #newton-stage, #wave-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, .hw-scene, .lab15-canvas-frame) { -webkit-user-select: none; user-select: none; }
+:is(#scene-container, #inclined-scene, .mechanics-scene, #newton-stage, #wave-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, .hw-scene, .bench-stage) { -webkit-user-select: none; user-select: none; }
+
+/* Scene before the buttons that change it. */
+:is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }
+:is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions, .optics-quick-actions) { order: 1; margin-top: 10px; }
+:is(.gas-live-legend, .gas-readouts, .em-readouts, .optics-readouts) { order: 2; }
+:is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions) { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 599px) {
   main:has(.sim-stage-toolbar) > .page-heading { align-items: center; margin-bottom: 8px; }
@@ -18,10 +24,6 @@ main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
   main:has(.sim-stage-toolbar) > .page-heading a:is([href="#/simulations"], [href="#/learning"]),
   main:has(.sim-stage-toolbar) > .back-link { display: none; }
 
-  /* Scene before the buttons that change it. */
-  :is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }
-  :is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions, .optics-quick-actions) { order: 1; margin-top: 10px; }
-  :is(.gas-live-legend, .gas-readouts, .em-readouts, .optics-readouts) { order: 2; }
 }
 
 /* The circuit bench repeated the page title; keep only the one line that says how to wire it. */
@@ -32,13 +34,13 @@ main:has(.sim-stage-toolbar) .cwb-heading :is(.cwb-eyebrow, h2) { display: none;
 
 /* Keep scene and Run button together on the first phone screen. */
 @media (max-width: 599px) {
-  main:has(.sim-stage-toolbar) .sim-stage-toolbar { margin-block: 0 8px; padding-block: 4px; }
+  main:has(.sim-stage-toolbar) .sim-stage-toolbar { margin-block: 0 8px; }
   main:has(.sim-stage-toolbar) :is(.playback-row, .mechanics-playback, .wave-playback, .em-playback, .gas-playback) { margin-top: 4px; }
   main:has(.sim-stage-toolbar) .mechanics-scene { margin-bottom: 0; }
-  /* The angle slider repeats the knob drawn in the scene: show the scene first. */
-  .em-workbench > label, .em-workbench > .em-direct-control { order: 1; }
 }
 
+/* The angle slider repeats the knob drawn in the scene: show the scene first. */
+.em-workbench > label, .em-workbench > .em-direct-control { order: 1; }
 @media (max-width: 599px) {
   /* The page title already says this is the ideal gas model. */
   .gas-topline > .tag { display: none; }
@@ -50,8 +52,6 @@ main:has(.sim-stage-toolbar) .cwb-heading :is(.cwb-eyebrow, h2) { display: none;
   main:has(.sim-stage-toolbar) :is(.playback-row, .mechanics-playback, .wave-playback, .em-playback, .gas-playback) { position: sticky; bottom: var(--pin, 0px); z-index: 6; background: var(--surface); }
   main:has(.sim-stage-toolbar) :is(.viewport-panel, .inclined-visual, .mechanics-viewport, .gas-workbench, .em-workbench) { overflow: clip; }
   .phone-stage-toggle { padding: 0 10px; white-space: nowrap; }
-  .sim-stage-toolbar { gap: 8px; }
-  .sim-stage-toolbar :is(.sim-mode-switch button, .sim-hint-toggle) { font-size: 13px; padding-inline: 9px; white-space: nowrap; }
 }
 
 /* The same numbers are already drawn in the scene; on phones and projectors the pill covered the ruler and energy bars. */

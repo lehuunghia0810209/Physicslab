@@ -29,7 +29,7 @@ async function route(page, routeName, selector) {
   page.on('pageerror', error => evidence.pageErrors.push(error.message));
   page.on('requestfailed', request => evidence.requestsFailed.push(request.url()));
 
-  await page.goto(base); await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+  await page.goto(base); await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
   await page.screenshot({ path: path.join(out, '01-home-desktop.png'), fullPage: true });
   await page.locator('[data-nav="learning"]').click(); await page.getByRole('heading', { name: /Học tập/ }).waitFor();
   const learningCards = await page.locator('[data-lesson]').count();

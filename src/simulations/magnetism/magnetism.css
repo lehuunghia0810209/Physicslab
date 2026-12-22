@@ -1,38 +1,216 @@
-.em-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(270px,.8fr); gap: 18px; align-items: start; }
-.em-workbench, .em-controls { min-width: 0; }
-.em-heading, .em-playback { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.em-heading strong { color: var(--primary); font-size: 13px; }
-#em-scene { display: block; width: 100%; height: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: color-mix(in srgb,var(--primary) 4%,var(--surface)); }
-#em-scene text { fill: var(--muted); font: 13px var(--font); }
-.em-field circle { fill: none; stroke: var(--blue); stroke-width: 1.5; }
-.em-field path { fill: none; stroke: var(--blue); stroke-width: 1.5; }
-.em-trajectory { fill: none; stroke: var(--primary); stroke-width: 3; stroke-dasharray: 5 4; }
-.em-force, .em-arrow { stroke: var(--amber); stroke-width: 3; fill: var(--amber); }
-.em-particle { fill: var(--primary); stroke: var(--surface); stroke-width: 3; }
-.em-vector-label { fill: var(--amber); font-weight: 700; }
-.em-core { fill: color-mix(in srgb,var(--muted) 20%,var(--surface)); stroke: var(--line); }
-.em-coil, .em-wire { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linejoin: round; }
-.em-indicator { fill: none; stroke: var(--amber); stroke-width: 5; marker-end: none; }
-.em-readouts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--line); }
-.em-readouts > div { display: flex; flex-direction: column; min-height: 75px; gap: 2px; padding: 10px; background: var(--surface); }
-.em-readouts span, .em-readouts small { color: var(--muted); font-size: 12px; }
-.em-readouts strong { font-size: 18px; font-variant-numeric: tabular-nums; }
-.em-playback { justify-content: flex-start; flex-wrap: wrap; margin-top: 14px; }
-.em-playback .speed-control { margin-left: auto; }
-.em-playback select, .em-mode select { min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-.em-playback #em-time { margin-left: auto; font-variant-numeric: tabular-nums; }
-.em-controls h2 { font-size: 18px; }
-.em-mode { display: grid; gap: 7px; font-weight: 550; }
+/* Magnetism simulation: dark vacuum chamber (Lorentz) and magnet-coil bench (Faraday–Lenz). */
+.em-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, .78fr);
+}
+.em-workbench { padding: clamp(14px, 1.5vw, 20px); }
+.em-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.em-heading strong { color: var(--primary); font-size: 14px; font-weight: 600; }
+
+.em-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.em-primary-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 13.5px var(--font);
+  cursor: pointer;
+}
+.em-primary-actions button:hover,
+.em-primary-actions button:focus-visible {
+  background: var(--surface-alt);
+  border-color: var(--primary);
+}
+.em-primary-actions button[hidden] { display: none; }
+
+.em-direct-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.em-direct-control strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+.em-direct-control input { grid-column: 1 / -1; width: 100%; }
+
+/* Scene canvas */
+#em-scene {
+  --em-surround: #e8ecea;
+  --em-rim-hi: #cfd5d3;
+  --em-rim-mid: #7d8784;
+  --em-rim-lo: #3c4442;
+  --em-chamber-mid: #141c20;
+  --em-chamber-edge: #090e10;
+  --em-beam: #86e8d4;
+  --em-beam-glow: rgba(116, 205, 187, .24);
+  --em-field-dark: rgba(196, 170, 245, .42);
+  --em-vel-dark: #8fbcff;
+  --em-force-dark: #ffb45c;
+  --em-bench-top: #e2e6e4;
+  --em-bench-lip: #c5cdca;
+  --em-flux-line: var(--pve-field);
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--em-surround);
+  color: var(--ink);
+  user-select: none;
+  touch-action: pan-y;
+}
+body[data-theme='dark'] #em-scene {
+  --em-surround: #131819;
+  --em-rim-hi: #7c8784;
+  --em-rim-mid: #464f4d;
+  --em-rim-lo: #202625;
+  --em-bench-top: #181e1f;
+  --em-bench-lip: #2b3332;
+}
+#em-scene text { font: 500 13px var(--font); fill: var(--ink); pointer-events: none; }
+.em-sci { font-family: var(--font-science); font-style: italic; font-weight: 600; font-size: 1.08em; }
+.em-muted-text { fill: var(--muted); font-size: 12.5px; }
+.em-chamber-note { fill: #d6e2df; font-size: 13px; }
+
+/* Lorentz vacuum chamber */
+.em-chamber-cross { stroke: rgba(190, 214, 210, .10); stroke-width: 1; }
+.em-chamber-bolt { fill: var(--em-rim-lo); stroke: var(--em-rim-hi); stroke-width: .9; }
+.em-field-mark circle,
+.em-field-mark path { fill: none; stroke: var(--em-field-dark); stroke-width: 1.15; }
+.em-trajectory-glow { fill: none; stroke: var(--em-beam-glow); stroke-width: 7; stroke-linecap: round; }
+.em-trajectory { fill: none; stroke: var(--em-beam); stroke-width: 2.1; stroke-linecap: round; }
+.em-orbit-chevron { fill: var(--em-beam); opacity: .92; }
+.em-centre { fill: #d8e6e3; }
+.em-radius { stroke: rgba(214, 228, 224, .68); stroke-width: 1.25; stroke-dasharray: 4 3; }
+.em-radius-tick { stroke: rgba(214, 228, 224, .75); stroke-width: 1.25; }
+#em-scene .em-radius-label {
+  fill: #dbe7e4;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: #0c1215;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.em-right-angle { fill: none; stroke: rgba(235, 242, 240, .65); stroke-width: 1.4; }
+.em-velocity { stroke: var(--em-vel-dark); stroke-width: 2.6; stroke-linecap: round; }
+.em-velocity-head { fill: var(--em-vel-dark); }
+.em-force { stroke: var(--em-force-dark); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.em-force-head { fill: var(--em-force-dark); }
+#em-scene .em-velocity-label {
+  fill: var(--em-vel-dark);
+  font-size: 14px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #0c1215;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+#em-scene .em-vector-label {
+  fill: var(--em-force-dark);
+  font-size: 14px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #0c1215;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.em-particle.is-pos { fill: #d64532; stroke: #f8faf9; stroke-width: 1.8; }
+.em-particle.is-neg { fill: #3b7de0; stroke: #f8faf9; stroke-width: 1.8; }
+#em-scene .em-particle-sign { fill: #fff; font-size: 13px; font-weight: 600; }
+
+#em-scene .em-note-b { fill: var(--pve-field); font-weight: 600; font-size: 13px; }
+#em-scene .em-note-sign.is-pos { fill: var(--pve-positive); font-weight: 600; font-size: 13px; }
+#em-scene .em-note-sign.is-neg { fill: var(--pve-negative); font-weight: 600; font-size: 13px; }
+#em-scene .em-key-v { fill: var(--pve-velocity); font-weight: 600; }
+#em-scene .em-key-f { fill: var(--pve-force); font-weight: 600; }
+
+/* Direct grip handle (calm ring on the part it moves) */
+#em-scene [data-em-gesture] { touch-action: none; cursor: grab; outline: none; }
+#em-scene [data-em-gesture]:active { cursor: grabbing; }
+.em-gesture-hit { fill: transparent; stroke: transparent; }
+.em-grip-ring { fill: var(--surface); stroke: var(--primary); stroke-width: 2; }
+.em-grip-dot { fill: var(--primary); pointer-events: none; }
+#em-scene [data-em-gesture]:focus-visible .em-grip-ring { stroke: var(--focus); stroke-width: 3; }
+
+/* Induction bench: magnet, coil, flux lines, winding current, panel-meter */
+.em-bench-line { stroke: var(--em-bench-lip); stroke-width: 1.2; }
+.em-flux-curve { fill: none; stroke: var(--em-flux-line); stroke-width: 1.5; stroke-linecap: round; }
+.em-flux-head { fill: var(--em-flux-line); }
+.em-wire-neg { fill: none; stroke: #364147; stroke-width: 2.3; stroke-linecap: round; }
+.em-wire-pos { fill: none; stroke: #b8532a; stroke-width: 2.3; stroke-linecap: round; }
+body[data-theme='dark'] .em-wire-neg { stroke: #7b8c94; }
+body[data-theme='dark'] .em-wire-pos { stroke: #e08a62; }
+.em-current-head { fill: var(--needle); stroke: var(--surface); stroke-width: 1.1; stroke-linejoin: round; }
+.em-galv-arc { fill: none; stroke: #4e5956; stroke-width: 1.2; }
+.em-galv-tick { stroke: #1a2220; stroke-width: 1.1; }
+.em-galv-needle { stroke: #d5381a; stroke-width: 2.2; stroke-linecap: round; }
+.em-galv-pivot { fill: #23282a; stroke: #f4f2ea; stroke-width: 1.2; }
+#em-scene .em-galv-mark { fill: #1a2220; font-size: 12px; font-weight: 600; }
+#em-scene .em-magnet-pole { fill: #f7f9f8; font-size: 16px; font-weight: 600; }
+.em-stand-post { stroke: #76807e; stroke-width: 6; stroke-linecap: round; }
+.em-stand-base { fill: #3b4342; }
+.em-turns-rule { stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; }
+.em-turns-tick { stroke: var(--muted); stroke-width: 1; }
+#em-scene .em-trend-up { fill: var(--pve-measurement); font-weight: 600; font-size: 13px; }
+#em-scene .em-trend-down { fill: var(--pve-friction); font-weight: 600; font-size: 13px; }
+#em-scene .em-trend-flat { fill: var(--muted); font-weight: 500; font-size: 13px; }
+#em-scene .em-current-note { fill: var(--muted); font-size: 13px; font-weight: 500; }
+#em-scene .em-current-note.is-live { fill: var(--needle); font-weight: 600; }
+
+/* Playback, readouts, controls & graph */
+.em-gesture-hint { margin: 2px 0 8px; }
+.em-playback { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.em-playback .speed-control { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.em-playback select,
+.em-mode select { min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-s); }
+.em-playback #em-time { font-variant-numeric: tabular-nums; font-size: 14px; }
+.em-playback button { min-height: 44px; }
+
+.em-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 8px 0 12px;
+}
+.em-readouts > div { display: flex; flex-direction: column; gap: 2px; }
+.timeline-label { display: block; font-size: 13.5px; color: var(--muted); margin-bottom: 2px; }
+
+.em-mode { display: grid; gap: 6px; font-size: 14px; font-weight: 500; margin-bottom: 10px; }
 .em-mode select { width: 100%; }
-.em-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; margin: 14px 0; }
-.em-parameter strong { color: var(--muted); font-size: 13px; }
-.em-parameter input { grid-column: 1/-1; width: 100%; min-height: 44px; }
-.em-hint { color: var(--muted); font-size: 12px; }
-.em-equation { padding: 12px; border-radius: 8px; color: var(--ink); background: color-mix(in srgb,var(--primary) 8%,var(--surface)); font-size: 14px; }
-.em-assumption { font-size: 13px; }
-.em-graph { margin-top: 24px; }
-.em-graph .graph-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.em-graph .graph-title h3, .em-graph .graph-title span, .em-graph .graph-value { font-size: 13px; }
+.em-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; margin: 8px 0; }
+.em-parameter strong { color: var(--primary); font-size: 14px; }
+.em-parameter input { grid-column: 1 / -1; width: 100%; }
+.em-hint { color: var(--muted); font-size: 12.5px; margin: -4px 0 8px; }
+.em-equation {
+  margin: 14px 0 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.em-assumption { font-size: 13px; line-height: 1.55; }
+
+.em-graph { margin-top: 20px; }
+.em-graph .graph-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.em-graph .graph-title h3,
+.em-graph .graph-title span,
+.em-graph .graph-value { font-size: 13px; }
 .em-graph .graph-svg { display: block; width: 100%; margin-top: 8px; color: var(--primary); }
 .em-graph .graph-svg text { fill: var(--muted); font: 12px var(--font); }
 .em-graph .graph-grid { stroke: var(--line); }
@@ -40,84 +218,18 @@
 .em-graph .graph-line { fill: none; stroke: currentColor; stroke-width: 2; }
 .em-graph .graph-cursor { stroke: currentColor; opacity: .6; stroke-dasharray: 3 3; }
 .em-graph .graph-dot { fill: currentColor; }
-@media (max-width: 900px) { .em-layout { grid-template-columns: 1fr; } }
-.em-playback button { min-height: 44px; }
-/* R4: experiment-first controls integrated into the electromagnetic scene. */
-.em-gesture-track-bg{fill:color-mix(in srgb,var(--surface) 92%,transparent);stroke:var(--line);stroke-width:1.5;cursor:ew-resize;}
-.em-gesture-hit{fill:transparent;stroke:transparent;}
-.em-gesture-track{fill:none;stroke:var(--primary);stroke-width:5;stroke-linecap:round;pointer-events:none;opacity:.78;}
-.em-gesture-knob{fill:var(--primary);stroke:var(--surface);stroke-width:3;cursor:ew-resize;}
-.em-gesture-label{fill:var(--ink);font-size:11px;font-weight:750;pointer-events:none;}
-#em-scene [data-em-gesture]{touch-action:none;cursor:ew-resize;}
-#em-scene [data-em-gesture]:focus-visible .em-gesture-track-bg{stroke:var(--primary);stroke-width:3;}
-/* Part II: gesture companion stays focused across SVG redraws, physical presets. */
-.em-primary-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
-.em-primary-actions button{flex:1 0 100px;min-height:44px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);font:650 13px var(--font);cursor:pointer}
-.em-primary-actions button:hover,.em-primary-actions button:focus-visible{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
-.em-primary-actions button[hidden]{display:none}
-.em-direct-control{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--ink);font-weight:600}
-.em-direct-control strong{color:var(--primary);font-variant-numeric:tabular-nums}
-.em-direct-control input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--primary)}
-/* Lorentz: charged particle with sign, tangent velocity ⟂ force. Faraday: ⊗/⊙ flip with Φ, galvanometer needle ∝ I/Imax. */
-.em-particle.is-pos{fill:#148069;stroke:#fff;stroke-width:2.6}.em-particle.is-neg{fill:#c23b5a;stroke:#fff;stroke-width:2.6}
-#em-scene .em-particle-sign{fill:#fff;font-size:15px;font-weight:900;pointer-events:none}
-.em-velocity{stroke:#1d6fd6;stroke-width:4;stroke-linecap:round}.em-velocity-head{fill:#1d6fd6}
-.em-force{stroke:#d46b08;stroke-width:4;stroke-linecap:round;fill:none}.em-force-head{fill:#d46b08}
-body[data-theme='dark'] .em-force{stroke:#ffb84d}body[data-theme='dark'] .em-force-head{fill:#ffb84d}
-body[data-theme='dark'] .em-velocity{stroke:#6db4ff}body[data-theme='dark'] .em-velocity-head{fill:#6db4ff}
-.em-right-angle{fill:none;stroke:var(--ink);stroke-width:1.8;opacity:.72}
-.em-orbit-chevron{fill:var(--primary);opacity:.9}
-#em-scene .em-velocity-label{fill:#1d5c9c;font-size:15px;font-weight:800;font-style:italic;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
-#em-scene .em-vector-label{fill:#9e4e00;font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
-body[data-theme='dark'] #em-scene .em-vector-label{fill:#ffc86b}
-.em-badge-bg{fill:color-mix(in srgb,var(--surface) 94%,transparent);stroke:var(--line);stroke-width:1.2}
-.em-badge-bg.is-pos{stroke:color-mix(in srgb,#148069 50%,var(--line))}.em-badge-bg.is-neg{stroke:color-mix(in srgb,#c23b5a 50%,var(--line))}
-#em-scene .em-badge-b{fill:var(--blue);font-size:12px;font-weight:800}
-#em-scene .em-badge-sign.is-pos{fill:#0f6c58;font-size:12px;font-weight:800}
-#em-scene .em-badge-sign.is-neg{fill:#a82a49;font-size:12px;font-weight:800}
-body[data-theme='dark'] #em-scene .em-badge-sign.is-pos{fill:#73e6cc}
-body[data-theme='dark'] #em-scene .em-badge-sign.is-neg{fill:#ff94ae}
-#em-scene .em-legend-text{font-size:11.5px;font-weight:700;fill:var(--muted)}
-.em-key-b{fill:var(--blue);font-weight:800}.em-key-v{fill:#1d6fd6;font-weight:800}.em-key-f{fill:#b85a00;font-weight:800}
-body[data-theme='dark'] .em-key-v{fill:#78b6f6}body[data-theme='dark'] .em-key-f{fill:#ffc86b}
-.em-field.is-out circle:not(.em-dot){fill:none}.em-field .em-dot{fill:var(--blue)}
-.em-galv-body{fill:#f4f1e6;stroke:var(--pve-apparatus);stroke-width:2.5}
-.em-galv-scale{fill:none;stroke:var(--muted);stroke-width:1.4}
-.em-galv-needle{stroke:#d9534f;stroke-width:2.5;stroke-linecap:round}
-.em-galv-pivot{fill:var(--pve-apparatus)}
-#em-scene .em-galv-label{font-size:10px;font-weight:800;fill:#183a40}
-#em-scene .em-flux-note{font-size:12px;font-weight:700;fill:var(--muted)}
-.em-centre{fill:var(--ink)}.em-radius{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4}
-#em-scene .em-radius-label{font-size:12px;font-weight:700;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
-/* Faraday: flat loop in the page plane, clockwise arrows for I > 0 (normal into the page). */
-.em-loop{fill:none;stroke:#b8732e;stroke-width:3}
-.em-loop.is-live{stroke:#c76a16}
-.em-gap{fill:var(--surface-alt,#f4f8f7);stroke:none}
-.em-current-head{fill:#d94126;stroke:var(--surface);stroke-width:1.4;stroke-linejoin:round}
-body[data-theme='dark'] .em-current-head{fill:#ff7659}
-#em-scene .em-loop-label{font-size:12.5px;font-weight:800;fill:var(--ink)}
-#em-scene .em-loop-label.is-live{fill:#b8331a}
-body[data-theme='dark'] #em-scene .em-loop-label.is-live{fill:#ff9178}
-.em-flux-panel-bg{fill:color-mix(in srgb,var(--surface) 95%,transparent);stroke:var(--line);stroke-width:1.4}
-#em-scene .em-flux-panel-title{font-size:10.5px;font-weight:800;letter-spacing:.05em;fill:var(--muted)}
-#em-scene .em-flux-val{font-size:12px;font-weight:800;fill:var(--ink)}
-.em-flux-track{fill:color-mix(in srgb,var(--muted) 18%,var(--surface));stroke:var(--line);stroke-width:1}
-.em-flux-zero{stroke:var(--ink);stroke-width:1.5;opacity:.6}
-.em-flux-fill.is-in{fill:#2a75c7}.em-flux-fill.is-out{fill:#148f77}
-body[data-theme='dark'] .em-flux-fill.is-in{fill:#6db4ff}body[data-theme='dark'] .em-flux-fill.is-out{fill:#5ce0c4}
-#em-scene .em-flux-axis{font-size:10px;font-weight:700;fill:var(--muted)}
-.em-trend-pill.is-up{fill:color-mix(in srgb,#148069 16%,var(--surface));stroke:#148069;stroke-width:1.2}
-.em-trend-pill.is-down{fill:color-mix(in srgb,#d94126 15%,var(--surface));stroke:#d94126;stroke-width:1.2}
-.em-trend-pill.is-flat{fill:color-mix(in srgb,var(--muted) 12%,var(--surface));stroke:var(--line);stroke-width:1.2}
-#em-scene .em-trend-text.is-up{fill:#0e6955;font-size:11.5px;font-weight:800}
-#em-scene .em-trend-text.is-down{fill:#b52e16;font-size:11.5px;font-weight:800}
-#em-scene .em-trend-text.is-flat{fill:var(--muted);font-size:11.5px;font-weight:700}
-body[data-theme='dark'] #em-scene .em-trend-text.is-up{fill:#72e8ce}
-body[data-theme='dark'] #em-scene .em-trend-text.is-down{fill:#ff947d}
-#em-scene .em-lenz-note{font-size:11.5px;font-weight:800;fill:var(--ink)}
-#em-scene .em-lenz-sub{font-size:11px;font-weight:650;fill:var(--muted)}
 
-/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
-body[data-theme='light'] #em-scene .em-velocity-label{fill:#1d5c9c}body[data-theme='dark'] #em-scene .em-velocity-label{fill:#78b6f6}body[data-theme='light'] #em-scene .em-vector-label{fill:#8a4900}
+.teacher-hide-vectors :is(
+  .em-velocity, .em-velocity-head, .em-velocity-label,
+  .em-force, .em-force-head, .em-vector-label
+) { display: none !important; }
 
-.teacher-hide-vectors :is(.em-velocity, .em-velocity-head, .em-velocity-label, .em-force, .em-force-head) { display: none !important; }
+@media (max-width: 960px) {
+  .em-layout { grid-template-columns: minmax(0, 1fr); }
+  .em-layout > :nth-child(2) { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .em-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .em-readouts > div:nth-child(odd) { border-left: 0; }
+  .em-readouts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}

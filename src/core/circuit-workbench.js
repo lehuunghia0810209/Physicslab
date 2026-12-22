@@ -6,12 +6,12 @@
  * This is an ideal classroom DC model, NOT an electrical safety simulator.
  */
 export const BENCH_PARTS = Object.freeze({
-  battery: { label: 'Nguồn điện', icon: '🔋', defaultValue: 9, min: 1, max: 24, unit: 'V' },
-  bulb: { label: 'Bóng đèn', icon: '💡', defaultValue: 12, min: 2, max: 200, unit: 'Ω' },
-  resistor: { label: 'Điện trở', icon: '▰', defaultValue: 20, min: 1, max: 1000, unit: 'Ω' },
-  switch: { label: 'Công tắc', icon: '◉', defaultValue: 0, unit: '' },
-  ammeter: { label: 'Ampe kế', icon: 'Ⓐ', defaultValue: .02, unit: 'Ω' },
-  voltmeter: { label: 'Vôn kế', icon: 'Ⓥ', defaultValue: 1e7, unit: 'Ω' }
+  battery: { label: 'Nguồn điện', defaultValue: 9, min: 1, max: 24, unit: 'V' },
+  bulb: { label: 'Bóng đèn', defaultValue: 12, min: 2, max: 200, unit: 'Ω' },
+  resistor: { label: 'Điện trở', defaultValue: 20, min: 1, max: 1000, unit: 'Ω' },
+  switch: { label: 'Công tắc', defaultValue: 0, unit: '' },
+  ammeter: { label: 'Ampe kế', defaultValue: .02, unit: 'Ω' },
+  voltmeter: { label: 'Vôn kế', defaultValue: 1e7, unit: 'Ω' }
 });
 const RESISTIVE = new Set(['bulb', 'resistor', 'ammeter', 'voltmeter']);
 const wire = (id, a, b) => ({ id, a, b });

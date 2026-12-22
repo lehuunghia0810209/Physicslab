@@ -42,7 +42,7 @@ module.exports = async function checkTouch(browser, base) {
       await page.waitForTimeout(80); // let the last coalesced pointermove land
       const amplitude = await value('#wave-amplitude');
       const knobY = Number(await page.locator('#wave-source-handle').getAttribute('cy'));
-      assert.ok(Math.abs(knobY - (110 - amplitude * 20)) < 0.5, `${mode}: wave knob cy ${knobY} does not match amplitude ${amplitude}`);
+      assert.ok(Math.abs(knobY - (164 - amplitude * 33)) < 0.5, `${mode}: wave knob cy ${knobY} does not match amplitude ${amplitude}`);
       await touch('touchEnd');
       assert.ok(Math.abs(amplitude - 1.5) <= 0.11, `${mode}: 36 px upward touch should add ~1 m amplitude, got ${amplitude}`);
       assert.equal(await page.evaluate(() => scrollY), scrollBefore, `${mode}: dragging the wave knob scrolled the page`);
@@ -59,7 +59,7 @@ module.exports = async function checkTouch(browser, base) {
       // Magnetic field: grabbing the knob off-centre keeps the angle; dragging left lowers it.
       await open('magnetic-field');
       await page.locator('[data-em-preset=perpendicular]').click();
-      [x, y] = await center('.em-gesture-knob');
+      [x, y] = await center('[data-em-gesture=pitchAngle] circle');
       await drag(x + 7, y, 0, 0, 1);
       assert.equal(await value('#em-param-pitchAngle'), 90, `${mode}: touching the knob changed the angle`);
       await drag(x + 7, y, -30, 0);

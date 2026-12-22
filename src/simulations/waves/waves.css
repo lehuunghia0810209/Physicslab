@@ -1,101 +1,130 @@
+/* Wave on a string — calm wide atelier rope bench (single clean layer). */
 .wave-viewport, .wave-parameters { min-width: 0; }
-.wave-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.wave-toolbar strong { color: var(--primary); font-variant-numeric: tabular-nums; }
-#wave-scene { display: block; width: 100%; height: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 16px; background:linear-gradient(color-mix(in srgb,var(--primary) 4%,var(--surface)),color-mix(in srgb,var(--blue) 5%,var(--surface))),repeating-linear-gradient(0deg,transparent 0 21px,color-mix(in srgb,var(--line) 45%,transparent) 22px),repeating-linear-gradient(90deg,transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 28px);box-shadow:inset 0 1px 0 #fff5;touch-action: pan-y; user-select: none; }
-#wave-scene text { fill: var(--muted); font: 13px var(--font); }
-.wave-axis { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
-.wave-grid { stroke: var(--line); stroke-width: 1; }
-.wave-profile { fill: none; stroke: var(--pve-velocity); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--pve-velocity) 28%,transparent)); }
-.wave-probe { fill: var(--amber); stroke: var(--surface); stroke-width: 3; }
-.wave-probe-line { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 5 6; opacity: .72; pointer-events: none; }
-.wave-boundary-post { stroke:color-mix(in srgb,var(--muted) 80%,#1f4148); stroke-width: 8; stroke-linecap: round; filter:drop-shadow(0 3px 2px #0004); }
-.wave-boundary-post.is-free { stroke-width: 3; stroke-dasharray: 8 6; }
+.wave-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.wave-mode-status { font-size: 14px; font-weight: 500; color: var(--muted); }
+.wave-toolbar strong { color: var(--primary); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+/* Stage surface & theme tokens */
+#wave-scene {
+  --wave-wall-top: #e2e6e4;
+  --wave-wall-bot: #eef0ef;
+  --wave-bench-hi: #cfa97b;
+  --wave-bench-mid: #dcb88a;
+  --wave-bench-edge: #ba9162;
+  --wave-bench-deep: #a57d50;
+  --wave-rule-bg: #e1e4e3;
+  --wave-rule-ink: #1a2120;
+  --wave-rope-core: #7a4a1c;
+  --wave-rope-hi: #d79a55;
+  --wave-rope-twist: rgba(58, 30, 8, 0.52);
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--wave-wall-top);
+  box-shadow: none;
+  cursor: default;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+body[data-theme='dark'] #wave-scene {
+  --wave-wall-top: #1a1f1e;
+  --wave-wall-bot: #242a28;
+  --wave-bench-hi: #4b3b29;
+  --wave-bench-mid: #5a4731;
+  --wave-bench-edge: #3d2f20;
+  --wave-bench-deep: #2a2117;
+  --wave-rule-bg: #9aa3a1;
+  --wave-rule-ink: #161c1b;
+  --wave-rope-core: #8e5926;
+  --wave-rope-hi: #e2ab68;
+  --wave-rope-twist: rgba(38, 18, 4, 0.58);
+  background: var(--wave-wall-top);
+}
+
+#wave-scene text { font-family: var(--font); font-size: 13px; fill: var(--ink); }
+#wave-scene .qty { font-family: var(--font-science); font-style: italic; font-size: 1.08em; }
+.wave-bench-rim { stroke: rgba(255, 255, 255, 0.4); stroke-width: 1.4; }
+body[data-theme='dark'] .wave-bench-rim { stroke: rgba(255, 255, 255, 0.14); }
+.wave-rule-bar { fill: var(--wave-rule-bg); stroke: rgba(0, 0, 0, 0.18); stroke-width: 0.8; }
+.wave-rule-tick { stroke: var(--wave-rule-ink); stroke-width: 0.9; opacity: 0.65; }
+.wave-rule-tick.is-major { stroke-width: 1.4; opacity: 0.9; }
+#wave-scene .wave-rule-num { fill: var(--wave-rule-ink); font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#wave-scene .wave-rule-unit { fill: var(--wave-rule-ink); font-size: 12.5px; font-weight: 600; }
+
+/* Rope, beads, envelope, and followed-bead faint vertical path */
+.wave-axis { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.65; }
+.wave-profile-shadow { fill: none; stroke: rgba(14, 18, 17, 0.18); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.wave-profile-core { fill: none; stroke: var(--wave-rope-core); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#wave-scene .wave-profile { fill: none; stroke: var(--wave-rope-hi); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: none; }
+.wave-profile-twist { fill: none; stroke: var(--wave-rope-twist); stroke-width: 7; stroke-dasharray: 2 5.5; stroke-linecap: butt; pointer-events: none; }
+.wave-ring { fill: none; stroke: #c9a046; stroke-width: 4; }
+.wave-bead { fill: var(--pve-velocity); stroke: var(--surface); stroke-width: 1.6; }
+.wave-bead.is-followed { fill: var(--pve-force); stroke: var(--surface); stroke-width: 2; }
+.wave-follow-axis { stroke: var(--pve-force); stroke-width: 1.1; stroke-dasharray: 3 4; opacity: 0.34; }
+.wave-follow-span { stroke: var(--pve-force); stroke-width: 2.6; stroke-linecap: round; opacity: 0.32; }
+.wave-envelope { fill: none; stroke: var(--line-strong); stroke-width: 1.1; stroke-dasharray: 5 5; opacity: 0.62; }
+
+/* Wavelength, amplitude, nodes, and probe */
+.wave-dim-line, .wave-dim-tick { stroke: var(--pve-measurement); stroke-width: 1.5; }
+.wave-dim-arrow { fill: var(--pve-measurement); }
+.wave-lambda-drop { stroke: var(--pve-measurement); stroke-width: 1.1; stroke-dasharray: 3 4; opacity: 0.52; }
+#wave-amp .wave-dim-line { stroke-dasharray: 3 3; }
+#wave-scene .wave-dim-label { fill: var(--pve-measurement); font-size: 14px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--wave-wall-top); stroke-width: 3px; stroke-linejoin: round; }
+#wave-scene #wave-amp .wave-dim-label { text-anchor: start; }
+#wave-scene .wave-node-label { fill: var(--pve-negative); font-size: 13px; font-weight: 600; }
+#wave-scene .wave-antinode-label { fill: var(--pve-positive); font-size: 13px; font-weight: 600; }
+.wave-node-dot { fill: var(--pve-negative); }
+.wave-antinode-dot { fill: var(--pve-positive); }
+.wave-probe-line { stroke: var(--needle); stroke-width: 1.2; opacity: 0.6; pointer-events: none; }
+.wave-probe-needle { fill: var(--needle); pointer-events: none; }
+#wave-scene .wave-probe { fill: var(--needle); stroke: var(--surface); stroke-width: 2; r: 6.5; pointer-events: none; }
+
+/* Calm handles: 44+ px transparent hit ring + clean grip circle */
 .wave-control { cursor: grab; outline: none; }
 .wave-control:active { cursor: grabbing; }
-.wave-control:focus-visible .wave-handle-halo { stroke: var(--ink); stroke-width: 3; }
 .wave-hit-target { fill: transparent; pointer-events: all; }
-.wave-handle-halo { fill: color-mix(in srgb,var(--primary) 20%,transparent); stroke: color-mix(in srgb,var(--primary) 55%,transparent); stroke-width: 1; }
-.wave-handle, .wave-source-handle { fill: var(--primary); stroke: var(--surface); stroke-width: 3; }
-.wave-source-handle { fill: var(--orange,var(--amber)); }
-.wave-source-arm { stroke: var(--orange,var(--amber)); stroke-width: 5; stroke-linecap: round; }
-.wave-control text { fill: var(--ink) !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .04em; pointer-events: none; }
-.wave-readouts { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); }
-.wave-readouts > div { display: flex; flex-direction: column; gap: 2px; padding: 12px; background: var(--surface); min-height: 78px; }
-.wave-readouts span, .wave-readouts small { color: var(--muted); font-size: 12px; }
-.wave-readouts strong { font-size: 18px; font-variant-numeric: tabular-nums; }
-.wave-playback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.wave-handle, .wave-source-handle { fill: var(--surface); stroke: var(--primary); stroke-width: 2.2; }
+.wave-handle-core { fill: var(--primary); pointer-events: none; }
+.wave-control:hover :is(.wave-handle, .wave-source-handle),
+.wave-control:focus-visible :is(.wave-handle, .wave-source-handle) { stroke: var(--focus); stroke-width: 3; }
+
+/* Legend, playback, readouts, parameters, and graphs */
+.wave-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.wave-legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.wave-legend .lg-bead::before { background: var(--pve-velocity); }
+.wave-legend .lg-mark::before { background: var(--pve-force); }
+.wave-legend .lg-dir::before { display: none; }
+.wave-gesture-hint { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.wave-playback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .wave-playback .speed-control { margin-left: auto; }
-.wave-playback select { min-height: 44px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--surface); padding: 6px; }
+.wave-playback select { min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); color: var(--ink); background: var(--surface); padding: 6px 10px; }
+.wave-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); }
+.wave-readouts > div { display: flex; flex-direction: column; gap: 2px; }
+.wave-readouts > div[hidden], .wave-parameter[hidden], .wave-mode[hidden] { display: none; }
 .wave-viewport .timeline-label { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 13px; }
 .wave-viewport input[type=range] { width: 100%; min-height: 44px; }
-.wave-parameters { margin-top: 18px; }
-.wave-parameters h2 { font-size: 18px; }
-.wave-mode { display: grid; gap: 7px; font-weight: 550; }
-.wave-mode select { min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-.wave-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; margin: 14px 0; }
-.wave-parameter[hidden], .wave-mode[hidden] { display: none; }
-.wave-parameter span { font-weight: 550; }
-.wave-parameter strong { color: var(--muted); font-size: 13px; }
-.wave-parameter input { grid-column: 1/-1; width: 100%; min-height: 44px; }
-.wave-equation { margin: 18px 0; padding: 12px; border-radius: 8px; background: color-mix(in srgb,var(--primary) 8%,var(--surface)); font-size: 14px; color: var(--ink); }
-.wave-assumption { font-size: 13px; }
+.wave-parameters { margin-top: 16px; }
+.wave-mode { display: grid; gap: 6px; font-weight: 500; margin-bottom: 10px; }
+.wave-mode select { min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-s); }
+.wave-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; margin: 12px 0; }
+.wave-parameter span { font-weight: 500; }
+.wave-parameter strong { color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.wave-parameter input { grid-column: 1 / -1; width: 100%; min-height: 44px; }
+.wave-equation { margin: 14px 0 10px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--surface-alt); font-size: 15px; color: var(--ink); }
+.wave-assumption { font-size: 13px; line-height: 1.55; }
 .wave-graphs { margin-top: 24px; }
-.wave-graphs .graphs-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-.wave-graphs .graph-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-.wave-graphs .graph-title h3 { font-size: 14px; }
-.wave-graphs .graph-title span, .wave-graphs .graph-value { font-size: 13px; }
-.wave-graphs .graph-svg { display: block; width: 100%; margin-top: 8px; color: var(--primary); }
-.wave-graphs .graph-svg text { font: 12px var(--font); fill: var(--muted); }
-.wave-graphs .graph-grid { stroke: var(--line); }
-.wave-graphs .graph-zero { stroke: var(--muted); }
-.wave-graphs .graph-line { stroke: currentColor; stroke-width: 2; fill: none; }
-.wave-graphs .graph-cursor { stroke: currentColor; opacity: .6; stroke-dasharray: 3 3; }
-.wave-graphs .graph-dot { fill: currentColor; }
-.wave-graphs .graph--blue { color: var(--blue); }
-@media (max-width: 650px) { .wave-graphs .graphs-grid { grid-template-columns: 1fr; } .wave-playback .speed-control { margin-left: 0; } }
-/* Apparatus: vibrator, clamp wall, free-end ring on a pole, beaded string and dimension guides. */
-.wave-source-arm { display: none; }
-.wave-driver-box { fill: color-mix(in srgb,var(--pve-apparatus) 78%,#1d2f33); stroke: color-mix(in srgb,var(--pve-apparatus) 60%,#000); stroke-width: 1.5; }
-.wave-driver-slot { fill: #1b2a2e; }
-.wave-driver-dial { fill: none; stroke: #e7f3f1; stroke-width: 2; }
-.wave-driver-wave { fill: none; stroke: #ffd080; stroke-width: 2; stroke-linecap: round; }
-.wave-driver-rod { stroke: color-mix(in srgb,var(--pve-apparatus) 70%,#000); stroke-width: 5; stroke-linecap: round; }
-.wave-hatch-line { stroke: color-mix(in srgb,var(--pve-apparatus) 55%,transparent); stroke-width: 2; }
-.wave-wall { stroke: none; }
-.wave-wall-face { stroke: var(--pve-apparatus); stroke-width: 4; }
-.wave-clamp { fill: color-mix(in srgb,var(--pve-apparatus) 85%,#000); stroke: var(--surface); stroke-width: 1.5; }
-.wave-pole { stroke: var(--pve-apparatus); stroke-width: 5; stroke-linecap: round; }
-.wave-pole-base { fill: color-mix(in srgb,var(--pve-apparatus) 85%,#000); }
-.wave-ring { fill: none; stroke: var(--orange,var(--amber)); stroke-width: 3.5; }
-.wave-profile-core { fill: none; stroke: color-mix(in srgb,var(--pve-velocity) 55%,#08261f); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
-.wave-bead { fill: color-mix(in srgb,var(--pve-velocity) 30%,var(--surface)); stroke: color-mix(in srgb,var(--pve-velocity) 80%,#000); stroke-width: 1.2; }
-.wave-bead.is-marked { fill: #e0457b; stroke: var(--surface); stroke-width: 2.2; }
-.wave-bead.is-featured { fill: #e0457b; stroke: #fff; stroke-width: 2.6; filter: drop-shadow(0 0 4px rgba(224, 69, 123, 0.55)); }
-.wave-guides line { stroke: #e0457b; stroke-width: 1.3; stroke-dasharray: 2 5; opacity: .55; }
-.wave-guides line.is-featured { stroke-width: 1.8; stroke-dasharray: 3 4; opacity: .78; }
-.wave-element-trace-bar { stroke: #e0457b; stroke-width: 4; stroke-linecap: round; opacity: .36; }
-.wave-element-ghost { fill: #e0457b; stroke: none; }
-.wave-element-arrow { fill: #e0457b; opacity: .82; }
-.wave-element-vel-line { stroke: #d62865; stroke-width: 2.4; stroke-linecap: round; }
-.wave-element-vel-head { fill: #d62865; }
-#wave-scene .wave-element-caption { fill: #b82257; font-size: 11px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
-body[data-theme='dark'] #wave-scene .wave-element-caption { fill: #ff9bbf; }
-.wave-envelope { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 6 5; opacity: .75; }
-.wave-dim-line, .wave-dim-tick { stroke: var(--pve-measurement); stroke-width: 2.2; }
-.wave-dim-arrow { fill: var(--pve-measurement); }
-.wave-lambda-drop { stroke: var(--pve-measurement); stroke-width: 1.4; stroke-dasharray: 3 3; opacity: .7; }
-.wave-lambda-pill { fill: var(--surface); stroke: color-mix(in srgb, var(--pve-measurement) 45%, var(--line)); stroke-width: 1.2; opacity: .94; }
-#wave-amp .wave-dim-line { stroke-dasharray: 3 3; }
-#wave-scene .wave-dim-label { fill: var(--pve-measurement); font-weight: 800; font-size: 13px; text-anchor: middle; }
-#wave-scene #wave-amp .wave-dim-label { text-anchor: start; }
-#wave-scene .wave-node-label { fill: var(--pve-negative); font-size: 12px; font-weight: 800; }
-#wave-scene .wave-antinode-label { fill: var(--pve-positive); font-size: 12px; font-weight: 800; }
-.wave-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -8px 0 6px; font-size: 12.5px; color: var(--muted); }
-.wave-legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-.wave-legend .lg-bead::before { background: color-mix(in srgb,var(--pve-velocity) 30%,var(--surface)); border: 1.5px solid var(--pve-velocity); }
-.wave-legend .lg-mark::before { background: #e0457b; }
-.wave-legend .lg-dir::before { display: none; }
-#wave-scene.pve-presentation text{font-size:15px}#wave-scene.pve-presentation .wave-dim-label{font-size:16px}
-.wave-node-dot{fill:var(--pve-negative)}.wave-antinode-dot{fill:var(--pve-positive)}
+.wave-graphs .graphs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
-.wave-readouts > div[hidden], .wave-parameter[hidden] { display: none; }
+#wave-scene.pve-presentation text { font-size: 15px; }
+#wave-scene.pve-presentation .wave-dim-label { font-size: 16px; }
+@media (max-width: 650px) {
+  .wave-graphs .graphs-grid { grid-template-columns: 1fr; }
+  .wave-playback .speed-control { margin-left: 0; }
+}
+/* One frame: the long rope across the page, its parameters underneath. */
+.wave-viewport { border: 1px solid var(--line-strong); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; background: var(--surface); padding: 14px 18px 16px; margin: 0; }
+.wave-parameters { border: 1px solid var(--line-strong); border-radius: 0 0 var(--radius) var(--radius); background: var(--surface); margin: 0; }

@@ -17,7 +17,7 @@ function questionMarkup(q, index) {
   if (q.type === 'single') {
     const options = q.options.map((x, idx) => {
       const letter = OPTION_LETTERS[idx] || String.fromCharCode(65 + idx);
-      return `<div class="lesson-option-item" data-option-row="${escapeHtml(x.id)}"><label class="lesson-answer"><input type="radio" name="${escapeHtml(q.id)}" value="${escapeHtml(x.id)}"><span class="lesson-option-letter" aria-hidden="true">${letter}</span><span class="lesson-option-text">${escapeHtml(x.text)}</span></label><div class="lesson-row-feedback" data-option-feedback="${escapeHtml(x.id)}" hidden></div></div>`;
+      return `<div class="lesson-option-item" data-option-row="${escapeHtml(x.id)}"><label class="lesson-answer"><input type="radio" name="${escapeHtml(q.id)}" value="${escapeHtml(x.id)}"><span class="lesson-radio-mark" aria-hidden="true"></span><span class="lesson-option-letter" aria-hidden="true">${letter}</span><span class="lesson-option-text">${escapeHtml(x.text)}</span></label><div class="lesson-row-feedback" data-option-feedback="${escapeHtml(x.id)}" hidden></div></div>`;
     }).join('');
     return `<fieldset data-question="${escapeHtml(q.id)}">${head}<div class="lesson-options-list">${options}</div><button class="button secondary" type="button" data-check="${escapeHtml(q.id)}">Kiểm tra câu này</button><div data-feedback="${escapeHtml(q.id)}" role="status" hidden></div></fieldset>`;
   }
@@ -25,9 +25,9 @@ function questionMarkup(q, index) {
     const statements = q.statements.map((x, idx) => {
       const letter = STATEMENT_LETTERS[idx] || String.fromCharCode(97 + idx);
       const radioName = `${q.id}-${x.id}`;
-      return `<div class="lesson-statement-item" data-statement-row="${escapeHtml(x.id)}"><div class="lesson-statement"><p class="lesson-statement-text"><span class="lesson-statement-letter">${letter})</span> ${escapeHtml(x.text)}</p><div class="lesson-tf-group" role="radiogroup" aria-label="${escapeHtml(x.text)}"><label class="lesson-tf-option"><input type="radio" name="${escapeHtml(radioName)}" value="true" data-statement="${escapeHtml(x.id)}"><span>Đúng</span></label><label class="lesson-tf-option"><input type="radio" name="${escapeHtml(radioName)}" value="false" data-statement="${escapeHtml(x.id)}"><span>Sai</span></label></div></div><div class="lesson-row-feedback" data-statement-feedback="${escapeHtml(x.id)}" hidden></div></div>`;
+      return `<div class="lesson-statement-item" data-statement-row="${escapeHtml(x.id)}"><div class="lesson-statement"><p class="lesson-statement-text"><span class="lesson-statement-letter">${letter})</span> ${escapeHtml(x.text)}</p><div class="lesson-tf-group" role="radiogroup" aria-label="${escapeHtml(x.text)}"><label class="lesson-tf-option"><input type="radio" name="${escapeHtml(radioName)}" value="true" data-statement="${escapeHtml(x.id)}"><span class="lesson-radio-mark" aria-hidden="true"></span><span class="sr-only">Đúng</span></label><label class="lesson-tf-option"><input type="radio" name="${escapeHtml(radioName)}" value="false" data-statement="${escapeHtml(x.id)}"><span class="lesson-radio-mark" aria-hidden="true"></span><span class="sr-only">Sai</span></label></div></div><div class="lesson-row-feedback" data-statement-feedback="${escapeHtml(x.id)}" hidden></div></div>`;
     }).join('');
-    return `<fieldset data-question="${escapeHtml(q.id)}">${head}<div class="lesson-statements-list">${statements}</div><button class="button secondary" type="button" data-check="${escapeHtml(q.id)}">Kiểm tra câu này</button><div data-feedback="${escapeHtml(q.id)}" role="status" hidden></div></fieldset>`;
+    return `<fieldset data-question="${escapeHtml(q.id)}">${head}<div class="lesson-statements-list"><div class="lesson-tf-head" aria-hidden="true"><span>Nhận định</span><span>Đúng</span><span>Sai</span></div>${statements}</div><button class="button secondary" type="button" data-check="${escapeHtml(q.id)}">Kiểm tra câu này</button><div data-feedback="${escapeHtml(q.id)}" role="status" hidden></div></fieldset>`;
   }
   if (q.type === 'numeric') {
     return `<fieldset data-question="${escapeHtml(q.id)}">${head}<div class="lesson-written-answer"><label for="written-${escapeHtml(q.id)}">Đáp án số</label><div class="lesson-numeric-row"><input id="written-${escapeHtml(q.id)}" data-written type="text" inputmode="${Math.abs(q.answer) < 1e-3 ? 'text' : 'decimal'}" autocomplete="off"><span class="lesson-unit">${escapeHtml(q.unit)}</span></div><span class="lesson-input-hint">Dùng dấu phẩy thập phân; ví dụ 0,05 hoặc 3,3×10^-19</span></div><button class="button secondary" type="button" data-check="${escapeHtml(q.id)}">Kiểm tra câu này</button><div data-feedback="${escapeHtml(q.id)}" role="status" hidden></div></fieldset>`;
@@ -46,7 +46,7 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
   const previous = snapshot.attempts[lessonId];
   const previousWrong = snapshot.practiceWrong?.[lessonId] ?? previous?.wrong ?? [];
 
-  root.innerHTML = `<div class="lesson-assessment-head"><div><span class="tag">LUYỆN TẬP CÓ PHẢN HỒI</span><h3>Kiểm tra kiến thức (${questions.length} câu)</h3></div><div class="lesson-mode" role="group" aria-label="Chế độ làm bài"><button type="button" data-mode="practice" aria-pressed="${mode === 'practice'}">Luyện tập</button><button type="button" data-mode="test" aria-pressed="${mode === 'test'}">Kiểm tra</button></div></div>${previous ? `<p class="lesson-attempt-summary">${attemptMatchesQuestions(previous, questions) ? 'Lần kiểm tra gần nhất' : 'Lần kiểm tra bộ câu/phiên bản trước'}: ${previous.score}% · ${previousWrong.length} câu cần ôn.</p>` : previousWrong.length ? `<p class="lesson-attempt-summary">Đang luyện tập · ${previousWrong.length} câu cần ôn. Chưa có điểm kiểm tra toàn bài.</p>` : ''}<form data-assessment-form>${questions.map(questionMarkup).join('')}<div class="lesson-assessment-actions"><button class="button primary" type="submit" data-submit ${mode === 'test' ? '' : 'hidden'}>Nộp bài kiểm tra</button><button class="button secondary" type="button" data-restart hidden>Làm lại từ đầu</button>${previousWrong.length ? '<button class="button secondary" type="button" data-review-wrong>Chỉ ôn lại câu sai</button>' : ''}<button class="button ghost" type="button" data-show-all hidden>Hiện tất cả câu</button></div></form><p data-assessment-status role="status" aria-live="polite">${mode === 'test' ? 'Lời giải chỉ hiện sau khi nộp toàn bộ bài.' : ''}</p>`;
+  root.innerHTML = `<div class="lesson-assessment-head"><div><span class="tag">Luyện tập có phản hồi</span><h3>Kiểm tra kiến thức (${questions.length} câu)</h3></div><div class="lesson-mode" role="group" aria-label="Chế độ làm bài"><button type="button" data-mode="practice" aria-pressed="${mode === 'practice'}">Luyện tập</button><button type="button" data-mode="test" aria-pressed="${mode === 'test'}">Kiểm tra</button></div></div><div class="lesson-scale" aria-label="Tiến độ bộ câu hỏi"><div class="lesson-scale-track"><span class="lesson-scale-pointer" data-scale-pointer style="left:0%"></span></div><span class="lesson-scale-label" data-scale-label>0/${questions.length} câu đã trả lời</span></div>${previous ? `<p class="lesson-attempt-summary">${attemptMatchesQuestions(previous, questions) ? 'Lần kiểm tra gần nhất' : 'Lần kiểm tra bộ câu/phiên bản trước'}: ${previous.score}% · ${previousWrong.length} câu cần ôn.</p>` : previousWrong.length ? `<p class="lesson-attempt-summary">Đang luyện tập · ${previousWrong.length} câu cần ôn. Chưa có điểm kiểm tra toàn bài.</p>` : ''}<form data-assessment-form>${questions.map(questionMarkup).join('')}<div class="lesson-assessment-actions"><button class="button primary" type="submit" data-submit ${mode === 'test' ? '' : 'hidden'}>Nộp bài kiểm tra</button><button class="button secondary" type="button" data-restart hidden>Làm lại từ đầu</button>${previousWrong.length ? '<button class="button secondary" type="button" data-review-wrong>Chỉ ôn lại câu sai</button>' : ''}<button class="button ghost" type="button" data-show-all hidden>Hiện tất cả câu</button></div></form><p data-assessment-status role="status" aria-live="polite">${mode === 'test' ? 'Lời giải chỉ hiện sau khi nộp toàn bộ bài.' : ''}</p>`;
 
   const form = root.querySelector('[data-assessment-form]');
   const status = root.querySelector('[data-assessment-status]');
@@ -54,6 +54,8 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
   const feedbackNodes = root.querySelectorAll('[data-feedback]');
   const submitButton = root.querySelector('[data-submit]');
   const restartButton = root.querySelector('[data-restart]');
+  const scalePointer = root.querySelector('[data-scale-pointer]');
+  const scaleLabel = root.querySelector('[data-scale-label]');
 
   const setInputsDisabled = disabled => {
     form.querySelectorAll('input, select, textarea').forEach(el => {
@@ -134,19 +136,19 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
       if (chosenRow && userResponse === q.answer) {
         chosenRow.classList.add('is-correct');
         const slot = chosenRow.querySelector('[data-option-feedback]');
-        slot.innerHTML = '<span class="lesson-mark is-correct">Đúng</span>';
+        slot.innerHTML = '<span class="lesson-mark is-correct">✓ Đúng</span>';
         slot.hidden = false;
       } else {
         if (chosenRow) {
           chosenRow.classList.add('is-wrong');
           const slot = chosenRow.querySelector('[data-option-feedback]');
-          slot.innerHTML = '<span class="lesson-mark is-wrong">Chưa đúng</span>';
+          slot.innerHTML = '<span class="lesson-mark is-wrong">× Chưa đúng</span>';
           slot.hidden = false;
         }
         if (correctRow) {
           correctRow.classList.add('is-correct');
           const slot = correctRow.querySelector('[data-option-feedback]');
-          slot.innerHTML = '<span class="lesson-mark is-correct">Đáp án đúng</span>';
+          slot.innerHTML = '<span class="lesson-mark is-correct">✓ Đáp án đúng</span>';
           slot.hidden = false;
         }
       }
@@ -160,7 +162,7 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
         const ok = Boolean(detail?.correct);
         row.classList.add(ok ? 'is-correct' : 'is-wrong');
         const slot = row.querySelector('[data-statement-feedback]');
-        slot.innerHTML = `<span class="lesson-mark ${ok ? 'is-correct' : 'is-wrong'}">${ok ? 'Em chọn đúng' : 'Em chọn chưa đúng'} · nhận định này ${statement.answer ? 'đúng' : 'sai'}</span><span class="lesson-row-explain">${escapeHtml(statement.explanation)}</span>`;
+        slot.innerHTML = `<span class="lesson-mark ${ok ? 'is-correct' : 'is-wrong'}">${ok ? '✓ Em chọn đúng' : '× Em chọn chưa đúng'} · nhận định này ${statement.answer ? 'đúng' : 'sai'}</span><span class="lesson-row-explain">${escapeHtml(statement.explanation)}</span>`;
         slot.hidden = false;
       }
     }
@@ -176,10 +178,10 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
 
     const feedback = form.querySelector(`[data-feedback="${q.id}"]`);
     const prefix = result.correct
-      ? 'Đúng.'
+      ? '✓ Đúng.'
       : q.type === 'true-false'
-        ? `Đúng ${result.score}% số mệnh đề.`
-        : 'Chưa đúng.';
+        ? `× Đúng ${result.score}% số mệnh đề.`
+        : '× Chưa đúng.';
     feedback.textContent = `${prefix} ${result.explanation} Cần ôn: ${q.review}`;
     feedback.className = result.correct ? 'answer-correct' : 'answer-review';
     feedback.hidden = false;
@@ -199,6 +201,15 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
     restartButton.hidden = !(mode === 'test' && submitted);
   };
 
+  const updateScale = () => {
+    const active = questions.filter(q => !form.querySelector(`[data-question="${q.id}"]`).hidden);
+    const total = active.length || 1;
+    const answered = active.filter(q => !getUnansweredInfo(q).missing).length;
+    const pct = Math.round((answered / total) * 100);
+    if (scalePointer) scalePointer.style.left = `${pct}%`;
+    if (scaleLabel) scaleLabel.textContent = `${answered}/${active.length} câu đã trả lời`;
+  };
+
   const resetAttempt = () => {
     firstResults = new Map();
     confirmSubmit = false;
@@ -207,13 +218,17 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
     clearAllFeedback();
     setInputsDisabled(false);
     updateMode();
+    updateScale();
   };
 
   updateMode();
+  updateScale();
 
   form.addEventListener('change', () => {
     confirmSubmit = false;
+    updateScale();
   });
+  form.addEventListener('input', updateScale);
 
   root.querySelectorAll('[data-check]').forEach(button => button.addEventListener('click', () => {
     const q = questions.find(x => x.id === button.dataset.check);
@@ -285,6 +300,7 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
     resetAttempt();
     root.querySelectorAll('[data-question]').forEach(field => { field.hidden = !wrong.has(field.dataset.question); });
     root.querySelector('[data-show-all]').hidden = false;
+    updateScale();
     status.textContent = `Đang ôn ${wrong.size} câu cần cải thiện. Lượt ôn riêng không ghi đè điểm kiểm tra toàn bài.`;
   });
 
@@ -293,6 +309,7 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
     resetAttempt();
     root.querySelectorAll('[data-question]').forEach(field => { field.hidden = false; });
     event.currentTarget.hidden = true;
+    updateScale();
     status.textContent = 'Đã hiện toàn bộ câu hỏi. Làm đủ câu để ghi điểm mới.';
   });
 

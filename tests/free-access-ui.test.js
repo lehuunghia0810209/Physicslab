@@ -6,8 +6,7 @@ const home = readFileSync(new URL('../src/pages/home.js', import.meta.url), 'utf
 const styles = readFileSync(new URL('../src/styles/thpt-learning.css', import.meta.url), 'utf8');
 
 test('PhysicsLab home clearly offers free student and teacher access without billing controls', () => {
-  assert.match(home, /PhysicsLab miễn phí cho mọi người/);
-  assert.match(home, /Bắt đầu học miễn phí/);
+  assert.match(home, /Miễn phí cho mọi học sinh và giáo viên/);
   assert.match(home, /href="#\/learning"/);
   assert.match(home, /href="#\/lab"/);
   assert.doesNotMatch(home, /data-billing|pricing-plans|Chưa công bố giá|Theo tháng|Theo năm|Pricing toggle/i);

@@ -13,6 +13,7 @@ const shapes = {
   bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-8z"/>',
   magnet: '<path d="M4 3v10a8 8 0 0 0 16 0V3h-5v10a3 3 0 0 1-6 0V3zM4 7h5m6 0h5"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
   heat: '<path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10"/>',
   force: '<path d="M3 12h18m-5-5 5 5-5 5"/><rect x="3" y="7" width="7" height="10" rx="2"/>',
   check: '<path d="m5 12 4 4L19 6"/>', search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
@@ -21,5 +22,9 @@ const shapes = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>'
 };
-export function icon(name, className = '') { return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name] || shapes.orbit}</svg>`; }
+export function icon(name, className = '') { return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name] || shapes.orbit}</svg>`; }
+/** Library picture in both themes. The hidden one is lazy, so only the visible theme is downloaded. */
+export function cardPicture(src, className = '') {
+  return ['light', 'dark'].map(theme => `<img class="card-picture on-${theme} ${className}" src="${src}${theme === 'dark' ? '-dark' : ''}.webp" width="640" height="360" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">`).join('');
+}
 export function escapeHtml(text) { return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }

@@ -1,0 +1,34 @@
+# PhysicsLab: digital science atelier
+
+Design language since the Creative Revolution round (Dec 2026). Read this before changing any screen.
+
+**Product.** Vietnamese high-school students do physics experiments by hand, in a browser.
+**Character.** Exact, tactile, schoolroom-honest.
+**World.** Teaching-laboratory instruments: hammertone grey enamel, aluminium rail, bakelite, brass, copper wire, beech bench top.
+**Moments.** The apparatus. Everything else is quiet.
+**Signature.** The engraved scale with a red pointer: every slider, the active section in the header, lesson progress. The red (`--needle`) is used for pointers only.
+
+## Rules
+
+1. One focal point per screen: the phenomenon in a simulation, the apparatus in the Laboratory, the text in a lesson. It comes first, it is the largest thing, and on a phone it is on the first screen.
+2. Flat chrome. Panels are areas divided by hairlines (`--line`), not floating cards. No panel inside a panel. No shadow on interface parts (only overlays use `--elevation-3`). Shadows belong to apparatus standing on a surface.
+3. Radius: `--radius-s` 3px for controls, `--radius` 5px for stages and panels. Pills are not used. Circles only for round things.
+4. Type: Archivo (interface; titles use the expanded width, labels and table heads the condensed width) and STIX Two Text (quantities, formulas, lesson reading). Weights 400, 500, 600. Sentence case; no tracked capitals.
+5. Quantity symbols are set in STIX italic: *F*, *v*, *a*, *λ*. Units are upright. Numbers are tabular, decimal comma.
+6. Colour means something: force `--pve-force`, velocity `--pve-velocity`, acceleration, friction, field, ray. A vector keeps its colour in every scene. Interface = neutral ramp + `--primary`.
+7. No emoji or decorative icons. An icon stays when it replaces a word on a small button.
+8. Motion shows physics or confirms an action. No entrance animations on cards, no lift on hover.
+9. Copy is plain Vietnamese: name the thing, say what to do. No slogans.
+
+## Apparatus kit
+
+`scripts/blender/render-kit.py` models and renders every instrument with one material set and one light (Cycles, orthographic, 9° down).
+Sprites: `public/kit/*.webp`; sizes and anchors: `src/engines/apparatus-manifest.js`.
+Use `src/engines/apparatus.js`: `placeApparatus` (canvas), `apparatusMarkup` (SVG), `contactShadow`, `whenApparatusReady`.
+Anything that is a reading (needles, scales, pointers, labels, rays, field lines, particles, the flame) is drawn live over the sprite, never baked in.
+`scripts/blender/render-hero.py` renders the home still life.
+
+## Files
+
+`fonts.css` → `tokens.css` → `base.css` (elements, controls, instrument slider) → `shell.css` (header, phone tabs, search) → `stage.css` (parts shared by all simulations). Pages own their own file.
+Do not add an "override" stylesheet on top; change the file that owns the rule.

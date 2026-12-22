@@ -6,7 +6,7 @@ import { createNewtonMotion } from '../core/newton.js';
 import { createFrictionMotion } from '../core/friction.js';
 import { createWorkEnergyMotion } from '../core/work-energy.js';
 import { BENCH_SIZE, benchHandleFor, benchHandlePoint, benchValueFromPoint, benchGuidance, benchLocalObservation } from '../core/lab-workbench-model.js';
-import { whenSpritesReady } from './apparatus-sprites.js';
+import { onApparatusLoaded } from '../engines/apparatus.js';
 import { benchPalette, grip, dot, line } from './benches/bench-kit.js';
 import { drawNewton, drawFriction, drawWorkEnergy, drawCollision } from './benches/mechanics.js';
 import { drawSpringBench, drawProjectileBench } from './benches/motion.js';
@@ -14,7 +14,6 @@ import { drawLorentz, drawInduction } from './benches/fields.js';
 import { clockRate, slowMotionNote } from './benches/motion-cues.js';
 import { phoneFrame } from './benches/phone-frame.js';
 import { onThemeChange, darkTheme } from './benches/theme.js';
-import '../styles/lab-1-5.css';
 
 const { width: W, height: H } = BENCH_SIZE;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -44,17 +43,18 @@ const SCIENCE_NOTE={
 export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCapture}){
  const abort=new AbortController();let active=true,playing=false,mode='move',time=0,last=0,raf=0,pointerId=null,probe=null;
  const guide=benchGuidance(experiment.id),handleInfo=benchHandleFor(experiment.id),bench=BENCHES[experiment.id],canProbe=experiment.id==='projectile-motion';
- host.innerHTML=`<div class="lab15-workbench" data-experiment="${experiment.id}">
- <div class="lab15-toolbar"><div class="lab15-tool-label"><strong>${guide[0]}</strong></div>
- <div class="lab15-actions"><button type="button" data-lab15-play class="button primary">▶ ${bench.run}</button><button type="button" data-lab15-reset class="button secondary">↺ Thử lại</button>${canProbe?'<button type="button" data-lab15-probe class="button secondary" aria-pressed="false">Đo độ cao</button>':''}</div></div>
- <div class="lab15-canvas-frame"><canvas data-lab15-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${experiment.title}: ${handleInfo?.label||'thử và quan sát'}; dùng các phím mũi tên trái và phải để điều chỉnh"></canvas><div data-lab15-badge class="lab15-badge">Sẵn sàng</div></div>
- <button type="button" class="button secondary bench-fit-toggle" data-bench-fit aria-pressed="false">Xem toàn cảnh bàn</button>
- <div class="lab15-readouts">${[0,1,2].map(i=>`<div><small data-lab15-name="${i}"></small><strong data-lab15-value="${i}">—</strong></div>`).join('')}</div>
- <div class="lab15-lower"><div class="lab15-guide"><strong>Thử và quan sát</strong><ol>${guide.slice(1).map(item=>`<li>${item}</li>`).join('')}</ol><p data-lab15-probe-note role="status"></p></div><button class="button primary" type="button" data-lab15-record>Ghi phép đo vào sổ</button></div>
- <details class="lab15-science"><summary>Giới hạn của mô hình và cách đọc kết quả</summary><p>${SCIENCE_NOTE[experiment.id]||'Mô hình Vật lý lí tưởng ở cấp trung học.'} Chuyển động và hình vẽ giúp quan sát hiện tượng; số đo trong sổ được tính bằng mô hình khoa học và làm tròn theo độ chia dụng cụ đã chọn.</p></details></div>`;
+ host.innerHTML=`<section class="bench" data-experiment="${experiment.id}" aria-label="${experiment.title}">
+ <div class="bench-stage"><div class="bench-scroll"><canvas data-lab15-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${experiment.title}: ${handleInfo?.label||'thử và quan sát'}; dùng các phím mũi tên trái và phải để điều chỉnh"></canvas></div><div data-lab15-badge class="bench-status">Sẵn sàng</div>
+ <button type="button" class="button bench-fit-toggle" data-bench-fit aria-pressed="false">Xem toàn cảnh bàn</button></div>
+ <div class="bench-sheet"><p class="bench-task">${guide[0]}</p>
+ <div class="bench-run"><button type="button" data-lab15-play class="button primary">▶ ${bench.run}</button><button type="button" data-lab15-reset class="button">Thử lại</button>${canProbe?'<button type="button" data-lab15-probe class="button" aria-pressed="false">Đo độ cao</button>':''}</div>
+ <div class="bench-readouts">${[0,1,2].map(i=>`<div><small data-lab15-name="${i}"></small><strong data-lab15-value="${i}">—</strong></div>`).join('')}</div>
+ <ol class="bench-steps">${guide.slice(1).map(item=>`<li>${item}</li>`).join('')}</ol><p class="bench-feedback" data-lab15-probe-note role="status"></p>
+ <button class="button bench-record" type="button" data-lab15-record>Ghi phép đo vào sổ</button></div>
+ <details class="bench-limits"><summary>Giới hạn của mô hình và cách đọc kết quả</summary><p>${SCIENCE_NOTE[experiment.id]||'Mô hình Vật lý lí tưởng ở cấp trung học.'} Chuyển động và hình vẽ giúp quan sát hiện tượng; số đo trong sổ được tính bằng mô hình khoa học và làm tròn theo độ chia dụng cụ đã chọn.</p></details></section>`;
  const $=selector=>host.querySelector(selector);
  const canvas=$('[data-lab15-canvas]'),c=canvas.getContext('2d');
- const phone=phoneFrame(canvas.parentElement,canvas,$('[data-bench-fit]'));
+ const phone=phoneFrame($('.bench-scroll'),canvas,$('[data-bench-fit]'));
  const getPoint=e=>{const box=canvas.getBoundingClientRect();return {x:(e.clientX-box.left)*W/box.width,y:(e.clientY-box.top)*H/box.height};};
  function draw(){
   if(!active)return;
@@ -115,6 +115,6 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  canvas.addEventListener('pointerup',end,{signal:abort.signal});canvas.addEventListener('pointercancel',end,{signal:abort.signal});
  canvas.addEventListener('keydown',e=>{if(!handleInfo||!['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))return;e.preventDefault();if(e.key===' '||e.key==='Enter'){playing?pause():start();return;}const p=handleInfo.parameter;const direction=e.key==='ArrowRight'?1:-1;onParameterChange(p.key,Number(clamp(Number(setup[p.key])+p.step*direction,p.min,p.max).toFixed(6)));time=0;draw();},{signal:abort.signal});
  // Reduced motion: all motion remains opt-in via explicit Play, not automatic.
- const offTheme=onThemeChange(draw);draw();whenSpritesReady(['cart-teal','cart-orange','wood-block','coil','launcher-barrel','launcher-base'],draw);
- return { pause, update(nextSetup){setup=nextSetup;draw();},destroy(){active=false;pause();offTheme();abort.abort();host.replaceChildren();} };
+ const offTheme=onThemeChange(draw),offApparatus=onApparatusLoaded(draw);draw();
+ return { pause, update(nextSetup){setup=nextSetup;draw();},destroy(){active=false;pause();offTheme();offApparatus();abort.abort();host.replaceChildren();} };
 }

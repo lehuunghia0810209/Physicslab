@@ -1,68 +1,137 @@
-.mechanics-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+/* The seven mechanics simulations: scene on the left, parameters on the right, readings under the scene. Each
+   scene's own drawing lives in its simulation folder. */
+:is(.mechanics-layout, .physics-first-layout) { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 0; align-items: stretch; }
 .mechanics-workbench { min-width: 0; }
-.mechanics-viewport, .mechanics-panel { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.mechanics-viewport { overflow: hidden; padding: 18px 20px 16px; }
+.mechanics-viewport, .physics-first-panel { overflow: hidden; padding: 14px 18px 16px; }
 .mechanics-viewport-top { display: flex; justify-content: space-between; align-items: center; min-height: 28px; gap: 12px; }
-.mechanics-viewport-top strong { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--primary); }
-.mechanics-scene { position: relative; min-height: 215px; margin: 16px 0 0; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(180deg, rgba(117,181,170,.12), rgba(117,181,170,.025)); overflow: hidden; }
-.force-track, .collision-track, .oscillator-track { position: absolute; inset: 0; }
-.motion-floor, .collision-floor { position: absolute; height: 14px; bottom: 28px; left: 0; right: 0; background: linear-gradient(180deg, rgba(112,178,151,.18), rgba(112,178,151,.4)); }
-.motion-block, .collision-block, .oscillator-mass { position: absolute; z-index: 2; display: grid; place-items: center; background: linear-gradient(180deg,#1f8c77,#0d5f54); color: white; font-size: 15px; font-weight: 700; box-shadow: 0 12px 24px rgba(18,96,84,.2); }
-.motion-block { width: 68px; height: 52px; left: calc(50% - 34px); bottom: 42px; border-radius: 10px; transition: transform 80ms linear; }
-.force-label { position: absolute; left: 8%; top: 32%; color: var(--amber); font-size: 14px; font-weight: 650; }
-.force-arrow { position: absolute; left: 26%; top: 28%; color: var(--amber); font-size: 30px; }
-.mechanics-scene > p { position: absolute; inset: auto 12px 8px; text-align: center; font-size: 13px; font-weight: 550; }
-.mechanics-playback { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
-.mechanics-playback .button { min-width: 104px; }
-.mechanics-playback .speed-control { margin-left: auto; font-size: 13px; }
-.mechanics-playback select { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 7px; min-height: 44px; padding: 4px 8px; }
-.mechanics-controls .timeline-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+:is(.mechanics-viewport-top, .viewport-top) strong { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.mechanics-scene, .physics-stage { position: relative; border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; }
+.mechanics-scene { min-height: clamp(320px, 38vw, 430px); margin: 12px 0 0; touch-action: pan-y; }
+.physics-first-projectile-stage, .physics-first-inclined-stage { margin: 10px 0; }
+:is(.force-track, .collision-track, .oscillator-track) { position: absolute; inset: 0; z-index: 1; isolation: isolate; }
+/* Transparent handles over the drawing; each scene sets their place and size. */
+:is(.motion-block, .collision-block, .oscillator-mass, .force-arrow, .collision-separation-handle) { position: absolute; z-index: 2; display: grid; place-items: center; }
+.motion-block { z-index: 3; }
+.scene-grabbable { touch-action: none; cursor: grab; user-select: none; }
+.scene-grabbable.is-grabbed { cursor: grabbing; }
+.scene-grabbable:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mechanics-workbench .scene-gesture-hint, .physics-first-caption { max-width: 78ch; margin: 0; padding: 10px 0 2px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+.mechanics-quick, .physics-first-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; }
+.physics-first-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: 8px; font-size: 15px; }
+.physics-first-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+.mechanics-playback .speed-control, .physics-first-play .speed-control { margin-left: auto; font-size: 14px; }
+.mechanics-playback select { min-height: 44px; }
+.mechanics-controls .timeline-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; color: var(--muted); }
 .mechanics-controls input[type=range] { width: 100%; min-height: 44px; }
-.mechanics-measurements { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); margin-top: 10px; }
-.mechanics-measurements > div { display: flex; flex-direction: column; gap: 2px; background: var(--surface); padding: 12px; min-height: 82px; }
-.mechanics-measurements span { color: var(--muted); font-size: 12px; }
-.mechanics-measurements strong { font-size: 19px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.mechanics-measurements small { color: var(--muted); font-size: 12px; }
-.mechanics-panel { padding: 22px; }
-.mechanics-panel .control-heading { margin-bottom: 12px; }
-.mechanics-panel .control-heading h2 { font-size: 18px; }
-.mechanics-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; margin: 14px 0; }
-.mechanics-parameter label { font-size: 14px; font-weight: 550; }
-.mechanics-parameter input { grid-column: 1 / -1; width: 100%; min-height: 44px; }
-.mechanics-parameter > span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.mechanics-note { border-radius: 8px; padding: 12px; background: color-mix(in srgb,var(--primary) 8%,var(--surface)); font-size: 13px; }
-.mechanics-panel .assumptions summary { min-height: 44px; padding-top: 10px; font-size: 13px; }
-.mechanics-panel .assumptions ul { padding-left: 18px; color: var(--muted); font-size: 13px; }
-.mechanics-panel .assumptions li { margin: 6px 0; }
+.mechanics-measurements, .physics-first-meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin: 12px 0 0; }
+.mechanics-measurements > div, .physics-first-meters > div { display: flex; flex-direction: column; gap: 0; }
+.physics-first-feedback { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.mechanics-energy-bars { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0; }
+.mechanics-energy-bars .energy-item { flex: 1; min-width: 100px; font-size: 14px; color: var(--muted); }
+.mechanics-energy-bars progress { display: block; appearance: auto; width: 100%; height: 12px; margin-top: 4px; accent-color: var(--primary); }
+.collision-balance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 0; border-block: 1px solid var(--line); }
+.collision-balance > div { display: flex; flex-direction: column; padding: 8px 12px 8px 0; }
+.collision-balance span { font-size: 13px; color: var(--muted); }
+.collision-balance strong { font: 500 18px/1.3 var(--font-science); font-variant-numeric: tabular-nums; }
+
+/* A parameter: its name and its value on one line, the scale beneath. */
+:is(.mechanics-panel, .physics-first-controls) .control-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+.mechanics-parameter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; }
+.mechanics-parameter label { min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.mechanics-parameter input { grid-column: 1 / -1; grid-row: 2; width: 100%; min-height: 40px; }
+.physics-first-controls .parameter { margin: 0; padding: 4px 0; }
+.physics-first-controls .parameter-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.physics-first-controls .parameter-title label { font-size: 15px; font-weight: 400; }
+:is(.mechanics-parameter > span, .physics-first-controls .parameter-title output) { color: var(--ink); font: 500 18px/1.3 var(--font-science); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.physics-first-controls .parameter input[type=range] { width: 100%; min-height: 40px; }
+.physics-first-controls .parameter:has(> label) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; }
+.physics-first-controls .parameter > label { font-size: 15px; }
+.physics-first-controls .parameter > [data-value] { grid-area: 1 / 2; color: var(--ink); font: 500 18px/1.3 var(--font-science); font-variant-numeric: tabular-nums; }
+.physics-first-controls .parameter:has(> label) > input { grid-area: 2 / 1 / auto / -1; }
+:is(.mechanics-panel, .physics-first-controls) .assumptions summary { min-height: 44px; padding: 11px 0; font-size: 15px; cursor: pointer; }
+:is(.mechanics-panel, .physics-first-controls) .assumptions ul { padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.mechanics-note { padding: 10px 0; }
+
 .mechanics-graphs { margin-top: 26px; }
-.mechanics-graphs .graphs-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.mechanics-graphs .graph-title h3 { font-size: 14px; }
-.mechanics-graphs .graph-title span, .mechanics-graphs .graph-value { font-size: 12px; }
-.collision-block { width: 56px; height: 48px; bottom: 42px; border-radius: 8px; transition: left 80ms linear; }
-.collision-block--two { background: linear-gradient(180deg,#587fc1,#31518a); }
-.collision-separation-handle{position:absolute;z-index:4;top:72px;transform:translateX(-50%);min-width:108px;min-height:44px;padding:0 12px;display:grid;place-items:center;border-radius:999px;background:#153d48;color:#d7f8f0;font-size:12px;font-weight:750;border:2px solid #74bfb3}
-.collision-balance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:12px 0;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.collision-balance>div{display:flex;flex-direction:column;gap:4px;background:var(--surface);padding:10px 12px;min-height:66px}
-.collision-balance span{font-size:11px;color:var(--muted)}
-.collision-balance strong{font-size:14px;font-variant-numeric:tabular-nums}
-.oscillator-anchor { position: absolute; left: 9%; top: 44%; color: var(--muted); font-size: 24px; }
-.oscillator-center { position: absolute; left: 50%; top: 27%; height: 52%; border-left: 1px dashed var(--muted); opacity: .6; }
-.oscillator-spring { position: absolute; left: 14%; top: calc(50% - 3px); height: 6px; width: 30%; background: repeating-linear-gradient(135deg,var(--blue) 0 4px,transparent 4px 8px); transition: width 80ms linear; }
-.oscillator-mass { top: calc(50% - 24px); left: 45%; width: 48px; height: 48px; border-radius: 10px; transition: transform 80ms linear; }
-@media (max-width: 950px) { .mechanics-layout { grid-template-columns: 1fr; } .mechanics-panel { order: 2; } }
-@media (max-width: 600px) { .mechanics-viewport { padding: 14px 12px; } .mechanics-graphs .graphs-grid { grid-template-columns: 1fr; } .mechanics-measurements,.collision-balance { grid-template-columns: repeat(2,minmax(0,1fr)); } .mechanics-playback .speed-control { margin-left: 0; } .mechanics-panel { padding: 18px; } }
-/* R4 hands-on stage: explicit physical manipulators, instead of a full-scene scrubber. */
-.mechanics-scene {min-height:clamp(290px,34vw,420px);background-color:var(--surface-alt);background-image:linear-gradient(to right,color-mix(in srgb,var(--primary) 9%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--primary) 9%,transparent) 1px,transparent 1px),radial-gradient(ellipse at 55% 110%,color-mix(in srgb,var(--primary) 16%,transparent),transparent 60%);background-size:32px 32px,32px 32px,auto;touch-action:pan-y;}
-.scene-grabbable {touch-action:none;cursor:grab;user-select:none;outline-offset:5px;box-shadow:0 12px 28px color-mix(in srgb,var(--primary) 20%,transparent);border:2px solid color-mix(in srgb,var(--primary) 60%,white);}
-.scene-grabbable:hover,.scene-grabbable:focus-visible,.scene-grabbable.is-grabbed{outline:3px solid var(--primary);outline-offset:4px;filter:brightness(1.12);cursor:grabbing;}
-.mechanics-scene .collision-block,.mechanics-scene .oscillator-mass{min-width:56px;min-height:52px;}
-.mechanics-visual-key{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--muted);padding:12px 2px 0;}
-.mechanics-visual-key span{display:inline-flex;gap:7px;align-items:center;}
-.mechanics-visual-key i{width:11px;height:11px;background:var(--primary);border-radius:4px;display:inline-block;}
-.mechanics-visual-key span:nth-child(2) i{background:var(--amber);border-radius:50%;}
-.mechanics-workbench .scene-gesture-hint{font-size:14px;line-height:1.65;max-width:780px;}
-.mechanics-viewport{box-shadow:0 15px 35px color-mix(in srgb,var(--ink) 5%,transparent);}
-.mechanics-parameter{min-width:0;}
-.mechanics-parameter>label{min-width:0;overflow-wrap:anywhere;line-height:1.5;}
-.mechanics-parameter>span{white-space:nowrap;}
-@media(max-width:600px){.mechanics-scene{min-height:310px;}.mechanics-visual-key{gap:8px;font-size:11px}.mechanics-viewport{padding:16px;}}
+.physics-first-graphs { margin: 20px 0 0; border-block: 1px solid var(--line); }
+.physics-first-graphs > summary { min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; cursor: pointer; }
+.physics-first-graphs > summary span { font-size: 14px; color: var(--muted); }
+.physics-first-graphs .graphs-grid { margin: 6px 0 16px; }
+
+@media (max-width: 1000px) { :is(.mechanics-layout, .physics-first-layout) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .mechanics-viewport, .physics-first-panel { padding: 12px; }
+  .mechanics-scene { min-height: 310px; }
+  .physics-first-graphs .graphs-grid { grid-template-columns: 1fr; }
+  .collision-balance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.mechanics-quick, .physics-first-quick) button { padding: 7px 10px; font-size: 14px; }
+}
+
+.mechanics-scene .scene-env-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Shared by the four mechanics scenes */
+.mechanics-scene:is(.mechanics-scene--friction, .mechanics-scene--work, .mechanics-scene--collision, .mechanics-scene--oscillation) {
+  --vec-force: #8c4700;
+  --vec-friction: #b83214;
+  --vec-weight: #5e2c9c;
+  --vec-normal: #156e43;
+  --vec-velocity: #1358a8;
+  --vec-velocity-2: #0f6b7a;
+  --vec-accel: #9e1e6b;
+  --vec-net: #7a5b00;
+  --scene-ink: #1b252c;
+  --scene-muted: #4c5b66;
+  --scene-halo: #f3f5f6;
+  color: var(--scene-ink);
+  border-color: color-mix(in srgb, var(--scene-ink) 16%, var(--line));
+}
+body[data-theme='dark'] .mechanics-scene:is(.mechanics-scene--friction, .mechanics-scene--work, .mechanics-scene--collision, .mechanics-scene--oscillation) {
+  --vec-force: #f2a849;
+  --vec-friction: #ff8561;
+  --vec-weight: #c89eff;
+  --vec-normal: #6fd69c;
+  --vec-velocity: #6cb8ff;
+  --vec-velocity-2: #7ad4e6;
+  --vec-accel: #f288c4;
+  --vec-net: #ebd060;
+  --scene-ink: #eef3f7;
+  --scene-muted: #a4b4c0;
+  --scene-halo: #151a1f;
+  border-color: color-mix(in srgb, var(--scene-ink) 18%, var(--line));
+}
+.mechanics-scene:is(.mechanics-scene--friction, .mechanics-scene--work, .mechanics-scene--collision, .mechanics-scene--oscillation)::before {
+  background-image: none;
+  opacity: 0;
+}
+.mechanics-scene:is(.mechanics-scene--friction, .mechanics-scene--work, .mechanics-scene--collision, .mechanics-scene--oscillation) .mechanics-stage-hud {
+  display: none;
+}
+.mechanics-scene:is(.mechanics-scene--work, .mechanics-scene--collision, .mechanics-scene--oscillation) #scene-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) { .mechanics-scene:is(.mechanics-scene--friction, .mechanics-scene--work, .mechanics-scene--collision, .mechanics-scene--oscillation) * {
+    animation: none !important;
+    transition: none !important;
+  } }
+.sim-hide-hints .mechanics-scene:is(.mechanics-scene--friction, .mechanics-scene--work) .force-label {
+  display: none;
+}

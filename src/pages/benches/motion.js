@@ -4,122 +4,133 @@ import { createProjectile } from '../../core/projectile.js';
 import { rampState, ropeDisplacement, waveSpeed, ROPE_LENGTH } from '../../core/lab-16-physics.js';
 import { createInclinedPlane } from '../../core/inclined.js';
 import { projectileView } from '../../core/lab-workbench-model.js';
-import { drawSprite } from '../apparatus-sprites.js';
+import { placeApparatus } from '../../engines/apparatus.js';
 import { springCues } from './motion-cues.js';
-import { W, H, vi, clamp, line, curve, label, box, dot, arrow, ruler, cart, graph } from './bench-kit.js';
-
-const fill = (c, color, x = 0, y = 0, w = W, h = H) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
+import { darkTheme } from './theme.js';
+import { room, stand, quantity, rod, TEXT } from './room.js';
+import { W, H, vi, clamp, line, curve, label, dot, arrow, graph } from './bench-kit.js';
+const NEEDLE = '#d5381a';
 
 /** The mass writes its own x–t record on paper pulled downwards, so motion and graph share one horizontal axis. */
 export function drawSpringBench(c, P, { setup, time }) {
-  const model = createOscillation(setup), cue = springCues(model, time), { massX, state } = cue, A = setup.amplitude, T = model.period;
-  fill(c, P.bg);
-  const top = 262, bottom = 516, left = 96, right = 704, perSecond = (bottom - top) / (1.6 * T);
-  // Paper with time lines that travel with it.
-  box(c, left, top, right - left, bottom - top + 8, 4, P.panel, P.edge);
+  const model = createOscillation(setup), cue = springCues(model, time), { massX, state } = cue, A = setup.amplitude, T = model.period, dark = darkTheme();
+  const wall = c.createLinearGradient(0, 0, 0, H); wall.addColorStop(0, dark ? '#1b201f' : '#e3e7e5'); wall.addColorStop(1, dark ? '#252b29' : '#eef0ef'); c.fillStyle = wall; c.fillRect(0, 0, W, H);
+  const top = 268, bottom = 530, left = 96, right = 704, perSecond = (bottom - top) / (1.6 * T), rule = dark ? '#46504d' : '#c6cecb', paper = dark ? '#e4e2da' : '#fdfdfb', ink = '#26302e';
+  // Recorder paper with time lines that travel with it, fed from a roller.
+  c.save(); c.shadowColor = 'rgba(10,16,16,.22)'; c.shadowBlur = 14; c.shadowOffsetY = 3; c.fillStyle = paper; c.fillRect(left, top, right - left, H - top); c.restore();
   const marks = [];
-  c.save(); c.beginPath(); c.rect(left, top, right - left, bottom - top + 8); c.clip();
-  for (let k = Math.ceil(cue.time / (T / 4)); k >= 0; k--) {
-    const y = top + (cue.time - k * T / 4) * perSecond; if (y > bottom + 8) break;
-    line(c, left, y, right, y, P.edge, k % 4 ? .8 : 2); if (k % 4 === 0) marks.push([y, k ? `${k}T` : 't = 0']);
+  c.save(); c.beginPath(); c.rect(left, top, right - left, H - top); c.clip();
+  for (let k = Math.floor(cue.time / (T / 4) + 1e-9); k >= 0; k--) {
+    const y = top + (cue.time - k * T / 4) * perSecond; if (y > H) break;
+    line(c, left, y, right, y, k % 4 ? '#dfe3dd' : '#9fb1aa', k % 4 ? 1 : 1.5); if (k % 4 === 0) marks.push([y, k / 4]);
   }
-  for (const x of [-A, A]) line(c, 400 + x * 140, top, 400 + x * 140, bottom + 8, P.accent, 1.5, [3, 5]);
-  line(c, 400, top, 400, bottom + 8, P.muted, 1.5, [8, 6]);
-  const trace = [], from = Math.max(0, cue.time - (bottom - top + 8) / perSecond), n = 240;
+  for (const x of [-A, A]) line(c, 400 + x * 140, top, 400 + x * 140, H, '#7d8a86', 1, [3, 5]);
+  line(c, 400, top, 400, H, '#7d8a86', 1);
+  const trace = [], from = Math.max(0, cue.time - (H - top) / perSecond), n = 240;
   for (let i = 0; i <= n; i++) { const t = from + (cue.time - from) * i / n; trace.push([400 + model.at(t).position * 140, top + (cue.time - t) * perSecond]); }
-  if (cue.time > 0) curve(c, trace, P.velocity, 3.5);
+  if (cue.time > 0) curve(c, trace, '#1f58a6', 3);
   c.restore();
-  for (const [y, text] of marks) if (y < bottom + 6) label(c, left - 10, y + 5, text, P.muted, 14, 'right');
-  // Support, smooth rod, spring, mass and the pen under it.
-  box(c, 40, 92, 26, 148, 4, P.metalDark); for (let y = 96; y < 236; y += 16) line(c, 40, y + 12, 28, y + 22, P.metalDark, 2);
-  line(c, 66, 168, 716, 168, P.metal, 7); line(c, 66, 166, 716, 166, P.panel, 1.5);
-  const s0 = 66, s1 = massX - 46, coils = 13, helix = [[s0, 168], [s0 + 12, 168]];
-  for (let i = 0; i <= coils * 12; i++) { const u = i / (coils * 12), a = u * coils * Math.PI * 2; helix.push([s0 + 12 + (s1 - s0 - 24) * u + 6 * Math.sin(a), 168 - 24 * Math.sin(a + .25)]); }
-  helix.push([s1, 168]); curve(c, helix, P.metalDark, 4.5); curve(c, helix, P.metal, 2);
-  box(c, massX - 46, 128, 92, 80, 8, '#b8552f', '#7d3416', 2); fill(c, 'rgba(255,255,255,.16)', massX - 43, 131, 86, 12);
-  line(c, massX, 208, massX, top - 8, P.ink, 4); dot(c, massX, top - 3, 5, P.velocity);
-  label(c, 400, 232, 'O', P.muted, 15, 'center');
+  for (const [y, k] of marks) if (y < bottom) quantity(c, left + 10, y - 6, k ? (k > 1 ? `${k}T` : 'T') : 't', k ? '' : ' = 0', ink, 14);
+  quantity(c, 400 - A * 140, H - 12, '', '−A', ink, 14, 'center'); quantity(c, 400 + A * 140, H - 12, '', '+A', ink, 14, 'center'); quantity(c, 408, H - 12, 'O', '', ink, 14);
+  rod(c, left - 18, top - 4, right + 18, top - 4, 15);
+  // Two brackets, a polished rod, the steel spring and the mass with its pen.
+  const axis = 150;
+  rod(c, 66, axis, 712, axis, 9);
+  placeApparatus(c, 'wall-block', 66, axis, { scale: 1.35 }); placeApparatus(c, 'wall-block', 712, axis, { scaleX: -1.35, scaleY: 1.35 });
+  const end = massX - 60, stretch = (end - 66) / 252;
+  placeApparatus(c, 'spring-stiff', 66 + 6 * stretch, axis, { scaleX: stretch, scaleY: 1.25 });
+  line(c, massX, axis + 40, massX, top - 9, dark ? '#c9d1ce' : '#2b3331', 3); 
+  c.fillStyle = NEEDLE; c.beginPath(); c.moveTo(massX - 6, top - 14); c.lineTo(massX + 6, top - 14); c.lineTo(massX, top + 2); c.fill();
+  placeApparatus(c, 'oscillator-mass', massX, axis, { scale: 1.25 });
+  quantity(c, massX, axis + 7, 'm', '', '#26302e', 18, 'center');
   // Velocity and acceleration ride above the mass on separate levels, so they never cover each other.
-  const vector = (px, y, name, color) => { if (!px) return; dot(c, massX, y, 4, color); arrow(c, massX, y, massX + px, y, color, 4.5); label(c, massX + px + Math.sign(px) * 10, y + 6, name, color, 18, px > 0 ? 'left' : 'right', 750); };
-  vector(cue.velocityPx, 74, 'v', P.velocity); vector(cue.accelerationPx, 104, 'a', P.accel);
+  const vector = (px, y, name, color) => { if (!px) return; line(c, massX, y - 7, massX, y + 7, color, 1.5); arrow(c, massX, y, massX + px, y, color, 3); quantity(c, massX + px + Math.sign(px) * 9, y + 6, name, '', color, 18, px > 0 ? 'left' : 'right'); };
+  vector(cue.velocityPx, 48, 'v', P.velocity); vector(cue.accelerationPx, 76, 'a', P.accel);
   const w2 = model.angularFrequency ** 2, xm = A * 1.15, am = w2 * A * 1.15;
-  graph(c, P, { x: 722, y: 262, w: 222, h: 262, title: 'Gia tốc a theo li độ x', xMin: -xm, xMax: xm, yMin: -am, yMax: am, xLabel: 'x', yLabel: 'a',
+  graph(c, P, { x: 742, y: 268, w: 206, h: 256, title: 'Gia tốc a theo li độ x', xMin: -xm, xMax: xm, yMin: -am, yMax: am, xLabel: 'x', yLabel: 'a',
     series: [{ points: [[-A, w2 * A], [A, -w2 * A]], color: P.accel }], now: [state.position, state.acceleration] });
-  label(c, 744, 122, `Khối lượng m = ${vi(setup.mass, 1)} kg`, P.ink, 17); label(c, 744, 150, `Chu kì T = ${vi(T)} s`, P.ink, 17); label(c, 744, 178, `Biên độ A = ${vi(A)} m`, P.ink, 17);
-  label(c, 744, 214, 'a luôn hướng về O', P.accel, 15);
+  quantity(c, 772, 102, 'm', ` = ${vi(setup.mass, 1)} kg`, P.ink); quantity(c, 772, 130, 'T', ` = ${vi(T)} s`, P.ink); quantity(c, 772, 158, 'A', ` = ${vi(A)} m`, P.ink);
+  quantity(c, 772, 194, 'a', ' luôn hướng về ', P.accel, 15); 
+  c.fillStyle = P.accel; c.font = `500 15px ${TEXT}`; c.fillText('O', 890, 194); line(c, 760, 84, 760, 200, rule, 1);
   return { readouts: [['Li độ x', `${vi(state.position)} m`], ['Vận tốc v', `${vi(state.velocity)} m/s`], ['Gia tốc a', `${vi(state.acceleration)} m/s²`]] };
 }
 
-/** Outdoor range: stroboscopic ball, launch height drawn to the same scale as the path. */
+/** Dark-room range: the steel ball is lit by a strobe, so equal time steps are what you see. */
 export function drawProjectileBench(c, P, { setup, time }) {
-  const model = createProjectile(setup), view = projectileView(setup), { x0, y0, groundY, scale, span } = view, dark = P.bg === '#0e2029';
-  const sky = c.createLinearGradient(0, 0, 0, groundY); sky.addColorStop(0, dark ? '#132a3a' : '#cfe6f1'); sky.addColorStop(1, dark ? '#234252' : '#f4f8f3'); c.fillStyle = sky; c.fillRect(0, 0, W, groundY);
-  c.fillStyle = dark ? '#1c3b3c' : '#bcd6c2'; c.beginPath(); c.moveTo(0, groundY); c.lineTo(0, groundY - 46); c.quadraticCurveTo(240, groundY - 96, 500, groundY - 38); c.quadraticCurveTo(760, groundY - 86, W, groundY - 34); c.lineTo(W, groundY); c.fill();
-  fill(c, dark ? '#5d5138' : '#e2cd9c', 0, groundY, W, H - groundY); line(c, 0, groundY, W, groundY, dark ? '#a18d60' : '#a88d53', 3);
-  const px = s => [x0 + s.x * scale, groundY - s.y * scale], sand = dark ? '#fbf3dc' : '#4a3a14';
-  for (let i = 0; i <= 5; i++) { const x = x0 + span * scale * i / 5; line(c, x, groundY, x, groundY + 13, sand, 2.5); if (span * scale > 230 || i % 5 === 0) label(c, x, groundY + 32, vi(span * i / 5, 2), sand, 15, 'center'); }
-  label(c, x0 + span * scale + 40, groundY + 32, 'm', sand, 15, 'center');
-  if (setup.height > 0) { // tower of the launch height
-    const w = 74; fill(c, P.metalDark, x0 - w / 2, y0 + 14, 8, groundY - y0 - 14); fill(c, P.metalDark, x0 + w / 2 - 8, y0 + 14, 8, groundY - y0 - 14);
-    for (let y = y0 + 40; y < groundY - 8; y += 34) line(c, x0 - w / 2 + 4, y, x0 + w / 2 - 4, Math.min(groundY, y + 26), P.metalDark, 3);
-    fill(c, P.metal, x0 - w / 2 - 8, y0 + 12, w + 16, 8); line(c, 62, y0, 62, groundY, P.ink, 2); label(c, 14, y0 - 12, `h₀ = ${vi(setup.height, 1)} m`, P.ink, 15);
-  }
-  const full = model.sample(90).map(px); curve(c, full, P.muted, 2, [3, 8]);
+  const model = createProjectile(setup), view = projectileView(setup), { x0, y0, groundY, scale, span } = view;
+  const chalk = '#e8edeb', faint = 'rgba(214,226,222,.13)', quiet = '#a9b6b2', blue = '#8fbcff', magenta = '#e3a6ff', floor = groundY + 74;
+  const board = c.createRadialGradient(W * .5, 200, 60, W * .5, 240, 720); board.addColorStop(0, '#232b2a'); board.addColorStop(1, '#101413'); c.fillStyle = board; c.fillRect(0, 0, W, H);
+  // Chalk grid: one square is the same number of metres both ways.
+  const cell = [.1, .2, .25, .5, 1, 2, 2.5, 5, 10, 20].find(s => s * scale >= 46) || 50;
+  for (let k = 0; x0 + k * cell * scale < W; k++) line(c, x0 + k * cell * scale, 0, x0 + k * cell * scale, groundY, faint, 1);
+  for (let k = 0; groundY - k * cell * scale > 0; k++) line(c, 0, groundY - k * cell * scale, W, groundY - k * cell * scale, faint, 1);
+  const px = s => [x0 + s.x * scale, groundY - s.y * scale];
+  // The launcher stands on the floor; the ball lands on a table at the zero level.
+  c.fillStyle = '#0b0e0e'; c.fillRect(0, floor, W, H - floor); line(c, 0, floor, W, floor, '#39423f', 1);
+  if (y0 + 75 < floor - 4) rod(c, x0, y0 + 60, x0, floor, 14);
+  placeApparatus(c, 'launcher-stand', x0, setup.height > 0 ? y0 : floor - 75, { scale: 1 });
+  const table = x0 + 96; c.save(); c.beginPath(); c.rect(table, groundY - 20, W - table, 60); c.clip(); placeApparatus(c, 'bench-top', table + 520, groundY + 10, { scale: 1 }); c.restore();
+  for (let i = 0; i <= 5; i++) { const x = x0 + span * scale * i / 5; if (x < table) continue; line(c, x, groundY + 12, x, groundY + 22, '#2b2013', 2); label(c, x, groundY + 54, vi(span * i / 5, 2), quiet, 14, 'center', 500); }
+  label(c, Math.min(W - 24, x0 + span * scale + 44), groundY + 54, 'm', quiet, 14, 'center', 500);
+  if (setup.height > 0) { line(c, 40, y0, 40, groundY, chalk, 1.5); line(c, 34, y0, 46, y0, chalk, 1.5); line(c, 34, groundY, 46, groundY, chalk, 1.5); quantity(c, 14, y0 - 12, 'h₀', ` = ${vi(setup.height, 1)} m`, chalk, 15); }
+  curve(c, model.sample(90).map(px), 'rgba(214,226,222,.34)', 1.5, [2, 7]);
   const now = model.at(Math.min(time, model.duration)), [bx, by] = px(now), angle = setup.angle * Math.PI / 180;
   if (time > 0) {
-    const passed = Array.from({ length: 61 }, (_, i) => px(model.at(now.t * i / 60))); curve(c, passed, P.friction, 3.5);
     const step = [.02, .05, .1, .2, .5, 1].find(s => model.duration / s <= 14) || 1;
-    for (let t = 0; t < now.t; t += step) { const [x, y] = px(model.at(t)); c.save(); c.globalAlpha = .45; dot(c, x, y, 8, P.friction); c.restore(); }
-    label(c, 330, 34, `Ảnh chụp cách nhau ${vi(step)} s`, P.ink, 15);
+    for (let t = 0; t < now.t; t += step) { const [x, y] = px(model.at(t)); dot(c, x, y, 12, 'rgba(232,240,238,.3)'); placeApparatus(c, 'steel-ball', x, y, { scale: .72 }); }
+    label(c, W - 24, 150, `Đèn chớp mỗi ${vi(step)} s`, quiet, 15, 'right', 500);
   }
-  if (time > 0) dot(c, bx, by, 11, '#c8431d', '#7d2408', 2);
-  drawSprite(c, 'launcher-base', x0 - 40, y0 - 24, 80, 38); c.save(); c.translate(x0, y0); c.rotate(-angle); if (!drawSprite(c, 'launcher-barrel', -14, -18, 100, 36)) box(c, -14, -13, 96, 26, 8, P.metalDark); c.restore();
-  if (time === 0) arrow(c, x0, y0, x0 + 105 * Math.cos(angle), y0 - 105 * Math.sin(angle), P.velocity, 4);
+  placeApparatus(c, 'launcher-barrel', x0, y0, { rotate: -angle, scale: .92 });
+  if (time > 0) { dot(c, bx, by, 17, 'rgba(255,255,255,.16)'); placeApparatus(c, 'steel-ball', bx, by, { scale: .86 }); }
+  if (time === 0) { const s = 106, e = 180; arrow(c, x0 + s * Math.cos(angle), y0 - s * Math.sin(angle), x0 + e * Math.cos(angle), y0 - e * Math.sin(angle), blue, 3); quantity(c, x0 + (e + 12) * Math.cos(angle), y0 - (e + 12) * Math.sin(angle), 'v₀', '', blue, 18); }
   if (time > 0 && now.t < model.duration) {
     const k = 78 / Math.max(model.vx0, Math.hypot(model.vx0, model.at(model.duration).vy)), vx = now.vx * k, vy = now.vy * k;
-    arrow(c, bx, by, bx + vx, by, P.velocity, 4); arrow(c, bx, by, bx, by - vy, P.accel, 4);
-    label(c, bx + vx + 8, by + 6, 'vₓ', P.velocity, 17, 'left', 750); if (Math.abs(vy) > 14) label(c, bx + 12, by - vy + (vy > 0 ? 4 : 10), 'vᵧ', P.accel, 17, 'left', 750);
+    arrow(c, bx, by, bx + vx, by, blue, 3); arrow(c, bx, by, bx, by - vy, magenta, 3);
+    quantity(c, bx + vx + 8, by + 6, 'vₓ', '', blue, 17); if (Math.abs(vy) > 14) quantity(c, bx + 12, by - vy + (vy > 0 ? 4 : 10), 'vᵧ', '', magenta, 17);
   }
-  box(c, 716, 62, 226, 98, 12, P.panel, P.edge);
-  label(c, 732, 90, `vₓ = ${vi(now.vx)} m/s`, P.velocity, 17); label(c, 926, 90, 'không đổi', P.muted, 14, 'right');
-  label(c, 732, 118, `vᵧ = ${vi(now.vy)} m/s`, P.accel, 17); label(c, 732, 146, `t = ${vi(now.t)} s`, P.ink, 17);
-  if (time >= model.duration) { const lx = px(model.at(model.duration))[0]; line(c, lx, groundY - 46, lx, groundY, P.ink, 3); c.fillStyle = P.friction; c.beginPath(); c.moveTo(lx, groundY - 46); c.lineTo(lx + 30, groundY - 36); c.lineTo(lx, groundY - 26); c.fill(); }
+  quantity(c, W - 24, 70, 'vₓ', ` = ${vi(now.vx)} m/s, không đổi`, blue, 16, 'right'); quantity(c, W - 24, 96, 'vᵧ', ` = ${vi(now.vy)} m/s`, magenta, 16, 'right'); quantity(c, W - 24, 122, 't', ` = ${vi(now.t)} s`, chalk, 16, 'right');
+  if (time >= model.duration) { const lx = px(model.at(model.duration))[0]; c.fillStyle = '#ff6b45'; c.beginPath(); c.moveTo(lx - 7, groundY + 24); c.lineTo(lx + 7, groundY + 24); c.lineTo(lx, groundY + 4); c.fill(); }
   return { focus: bx, readouts: [['Góc phóng α', `${vi(setup.angle, 0)}°`], ['Tầm xa L', `${vi(model.range)} m`], ['Độ cao cực đại', `${vi(model.maxHeight)} m`]] };
 }
 
-/** Adjustable board with a large protractor; the side panel compares what pulls the cart down with what can hold it. */
+/** Adjustable beech board with a protractor; beside it, what pulls the cart down against what can hold it. */
 export function drawRampBench(c, P, { setup, time, release = 0, vectors = true }) {
-  const st = rampState(setup, time, release), g = st.geometry, a = setup.angle * Math.PI / 180, dark = P.bg === '#0e2029';
-  const wood = dark ? '#a9794a' : '#d6a468', edge = dark ? '#6b4524' : '#8d5d2c';
-  fill(c, P.bg); fill(c, dark ? '#2a4550' : '#d5dfe1', 0, 484, W, H - 484); line(c, 0, 484, W, 484, P.metalDark, 3);
-  // Lab stand holding the upper end.
-  const sx = g.top.x + 24; box(c, sx - 44, 470, 88, 14, 4, P.metalDark); line(c, sx, 472, sx, Math.max(96, g.top.y - 64), P.metal, 9); box(c, sx - 34, g.top.y + 4, 44, 18, 4, P.metalDark);
-  // Protractor centred on the hinge.
-  const R = 128; c.beginPath(); c.moveTo(g.foot.x, g.foot.y); c.arc(g.foot.x, g.foot.y, R, -Math.PI / 2, 0); c.closePath(); c.fillStyle = dark ? 'rgba(134,186,255,.13)' : 'rgba(29,95,192,.10)'; c.fill(); c.strokeStyle = P.velocity; c.lineWidth = 1.5; c.stroke();
-  for (let d = 0; d <= 90; d += 5) { const u = d * Math.PI / 180, r = R - (d % 10 ? 7 : 13); line(c, g.foot.x + r * Math.cos(u), g.foot.y - r * Math.sin(u), g.foot.x + R * Math.cos(u), g.foot.y - R * Math.sin(u), P.velocity, d % 10 ? 1 : 2);
-    if (d % 30 === 0 && d) label(c, g.foot.x + (R + 17) * Math.cos(u), g.foot.y - (R + 17) * Math.sin(u) + 5, d, P.velocity, 14, 'center'); }
-  // Board with thickness and metre marks along it.
+  const st = rampState(setup, time, release), g = st.geometry, a = setup.angle * Math.PI / 180, dark = darkTheme(), mark = dark ? '#c9d1ce' : '#2b3331';
+  room(c, dark, 496);
   const ux = Math.cos(a), uy = -Math.sin(a), nx = -Math.sin(a), ny = -Math.cos(a), L = Math.hypot(g.top.x - g.foot.x, g.top.y - g.foot.y), at = (s, n) => [g.foot.x + ux * s + nx * n, g.foot.y + uy * s + ny * n];
-  const quad = (s0, s1, n0, n1, color) => { c.beginPath(); [[s0, n0], [s1, n0], [s1, n1], [s0, n1]].forEach(([s, n], i) => { const [x, y] = at(s, n); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.fillStyle = color; c.fill(); };
-  quad(-8, L + 8, -9, 7, wood); quad(-8, L + 8, -9, -4, edge); quad(-8, 2, 7, 26, P.metalDark);
-  for (let m = 0; m <= 4; m += .5) { const s = L * (1 - m / 4), [x, y] = at(s, 6), [x2, y2] = at(s, m % 1 ? 1 : -3); line(c, x, y, x2, y2, edge, 2); }
-  const label0 = [g.foot.x + 52 * Math.cos(a / 2), g.foot.y - 52 * Math.sin(a / 2)];
-  c.beginPath(); c.arc(g.foot.x, g.foot.y, 84, -a, 0); c.strokeStyle = P.force; c.lineWidth = 4; c.stroke();
-  if (setup.angle >= 18) label(c, label0[0] + 6, label0[1] + 8, `${vi(setup.angle, 0)}°`, P.force, 21, 'center', 750); else label(c, g.foot.x + 188, g.foot.y + 34, `α = ${vi(setup.angle, 0)}°`, P.force, 20, 'left', 750);
-  c.save(); c.translate(st.x, st.y); c.rotate(-a); if (!drawSprite(c, 'cart-teal', -49, -91, 98, 84)) cart(c, 0, -7, '', 'teal', 98); c.restore();
-  const model = createInclinedPlane(setup), weight = setup.mass * setup.gravity, k = 105 / weight;
-  if (vectors) { // common scale: P is always 105 px
-    const [cx, cy] = [st.x + nx * 46, st.y + ny * 46];
-    arrow(c, cx, cy, cx, cy + 105, P.ink, 4); label(c, cx + 10, cy + 104, 'P', P.ink, 18, 'left', 750);
+  const sx = g.top.x + 14, clampY = g.top.y + 12;
+  stand(c, 'stand', sx + 30, 486, .98);
+  // Protractor centred on the hinge: a printed plate behind the board.
+  const R = 138, [hx, hy] = [g.foot.x, g.foot.y];
+  c.beginPath(); c.moveTo(hx, hy); c.arc(hx, hy, R, -Math.PI / 2, 0); c.closePath(); c.fillStyle = dark ? 'rgba(237,241,239,.07)' : 'rgba(255,255,255,.72)'; c.fill(); c.strokeStyle = mark; c.lineWidth = 1; c.stroke();
+  for (let d = 0; d <= 90; d += 2.5) { const u = d * Math.PI / 180, r = R - (d % 10 ? (d % 5 ? 5 : 9) : 15); line(c, hx + r * Math.cos(u), hy - r * Math.sin(u), hx + R * Math.cos(u), hy - R * Math.sin(u), mark, d % 10 ? .8 : 1.4);
+    if (d % 30 === 0 && d && Math.abs(d - setup.angle) > 9) label(c, hx + (R + 16) * Math.cos(u), hy - (R + 16) * Math.sin(u) + 5, d, mark, 13, 'center', 500); }
+  const [bx, by] = at(-8, 7); placeApparatus(c, 'ramp-board', bx, by, { rotate: -a, scaleX: (L + 22) / 620, scaleY: 1.15 });
+  c.fillStyle = '#23282a'; c.fillRect(sx - 20, clampY - 9, 40, 20); c.fillStyle = '#c9a046'; c.beginPath(); c.arc(sx + 24, clampY + 1, 7, 0, 7); c.fill();
+  for (let m = 0; m <= 4; m += .5) { const s = L * (1 - m / 4), [x, y] = at(s, 2), [x2, y2] = at(s, m % 1 ? -3 : -8); line(c, x, y, x2, y2, '#3a2814', 1.6); }
+  // The red pointer reads the angle on the protractor.
+  const tip = [hx + (R - 3) * ux, hy + (R - 3) * uy], back = [hx + (R - 24) * ux, hy + (R - 24) * uy];
+  c.fillStyle = dark ? '#ff6b45' : NEEDLE; c.beginPath(); c.moveTo(...tip); c.lineTo(back[0] + nx * 6, back[1] + ny * 6); c.lineTo(back[0] - nx * 6, back[1] - ny * 6); c.fill();
+  quantity(c, setup.angle >= 18 ? hx + 62 * Math.cos(a / 2) : hx + 150, setup.angle >= 18 ? hy - 62 * Math.sin(a / 2) + 8 : hy + 40, 'α', ` = ${vi(setup.angle, 0)}°`, mark, 17, 'left', 600);
+  const [px, py] = [st.x + nx * 8, st.y + ny * 8]; placeApparatus(c, 'cart-teal', px, py, { rotate: -a, scale: .92 });
+  const model = createInclinedPlane(setup), k = 84 / (setup.mass * setup.gravity);
+  if (vectors) { // common scale: P is always 84 px
+    const [cx, cy] = [st.x + nx * 40, st.y + ny * 40];
+    arrow(c, cx, cy, cx, cy + 84, P.ink, 3); quantity(c, cx + 10, cy + 82, 'P', '', P.ink, 19);
     const Pt = st.downForce * k, N = st.normalForce * k, F = Math.abs(st.frictionForce) * k;
-    arrow(c, cx, cy, cx + nx * N, cy + ny * N, P.velocity, 4); label(c, cx + nx * (N + 16) - 6, cy + ny * (N + 16) + 6, 'N', P.velocity, 18, 'left', 750);
-    arrow(c, cx, cy, cx - ux * Pt, cy - uy * Pt, P.force, 4);
-    if (F > 6) { const [fx, fy] = at((1 - st.distance / 4) * L + 50, 14); arrow(c, fx, fy, fx + ux * F, fy + uy * F, P.friction, 4); }
+    arrow(c, cx, cy, cx + nx * N, cy + ny * N, P.velocity, 3); quantity(c, cx + nx * (N + 16) - 6, cy + ny * (N + 16) + 6, 'N', '', P.velocity, 19);
+    arrow(c, cx, cy, cx - ux * Pt, cy - uy * Pt, P.force, 3);
+    if (F > 6) { const [fx, fy] = at((1 - st.distance / 4) * L + 56, 16); arrow(c, fx, fy, fx + ux * F, fy + uy * F, P.friction, 3); }
   }
-  box(c, 716, 62, 226, 268, 12, P.panel, P.edge); label(c, 732, 90, `Xe ${vi(setup.mass, 1)} kg có trượt không?`, P.ink, 16);
-  const hold = setup.mu * st.normalForce, full = Math.max(st.downForce, hold, .01);
-  [['Kéo xuống dốc: P sinα', st.downForce, P.force], ['Giữ lại, tối đa: μN', hold, P.friction]].forEach(([name, value, color], i) => { const y = 122 + i * 74; label(c, 732, y, name, P.ink, 15); box(c, 732, y + 10, 194, 20, 4, P.bg); if (value > 0) box(c, 732, y + 10, Math.max(3, 194 * value / full), 20, 4, color); label(c, 926, y + 49, `${vi(value, 1)} N`, color, 16, 'right', 750); });
-  label(c, 732, 286, model.moving ? 'P sinα > μN' : 'P sinα ≤ μN', P.ink, 17, 'left', 750); label(c, 732, 312, model.moving ? 'Xe trượt xuống' : 'Xe đứng yên', model.moving ? P.force : P.accent, 17, 'left', 750);
+  // Two bars on one scale: the longer one wins.
+  const x = 716, width = 220, hold = setup.mu * st.normalForce, full = Math.max(st.downForce, hold, .01);
+  quantity(c, x, 62, 'm', ` = ${vi(setup.mass, 1)} kg`, P.ink, 16);
+  [['Kéo xuống dốc', 'P', ' sin α', st.downForce, P.force], ['Giữ lại, lớn nhất', 'μN', '', hold, P.friction]].forEach(([name, s, rest, value, color], i) => { const y = 100 + i * 78;
+    label(c, x, y, name, P.ink, 15, 'left', 500); quantity(c, x, y + 42, s, `${rest} = ${vi(value, 1)} N`, color, 15);
+    c.fillStyle = color; c.fillRect(x, y + 9, Math.max(1, width * value / full), 12); });
+  line(c, x, 104, x, 206, mark, 1);
+  quantity(c, x + quantity(c, x, 262, 'P', ` sin α ${model.moving ? '>' : '≤'} `, P.ink, 17), 262, 'μN', '', P.ink, 17);
+  label(c, x, 290, model.moving ? 'Xe trượt xuống' : 'Xe đứng yên', model.moving ? P.force : P.accent, 17, 'left', 600);
   const reach = 125 / L, knob = { x: g.top.x + (g.foot.x - g.top.x) * reach, y: g.top.y + (g.foot.y - g.top.y) * reach };
   return { state: st, focus: st.x, handles: [{ id: 'ramp-angle', x: knob.x, y: knob.y, r: 48 }, { id: 'ramp-cart', x: st.x + nx * 46, y: st.y + ny * 46, r: 47 }],
     readouts: [['Gia tốc a', `${vi(st.acceleration)} m/s²`], ['Đã trượt s', `${vi(st.distance)} m`], ['Vận tốc v', `${vi(st.velocity)} m/s`]] };
@@ -132,33 +143,33 @@ export function travelClock(setup, probe, time, mode) {
   return { elapsed, arrived: time - start >= needed - 1e-9 };
 }
 export function drawWaveSpeedBench(c, P, { setup, time, probe, waveMode = 'pulse', boundary = 'fixed' }) {
-  const rope = 330, k = 110, dark = P.bg === '#0e2029', opts = { mode: waveMode, boundary, amplitude: .5 }, clock = travelClock(setup, probe, time, waveMode);
-  fill(c, P.bg); fill(c, dark ? '#233f4a' : '#dfe6e3', 0, 470, W, H - 470); line(c, 0, 470, W, 470, P.metalDark, 3);
-  // Vibrator on the left, clamp or sliding ring on the right.
-  box(c, 42, 392, 74, 78, 8, P.metalDark); label(c, 79, 438, 'Nguồn', dark ? '#fff' : '#fff', 15, 'center');
-  const y0 = rope - ropeDisplacement(setup, 0, time, opts) * k; line(c, 112, 392, 112, y0, P.metal, 7); dot(c, 118, y0, 8, P.friction);
-  line(c, 850, 206, 850, 470, P.metal, 10); box(c, 816, 458, 68, 12, 3, P.metalDark);
-  const yEnd = rope - ropeDisplacement(setup, ROPE_LENGTH, time, opts) * k;
-  if (boundary === 'fixed') box(c, 834, rope - 13, 32, 26, 4, P.metalDark); else dot(c, 850, yEnd, 11, null, P.friction, 5);
-  label(c, 874, boundary === 'fixed' ? rope + 6 : 300, boundary === 'fixed' ? 'Cố định' : 'Tự do', P.muted, 15);
-  line(c, 125, rope, 835, rope, P.edge, 1.5, [6, 6]);
-  const points = []; for (let x = 125; x <= 835; x += 2) points.push([x, rope - ropeDisplacement(setup, (x - 125) * ROPE_LENGTH / 710, time, opts) * k]);
-  curve(c, points, dark ? '#c9b18b' : '#6d4c22', 7); curve(c, points, dark ? '#f2e3c6' : '#c79a5b', 2.5);
+  const rope = 316, k = 110, dark = darkTheme(), opts = { mode: waveMode, boundary, amplitude: .5 }, clock = travelClock(setup, probe, time, waveMode), mark = dark ? '#c9d1ce' : '#2b3331', needle = dark ? '#ff6b45' : NEEDLE;
+  const height = x => rope - ropeDisplacement(setup, x, time, opts) * k;
+  room(c, dark, 492);
+  // Vibration generator on the left; its rod carries the end of the rope.
+  const y0 = height(0); stand(c, 'wave-driver', 104, 372, .8); rod(c, 104, y0, 104, 374, 7);
+  if (boundary === 'fixed') stand(c, 'end-post', 835, rope, 1.12);
+  else { stand(c, 'stand', 835 + 21, 482, .7); c.strokeStyle = '#c9a046'; c.lineWidth = 4; c.beginPath(); c.ellipse(835, height(ROPE_LENGTH), 11, 5, 0, 0, 7); c.stroke(); }
+  line(c, 125, rope, 835, rope, mark, .8, [2, 6]);
+  const points = [[104, y0]]; for (let x = 125; x <= 835; x += 2) points.push([x, height((x - 125) * ROPE_LENGTH / 710)]);
+  c.save(); c.shadowColor = 'rgba(10,16,16,.25)'; c.shadowBlur = 7; c.shadowOffsetY = 9; curve(c, points, '#7a4a1c', 7); c.restore();
+  curve(c, points.map(([x, y]) => [x, y - 1.2]), '#d79a55', 3); curve(c, points, 'rgba(70,38,10,.55)', 6, [1.5, 5]);
   // Coloured knots show that the rope itself only moves up and down.
-  for (let m = .5; m < ROPE_LENGTH; m += 1) dot(c, ropeX(m), rope - ropeDisplacement(setup, m, time, opts) * k, 6, P.velocity, P.panel);
-  ruler(c, P, 125, 482, 835, ROPE_LENGTH, 'm', 8);
-  const px = ropeX(probe), py = rope - ropeDisplacement(setup, probe, time, opts) * k;
-  line(c, px, 235, px, 482, P.force, 2.5, [7, 5]); dot(c, px, py, 9, P.force, P.panel);
-  arrow(c, 125, 448, px, 448, P.force, 3); label(c, clamp((125 + px) / 2, 170, 800), 440, `d = ${vi(probe, 1)} m`, P.force, 17, 'center', 750);
-  // Stopwatch.
-  const cx = 612, cy = 122, r = 74, turn = clock.elapsed / Math.max(1, Math.ceil(probe / waveSpeed(setup))) * Math.PI * 2;
-  box(c, cx - 9, cy - r - 22, 18, 18, 3, P.metalDark); dot(c, cx, cy, r + 8, P.metalDark); dot(c, cx, cy, r, P.panel);
-  for (let i = 0; i < 20; i++) { const u = i * Math.PI / 10, q = r - (i % 5 ? 7 : 13); line(c, cx + q * Math.sin(u), cy - q * Math.cos(u), cx + (r - 2) * Math.sin(u), cy - (r - 2) * Math.cos(u), P.metalDark, i % 5 ? 1.5 : 3); }
-  line(c, cx, cy, cx + (r - 18) * Math.sin(turn), cy - (r - 18) * Math.cos(turn), P.friction, 3.5); dot(c, cx, cy, 5, P.friction);
-  label(c, cx + r + 26, cy + 10, `t = ${clock.elapsed.toFixed(2).replace('.', ',')} s`, P.ink, 26, 'left', 750);
-  label(c, 40, 72, waveMode === 'pulse' ? 'Xung sóng chạy dọc dây' : 'Sóng tuần hoàn chạy dọc dây', P.ink, 20, 'left', 750);
-  label(c, 40, 102, 'Đồng hồ chạy từ lúc sóng rời nguồn', P.muted, 16); label(c, 40, 126, 'và dừng khi sóng tới đầu dò.', P.muted, 16);
-  label(c, 40, 162, clock.arrived ? 'Đã tới đầu dò: tính v = d/t' : 'Hãy đo d và t để tính v = d/t', clock.arrived ? P.accent : P.ink, 17, 'left', 750);
+  for (let m = .5; m < ROPE_LENGTH; m += 1) dot(c, ropeX(m), height(m), 6, '#1f58a6', '#eef3fb', 1.5);
+  // Steel rule on the front of the bench.
+  c.fillStyle = dark ? '#9aa3a1' : '#dfe3e2'; c.fillRect(110, 496, 740, 28); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(110, 496, 740, 1.5);
+  for (let i = 0; i <= 80; i++) { const x = ropeX(i / 10); line(c, x, 496, x, 496 + (i % 10 ? (i % 5 ? 5 : 8) : 12), '#1a201f', i % 10 ? .8 : 1.4); if (i % 10 === 0) label(c, x, 521, i / 10, '#1a201f', 13, 'center', 500); }
+  label(c, 868, 516, 'm', '#fff', 14, 'left', 500);
+  const px = ropeX(probe), py = height(probe);
+  line(c, px, 235, px, 496, needle, 1.5); dot(c, px, py, 7, needle, '#fff', 2); c.fillStyle = needle; c.beginPath(); c.moveTo(px - 7, 484); c.lineTo(px + 7, 484); c.lineTo(px, 500); c.fill();
+  const dy = 438; line(c, 125, dy, px, dy, mark, 1); line(c, 125, dy - 6, 125, dy + 6, mark, 1); line(c, px, dy - 6, px, dy + 6, mark, 1); quantity(c, clamp((125 + px) / 2, 200, 760), dy - 9, 'd', ` = ${vi(probe, 1)} m`, mark, 17, 'center', 600);
+  const cx = 610, cy = 132, r = 69, turn = clock.elapsed / Math.max(1, Math.ceil(probe / waveSpeed(setup))) * Math.PI * 2;
+  placeApparatus(c, 'stopwatch', cx, cy, { scale: 1.1 });
+  for (let i = 0; i < 60; i++) { const u = i * Math.PI / 30, q = r - 8 - (i % 15 ? (i % 3 ? 5 : 8) : 13); line(c, cx + q * Math.sin(u), cy - q * Math.cos(u), cx + (r - 8) * Math.sin(u), cy - (r - 8) * Math.cos(u), '#26302e', i % 15 ? .9 : 2); }
+  line(c, cx - 16 * Math.sin(turn), cy + 16 * Math.cos(turn), cx + (r - 20) * Math.sin(turn), cy - (r - 20) * Math.cos(turn), NEEDLE, 2.5); dot(c, cx, cy, 5, '#26302e');
+  quantity(c, cx + r + 26, cy + 12, 't', ` = ${clock.elapsed.toFixed(2).replace('.', ',')} s`, P.ink, 28, 'left', 500);
+  label(c, 40, 62, clock.arrived ? 'Sóng đã tới đầu dò' : 'Đồng hồ chạy khi sóng rời nguồn', P.ink, 19, 'left', 600);
+  if (clock.arrived) quantity(c, 40, 92, 'v', ' = d/t', P.accent, 19); else label(c, 40, 90, 'và dừng khi sóng tới đầu dò', P.muted, 16, 'left', 400);
   const local = ropeDisplacement(setup, probe, time, opts);
   return { state: { speed: waveSpeed(setup), probe, displacement: local }, focus: Math.min(px, ropeX(waveSpeed(setup) * time)), handles: [{ id: 'wave-probe', x: px, y: 235, r: 50 }],
     readouts: [['Quãng đường d', `${vi(probe)} m`], ['Thời gian truyền t', clock.arrived ? `${vi(clock.elapsed, 3)} s` : 'đang đo'], ['Li độ tại đầu dò', `${vi(local)} m`]] };

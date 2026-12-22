@@ -1,7 +1,7 @@
 import { installPhoneStage } from '../app/phone-stage.js';
 import { formatReading, formatUncertainty } from '../core/format-reading.js';
 import '../styles/lab.css';
-import { icon } from '../app/icons.js';
+import { cardPicture, icon } from '../app/icons.js';
 import { EQUIPMENT_CATALOG, getEquipment, measureWithInstrument } from '../core/equipment.js';
 import { LAB_EXPERIMENTS, defaultLabSetup, getLabExperiment, measureLabExperiment } from '../core/lab-experiments.js';
 import { GraphRenderer } from '../engines/graph.js';
@@ -11,7 +11,6 @@ import { mountLabLiveStage } from './lab-live-stage.js';
 import { mountLab16Workbench } from './lab-16-workbench.js';
 import { LAB16_IDS } from '../core/lab-16-physics.js';
 import { installLabDiscovery } from './lab-discovery.js';
-import '../styles/remake-studio.css';
 import '../styles/lab-library.css';
 import { mountCircuitWorkbench } from './circuit-workbench.js';
 import { mountHookeWorkbench } from './hooke-workbench.js';
@@ -81,18 +80,18 @@ export function mount(main, context = {}) {
   let liveStage = null;
   let genericAbort = new AbortController();
 
-  main.innerHTML = `<div class="page-heading lab-page-heading"><div><h1>Khám phá và thực hành</h1><p>Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.</p></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div></div></div>
+  main.innerHTML = `<div class="page-heading lab-page-heading"><div><h1>Khám phá và thực hành</h1></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div></div></div>
     <section class="lab-discovery" aria-label="Chọn thí nghiệm"><div class="lab-discovery-head"><strong>Chọn bàn thí nghiệm</strong><span>Chạm một thí nghiệm để bắt đầu</span></div><div class="lab-discovery-grid"><button type="button" class="lab-discovery-card" id="lab-open-circuit" aria-pressed="true"><span class="lab-card-body"><span class="lab-card-head"><strong>Lắp mạch điện tương tác</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Lắp linh kiện, nối dây và đo cường độ dòng điện.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-hooke" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Lò xo Hooke</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Treo quả cân, đo độ dãn lò xo và xác định độ cứng.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-gas" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Bình khí & piston</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Bơm khí, gia nhiệt, kéo piston và đo áp suất.</small></span></button>${GENERIC_EXPERIMENTS.map(item=>`<button type="button" class="lab-discovery-card" data-open-lab="${item.id}" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>${item.title}</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>${item.description}</small></span></button>`).join('')}</div></section>
-    <section class="lab-guide" data-guide-for="circuit" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="circuit-workspace" hidden></div><section class="lab-guide" data-guide-for="hooke" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="hooke-workspace" hidden></div><section class="lab-guide" data-guide-for="gas" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="gas-workspace" hidden></div><section class="panel generic-lab" id="lab-generic-workspace" aria-labelledby="generic-lab-title" hidden>
-      <div class="header-row"><div><span class="tag">THÍ NGHIỆM THEO CHỦ ĐỀ</span><h2 id="generic-lab-title">Bàn thí nghiệm Vật lý</h2><p>Quan sát hình bố trí, điều chỉnh điều kiện, ghi số đo theo độ chia dụng cụ và rút kết luận.</p></div></div>
+    <section class="lab-guide" data-guide-for="circuit" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="circuit-workspace" hidden></div><section class="lab-guide" data-guide-for="hooke" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="hooke-workspace" hidden></div><section class="lab-guide" data-guide-for="gas" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="gas-workspace" hidden></div><section class="generic-lab" id="lab-generic-workspace" aria-labelledby="generic-lab-title" hidden>
+      <div class="lab-title"><div><h2 id="generic-lab-title"></h2><p id="generic-lab-lead"></p></div><label class="field"><span>Đổi thí nghiệm</span><select id="generic-experiment">${GENERIC_EXPERIMENTS.map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label></div>
       <section class="lab-guide" id="lab-guide" data-guide-for="generic" aria-label="Các bước thí nghiệm có hướng dẫn"><ol id="lab-guide-steps"></ol><p class="lab-guide-hint" id="lab-guide-hint" role="status" aria-live="polite"></p></section>
-      <div class="generic-lab-setup lab15-layout"><label class="field"><span>Thí nghiệm</span><select id="generic-experiment">${GENERIC_EXPERIMENTS.map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label><div id="generic-apparatus" class="generic-apparatus"></div>
-        <details class="lab15-advanced"><summary>⚙ Điều chỉnh thông số & chọn độ chia dụng cụ (nâng cao)</summary><div class="lab15-advanced-wrap"><div id="generic-parameters" class="generic-parameters"></div><div id="generic-instruments" class="generic-instruments"></div></div></details></div>
+      <div id="generic-apparatus" class="generic-apparatus"></div>
+        <details class="lab15-advanced"><summary>Thông số và độ chia dụng cụ</summary><div class="lab15-advanced-wrap"><div id="generic-parameters" class="generic-parameters"></div><div id="generic-instruments" class="generic-instruments"></div></div></details>
+      <div class="lab-results"><div class="lab-record"><div class="generic-table-heading"><h3>Bảng số đo</h3><p id="generic-table-summary">Chưa ghi phép đo.</p></div>
       <p id="generic-lab-status" role="status" aria-live="polite"></p>
       <div class="lab-actions"><button class="button primary" id="generic-capture">Ghi phép đo</button><button class="button secondary" id="generic-export" disabled>Xuất CSV</button><button class="button secondary" id="generic-report" disabled>Tải báo cáo</button><button class="button ghost" id="generic-clear" disabled>Xóa dữ liệu</button></div>
-      <div class="generic-lab-graph"><h3 id="generic-graph-title">Đồ thị đo</h3><article id="generic-graph" class="graph-card"></article></div>
-      <div class="header-row generic-table-heading"><div><h3>Sổ tay phép đo</h3><p id="generic-table-summary">Chưa ghi phép đo.</p></div></div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><thead><tr><th>STT</th><th id="generic-x-heading">Đại lượng x</th><th id="generic-y-heading">Đại lượng y</th><th>Độ không đảm bảo x</th><th>Độ không đảm bảo y</th><th>Dụng cụ</th></tr></thead><tbody id="generic-table-body"></tbody></table></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><thead><tr><th>STT</th><th id="generic-x-heading">Đại lượng x</th><th id="generic-y-heading">Đại lượng y</th><th>Độ không đảm bảo x</th><th>Độ không đảm bảo y</th><th>Dụng cụ</th></tr></thead><tbody id="generic-table-body"></tbody></table></div></div>
+      <div class="generic-lab-graph"><h3 id="generic-graph-title">Đồ thị đo</h3><article id="generic-graph" class="graph-card"></article></div></div>
     </section><details class="lab-advanced-stations"><summary>Trạm thực hành chuyên sâu · mở rộng, không bắt buộc (lớp 11–12)</summary><div id="advanced-physics-stations"></div></details><div id="student-lab-notebook"></div>`;
 
   const advancedRequested=location.hash.startsWith('#/lab/advanced-')?location.hash.slice('#/lab/advanced-'.length):null;
@@ -104,7 +103,7 @@ export function mount(main, context = {}) {
     const simulationId=button.dataset.openLab||({'lab-open-circuit':'ohms-law','lab-open-gas':'gas-law'})[button.id]||'hooke-law';
     const experiment=LAB_EXPERIMENTS.find(item=>item.id===simulationId);
     if(!experiment)continue;
-    button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true"><img src="/lab-cards/${simulationId}.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span>`);
+    button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true">${cardPicture(`/lab-cards/${simulationId}`)}</span>`);
     const preview=button.querySelector('.lab-card-preview');
     const img=preview?.querySelector('img');
     img?.addEventListener('error',()=>{
@@ -130,7 +129,7 @@ export function mount(main, context = {}) {
     return defaults[type];
   }
   function renderRail(section, state, completeText) {
-    section.querySelector('ol').innerHTML = state.steps.map((step, index) => `<li data-step-state="${step.done ? 'done' : index === state.current ? 'current' : 'todo'}"${index === state.current ? ' aria-current="step"' : ''}><span aria-hidden="true">${step.done ? '✓' : index + 1}</span><strong>${step.title}</strong><small>${step.done ? 'Đã hoàn thành' : index === state.current ? 'Đang làm' : 'Chưa làm'}</small></li>`).join('');
+    section.querySelector('ol').innerHTML = state.steps.map((step, index) => `<li data-step-state="${step.done ? 'done' : index === state.current ? 'current' : 'todo'}"${index === state.current ? ' aria-current="step"' : ''}><span aria-hidden="true">${step.done ? '✓' : index + 1}</span><strong>${step.title}</strong><small class="sr-only">${step.done ? 'Đã hoàn thành' : index === state.current ? 'Đang làm' : 'Chưa làm'}</small></li>`).join('');
     section.querySelector('.lab-guide-hint').textContent = state.complete ? completeText : `Bước ${state.current + 1}: ${state.steps[state.current].hint}`;
   }
   // Guided Lab state is session-only evidence; measurements themselves stay in the existing store.
@@ -187,7 +186,9 @@ export function mount(main, context = {}) {
     const experiment = selectedExperiment();
     const apparatus = main.querySelector('#generic-apparatus');
     liveStage?.destroy();
-    apparatus.innerHTML = `<h3>${experiment.title}</h3><p class="lab-stage-lead">${experiment.description}</p><div id="lab15-scene-host"></div><details class="lab-apparatus-details"><summary>Danh mục dụng cụ thực hành</summary><ul>${experiment.apparatus.map(item => `<li>${item}</li>`).join('')}</ul></details>`;
+    main.querySelector('#generic-lab-title').textContent = experiment.title;
+    main.querySelector('#generic-lab-lead').textContent = experiment.description;
+    apparatus.innerHTML = `<div id="lab15-scene-host"></div><details class="lab-apparatus-details"><summary>Dụng cụ trên bàn</summary><ul>${experiment.apparatus.map(item => `<li>${item}</li>`).join('')}</ul></details>`;
     liveStage = (LAB16_IDS.includes(experiment.id) ? mountLab16Workbench : mountLabLiveStage)(apparatus.querySelector('#lab15-scene-host'), {
       experiment, setup: genericSetup,
       onParameterChange: (key, value) => {

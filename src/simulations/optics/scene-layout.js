@@ -151,11 +151,11 @@ export function resolveOpticsLabels({ geometry, state, scale, screenX, footprint
     BPrime = pickCandidate(bCandidates, 'B′', placed);
   }
 
-  // 4. Screen status label (ẢNH RÕ / ẢNH MỜ): anchored cleanly near the TOP of the screen shaft,
+  // 4. Screen status label (Ảnh rõ / Ảnh mờ): anchored cleanly near the TOP of the screen plate,
   // completely away from the principal axis, A′, B′, and focal points.
   let spotLabel = null;
   if (footprint && footprint.x > 16 && footprint.x < OPTICS_VIEW.width - 10) {
-    const text = footprint.focused ? 'ẢNH RÕ' : 'ẢNH MỜ';
+    const text = footprint.focused ? 'Ảnh rõ' : 'Ảnh mờ';
     const sx = footprint.x;
     const spotCandidates = [
       { x: sx + 12, y: 74, anchor: 'start' },

@@ -1,28 +1,201 @@
-.optics-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(270px,.8fr); gap: 18px; align-items: start; }
-.optics-workbench, .optics-controls { min-width: 0; }
-#optics-scene { display: block; width: 100%; height: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: color-mix(in srgb,var(--primary) 4%,var(--surface)); }
-#optics-scene text { fill: var(--muted); font: 13px var(--font); }
-.optics-axis { stroke: var(--muted); stroke-dasharray: 5 4; }
-.optics-lens { fill: color-mix(in srgb,var(--blue) 20%,transparent); stroke: var(--blue); stroke-width: 3; }
-.optics-ray { stroke: var(--pve-ray); stroke-width: 2.4; fill: none; filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--pve-ray) 25%,transparent)); }
-.optics-ray.secondary { stroke: var(--primary); }
-.optics-ray.virtual { stroke-dasharray: 6 4; }
-.optics-object { stroke: var(--primary); fill: var(--primary); stroke-width: 3; }
-.optics-image { stroke: var(--amber); fill: var(--amber); stroke-width: 3; }
-.optics-focus { stroke: var(--muted); stroke-width: 2; }
-.optics-readouts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--line); }
-.optics-readouts > div { display: flex; flex-direction: column; min-height: 76px; gap: 2px; padding: 10px; background: var(--surface); }
-.optics-readouts span, .optics-readouts small { color: var(--muted); font-size: 12px; }
-.optics-readouts strong { font-size: 18px; font-variant-numeric: tabular-nums; }
-.optics-controls h2 { font-size: 18px; }
-.optics-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; margin: 14px 0; }
-.optics-parameter strong { color: var(--muted); font-size: 13px; }
-.optics-parameter input { grid-column: 1/-1; width: 100%; min-height: 44px; }
-.optics-equation { padding: 12px; border-radius: 8px; color: var(--ink); background: color-mix(in srgb,var(--primary) 8%,var(--surface)); font-size: 14px; }
-.optics-assumption, #optics-status { font-size: 13px; }
-.optics-graph { margin-top: 24px; }
-.optics-graph .graph-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.optics-graph .graph-title h3, .optics-graph .graph-title span, .optics-graph .graph-value { font-size: 13px; }
+/* Thin lens simulation: architectural optical ray construction on a drafting sheet. */
+.optics-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, .74fr);
+}
+.optics-workbench { padding: clamp(14px, 1.5vw, 20px); }
+.optics-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#optics-focus-state { font-size: 14px; font-weight: 600; color: var(--primary); }
+
+.optics-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.optics-quick-actions .button { min-height: 44px; padding: 8px 12px; font-size: 13.5px; }
+.optics-ray-toggle {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* Drafting sheet: warm-white paper in light theme, graphite board in dark theme */
+#optics-scene {
+  --sheet-bg: #f8f6ef;
+  --sheet-halo: #f8f6ef;
+  --sheet-mm: rgba(65, 78, 74, .09);
+  --sheet-cm: rgba(65, 78, 74, .18);
+  --sheet-axis: #3a4542;
+  --sheet-plane: rgba(58, 69, 66, .34);
+  --lens-fill-a: rgba(186, 224, 240, .42);
+  --lens-fill-b: rgba(132, 194, 224, .22);
+  --lens-rim: #2a6a8c;
+  --lens-glint: rgba(255, 255, 255, .82);
+  --ray-1: var(--pve-ray);
+  --ray-2: var(--primary);
+  --ray-3: var(--pve-velocity);
+  --obj-col: #182220;
+  --img-col: var(--pve-force);
+  --screen-fill: #eceae0;
+  --screen-edge: #5a6562;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet-bg);
+  color: var(--ink);
+  user-select: none;
+  touch-action: pan-y;
+}
+body[data-theme='dark'] #optics-scene {
+  --sheet-bg: #171c1b;
+  --sheet-halo: #171c1b;
+  --sheet-mm: rgba(214, 228, 224, .07);
+  --sheet-cm: rgba(214, 228, 224, .16);
+  --sheet-axis: #b8c4c0;
+  --sheet-plane: rgba(214, 228, 224, .30);
+  --lens-fill-a: rgba(128, 198, 224, .22);
+  --lens-fill-b: rgba(84, 152, 180, .10);
+  --lens-rim: #87c4de;
+  --lens-glint: rgba(235, 248, 255, .42);
+  --obj-col: #edf1ef;
+  --screen-fill: #272f2d;
+  --screen-edge: #93a09c;
+}
+#optics-scene text { font: 500 12.5px var(--font); fill: var(--muted); pointer-events: none; }
+.optics-scene-back { fill: var(--sheet-bg); }
+.optics-mm-line { stroke: var(--sheet-mm); stroke-width: .75; }
+.optics-cm-line { stroke: var(--sheet-cm); stroke-width: .9; }
+
+/* Principal axis, engraved scale & lens profile */
+.optics-axis { stroke: var(--sheet-axis); stroke-width: 1.3; }
+.optics-axis-tick { stroke: var(--sheet-axis); stroke-width: .95; opacity: .55; }
+.optics-lens-plane { stroke: var(--sheet-plane); stroke-width: 1; stroke-dasharray: 4 4; }
+.optics-lens-tip { fill: none; stroke: var(--lens-rim); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.optics-lens { fill: url(#optics-glass-grad); stroke: var(--lens-rim); stroke-width: 1.65; }
+.optics-lens-sheen { fill: none; stroke: var(--lens-glint); stroke-width: 1.8; stroke-linecap: round; }
+.optics-lens-rim-hi { fill: none; stroke: var(--lens-glint); stroke-width: 1.1; stroke-linecap: round; opacity: .65; }
+
+.optics-ruler-rule { stroke: var(--line-strong); stroke-width: 1; }
+.optics-ruler line { stroke: var(--muted); stroke-width: 1; }
+#optics-scene .optics-ruler text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+#optics-scene .optics-ruler .optics-ruler-unit { font-weight: 600; }
+
+/* Three restrained construction rays */
+.optics-ray { stroke: var(--ray-1); stroke-width: 1.85; fill: none; stroke-linecap: round; }
+.optics-ray.secondary { stroke: var(--ray-2); }
+.optics-ray.tertiary { stroke: var(--ray-3); }
+.optics-ray.virtual { stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .78; }
+.optics-ray.blocked { stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .30; }
+.optics-ray-arrow { fill: var(--ray-1); stroke: none; pointer-events: none; }
+.optics-ray-arrow.secondary { fill: var(--ray-2); }
+.optics-ray-arrow.tertiary { fill: var(--ray-3); }
+
+/* Object AB, image A′B′, focal marks */
+.optics-object { stroke: var(--obj-col); fill: var(--obj-col); stroke-width: 2.8; stroke-linecap: round; }
+.optics-image-arrow .optics-image { stroke: var(--img-col); fill: var(--img-col); stroke-width: 2.8; stroke-linecap: round; }
+.optics-image-arrow.virtual { opacity: .72; }
+.optics-image-arrow.virtual line.optics-image { stroke-dasharray: 5 4; }
+.optics-image-arrow.virtual polygon.optics-image { fill: none; stroke-width: 1.8; stroke-dasharray: none; }
+
+.optics-focus { stroke: var(--sheet-axis); stroke-width: 1.5; }
+.optics-focus.minor { opacity: .55; stroke-width: 1.1; }
+#optics-scene .optics-point-label,
+#optics-scene .optics-mark-label {
+  font-family: var(--font-science);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--sheet-halo);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+#optics-scene .optics-point-label.image { fill: var(--img-col); }
+#optics-scene .optics-mark-label.minor { opacity: .68; font-size: 12.5px; }
+#optics-scene .optics-vscale-note { font-size: 12px; fill: var(--muted); }
+
+/* Side-view screen plate & projected spot */
+.optics-screen-shaft { fill: var(--screen-fill); stroke: var(--screen-edge); stroke-width: 1.4; }
+.optics-screen-face { stroke: var(--primary); stroke-width: 1.6; opacity: .38; }
+#optics-screen.in-focus .optics-screen-shaft { stroke: var(--primary); stroke-width: 2; }
+#optics-screen.in-focus .optics-screen-face { opacity: .95; }
+.optics-projected-spot { fill: var(--img-col); opacity: .65; stroke: var(--sheet-bg); stroke-width: 1.2; pointer-events: none; }
+#optics-scene .optics-spot-label {
+  font: 600 12.5px var(--font);
+  fill: var(--img-col);
+  paint-order: stroke;
+  stroke: var(--sheet-halo);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+#optics-scene .optics-spot-label.is-focused { fill: var(--primary); }
+
+/* Calm handles */
+.optics-handle-stem { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 3; pointer-events: none; }
+.optics-hit-area { fill: transparent; stroke: transparent; }
+.optics-object-knob,
+.optics-screen-grip { fill: var(--surface); stroke: var(--primary); stroke-width: 2; }
+.optics-focus-knob { fill: var(--surface); stroke: var(--pve-force); stroke-width: 2; }
+.optics-grip-dot { fill: var(--primary); pointer-events: none; }
+.optics-focus-dot { fill: var(--pve-force); pointer-events: none; }
+#optics-scene [data-object-handle],
+#optics-scene [data-screen-handle],
+#optics-scene [data-focus-handle] { cursor: ew-resize; touch-action: none; outline: none; }
+#optics-scene [data-object-handle]:focus-visible .optics-object-knob,
+#optics-scene [data-screen-handle]:focus-visible .optics-screen-grip,
+#optics-scene [data-focus-handle]:focus-visible .optics-focus-knob { stroke: var(--focus); stroke-width: 3; }
+
+/* Presentation scaling */
+#optics-scene.pve-presentation .optics-ruler text { font-size: 13px; }
+#optics-scene.pve-presentation .optics-point-label,
+#optics-scene.pve-presentation .optics-mark-label { font-size: 16px; }
+
+/* Readouts, right controls & graph */
+.optics-gesture-hint { margin: 4px 0 10px; }
+.optics-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 8px;
+}
+.optics-readouts > div { display: flex; flex-direction: column; gap: 2px; }
+
+.optics-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; margin: 10px 0; }
+.optics-parameter strong { color: var(--primary); font-size: 14px; }
+.optics-parameter input { grid-column: 1 / -1; width: 100%; }
+.optics-equation {
+  margin: 14px 0 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.optics-assumption,
+#optics-status { font-size: 13px; line-height: 1.55; margin-top: 8px; }
+.assumptions { margin-top: 10px; font-size: 13px; }
+.assumptions summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ink); }
+
+.optics-graph { margin-top: 20px; }
+.optics-graph .graph-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.optics-graph .graph-title h3,
+.optics-graph .graph-title span,
+.optics-graph .graph-value { font-size: 13px; }
 .optics-graph .graph-svg { display: block; width: 100%; margin-top: 8px; color: var(--blue); }
 .optics-graph .graph-svg text { fill: var(--muted); font: 12px var(--font); }
 .optics-graph .graph-grid { stroke: var(--line); }
@@ -30,74 +203,16 @@
 .optics-graph .graph-line { fill: none; stroke: currentColor; stroke-width: 2; }
 .optics-graph .graph-cursor { stroke: currentColor; opacity: .6; stroke-dasharray: 3 3; }
 .optics-graph .graph-dot { fill: currentColor; }
-@media (max-width: 900px) { .optics-layout { grid-template-columns: 1fr; } }
-/* Deep remake: a fixed, gesture-stable optical bench with independently movable screen. */
-.optics-direct-layout {grid-template-columns:minmax(0,1.55fr) minmax(270px,.72fr);}
-.optics-direct-workbench {padding:18px;}
-.optics-topline {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-#optics-focus-state {font-size:14px;color:var(--primary);}
-.optics-quick-actions {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;}
-.optics-quick-actions .button {min-height:44px;padding:9px 12px;}
-#optics-scene {border-radius:16px;max-height:none;min-height:0;touch-action:pan-y;background:var(--surface-alt);}
-#optics-scene .optics-scene-back {fill:color-mix(in srgb,var(--primary) 9%,var(--surface-alt));}
-#optics-scene .optics-axis {stroke-width:2;}
-#optics-scene .optics-lens {filter:drop-shadow(0 5px 5px color-mix(in srgb,var(--blue) 25%,transparent));}
-#optics-scene .optics-scene-title {font-size:16px;font-weight:750;letter-spacing:.03em;fill:var(--ink);}
-#optics-scene .optics-bottom-label {font-size:14px;fill:var(--ink);font-weight:700;}
-#optics-scene .optics-screen-shaft {fill:color-mix(in srgb,var(--primary) 46%,var(--surface));stroke:var(--primary);stroke-width:2;}
-#optics-scene .optics-screen-base {fill:var(--muted);}
-#optics-scene .optics-screen-grip {fill:var(--primary);stroke:var(--surface);stroke-width:3;}
-#optics-scene #optics-screen.in-focus .optics-screen-shaft {fill:color-mix(in srgb,#40dca8 72%,var(--surface));}
-#optics-scene .optics-hit-area {fill:transparent;stroke:transparent;}
-#optics-scene .optics-object-knob {fill:var(--primary);stroke:var(--surface);stroke-width:3;}
-#optics-scene [data-object-handle],#optics-scene [data-screen-handle] {cursor:ew-resize;touch-action:none;outline:none;}
-#optics-scene [data-object-handle]:focus-visible .optics-object-knob,#optics-scene [data-screen-handle]:focus-visible .optics-screen-grip {stroke-width:6;filter:drop-shadow(0 0 7px var(--primary));}
-#optics-scene .optics-ray.virtual {stroke-dasharray:5 6;opacity:.72;}
-#optics-scene .optics-image {stroke:var(--amber);fill:var(--amber);}
-.optics-gesture-hint {font-size:14px;line-height:1.55;margin:6px 0 14px;}
-@media(max-width:1100px){.optics-direct-layout{grid-template-columns:1fr;}}
-@media(max-width:600px){#optics-object-hit,#optics-screen .optics-hit-area{r:80px;} .optics-direct-workbench{padding:12px;}.optics-quick-actions .button{font-size:12px;}.optics-quick-actions{gap:6px;}.optics-topline strong{font-size:12px;}}
-.optics-ray-toggle{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 8px;color:var(--ink);font-size:14px;cursor:pointer}
-.optics-ray-toggle input{width:18px;height:18px;accent-color:var(--primary)}
-#optics-scene .optics-projected-spot{fill:var(--amber);opacity:.66;stroke:var(--surface);stroke-width:1.5;pointer-events:none}
-#optics-scene .optics-spot-pill{fill:color-mix(in srgb,var(--surface) 92%,transparent);stroke:color-mix(in srgb,var(--amber) 65%,var(--line));stroke-width:1.4;pointer-events:none}
-#optics-scene .optics-spot-pill.is-focused{stroke:var(--primary)}
-#optics-scene .optics-spot-label{fill:var(--amber);font-size:12px;font-weight:800;pointer-events:none}
-#optics-scene .optics-spot-label.is-focused{fill:var(--primary)}
-#optics-scene .optics-vscale-note{font-size:12px;font-weight:750;fill:var(--muted)}
-#optics-scene .optics-point-label,#optics-scene .optics-mark-label{paint-order:stroke;stroke:color-mix(in srgb,var(--surface-alt) 92%,transparent);stroke-width:3.5px;stroke-linejoin:round}
 
-/* 2.5: draggable focal point F changes the focal length directly. */
-#optics-scene .optics-focus-knob {fill:var(--amber);stroke:var(--surface);stroke-width:3;cursor:ew-resize;transition:transform var(--motion-micro) var(--ease-out);}
-#optics-scene [data-focus-handle] {cursor:ew-resize;touch-action:none;outline:none;}
-#optics-scene [data-focus-handle]:hover .optics-focus-knob,#optics-scene [data-focus-handle]:focus-visible .optics-focus-knob {stroke-width:5;filter:drop-shadow(0 0 6px var(--amber));}
-/* Optical bench apparatus: rail with cm scale, riders, posts, lens clamps, AB / A′B′ labels. */
-.optics-rail { fill: color-mix(in srgb,var(--pve-apparatus) 55%,#d8e2e4); stroke: color-mix(in srgb,var(--pve-apparatus) 80%,#000); stroke-width: 1; }
-.optics-rail-groove { stroke: color-mix(in srgb,var(--pve-apparatus) 70%,#000); stroke-width: 1; opacity: .45; }
-.optics-ruler line { stroke: var(--muted); stroke-width: 1.1; }
-#optics-scene .optics-ruler text { font-size: 10.5px; fill: var(--muted); }
-#optics-scene .optics-ruler .optics-ruler-unit { font-weight: 800; }
-.optics-rider { fill: color-mix(in srgb,var(--pve-apparatus) 85%,#000); stroke: var(--surface); stroke-width: 1; }
-.optics-post { stroke: color-mix(in srgb,var(--pve-apparatus) 75%,#000); stroke-width: 3.5; stroke-linecap: round; }
-.optics-lens { fill: color-mix(in srgb,#8fd0ff 30%,transparent); stroke: color-mix(in srgb,var(--blue) 85%,#0b3b66); stroke-width: 2.5; }
-.optics-lens-sheen { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .55; }
-.optics-lens-clamp { fill: color-mix(in srgb,var(--pve-apparatus) 85%,#000); }
-.optics-screen-shaft { fill: #f6f4ec; stroke: color-mix(in srgb,var(--pve-apparatus) 80%,#000); stroke-width: 1.5; }
-#optics-screen.in-focus .optics-screen-shaft { stroke: var(--primary); stroke-width: 2.5; }
-.optics-object { stroke-width: 4; stroke-linecap: round; }
-.optics-ray-arrow { fill: var(--pve-ray); stroke: none; }
-.optics-ray-arrow.secondary { fill: var(--primary); }
-.optics-image-arrow .optics-image { stroke-width: 4; stroke-linecap: round; }
-.optics-image-arrow.virtual { opacity: .62; }
-.optics-image-arrow.virtual line.optics-image { stroke-dasharray: 6 5; }
-.optics-image-arrow.virtual polygon.optics-image { fill: none; stroke-width: 2; stroke-dasharray: none; }
-#optics-scene .optics-point-label { font-weight: 800; font-size: 13px; fill: var(--ink); }
-#optics-scene .optics-point-label.image { fill: color-mix(in srgb,var(--amber) 75%,#4a2a00); }
-#optics-scene .optics-mark-label { font-weight: 800; font-size: 13px; fill: var(--ink); }
-#optics-scene .optics-mark-label.minor, .optics-focus.minor { opacity: .6; font-size: 11px; }
-#optics-scene.pve-presentation .optics-ruler text{font-size:13px}#optics-scene.pve-presentation .optics-point-label,#optics-scene.pve-presentation .optics-mark-label{font-size:16px}
-.optics-ray.blocked{stroke-dasharray:3 6;opacity:.35;filter:none}
-
-/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
-body[data-theme='dark'] #optics-scene .optics-point-label.image{fill:#f2b766}body[data-theme='light'] #optics-scene .optics-spot-label{fill:#8a5200}
-#optics-scene [data-object-handle]:focus-visible .optics-object-knob,#optics-scene [data-screen-handle]:focus-visible .optics-screen-grip{stroke:var(--amber)}
+@media (max-width: 1050px) {
+  .optics-layout { grid-template-columns: minmax(0, 1fr); }
+  .optics-layout > :nth-child(2) { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .optics-workbench { padding: 12px; }
+  .optics-quick-actions { gap: 6px; }
+  .optics-quick-actions .button { font-size: 12.5px; padding: 8px 10px; }
+  .optics-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .optics-readouts > div:nth-child(odd) { border-left: 0; }
+  .optics-readouts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}

@@ -1,5 +1,6 @@
+import '../styles/library.css';
 import { categories } from '../data/curriculum.js';
-import { icon, escapeHtml } from '../app/icons.js';
+import { cardPicture, icon, escapeHtml } from '../app/icons.js';
 import { summarizeSimulations } from '../data/simulation-stats.js';
 
 function simulationIllustration(simulation) {
@@ -218,23 +219,28 @@ function formatGradeRange(items) {
   return grades.length === 1 ? `Lớp ${grades[0]}` : `Lớp ${grades[0]} – ${grades[grades.length - 1]}`;
 }
 
-function renderSimulationCard(simulation, topicTitle) {
+function renderSimulationCard(simulation, { featured = false } = {}) {
   const ready = simulation.status === 'available';
   const badge = ready ? '' : '<span class="status-badge planned">Dự kiến</span>';
-  const action = ready
-    ? `<a class="simulation-open-link button primary full-width" href="#/simulation/${simulation.id}"><span class="simulation-open-label">Mở mô phỏng</span><span class="simulation-open-arrow" aria-hidden="true">→</span></a>`
-    : '<p class="planned-label">Dự kiến phát triển trong các phiên bản tiếp theo</p>';
-
-  return `<article class="simulation-card ${ready ? 'ready' : ''}">
-    <div class="simulation-art art-${simulation.category}">${simulationIllustration(simulation)}${ready ? `<img class="simulation-photo" src="/sim-cards/${simulation.id}.webp" width="640" height="360" loading="lazy" decoding="async" alt="">` : ''}${badge}</div>
+  const concepts = simulation.concepts?.length
+    ? `<span class="simulation-concepts"> · ${escapeHtml(simulation.concepts.join(', '))}</span>`
+    : '';
+  const inner = `
+    <div class="simulation-art art-${simulation.category}">${simulationIllustration(simulation)}${ready ? cardPicture(`/sim-cards/${simulation.id}`, 'simulation-photo') : ''}${badge}</div>
     <div class="simulation-body">
-      <p class="eyebrow">${escapeHtml(topicTitle)} · LỚP ${simulation.grade}</p>
-      <h3>${escapeHtml(simulation.title)}</h3>
-      <p class="simulation-summary">${escapeHtml(simulation.description)}</p>
-      <div class="concepts">${simulation.concepts.map(concept => `<span>${escapeHtml(concept)}</span>`).join('')}</div>
-      ${action}
-    </div>
-  </article>`;
+      <div class="simulation-meta">
+        <h3>${escapeHtml(simulation.title)}</h3>
+        <small class="simulation-grade">Lớp ${simulation.grade}</small>
+      </div>
+      <p class="simulation-summary">${escapeHtml(simulation.description)}${concepts}</p>
+      ${ready ? '' : '<p class="planned-label">Dự kiến phát triển trong phiên bản tiếp theo.</p>'}
+    </div>`;
+
+  const classes = `simulation-card${ready ? ' ready' : ''}${featured ? ' featured' : ''}`;
+  if (ready) {
+    return `<a class="${classes}" href="#/simulation/${simulation.id}">${inner}</a>`;
+  }
+  return `<article class="${classes}">${inner}</article>`;
 }
 
 export function mount(main, { registry }) {
@@ -244,11 +250,11 @@ export function mount(main, { registry }) {
     sessionStorage.removeItem('physicslab.library.category');
   } catch { /* Optional filter preference. */ }
   const readyCount = summarizeSimulations(registry.all()).available;
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">HỌC BẰNG THỬ NGHIỆM</p><h1>Thư viện mô phỏng</h1><p>Chạm vào hiện tượng. Nhìn thấy quy luật.</p></div><span class="version-pill">${readyCount} mô phỏng sẵn sàng</span></div><div class="library-toolbar"><label class="search-field">${icon('search')}<input type="search" id="search" placeholder="Tìm hiện tượng, khái niệm…" aria-label="Tìm mô phỏng"></label><label class="grade-filter">Lớp <select id="grade" aria-label="Lọc theo lớp"><option value="all">Tất cả</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label><label class="available-filter"><input id="available" type="checkbox"> Chỉ mô phỏng sẵn sàng</label></div><div class="filter-tabs" role="group" aria-label="Lọc lĩnh vực">${categories.map(c => `<button data-filter="${c.id}" class="filter-tab">${icon(c.icon)}${escapeHtml(c.title)}</button>`).join('')}</div><p class="library-count" role="status" id="result-count"></p><div class="library-groups" id="library-results"></div><p class="scope-note">${readyCount} mô phỏng tương tác đã sẵn sàng, thuộc các lĩnh vực Cơ học, Sóng, Điện từ học, Quang học và Nhiệt học. Các mô phỏng hoạt động dựa trên mô hình Vật lý có kiểm chứng và nêu rõ giả định.</p>`;
+  main.innerHTML = `<div class="page-heading"><div><h1>Thư viện mô phỏng</h1><p>Chọn hiện tượng để thay đổi thông số và quan sát quy luật trực tiếp.</p></div><span class="version-pill">${readyCount} mô phỏng sẵn sàng</span></div><div class="library-controls"><div class="library-toolbar"><label class="search-field">${icon('search')}<input type="search" id="search" placeholder="Tìm hiện tượng, khái niệm…" aria-label="Tìm mô phỏng"></label><label class="grade-filter">Lớp <select id="grade" aria-label="Lọc theo lớp"><option value="all">Tất cả</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label><label class="available-filter"><input id="available" type="checkbox"> Chỉ mô phỏng sẵn sàng</label><p class="library-count" role="status" id="result-count"></p></div><div class="filter-tabs" role="group" aria-label="Lọc lĩnh vực">${categories.map(c => `<button type="button" data-filter="${c.id}" class="filter-tab">${escapeHtml(c.title)}</button>`).join('')}</div></div><div class="library-groups" id="library-results"></div><p class="scope-note">${readyCount} mô phỏng tương tác thuộc Cơ học, Sóng, Điện học, Từ trường, Quang học và Nhiệt học, xây dựng trên mô hình Vật lý có nêu rõ giả định.</p>`;
 
   const topicCategories = categories.filter(c => c.id !== 'all');
 
-  function render(animate = true) {
+  function render() {
     const normalize = text => text.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     const query = normalize(main.querySelector('#search').value);
     const grade = main.querySelector('#grade').value;
@@ -266,8 +272,6 @@ export function mount(main, { registry }) {
     main.querySelector('#result-count').textContent = `${items.length} kết quả · ${items.filter(simulation => simulation.status === 'available').length} sẵn sàng`;
 
     const results = main.querySelector('#library-results');
-    // Typing re-renders on every keystroke; only filter changes replay the card entrance.
-    results.classList.toggle('no-enter', !animate);
 
     if (!items.length) {
       results.innerHTML = '<div class="empty-state"><h2>Chưa có kết quả phù hợp</h2><p>Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p><button class="button secondary" id="clear-filters">Xóa bộ lọc</button></div>';
@@ -287,21 +291,18 @@ export function mount(main, { registry }) {
 
     results.innerHTML = groups.map(({ topic, items: groupItems }) => {
       const gradeLabel = formatGradeRange(groupItems);
+      const hasFeatured = groupItems.length >= 3;
       return `<section class="library-topic-group" data-topic="${topic.id}" aria-labelledby="topic-${topic.id}">
         <header class="library-topic-header">
-          <div class="library-topic-heading">
-            <span class="library-topic-icon" aria-hidden="true">${icon(topic.icon)}</span>
-            <h2 id="topic-${topic.id}">${escapeHtml(topic.title)}</h2>
-            <span class="library-topic-grade">${escapeHtml(gradeLabel)}</span>
-          </div>
-          <span class="library-topic-count">${groupItems.length} mô phỏng</span>
+          <h2 id="topic-${topic.id}">${escapeHtml(topic.title)}</h2>
+          <p class="library-topic-meta">${escapeHtml(gradeLabel)} · ${groupItems.length} mô phỏng</p>
         </header>
-        <div class="simulation-grid${animate ? '' : ' no-enter'}">${groupItems.map(simulation => renderSimulationCard(simulation, topic.title)).join('')}</div>
+        <div class="simulation-grid">${groupItems.map((simulation, index) => renderSimulationCard(simulation, { featured: hasFeatured && index === 0 })).join('')}</div>
       </section>`;
     }).join('');
   }
 
   main.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { category = button.dataset.filter; render(); }));
-  for (const id of ['search', 'grade', 'available']) main.querySelector(`#${id}`).addEventListener('input', () => render(id !== 'search'));
+  for (const id of ['search', 'grade', 'available']) main.querySelector(`#${id}`).addEventListener('input', () => render());
   render();
 }

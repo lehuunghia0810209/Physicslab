@@ -1,118 +1,46 @@
+/* Design language: docs/DESIGN.md */
 :root {
-  --ink: #183a40; --muted: #647b7d; --primary: #176a60; --primary-dark: #104d46;
-  --mint: #a1e8ce; --bg: #f6f8f7; --surface: #fff; --surface-alt: #eef5f2; --line: #e2e9e6;
-  --amber: #a05d18; --blue: #356baf; --purple: #8553b0;
-  --pve-force: #e39a31; --pve-friction: #6f91d8; --pve-velocity: #268f7e;
-  --pve-field: #7d62b3; --pve-ray: #db7b43; --pve-measurement: #176a60; --pve-highlight: #f0b84f;
-  --pve-positive: #c94f45; --pve-negative: #356baf; --pve-apparatus: #496a70; --pve-grid: #b9cbc7; --pve-focus: #126fbd;
-  --radius: 16px; --shadow: var(--elevation-1);
-  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  /* 2.5 depth + motion tokens (UI chrome only; physics motion uses simulation time). */
-  --elevation-1: 0 1px 2px #123b4214, 0 2px 6px #123b420f;
-  --elevation-2: 0 2px 4px #123b420f, 0 8px 22px #123b4214;
-  --elevation-3: 0 6px 12px #123b4212, 0 18px 44px #123b421c;
-  --elevation-inset: inset 0 1px 2px #123b420d;
-  /* Motion scale: fast = press feedback, normal = hover/toggle, slow = panels, page = route entrance. */
-  --motion-fast: 140ms; --motion-normal: 220ms; --motion-slow: 320ms; --motion-page: 380ms;
-  --ease-standard: cubic-bezier(.2,0,0,1); --ease-emphasized: cubic-bezier(.22,1.2,.36,1);
-  --motion-stagger: 35ms; --motion-micro: var(--motion-normal); --motion-panel: var(--motion-slow);
+  /* Enamel-grey ramp */
+  --bg: #eceeed; --surface: #f8f9f8; --surface-alt: #e1e5e3; --line: #c9d0cd; --line-strong: #8f9a96;
+  --ink: #151c1b; --muted: #505b58;
+  --primary: #0b5c50; --primary-dark: #084439;
+  --button-bg: #0b5c50; --button-hover: #084439; --button-ink: #fff;
+  /* The pointer of every scale. Never a button, never a warning. */
+  --needle: #d5381a;
+  --mint: #cfe3dc; --amber: #8a4b0c; --blue: #1f58a6; --purple: #6d3aa3;
+  --pve-force: #b45309; --pve-friction: #b3261e; --pve-velocity: #1f58a6;
+  --pve-field: #6d3aa3; --pve-ray: #c2500f; --pve-measurement: #0b5c50; --pve-highlight: #d9a321;
+  --pve-positive: #c2321f; --pve-negative: #22559c; --pve-apparatus: #55605e; --pve-grid: #c3cbc8; --pve-focus: #0b63c4;
+  --focus: #0b63c4;
+  --radius: 5px; --radius-s: 3px;
+  --font: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --font-science: 'STIX Two Text', 'Cambria', 'Times New Roman', serif;
+  /* Interface parts lie flat; only overlays float. */
+  --shadow: none; --shadow-hover: none; --elevation-1: none; --elevation-2: none;
+  --elevation-3: 0 1px 2px #0b12111f, 0 18px 48px #0b121133;
+  --elevation-inset: none;
+  --stage-border: var(--line);
+  /* fast = press, normal = hover and toggle, slow = panels. Physics motion uses simulation time. */
+  --motion-fast: 120ms; --motion-normal: 160ms; --motion-slow: 240ms; --motion-page: 200ms; --motion-stagger: 0ms;
+  --ease-standard: cubic-bezier(.2,0,0,1); --ease-emphasized: var(--ease-standard);
+  --motion-micro: var(--motion-normal); --motion-panel: var(--motion-slow);
   --ease-out: var(--ease-standard); --ease-in-out: cubic-bezier(.65,0,.35,1);
 }
-/* Surface tiers: page background → elevated cards/panels → floating toolbars/overlays.
-   Declared on body, where the theme is applied, so they derive from the active theme's colours
-   (a custom property computed on :root would keep the light --surface in dark mode). */
-body { --surface-floating: color-mix(in srgb, var(--surface) 94%, transparent); }
-@media (prefers-reduced-motion: reduce) { :root { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; --motion-page: 0ms; --motion-stagger: 0ms; } }
+body { --surface-floating: var(--surface); }
+@media (prefers-reduced-motion: reduce) { :root { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; --motion-page: 0ms; } }
 
 body[data-theme='dark'] {
   color-scheme: dark;
-  --ink: #ebf6f8; --muted: #a8bfc2; --primary: #72d7c7; --primary-dark: #4bb5a5;
-  --mint: #7fd4ba; --bg: #0f1b1d; --surface: #172327; --surface-alt: #203439; --line: #2a3b3f;
-  --amber: #f4b76a; --blue: #8cb9ff; --purple: #c9a1ff;
-  --pve-force: #ffd080; --pve-friction: #a8c3ff; --pve-velocity: #7de0cc;
-  --pve-field: #d1b4ff; --pve-ray: #ffb38c; --pve-measurement: #83e3d2; --pve-highlight: #ffd36e;
-  --pve-positive: #ff8d82; --pve-negative: #8cb9ff; --pve-apparatus: #b9d0d4; --pve-grid: #42575b; --pve-focus: #9bcbff;
-  --shadow: 0 3px 24px rgba(0, 0, 0, 0.35);
-  --elevation-1: 0 1px 2px #0006, 0 2px 6px #0004;
-  --elevation-2: 0 2px 4px #0005, 0 8px 22px #0006;
-  --elevation-3: 0 6px 12px #0005, 0 18px 44px #0008;
-  --elevation-inset: inset 0 1px 2px #0005;
+  --bg: #141817; --surface: #1c2120; --surface-alt: #272e2c; --line: #38413e; --line-strong: #6f7b77;
+  --ink: #edf1ef; --muted: #a8b3af;
+  --primary: #74cdbb; --primary-dark: #98dfd0;
+  --button-bg: #74cdbb; --button-hover: #98dfd0; --button-ink: #06201b;
+  --needle: #ff6b45;
+  --mint: #24423b; --amber: #f0b36b; --blue: #8fbcff; --purple: #cba6ff;
+  --pve-force: #ffb45c; --pve-friction: #ff8f85; --pve-velocity: #8fbcff;
+  --pve-field: #cba6ff; --pve-ray: #ffac7d; --pve-measurement: #74cdbb; --pve-highlight: #ffd36e;
+  --pve-positive: #ff8d82; --pve-negative: #8cb9ff; --pve-apparatus: #a8b3af; --pve-grid: #3b4542; --pve-focus: #9bcbff;
+  --focus: #9bcbff;
+  --elevation-3: 0 0 0 1px #38413e, 0 18px 48px #000a;
 }
-
-body[data-theme='dark'] .sidebar,
-body[data-theme='dark'] .topbar,
-body[data-theme='dark'] .panel,
-body[data-theme='dark'] .simulation-card,
-body[data-theme='dark'] .search-field,
-body[data-theme='dark'] .grade-filter select,
-body[data-theme='dark'] .filter-tab,
-body[data-theme='dark'] .stat-card,
-body[data-theme='dark'] .continue-card,
-body[data-theme='dark'] .activity-card,
-body[data-theme='dark'] .category-card,
-body[data-theme='dark'] .viewport-panel,
-body[data-theme='dark'] .control-panel,
-body[data-theme='dark'] .graph-card,
-body[data-theme='dark'] .measurement-strip > div,
-body[data-theme='dark'] .number-unit,
-body[data-theme='dark'] .theme-toggle {
-  background: var(--surface);
-  border-color: var(--line);
-}
-
-body[data-theme='dark'] .brand-mark,
-body[data-theme='dark'] .nav-link.active,
-body[data-theme='dark'] .status-badge.available,
-body[data-theme='dark'] .theme-toggle {
-  color: var(--ink);
-}
-
-body[data-theme='dark'] .button.secondary,
-body[data-theme='dark'] .button.ghost,
-body[data-theme='dark'] .preset,
-body[data-theme='dark'] .filter-tab,
-body[data-theme='dark'] .theme-toggle {
-  color: var(--ink);
-  background: var(--surface);
-}
-
-body[data-theme='dark'] .simulation-art,
-body[data-theme='dark'] .continue-art,
-body[data-theme='dark'] .category-icon,
-body[data-theme='dark'] .discovery-note {
-  background-color: rgba(114, 215, 199, 0.09);
-}
-
-body[data-theme='dark'] .hero-card { background: linear-gradient(135deg, #153e43, #10242f); }
-body[data-theme='dark'] .activity-empty .icon,
-body[data-theme='dark'] .continue-art,
-body[data-theme='dark'] .category-icon,
-body[data-theme='dark'] .sim-card .icon {
-  color: var(--primary);
-}
-
-
-body[data-theme='dark'] .simulation-art {
-  background-color: #203338;
-  --art-grid: rgba(174, 230, 208, 0.085);
-  --art-guide: rgba(214, 241, 233, 0.34);
-  --art-stroke: #9fe3c8;
-  --art-accent: #d2fff0;
-  --art-accent-fill: rgba(146, 227, 197, 0.34);
-  --art-fill-start: rgba(90, 188, 155, 0.42);
-  --art-fill-end: rgba(50, 115, 98, 0.32);
-}
-body[data-theme='dark'] .art-waves { --art-stroke: #9bc2ff; --art-accent: #d2e7ff; --art-accent-fill: rgba(134, 173, 255, 0.34); }
-body[data-theme='dark'] .art-electricity { --art-stroke: #f2cf77; --art-accent: #ffeeb4; --art-accent-fill: rgba(240, 193, 76, 0.34); }
-body[data-theme='dark'] .art-magnetism { --art-stroke: #d0b3ff; --art-accent: #eedbff; --art-accent-fill: rgba(172, 122, 255, 0.34); }
-body[data-theme='dark'] .art-optics { --art-stroke: #efb29a; --art-accent: #ffd4c6; --art-accent-fill: rgba(231, 154, 120, 0.34); }
-body[data-theme='dark'] .art-thermal { --art-stroke: #8fdbe5; --art-accent: #cef7fb; --art-accent-fill: rgba(102, 205, 222, 0.34); }
-body[data-theme='dark'] .status-badge { background: rgba(15, 30, 33, 0.88); color: #d2e7e2; border-color: rgba(184, 226, 214, 0.18); }
-body[data-theme='dark'] .status-badge.available { background: rgba(190, 252, 224, 0.14); color: #dffff0; border-color: rgba(145, 235, 201, 0.34); }
-body[data-theme='dark'] .simulation-card:hover { box-shadow: 0 16px 30px rgba(0,0,0,.32); }
-body[data-theme='dark'] .nav-link:hover { background: #1e2e32; }
-body[data-theme='dark'] .nav-link.active { background: #25413f; color: #ddfbf2; }
-body[data-theme='dark'] .avatar { background: #25413f; color: #d8f6ee; }
-body[data-theme='dark'] .lab-topic-chip[aria-pressed=true],
-body[data-theme='dark'] .advanced-tabs button[aria-pressed=true],
-body[data-theme='dark'] .lesson-mode button[aria-pressed=true] { color: #102b2d; }
+html:has(body[data-theme='dark']) { color-scheme: dark; }

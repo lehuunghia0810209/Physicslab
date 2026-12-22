@@ -1,5 +1,7 @@
 import '../styles/circuit-workbench.css';
 import { BENCH_PARTS, makeBenchPreset, sanitizeBench, solveBench } from '../core/circuit-workbench.js';
+import { apparatusMarkup } from '../engines/apparatus.js';
+import { computeBulbVisual, computeWireFlowMarkers } from '../simulations/electricity/circuit-visuals.js';
 import { holdTouchOnHandles } from '../core/svg-touch-target.js';
 
 import { CIRCUIT_SAMPLES_KEY as STORAGE } from '../core/notebook-report.js';
@@ -31,30 +33,47 @@ function route(bench, a, b) {
 }
 
 const idSafe = name => `cwb-${name}`;
-function symbol(part, solved) {
-  const curr = Math.abs(solved.currents[part.id] || 0);
-  const power = solved.powers[part.id] || 0;
-  const lum = part.type === 'bulb' ? clamp(power / 3.5, 0, 1) : 0;
-  const lit = lum > .015;
-  const lead = '<path d="M-50 0H-28 M28 0H50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>';
-  const body = {
-    battery: `${lead}<rect x="-30" y="-26" width="60" height="52" rx="12" class="cwb-device cwb-battery"/><path d="M-28 0H-6 M6 0H28" stroke="var(--cwb-stroke)" stroke-width="3"/><path d="M-6 -18V18" stroke="var(--cwb-stroke)" stroke-width="3" stroke-linecap="round"/><path d="M6 -9V9" stroke="var(--cwb-stroke)" stroke-width="7"/><text x="-17" y="-9" text-anchor="middle" class="cwb-pole">+</text><text x="17" y="-9" text-anchor="middle" class="cwb-pole">−</text>`,
-    bulb: `${lead}<circle r="30" fill="${lit ? '#ffde75' : 'var(--cwb-fill)'}" stroke="${lit ? '#f6ac36' : 'var(--cwb-stroke)'}" stroke-width="4"/><circle r="${34 + lum * 18}" fill="#f6bf48" opacity="${lum * .18}"/><path d="M-15 -15L15 15M15 -15L-15 15" stroke="${lit ? '#a65608' : 'var(--cwb-stroke)'}" stroke-width="3" stroke-linecap="round"/>`,
-    resistor: `${lead}<rect x="-30" y="-20" width="60" height="40" rx="10" class="cwb-device cwb-resistor"/><path d="M-28 0H-20 M20 0H28" stroke="var(--cwb-stroke)" stroke-width="3"/><rect x="-20" y="-8" width="40" height="16" fill="none" stroke="var(--cwb-stroke)" stroke-width="3"/>`,
-    switch: `<path d="M-50 0H-22 M22 0H50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="-22" r="7" class="cwb-switch-tip"/><circle cx="22" r="7" class="cwb-switch-tip"/><path d="M-22 0 L18 ${part.closed ? 0 : -22}" fill="none" stroke="${part.closed ? '#18ad81' : '#f4a35a'}" stroke-width="7" stroke-linecap="round"/><circle cx="-22" r="4" fill="var(--cwb-fill)"/>`,
-    ammeter: `${lead}<circle r="31" class="cwb-device cwb-meter"/><text text-anchor="middle" dominant-baseline="central" font-size="31" font-weight="800" fill="var(--cwb-stroke)">A</text>`,
-    voltmeter: `${lead}<circle r="31" class="cwb-device cwb-meter"/><text text-anchor="middle" dominant-baseline="central" font-size="31" font-weight="800" fill="var(--cwb-stroke)">V</text>`
-  }[part.type];
-  const vertical = part.rotation === 90;
+const lead = d => `<path d="${d}" class="cwb-lead"/>`;
+/** Standard circuit-diagram symbols, as in the textbook. */
+function schematic(part) {
+  const straight = '<path d="M-50 0H-28 M28 0H50"/>';
+  const meter = letter => `${straight}<circle r="28" class="cwb-device"/><text text-anchor="middle" y="10" class="cwb-letter" transform="rotate(${-part.rotation})">${letter}</text>`;
+  return `<g class="cwb-symbol">${{
+    battery: '<path d="M-50 0H-7 M7 0H50 M-7 -24V24"/><path d="M7 -12V12" stroke-width="8"/><text x="-22" y="-12" text-anchor="middle" class="cwb-pole">+</text><text x="24" y="-12" text-anchor="middle" class="cwb-pole">−</text>',
+    bulb: `${straight}<circle r="28" class="cwb-device cwb-bulb"/><path d="M-20 -20L20 20M20 -20L-20 20"/>`,
+    resistor: `<path d="M-50 0H-32 M32 0H50"/><rect x="-32" y="-13" width="64" height="26" class="cwb-device"/>`,
+    switch: `<path d="M-50 0H-22 M22 0H50 M-22 0L${part.closed ? '22 0' : '18 -24'}"/><circle cx="-22" r="4" class="cwb-dot"/><circle cx="22" r="4" class="cwb-dot"/>`,
+    ammeter: meter('A'), voltmeter: meter('V')
+  }[part.type]}</g>`;
+}
+/** Rendered instruments. Lamps, switches and meters stay upright when the part is turned; only their leads move. */
+function photograph(part, solved) {
+  const turned = part.rotation === 90, side = turned ? `${lead('M0 -50C-52 -50 -58 -6 -42 6')}${lead('M0 50C52 50 58 14 42 6')}` : '';
+  const upright = image => `<g transform="rotate(${-part.rotation})">${side}${image}</g>`;
+  if (part.type === 'battery') return apparatusMarkup('battery', 0, 0, { scaleX: -0.84, scaleY: 0.84 });
+  if (part.type === 'resistor') return apparatusMarkup('resistor', 0, 0, { scale: 0.84 });
+  if (part.type === 'switch') return upright(apparatusMarkup(part.closed ? 'switch-closed' : 'switch-open', 0, 0, { scale: 0.84 }));
+  if (part.type === 'bulb') {
+    const { lit, level } = computeBulbVisual(solved.powers[part.id] || 0), leads = turned ? side : `${lead('M-50 0C-46 22 -40 26 -28 26')}${lead('M50 0C46 22 40 26 28 26')}`;
+    return `<g transform="rotate(${-part.rotation})">${lit ? `<circle cy="-16" r="${(46 + level * 70).toFixed(0)}" fill="url(#cwb-light)" opacity="${(0.35 + level * 0.65).toFixed(2)}"/>` : ''}${leads}${apparatusMarkup('bulb-off', 0, 4)}${lit ? apparatusMarkup('bulb-on', 0, 4, { attrs: `opacity="${(0.3 + level * 0.7).toFixed(2)}"` }) : ''}</g>`;
+  }
+  const amp = part.type === 'ammeter', value = Math.abs((amp ? solved.currents : solved.voltages)[part.id] || 0);
+  const range = (amp ? [0.01, 0.1, 1, 3, 10, 30] : [1, 3, 10, 30, 100]).find(limit => value <= limit) || value;
+  const ticks = Array.from({ length: 11 }, (_, i) => { const u = (-60 + i * 12) * Math.PI / 180, r = i % 5 ? 25 : 22; return `M${(r * Math.sin(u)).toFixed(1)} ${(10 - r * Math.cos(u)).toFixed(1)}L${(30 * Math.sin(u)).toFixed(1)} ${(10 - 30 * Math.cos(u)).toFixed(1)}`; }).join('');
+  return upright(`${apparatusMarkup('panel-meter', 0, 0, { scale: 0.92 })}<path d="${ticks}" stroke="#26302e" stroke-width="1.2"/><path d="M0 10V-18" stroke="#d5381a" stroke-width="2.2" stroke-linecap="round" transform="rotate(${(-60 + 120 * value / range).toFixed(1)} 0 10)"/><circle cy="10" r="3" fill="#26302e"/><text y="31" text-anchor="middle" font-size="15" class="cwb-face">${amp ? 'A' : 'V'}</text>`);
+}
+function symbol(part, solved, diagram) {
+  const curr = Math.abs(solved.currents[part.id] || 0), vertical = part.rotation === 90, bulb = part.type === 'bulb';
   const annotation = part.type === 'battery' ? `${fmt(part.value, 1)} V`
-    : part.type === 'resistor' || part.type === 'bulb' ? `${fmt(part.value, 1)} Ω`
+    : part.type === 'resistor' || bulb ? `${fmt(part.value, 1)} Ω`
       : part.type === 'switch' ? (part.closed ? 'Đã đóng' : 'Đang mở')
         : part.type === 'ammeter' ? `${fmt(curr * 1000, 2)} mA`
           : `${fmt(Math.abs(solved.voltages[part.id]), 2)} V`;
+  const x = vertical ? -70 : 0, anchor = vertical ? 'end' : 'middle';
+  const port = i => { const cx = i ? 50 : -50; return `<circle class="cwb-port-hit" data-terminal="${esc(part.id)}:${i ? 'b' : 'a'}" cx="${cx}" cy="0" r="24" tabindex="0" role="button" aria-label="Cực ${i ? 2 : 1} của ${BENCH_PARTS[part.type].label}"/><circle class="cwb-port" cx="${cx}" cy="0" r="${diagram ? 5 : 8}" pointer-events="none"/>`; };
   return `<g class="cwb-part" data-id="${esc(part.id)}" transform="translate(${part.x},${part.y})">
-    <g transform="rotate(${part.rotation})">${body}<rect data-move-part="${esc(part.id)}" x="-31" y="-34" width="62" height="68" rx="14" fill="transparent" stroke="none" tabindex="0" role="button" class="cwb-part-hit" aria-label="${BENCH_PARTS[part.type].label} ${annotation}. Enter: chọn để xem số đo${part.type === 'switch' ? ', Space: đóng/mở' : ''}, Delete: xóa"/>
-      ${['a', 'b'].map((side, i) => `<circle class="cwb-port-hit" data-terminal="${esc(part.id)}:${side}" cx="${i ? 50 : -50}" cy="0" r="24" tabindex="0" role="button" aria-label="Cực ${side === 'a' ? '1' : '2'} của ${BENCH_PARTS[part.type].label}"/><circle class="cwb-port" cx="${i ? 50 : -50}" cy="0" r="12" pointer-events="none"/><circle cx="${i ? 50 : -50}" cy="0" r="4" pointer-events="none" fill="var(--cwb-stroke)"/>`).join('')}
-    </g><text x="${vertical ? -65 : 0}" y="${vertical ? -9 : part.type === 'bulb' ? -50 : -47}" text-anchor="${vertical ? 'end' : 'middle'}" class="cwb-part-name">${BENCH_PARTS[part.type].label}</text><text x="${vertical ? -65 : 0}" y="${vertical ? 13 : part.type === 'bulb' ? 59 : 52}" text-anchor="${vertical ? 'end' : 'middle'}" class="cwb-part-number">${annotation}</text></g>`;
+    <g transform="rotate(${part.rotation})">${diagram ? schematic(part) : photograph(part, solved)}<rect data-move-part="${esc(part.id)}" x="-31" y="-34" width="62" height="68" rx="4" fill="transparent" stroke="none" tabindex="0" role="button" class="cwb-part-hit" aria-label="${BENCH_PARTS[part.type].label} ${annotation}. Enter: chọn để xem số đo${part.type === 'switch' ? ', Space: đóng/mở' : ''}, Delete: xóa"/>${port(0)}${port(1)}</g>
+    <text x="${x}" y="${vertical ? -6 : -58}" text-anchor="${anchor}" class="cwb-part-name">${BENCH_PARTS[part.type].label}</text><text x="${x}" y="${vertical ? 18 : 60}" text-anchor="${anchor}" class="cwb-part-number">${annotation}</text>${bulb && curr > 1e-6 ? `<text x="${x}" y="${vertical ? 42 : 83}" text-anchor="${anchor}" class="cwb-part-power"><tspan class="cwb-quantity">P</tspan> = ${fmt(solved.powers[part.id], 2)} W</text>` : ''}</g>`;
 }
 
 /** Mount an independent workbench without destroying existing lab sessions. */
@@ -67,45 +86,49 @@ export function mountCircuitWorkbench(host, options = {}) {
   let selected = null, pending = null, play = true, counter = 1, gesture = null;
   const controller = new AbortController();
   const signal = controller.signal;
+  const toolImage = key => ({ battery: 'battery', bulb: 'bulb-off', resistor: 'resistor', switch: 'switch-open' })[key] || 'panel-meter';
   host.innerHTML = `<section class="cwb" aria-label="Bàn lắp mạch điện tương tác">
-    <header class="cwb-heading"><div><span class="cwb-eyebrow">VIRTUAL LAB / ĐIỆN HỌC</span><h2>Hãy tự lắp một mạch điện.</h2><p>Chọn linh kiện, đặt lên bàn, <strong>chạm hai đầu nối</strong> để kéo dây. Mạch sáng lên khi bạn lắp đúng.</p></div><span class="cwb-chip">DC · Mô hình lí tưởng</span></header>
-    <div class="cwb-templates" role="group" aria-label="Bài thực hành mẫu"><span>Bắt đầu với:</span><button id="cwb-preset-series" data-preset="series" aria-pressed="true">● Mạch nối tiếp</button><button id="cwb-preset-parallel" data-preset="parallel" aria-pressed="false">◎ Mạch song song</button><button id="cwb-preset-empty" data-preset="empty" aria-pressed="false">＋ Bàn trống</button></div>
+    <header class="cwb-heading"><div><h2>Lắp mạch điện</h2><p>Kéo linh kiện vào bàn, chạm hai đầu nối để nối dây. Mạch kín thì đèn sáng.</p></div>
+    <div class="cwb-templates" role="group" aria-label="Bài thực hành mẫu"><button type="button" id="cwb-preset-series" data-preset="series" aria-pressed="true">Mạch nối tiếp</button><button type="button" id="cwb-preset-parallel" data-preset="parallel" aria-pressed="false">Mạch song song</button><button type="button" id="cwb-preset-empty" data-preset="empty" aria-pressed="false">Bàn trống</button></div></header>
     <div class="cwb-layout">
       <div class="cwb-main">
         <div class="cwb-toolbox" role="group" aria-label="Khay dụng cụ">
-          <span class="cwb-tool-title">Khay dụng cụ <small>Chạm để thêm · Hoặc kéo vào bàn</small></span>
-          ${Object.entries(BENCH_PARTS).map(([key, item]) => `<button type="button" data-add-part="${key}" draggable="true" class="cwb-tool"><span class="cwb-tool-icon">${item.icon}</span><span>${item.label}</span><span aria-hidden="true" class="cwb-plus">+</span></button>`).join('')}
+          ${Object.entries(BENCH_PARTS).map(([key, item]) => `<button type="button" data-add-part="${key}" draggable="true" class="cwb-tool"><span class="cwb-tool-icon"><img src="/kit/${toolImage(key)}.webp" alt="" draggable="false">${key.endsWith('meter') ? `<b>${key === 'ammeter' ? 'A' : 'V'}</b>` : ''}</span><span>${item.label}</span></button>`).join('')}
         </div>
-        <div class="cwb-stage-head"><span><span class="cwb-live-dot"></span> BÀN THỰC HÀNH</span><div><button type="button" data-play>Ⅱ Dừng hiệu ứng</button><button type="button" data-clear-wires>Xóa dây</button><button type="button" data-fit>Đặt lại mẫu</button><button type="button" data-zoom aria-pressed="false" class="cwb-zoom">⤢ Xem toàn bàn</button></div></div>
-        <div class="cwb-stage-shell"><svg id="cwb-stage" viewBox="0 0 1000 560" role="group" aria-label="Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím." tabindex="0"><defs><pattern id="cwb-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="var(--cwb-grid)"/></pattern></defs><rect width="1000" height="560" fill="url(#cwb-dots)" data-stage-bg/><g id="cwb-wire-layer"></g><g id="cwb-part-layer"></g><g id="cwb-hint-layer"></g></svg>
-          <div class="cwb-stage-tooltip" id="cwb-connect-tip">Chạm một đầu nối tròn để bắt đầu kéo dây.</div></div>
-        <p class="cwb-mobile-hint">Kéo linh kiện hoặc đầu nối để lắp mạch; vuốt chỗ trống để xem phần còn lại của bàn.</p>
-        <p class="cwb-flow-legend"><span class="cwb-flow-key" aria-hidden="true"></span>Mũi tên vàng: chiều <b>dòng điện quy ước</b> (từ cực + qua mạch ngoài về cực −). Electron chuyển động ngược chiều này. Tốc độ và độ sáng chỉ mang tính định tính; số đo lấy từ đồng hồ.</p>
+        <div class="cwb-stage-shell"><svg id="cwb-stage" viewBox="0 0 1000 560" role="group" aria-label="Bàn thực hành. Di chuyển linh kiện bằng chuột; chạm hai đầu tròn để nối dây; Tab để chọn đầu nối bằng bàn phím." tabindex="0"><defs><radialGradient id="cwb-light"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".35" stop-color="#ffd978" stop-opacity=".55"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="560" fill="transparent" data-stage-bg/><g id="cwb-wire-layer"></g><g id="cwb-part-layer"></g><g id="cwb-hint-layer"></g></svg>
+          <div class="cwb-stage-tooltip" id="cwb-connect-tip"></div></div>
+        <div class="cwb-stage-head"><div class="cwb-view" role="group" aria-label="Cách vẽ mạch"><button type="button" data-view="photo">Vật thật</button><button type="button" data-view="diagram">Sơ đồ mạch</button></div><div><button type="button" data-play>Dừng hiệu ứng</button><button type="button" data-clear-wires>Xóa dây</button><button type="button" data-fit>Đặt lại mẫu</button><button type="button" data-zoom aria-pressed="false" class="cwb-zoom">Xem toàn bàn</button></div></div>
         <div class="cwb-status" id="cwb-status" role="status" aria-live="polite"></div>
-        <div class="cwb-meter-strip"><div><small>DÒNG ĐIỆN TỪ NGUỒN</small><strong id="cwb-current">0,00 <em>A</em></strong></div><div><small>CÔNG SUẤT NGUỒN CẤP</small><strong id="cwb-power">0,00 <em>W</em></strong></div><div><small>LINH KIỆN</small><strong id="cwb-count">0</strong></div></div>
       </div>
-      <aside class="cwb-side"><section class="cwb-inspector"><h3>🔎 Xem & thao tác</h3><div id="cwb-inspector-body"><p>Chạm vào một linh kiện hoặc dây nối để chỉnh sửa và xem số đo.</p></div></section><section class="cwb-challenge"><span class="cwb-eyebrow">HỌC QUA KHÁM PHÁ</span><h3>Tự kiểm tra</h3><ol><li>Đóng/ngắt công tắc: bóng đèn thay đổi thế nào?</li><li>Thử lắp hai bóng <strong>song song</strong>. Dòng nguồn có tăng không?</li><li>Thêm ampe kế <strong>nối tiếp</strong> hoặc vôn kế <strong>song song</strong> với bóng đèn.</li></ol><details><summary>Tại sao bóng đèn sáng?</summary><p>Dòng điện chạy qua điện trở của dây tóc và biến điện năng thành nhiệt, ánh sáng. Trong mô hình DC, công suất bóng đèn 𝒫 = I²R. Hiệu ứng sáng chỉ minh họa định tính.</p></details></section></aside>
+      <aside class="cwb-side">
+        <div class="cwb-meter-strip"><div><small>Dòng điện từ nguồn</small><strong id="cwb-current">0,00 <em>A</em></strong></div><div><small>Công suất nguồn cấp</small><strong id="cwb-power">0,00 <em>W</em></strong></div><div><small>Số linh kiện</small><strong id="cwb-count">0</strong></div></div>
+        <section class="cwb-inspector"><h3>Linh kiện đang chọn</h3><div id="cwb-inspector-body"></div></section>
+        <section class="cwb-challenge"><h3>Thử và quan sát</h3><ol><li>Ngắt công tắc: đèn thay đổi thế nào?</li><li>Lắp hai đèn song song: dòng từ nguồn có tăng không?</li><li>Mắc ampe kế nối tiếp, vôn kế song song với đèn.</li></ol><details><summary>Tại sao bóng đèn sáng?</summary><p>Dòng điện chạy qua điện trở của dây tóc và biến điện năng thành nhiệt, ánh sáng. Trong mô hình DC, công suất bóng đèn 𝒫 = I²R. Hiệu ứng sáng chỉ minh họa định tính.</p></details></section>
+        <button type="button" data-record class="button primary">Ghi phép đo</button>
+      </aside>
     </div>
-    <section class="cwb-record"><div><h3>📒 Sổ tay quan sát</h3><p>Ghi dòng điện, điện áp và công suất của mạch bạn tự lắp. Các phép đo không tự ghi.</p></div><div class="cwb-record-actions"><button type="button" data-record class="button primary">＋ Ghi phép đo</button><button type="button" data-export class="button secondary">Xuất CSV</button><button type="button" data-clear-record class="button ghost">Xóa sổ</button></div><div class="cwb-scroll" tabindex="0" role="region" aria-label="Bảng số đo mạch điện, cuộn ngang để xem"><table><thead><tr><th>STT</th><th>Thời điểm</th><th>Trạng thái</th><th>U nguồn (V)</th><th>I nguồn (A)</th><th>𝒫 nguồn (W)</th></tr></thead><tbody id="cwb-record-body"></tbody></table></div></section>
-    <p class="cwb-disclaimer">Mô hình mạch điện một chiều dùng định luật Ohm và Kirchhoff, dây dẫn/công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω; vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.</p>
+    <p class="cwb-flow-legend"><span class="cwb-flow-key" aria-hidden="true"></span>Mũi tên trên dây: chiều <b>dòng điện quy ước</b>, từ cực + qua mạch ngoài về cực −. Electron chuyển động ngược chiều này. Tốc độ mũi tên và độ sáng chỉ mang tính định tính.</p>
+    <section class="cwb-record"><div class="cwb-record-head"><div><h3>Bảng số đo</h3><p>Dòng điện, điện áp và công suất của mạch bạn tự lắp.</p></div><div class="cwb-record-actions"><button type="button" data-export class="button">Xuất CSV</button><button type="button" data-clear-record class="button ghost">Xóa bảng</button></div></div><div class="cwb-scroll" tabindex="0" role="region" aria-label="Bảng số đo mạch điện, cuộn ngang để xem"><table><thead><tr><th>STT</th><th>Thời điểm</th><th>Trạng thái</th><th>U nguồn (V)</th><th>I nguồn (A)</th><th>𝒫 nguồn (W)</th></tr></thead><tbody id="cwb-record-body"></tbody></table></div></section>
+    <p class="cwb-disclaimer">Mô hình mạch một chiều theo định luật Ohm và Kirchhoff; dây dẫn và công tắc đóng là lí tưởng. Ampe kế có điện trở trong 0,02 Ω, vôn kế 10 MΩ. Không mô phỏng quá dòng, nhiệt độ thực, điện trở dây hoặc đặc tuyến phi tuyến của bóng đèn.</p>
   </section>`;
+  let diagram = options.view === 'diagram';
   const $ = selector => host.querySelector(selector);
   const stage = $('#cwb-stage');
   const persist = () => { try { localStorage.setItem(STORAGE, JSON.stringify({ bench, samples })); } catch { /* quota/privacy */ } };
   const issueId = prefix => { let id; do { id = `${prefix}${counter++}`; } while (bench.components.some(p => p.id === id) || bench.wires.some(w => w.id === id)); return id; };
   const result = () => solveBench(bench);
   function renderSamples() {
-    $('#cwb-record-body').innerHTML = samples.length ? samples.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.time)}</td><td>${esc(s.status)}</td><td>${fmt(s.voltage, 2)}</td><td>${fmt(s.current, 4)}</td><td>${fmt(s.power, 2)}</td></tr>`).join('') : '<tr><td colspan="6">Chưa ghi phép đo. Hãy thử đóng công tắc rồi ghi một lần!</td></tr>';
+    $('#cwb-record-body').innerHTML = samples.length ? samples.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.time)}</td><td>${esc(s.status)}</td><td>${fmt(s.voltage, 2)}</td><td>${fmt(s.current, 4)}</td><td>${fmt(s.power, 2)}</td></tr>`).join('') : '<tr><td colspan="6">Chưa ghi phép đo. Đóng công tắc rồi ghi lần đầu.</td></tr>';
     $('[data-export]').disabled = $('[data-clear-record]').disabled = !samples.length;
     options.onSamples?.(structuredClone(samples));
   }
   function renderInspector(solved) {
     const body = $('#cwb-inspector-body');
-    if (!selected) { body.innerHTML = '<div class="cwb-nothing"><span>👆</span><p>Chọn một linh kiện để chỉnh giá trị hoặc chọn dây để tháo.</p></div>'; return; }
+    if (!selected) { body.innerHTML = '<p>Chạm một linh kiện để đọc số đo và đổi giá trị, hoặc chạm một dây để tháo.</p>'; return; }
     if (selected.startsWith('wire:')) {
       const item = bench.wires.find(w => `wire:${w.id}` === selected);
       if (!item) { selected = null; renderInspector(solved); return; }
-      body.innerHTML = `<span class="cwb-selected-type">DÂY DẪN</span><h4>Dây nối</h4><p>Đang nối ${esc(portName(item.a))} với ${esc(portName(item.b))}.</p><button class="button secondary cwb-danger" data-remove="${esc(item.id)}">✕ Tháo dây này</button>`;
+      body.innerHTML = `<h4>Dây nối</h4><p>Đang nối ${esc(portName(item.a))} với ${esc(portName(item.b))}.</p><button class="button secondary cwb-danger" data-remove="${esc(item.id)}">Tháo dây này</button>`;
       return;
     }
     const part = bench.components.find(p => p.id === selected);
@@ -114,25 +137,29 @@ export function mountCircuitWorkbench(host, options = {}) {
     const changeable = meta.min !== undefined;
     const current = solved.currents[part.id] || 0;
     const voltage = solved.voltages[part.id] || 0;
-    body.innerHTML = `<span class="cwb-selected-type">${meta.icon} LINH KIỆN ĐANG CHỌN</span><h4>${meta.label}</h4>
-      ${part.type === 'switch' ? `<button type="button" class="button primary cwb-wide" data-toggle>${part.closed ? '⏼ Ngắt công tắc' : '⏼ Đóng công tắc'}</button>` : ''}
+    body.innerHTML = `<h4>${meta.label}</h4>
+      ${part.type === 'switch' ? `<button type="button" class="button primary cwb-wide" data-toggle>${part.closed ? 'Ngắt công tắc' : 'Đóng công tắc'}</button>` : ''}
       ${changeable ? `<label class="cwb-value-field"><span>${part.type === 'battery' ? 'Điện áp nguồn' : 'Giá trị điện trở'}</span><span><input type="number" id="cwb-value" min="${meta.min}" max="${meta.max}" step="${part.type === 'battery' ? .5 : 1}" value="${part.value}"><b>${meta.unit}</b></span></label>` : ''}
-      <div class="cwb-part-readings"><div><small>ĐIỆN ÁP</small><strong>${fmt(Math.abs(voltage), 3)} V</strong></div><div><small>DÒNG ĐIỆN</small><strong>${fmt(Math.abs(current), 4)} A</strong></div>${part.type === 'bulb' || part.type === 'resistor' ? `<div><small>CÔNG SUẤT</small><strong>${fmt(solved.powers[part.id], 3)} W</strong></div>` : ''}</div>
-      <div class="cwb-inspector-buttons"><button class="button secondary" data-rotate>↻ Xoay 90°</button><button class="button ghost cwb-danger" data-remove="${esc(part.id)}">✕ Bỏ linh kiện</button></div>
-      <small class="cwb-spotlight">Đặt đồng hồ đúng vị trí trong mạch để đo. Đồng hồ chưa nối dây không có giá trị đo.</small>`;
+      <div class="cwb-part-readings"><div><small>Điện áp</small><strong>${fmt(Math.abs(voltage), 3)} V</strong></div><div><small>Dòng điện</small><strong>${fmt(Math.abs(current), 4)} A</strong></div>${part.type === 'bulb' || part.type === 'resistor' ? `<div><small>Công suất</small><strong>${fmt(solved.powers[part.id], 3)} W</strong></div>` : ''}</div>
+      <div class="cwb-inspector-buttons"><button class="button secondary" data-rotate>Xoay 90°</button><button class="button ghost cwb-danger" data-remove="${esc(part.id)}">Bỏ linh kiện</button></div>
+      `;
   }
   function renderStage(solved) {
     const wireLayer = $('#cwb-wire-layer');
-    const partLayer = $('#cwb-part-layer');
+    const partLayer = $('#cwb-part-layer'), moving = play && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.dataset.view = diagram ? 'diagram' : 'photo';
+    host.querySelectorAll('[data-view]').forEach(button => { if (button !== stage) button.setAttribute('aria-pressed', String((button.dataset.view === 'diagram') === diagram)); });
     wireLayer.innerHTML = bench.wires.map(w => {
       const path = route(bench, w.a, w.b); const c = solved.wireCurrents[w.id] || 0;
       const isActive = solved.status === 'running' && Math.abs(c) > 1e-6;
       const duration = clamp(3 / Math.sqrt(Math.abs(c) + .05), 1.2, 5.5);
       const reversed = c < 0;
-      return `<g data-wire="${esc(w.id)}" tabindex="0" role="button" aria-label="Dây nối ${esc(portName(w.a))} với ${esc(portName(w.b))}. Enter: chọn, Delete: xóa" class="cwb-wire ${selected === `wire:${w.id}` ? 'is-selected' : ''}"><path d="${path}" class="cwb-wire-hit"/><path id="${idSafe(w.id)}" d="${path}" class="cwb-wire-body ${isActive ? 'is-live' : ''}"/>
-        ${isActive && play ? [0, .4, .8].map(offset => `<path d="M6 0L-5 -5.5L-2 0L-5 5.5Z" class="cwb-electron cwb-current-marker"><animateMotion dur="${duration.toFixed(2)}s" begin="-${(offset * duration).toFixed(2)}s" repeatCount="indefinite" rotate="auto" keyPoints="${reversed ? '1;0' : '0;1'}" keyTimes="0;1" calcMode="linear"><mpath href="#${idSafe(w.id)}"/></animateMotion></path>`).join('') : ''}</g>`;
+      return `<g data-wire="${esc(w.id)}" tabindex="0" role="button" aria-label="Dây nối ${esc(portName(w.a))} với ${esc(portName(w.b))}. Enter: chọn, Delete: xóa" class="cwb-wire ${selected === `wire:${w.id}` ? 'is-selected' : ''}"><path d="${path}" class="cwb-wire-hit"/><path id="${idSafe(w.id)}" d="${path}" class="cwb-wire-body"/><path d="${path}" class="cwb-wire-shine"/>
+        ${isActive && moving ? [0, .4, .8].map(offset => `<path d="M8 0L-7 -7.5L-3 0L-7 7.5Z" class="cwb-electron cwb-current-marker"><animateMotion dur="${duration.toFixed(2)}s" begin="-${(offset * duration).toFixed(2)}s" repeatCount="indefinite" rotate="auto" keyPoints="${reversed ? '1;0' : '0;1'}" keyTimes="0;1" calcMode="linear"><mpath href="#${idSafe(w.id)}"/></animateMotion></path>`).join('') : ''}</g>`;
     }).join('');
-    partLayer.innerHTML = bench.components.map(p => `<g class="${selected === p.id ? 'is-selected' : ''}">${symbol(p, solved)}</g>`).join('');
+    // Paused or reduced motion: the direction of the current stays readable as still arrows.
+    if (!moving) wireLayer.insertAdjacentHTML('beforeend', computeWireFlowMarkers(bench, solved).map(m => `<path d="M8 0L-7 -7.5L-3 0L-7 7.5Z" class="cwb-electron" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.angleDeg.toFixed(1)})"/>`).join(''));
+    partLayer.innerHTML = bench.components.map(p => `<g class="${selected === p.id ? 'is-selected' : ''}">${symbol(p, solved, diagram)}</g>`).join('');
     const pendingTip = pending ? `Đã chọn ${esc(portName(pending))}. Chạm một đầu nối khác để nối dây. <button type="button" data-cancel-wire>Hủy</button>` : 'Chạm đầu nối tròn hoặc kéo từ đầu này sang đầu kia để nối dây.';
     $('#cwb-connect-tip').innerHTML = pendingTip;
     stage.classList.toggle('is-wiring', Boolean(pending));
@@ -148,7 +175,7 @@ export function mountCircuitWorkbench(host, options = {}) {
     $('#cwb-current').innerHTML = `${fmt(solved.totalCurrent, 3)} <em>A</em>`;
     $('#cwb-power').innerHTML = `${fmt(solved.totalPower, 2)} <em>W</em>`;
     $('#cwb-count').textContent = String(bench.components.length);
-    $('[data-play]').textContent = play ? 'Ⅱ Dừng hiệu ứng' : '▶ Chạy hiệu ứng';
+    $('[data-play]').textContent = play ? 'Dừng hiệu ứng' : 'Chạy hiệu ứng';
     options.onState?.({
       bench: structuredClone(bench), samples: structuredClone(samples), playing: play,
       measurements: { status: solved.status, message: solved.message, totalCurrent: solved.totalCurrent, totalPower: solved.totalPower,
@@ -285,13 +312,14 @@ export function mountCircuitWorkbench(host, options = {}) {
   host.addEventListener('click', event => {
     const add = event.target.closest('[data-add-part]'); if (add) return addPart(add.dataset.addPart);
     const preset = event.target.closest('[data-preset]'); if (preset) return reset(preset.dataset.preset);
+    const view = event.target.closest('button[data-view]'); if (view) { diagram = view.dataset.view === 'diagram'; return render(); }
     if (event.target.closest('[data-play]')) { play = !play; return render(); }
     if (event.target.closest('[data-clear-wires]')) { bench.wires = []; selected = pending = null; return commit(); }
     if (event.target.closest('[data-fit]')) return reset('series');
     const zoom = event.target.closest('[data-zoom]');
     if (zoom) { // phone overview: whole board at once; editing stays possible but parts are small
       const fit = shell.classList.toggle('is-fit');
-      zoom.setAttribute('aria-pressed', String(fit)); zoom.textContent = fit ? '🔍 Phóng to để lắp' : '⤢ Xem toàn bàn';
+      zoom.setAttribute('aria-pressed', String(fit)); zoom.textContent = fit ? 'Phóng to để lắp' : 'Xem toàn bàn';
       if (!fit) centreBoard();
       return;
     }

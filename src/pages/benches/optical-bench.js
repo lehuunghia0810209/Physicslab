@@ -1,6 +1,67 @@
 /** Dark optics room bench for a thin convex lens, with principal rays and defocused screen front view. */
 import { opticalBench } from '../../core/lab-16-physics.js';
-import { W, H, vi, clamp, line, label, box, dot } from './bench-kit.js';
+import { placeApparatus, contactShadow, whenApparatusReady } from '../../engines/apparatus.js';
+import { W, H, vi, clamp, line, dot, grip } from './bench-kit.js';
+
+const FONT_UI = "'Archivo', 'Segoe UI', sans-serif";
+const FONT_SCI = "'STIX Two Text', Cambria, serif";
+const OPTICS_SPRITES = ['optical-rail', 'candle-foot', 'candle', 'lens', 'optical-screen'];
+
+const readyMap = new WeakMap();
+function repaintOnReady(c, names, repaint) {
+  const canvas = c?.canvas;
+  if (!canvas || typeof Image === 'undefined') return;
+  let entry = readyMap.get(canvas);
+  if (!entry) {
+    entry = { scheduled: false, settled: false, repaint };
+    readyMap.set(canvas, entry);
+  }
+  entry.repaint = repaint;
+  if (entry.scheduled || entry.settled) return;
+  entry.scheduled = true;
+  whenApparatusReady(names, () => {
+    entry.scheduled = false;
+    entry.settled = true;
+    if (canvas.isConnected && entry.repaint) entry.repaint();
+  });
+}
+
+function uiText(c, x, y, text, color, size = 13, align = 'left', weight = 500) {
+  c.font = `${weight} ${size}px ${FONT_UI}`;
+  c.fillStyle = color;
+  c.textAlign = align;
+  c.fillText(String(text), x, y);
+  c.textAlign = 'left';
+}
+
+function sciText(c, x, y, text, color, size = 15, align = 'left', weight = 500) {
+  c.font = `italic ${weight} ${size}px ${FONT_SCI}`;
+  c.fillStyle = color;
+  c.textAlign = align;
+  c.fillText(String(text), x, y);
+  c.textAlign = 'left';
+}
+
+function drawRuns(c, x, y, runs, { align = 'left', size = 13 } = {}) {
+  const fontFor = (kind, weight = 500) => kind === 'sci'
+    ? `italic ${weight} ${Math.round(size * 1.08)}px ${FONT_SCI}`
+    : `${weight} ${size}px ${FONT_UI}`;
+  let total = 0;
+  if (align !== 'left') {
+    for (const [text, , kind = 'ui', weight = 500] of runs) {
+      c.font = fontFor(kind, weight);
+      total += c.measureText(text).width;
+    }
+  }
+  let cx = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+  c.textAlign = 'left';
+  for (const [text, color, kind = 'ui', weight = 500] of runs) {
+    c.font = fontFor(kind, weight);
+    c.fillStyle = color;
+    c.fillText(text, cx, y);
+    cx += c.measureText(text).width;
+  }
+}
 
 function formatCm(metres) {
   if (metres === null || !Number.isFinite(metres)) return 'Vô cực';
@@ -8,7 +69,7 @@ function formatCm(metres) {
   return `${vi(metres * 100, 1)} cm`;
 }
 
-function drawRayWithArrow(c, x1, y1, x2, y2, color, width = 2.4, dash = [], arrowFrac = 0.52) {
+function drawRay(c, x1, y1, x2, y2, color, width = 1.6, dash = [], arrowFrac = 0.52) {
   line(c, x1, y1, x2, y2, color, width, dash);
   if (dash.length || arrowFrac <= 0) return;
   const dx = x2 - x1;
@@ -19,85 +80,74 @@ function drawRayWithArrow(c, x1, y1, x2, y2, color, width = 2.4, dash = [], arro
   const ay = y1 + dy * arrowFrac;
   if (ax < 18 || ax > W - 18 || ay < 18 || ay > H - 18) return;
   const a = Math.atan2(dy, dx);
-  const sz = 9;
+  const sz = 6.5;
   c.beginPath();
   c.moveTo(ax, ay);
-  c.lineTo(ax - sz * Math.cos(a - 0.45), ay - sz * Math.sin(a - 0.45));
-  c.lineTo(ax - sz * Math.cos(a + 0.45), ay - sz * Math.sin(a + 0.45));
+  c.lineTo(ax - sz * Math.cos(a - 0.44), ay - sz * Math.sin(a - 0.44));
+  c.lineTo(ax - sz * Math.cos(a + 0.44), ay - sz * Math.sin(a + 0.44));
   c.closePath();
   c.fillStyle = color;
   c.fill();
 }
 
-function drawSaddle(c, x, railTopY, poleTopY, accent = '#547182') {
-  // Metal optical carrier riding on the rail, with vertical post up to the instrument.
-  line(c, x, poleTopY, x, railTopY, '#758f9e', 5);
-  box(c, x - 20, railTopY - 12, 40, 16, 4, '#2c414f', accent, 1.5);
-  box(c, x - 12, railTopY - 20, 24, 9, 3, '#3b5566', '#89a7b8', 1);
-}
-
-/** Upright (dir = -1) or inverted (dir = +1) luminous candle spanning from baseY to baseY + dir * h. */
-function drawCandle(c, cx, baseY, h, dir, alpha = 1) {
+/** Draws a luminous teardrop flame from baseY to baseY + dir * h (dir = -1 upright, +1 inverted). */
+function drawFlame(c, cx, baseY, h, dir, alpha = 1, withGlow = false) {
   if (h < 4) return;
-  const waxH = h * 0.52;
-  const flameH = h * 0.46;
-  const waxW = clamp(h * 0.22, 5, 22);
-  const flameW = clamp(h * 0.17, 4, 16);
-  const waxTop = baseY + dir * waxH;
+  const w = clamp(h * 0.34, 3.5, 13);
   const tipY = baseY + dir * h;
-
   c.save();
   c.globalAlpha = alpha;
-
-  // Wax cylinder.
-  const yMin = Math.min(baseY, waxTop);
-  box(c, cx - waxW / 2, yMin, waxW, Math.abs(waxH), 3, '#efe6d5', '#b9aa8f', 1);
-
-  // Dark wick.
-  line(c, cx, waxTop, cx, waxTop + dir * Math.max(2, h * 0.05), '#3a2d24', 1.6);
-
-  // Outer warm flame teardrop.
-  const fBase = waxTop + dir * (h * 0.04);
+  if (withGlow) {
+    const midY = baseY + dir * h * 0.48;
+    const g = c.createRadialGradient(cx, midY, 2, cx, midY, h * 1.7);
+    g.addColorStop(0, 'rgba(255, 204, 110, 0.32)');
+    g.addColorStop(0.5, 'rgba(255, 160, 58, 0.10)');
+    g.addColorStop(1, 'rgba(255, 140, 40, 0)');
+    c.fillStyle = g;
+    c.fillRect(cx - h * 1.8, midY - h * 1.8, h * 3.6, h * 3.6);
+  }
+  const grad = c.createLinearGradient(cx, tipY, cx, baseY);
+  grad.addColorStop(0, '#ff8d24');
+  grad.addColorStop(0.55, '#ffc456');
+  grad.addColorStop(1, '#ff9c38');
   c.beginPath();
   c.moveTo(cx, tipY);
-  c.bezierCurveTo(
-    cx + flameW, fBase + dir * flameH * 0.55,
-    cx + flameW * 0.85, fBase,
-    cx, fBase
-  );
-  c.bezierCurveTo(
-    cx - flameW * 0.85, fBase,
-    cx - flameW, fBase + dir * flameH * 0.55,
-    cx, tipY
-  );
-  c.fillStyle = '#ffac38';
+  c.bezierCurveTo(cx + w, baseY + dir * h * 0.52, cx + w * 0.82, baseY, cx, baseY);
+  c.bezierCurveTo(cx - w * 0.82, baseY, cx - w, baseY + dir * h * 0.52, cx, tipY);
+  c.fillStyle = grad;
   c.fill();
 
-  // Inner bright incandescent core.
-  const coreTip = fBase + dir * flameH * 0.72;
+  const coreTip = baseY + dir * h * 0.68;
   c.beginPath();
   c.moveTo(cx, coreTip);
-  c.bezierCurveTo(
-    cx + flameW * 0.48, fBase + dir * flameH * 0.4,
-    cx + flameW * 0.42, fBase + dir * flameH * 0.06,
-    cx, fBase + dir * flameH * 0.06
-  );
-  c.bezierCurveTo(
-    cx - flameW * 0.42, fBase + dir * flameH * 0.06,
-    cx - flameW * 0.48, fBase + dir * flameH * 0.4,
-    cx, coreTip
-  );
-  c.fillStyle = '#fff8dc';
+  c.bezierCurveTo(cx + w * 0.46, baseY + dir * h * 0.36, cx + w * 0.38, baseY + dir * h * 0.06, cx, baseY + dir * h * 0.06);
+  c.bezierCurveTo(cx - w * 0.38, baseY + dir * h * 0.06, cx - w * 0.46, baseY + dir * h * 0.36, cx, coreTip);
+  c.fillStyle = '#fff9e6';
   c.fill();
   c.restore();
 }
 
+/** Simple projected candle silhouette for the screen inset and faint on-bench image marker. */
+function drawProjectedCandle(c, cx, baseY, h, dir, alpha = 1) {
+  if (h < 4) return;
+  const waxH = h * 0.46;
+  const flameH = h * 0.52;
+  const waxW = clamp(h * 0.16, 3.5, 14);
+  const waxTop = baseY + dir * waxH;
+  c.save();
+  c.globalAlpha = alpha * 0.65;
+  c.fillStyle = '#dfd3bc';
+  c.fillRect(cx - waxW / 2, Math.min(baseY, waxTop), waxW, Math.abs(waxH));
+  c.restore();
+  drawFlame(c, cx, waxTop + dir * (h * 0.02), flameH, dir, alpha, false);
+}
+
 function drawBlurredProjectedCandle(c, cx, baseY, h, blurRadius) {
   if (blurRadius <= 0.01) {
-    drawCandle(c, cx, baseY, h, 1, 1);
+    drawProjectedCandle(c, cx, baseY, h, 1, 1);
     return;
   }
-  // Safari-safe defocus blur: draw multiple low-alpha copies on concentric offset rings (no ctx.filter).
+  // Safari-safe concentric ring defocus blur (avoids ctx.filter).
   const samples = [[0, 0, 1.4]];
   for (let i = 0; i < 8; i++) {
     const a = (Math.PI * 2 * i) / 8;
@@ -110,11 +160,12 @@ function drawBlurredProjectedCandle(c, cx, baseY, h, blurRadius) {
   const energyFactor = clamp(1 / (1 + blurRadius * 0.045), 0.38, 0.92);
   const weightSum = samples.reduce((acc, s) => acc + s[2], 0);
   for (const [dx, dy, w] of samples) {
-    drawCandle(c, cx + dx, baseY + dy, h, 1, (w / weightSum) * 2.2 * energyFactor);
+    drawProjectedCandle(c, cx + dx, baseY + dy, h, 1, (w / weightSum) * 2.2 * energyFactor);
   }
 }
 
-export function drawOpticalBench(c, P, { setup, screenDistance = 0.15 } = {}) {
+export function drawOpticalBench(c, P, opts = {}) {
+  const { setup, screenDistance = 0.15 } = opts;
   const safeScreen = Number.isFinite(screenDistance) && screenDistance > 0 ? screenDistance : 0.15;
   const v = opticalBench(setup, safeScreen);
   const {
@@ -124,249 +175,286 @@ export function drawOpticalBench(c, P, { setup, screenDistance = 0.15 } = {}) {
     magnification: mag, imageType, screenFocused
   } = v;
 
-  // Dark optics laboratory background (dark in both themes with explicit high-contrast light text).
-  const bg = c.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#0a1017');
-  bg.addColorStop(0.84, '#101922');
-  bg.addColorStop(1, '#080d12');
-  c.fillStyle = bg;
-  c.fillRect(0, 0, W, H);
+  const C_INK = '#edf1ef';
+  const C_MUTED = '#a8b3af';
+  const C_LINE = '#38413e';
+  const C_FOCUS = '#74cdbb';
+  const C_WARM = '#ffd36e';
+  const C_RAY1 = '#ffbf5e';
+  const C_RAY2 = '#f0e7d6';
 
-  // Dark optical table surface.
-  c.fillStyle = '#141e27';
-  c.fillRect(0, 466, W, H - 466);
-  line(c, 0, 466, W, 466, '#2b3e4c', 2);
+  // 1) Calm neutral dark room + dark laboratory bench surface.
+  const room = c.createLinearGradient(0, 0, 0, 456);
+  room.addColorStop(0, '#14181a');
+  room.addColorStop(1, '#0d1011');
+  c.fillStyle = room;
+  c.fillRect(0, 0, W, 456);
 
-  // Top-left header and live status (strictly clear of HTML badge x > 690, y < 48).
-  label(c, 26, 34, 'Bàn quang học · Thấu kính hội tụ', '#eef4f7', 17, 'left', 700);
+  const bench = c.createLinearGradient(0, 456, 0, H);
+  bench.addColorStop(0, '#1a1f21');
+  bench.addColorStop(1, '#121618');
+  c.fillStyle = bench;
+  c.fillRect(0, 456, W, H - 456);
+  line(c, 0, 456, W, 456, '#2b3235', 1);
+
+  // One quiet live status line at top-left (no title; strictly clear of badge x > 690, y < 48).
   const statusText = imageType === 'infinity'
     ? 'Vật tại tiêu điểm (d = f): tia ló song song, ảnh ở vô cực'
     : imageType === 'virtual'
       ? 'Ảnh ảo, cùng chiều: không hứng được trên màn'
       : screenFocused
-        ? 'Ảnh thật, ngược chiều: màn đang đúng vị trí lấy nét'
+        ? 'Ảnh thật, ngược chiều: màn đúng vị trí lấy nét'
         : 'Ảnh thật, ngược chiều: kéo màn tới vị trí ảnh để lấy nét';
-  label(c, 26, 56, statusText, screenFocused ? '#6ce8cb' : '#ffd073', 14, 'left', 600);
+  uiText(c, 26, 32, statusText, screenFocused ? C_FOCUS : C_WARM, 13.5, 'left', 500);
 
-  // 1) OPTICAL RAIL WITH CM SCALE (0 cm at lensX = 495).
-  const railTop = 446;
-  box(c, 24, railTop, W - 48, 22, 4, '#243440', '#5a7485', 1.5);
-  line(c, 26, railTop + 3, W - 26, railTop + 3, '#6d8a9c', 2);
-  for (let cm = -80; cm <= 80; cm += 5) {
+  // 2) Optical rail aligned so lens optical centre (z = 14 -> 138.3 px above rail) sits strictly at axisY = 285.
+  const railY = 423;
+  contactShadow(c, 80, 458, 56, 0.55);
+  contactShadow(c, 880, 458, 56, 0.55);
+  const okRail = placeApparatus(c, 'optical-rail', 480, railY, { scale: 1 });
+  if (!okRail) {
+    c.fillStyle = '#2a3134';
+    c.fillRect(18, railY, 924, 16);
+    c.fillStyle = '#aeb6b8';
+    c.fillRect(24, railY + 3, 912, 9);
+  }
+
+  // Engraved live cm scale along the rail's aluminium strip (0 cm at lensX = 495).
+  for (let cm = -86; cm <= 86; cm++) {
     const x = lens + (cm * scale) / 100;
-    if (x < 34 || x > W - 34) continue;
+    if (x < 28 || x > W - 28) continue;
     const major = cm % 10 === 0;
-    line(c, x, railTop + 22, x, railTop + (major ? 35 : 29), major ? '#b7cbd5' : '#6c8491', major ? 1.8 : 1);
+    const mid = cm % 5 === 0;
+    const tickH = major ? 8 : mid ? 5.5 : 3;
+    line(c, x, railY + 4, x, railY + 4 + tickH, major ? 'rgba(18, 22, 24, 0.85)' : 'rgba(18, 22, 24, 0.45)', major ? 1.2 : 0.8);
     if (major) {
-      label(c, x, railTop + 51, String(Math.abs(cm)), '#b7cbd5', 14, 'center', 550);
+      uiText(c, x, 476, String(Math.abs(cm)), cm === 0 ? C_INK : C_MUTED, 12.5, 'center', cm === 0 ? 600 : 400);
     }
   }
-  label(c, W - 10, railTop + 51, 'cm', '#a9bcc6', 14, 'right', 600);
+  uiText(c, 938, 476, 'cm', C_MUTED, 12.5, 'right', 500);
 
-  // Principal optical axis.
-  line(c, 26, axis, W - 26, axis, '#587282', 1.8, [9, 7]);
-
-  // Focal points F and F′.
+  // Principal optical axis & focal points F, F′.
+  line(c, 22, axis, W - 22, axis, 'rgba(168, 179, 175, 0.28)', 1, [7, 6]);
   const fPx = f * scale;
   const fLeft = lens - fPx;
   const fRight = lens + fPx;
-  if (fLeft >= 30 && fLeft <= W - 30) {
-    dot(c, fLeft, axis, 5, '#ffd073', '#101922', 1.5);
-    label(c, Math.min(fLeft, lens - 22), axis + 26, 'F', '#ffd073', 15, 'center', 700);
+  if (fLeft >= 28 && fLeft <= W - 28) {
+    dot(c, fLeft, axis, 3.5, C_WARM, '#0d1011', 1);
+    sciText(c, Math.min(fLeft, lens - 26), axis + 22, 'F', C_WARM, 14.5, 'center', 500);
   }
-  if (fRight >= 30 && fRight <= W - 30) {
-    dot(c, fRight, axis, 5, '#ffd073', '#101922', 1.5);
-    label(c, Math.max(fRight, lens + 22), axis + 26, 'F′', '#ffd073', 15, 'center', 700);
+  if (fRight >= 28 && fRight <= W - 28) {
+    dot(c, fRight, axis, 3.5, C_WARM, '#0d1011', 1);
+    sciText(c, Math.max(fRight, lens + 26), axis + 22, 'F′', C_WARM, 14.5, 'center', 500);
   }
 
-  // 2) SLIDING SADDLES & INSTRUMENTS.
-  // Object candle on saddle (handle is at (ox, oy); host draws grip there).
+  // 3) Instruments standing on the optical rail: candle-foot + candle, lens, optical-screen.
   const objH = axis - oy;
+  let okFoot = true, okCandle = true;
   if (ox >= 24 && ox <= lens - 8) {
-    drawSaddle(c, ox, railTop, axis + 6, '#d99559');
-    box(c, ox - 14, axis, 28, 7, 2, '#9a6b3e', '#d6a46f', 1);
-    drawCandle(c, ox, axis, objH, -1, 1);
-    const objLblX = clamp(ox, 44, lens - 46);
-    label(c, objLblX, railTop - 26, 'Vật', '#ffd58a', 14, 'center', 650);
+    contactShadow(c, ox, railY, 26, 0.4);
+    okFoot = placeApparatus(c, 'candle-foot', ox, railY, { scale: 1 });
+    const saucerY = railY - 81;
+    const flameH = clamp(objH * 0.40, 18, 36);
+    const flameBaseY = oy + flameH;
+    const waxSpan = Math.max(20, saucerY - flameBaseY);
+    const candleScaleY = waxSpan / 96.8;
+    okCandle = placeApparatus(c, 'candle', ox, saucerY, { scaleX: 1, scaleY: candleScaleY });
+    if (!okFoot) {
+      line(c, ox, saucerY, ox, railY, '#7b8588', 4);
+      c.fillStyle = '#4c5659';
+      c.fillRect(ox - 16, railY - 12, 32, 12);
+    }
+    if (!okCandle) {
+      c.fillStyle = '#ede3cf';
+      c.fillRect(ox - 9, flameBaseY, 18, waxSpan);
+    }
+    // Live warm flame whose tip sits strictly at (ox, oy) — the ray origin and object drag handle.
+    drawFlame(c, ox, flameBaseY, flameH, -1, 1, true);
+    if (ox >= 78) {
+      uiText(c, ox - 26, 398, 'Vật', C_WARM, 13, 'right', 500);
+    } else {
+      uiText(c, ox + 26, 398, 'Vật', C_WARM, 13, 'left', 500);
+    }
   } else if (ox < 24) {
-    // Object sits off-stage to the left when d > ~0.9 m; rays still use exact ox, oy.
-    box(c, 26, axis - 52, 186, 30, 8, 'rgba(20, 34, 44, 0.9)', '#d99559', 1.2);
-    label(c, 36, axis - 32, `← Vật ở d = ${formatCm(d)}`, '#ffd58a', 14, 'left', 600);
+    drawRuns(c, 26, axis - 24, [
+      ['← Vật ở ', C_WARM, 'ui'], ['d', C_WARM, 'sci'], [` = ${formatCm(d)}`, C_WARM, 'ui']
+    ], { size: 13 });
   }
 
-  // Convex glass lens in ring holder on saddle at lensX = 495.
-  const lensTop = 142;
-  const lensBot = 428;
-  drawSaddle(c, lens, railTop, lensBot, '#76b5db');
-  // Ring holder top/bottom clamps.
-  box(c, lens - 18, lensTop - 8, 36, 10, 3, '#4c6778', '#8eb0c4', 1.2);
-  box(c, lens - 18, lensBot - 2, 36, 10, 3, '#4c6778', '#8eb0c4', 1.2);
-  // Visible biconvex glass profile.
-  const lensHalfW = 16;
-  const glassGrad = c.createLinearGradient(lens - lensHalfW, 0, lens + lensHalfW, 0);
-  glassGrad.addColorStop(0, 'rgba(138, 206, 242, 0.34)');
-  glassGrad.addColorStop(0.45, 'rgba(210, 240, 255, 0.14)');
-  glassGrad.addColorStop(1, 'rgba(120, 192, 232, 0.30)');
-  c.beginPath();
-  c.moveTo(lens, lensTop);
-  c.quadraticCurveTo(lens + lensHalfW * 1.9, axis, lens, lensBot);
-  c.quadraticCurveTo(lens - lensHalfW * 1.9, axis, lens, lensTop);
-  c.closePath();
-  c.fillStyle = glassGrad;
-  c.fill();
-  c.strokeStyle = '#9fd5f5';
-  c.lineWidth = 2;
-  c.stroke();
-  // Specular highlight curve inside glass.
-  c.beginPath();
-  c.moveTo(lens - 4, lensTop + 26);
-  c.quadraticCurveTo(lens - 12, axis, lens - 4, lensBot - 26);
-  c.strokeStyle = 'rgba(235, 248, 255, 0.35)';
-  c.lineWidth = 2;
-  c.stroke();
-  label(c, lens, lensTop - 18, 'Thấu kính', '#9fd5f5', 14, 'center', 650);
+  // Biconvex lens in brass mount (optical centre strictly at (lens, axis)).
+  contactShadow(c, lens, railY, 28, 0.4);
+  const okLens = placeApparatus(c, 'lens', lens, railY, { scale: 1 });
+  if (!okLens) {
+    c.beginPath();
+    c.ellipse(lens, axis, 12, 74, 0, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(170, 215, 230, 0.25)';
+    c.fill();
+    c.strokeStyle = '#c8a65a';
+    c.lineWidth = 2;
+    c.stroke();
+  }
+  if (oy < 210) {
+    // Subtle vertical optical plane hairline when tall objects send Ray 1 above the physical brass rim.
+    line(c, lens, oy - 6, lens, 206, 'rgba(200, 218, 224, 0.25)', 1, [3, 3]);
+  }
+  dot(c, lens, axis, 2.5, C_INK, null);
+  uiText(c, lens, Math.min(186, oy - 16), 'Thấu kính', '#c9d7dc', 13, 'center', 500);
 
-  // White projection screen on a sliding stand (kept below inset bottom y = 228 so it never collides).
+  // Projection screen on sliding mount (screen plane strictly at x = sx; top at y = 194, below inset y = 184).
   const offStage = lens + safeScreen * scale > sx + 1;
-  const scrTop = 240;
-  const scrBot = 418;
-  drawSaddle(c, sx, railTop, scrBot, screenFocused ? '#6ce8cb' : '#7f99a6');
-  // Slight 3D board edge + crisp matte white face.
-  box(c, sx - 6, scrTop, 12, scrBot - scrTop, 3, screenFocused ? '#e8fff7' : '#d5e0e5', screenFocused ? '#6ce8cb' : '#7e97a3', 2);
-  line(c, sx - 5, scrTop + 3, sx - 5, scrBot - 3, '#ffffff', 2);
-  // Keep label clear of screen handle at (sx, 397) and inset at (x >= 762, y <= 228).
-  if (sx < 746) {
-    label(c, sx, scrTop - 10, 'Màn', screenFocused ? '#6ce8cb' : '#dce8ee', 14, 'center', 650);
+  contactShadow(c, sx, railY, 28, 0.4);
+  const okScreen = placeApparatus(c, 'optical-screen', sx, railY, { scale: 1 });
+  if (!okScreen) {
+    line(c, sx, 360, sx, railY, '#7b8588', 4);
+    c.fillStyle = '#e5e3db';
+    c.fillRect(sx - 5, 204, 10, 156);
+  }
+  if (sx < 756) {
+    uiText(c, sx, 184, 'Màn', screenFocused ? C_FOCUS : C_INK, 13, 'center', 500);
   } else {
-    label(c, sx - 14, scrTop + 18, offStage ? `Màn ở ${formatCm(safeScreen)} →` : 'Màn', screenFocused ? '#6ce8cb' : '#dce8ee', 14, 'right', 650);
+    uiText(c, sx - 24, 208, offStage ? `Màn ở ${formatCm(safeScreen)} →` : 'Màn', screenFocused ? C_FOCUS : C_INK, 13, 'right', 500);
   }
 
-  // 3) CLEAN PRINCIPAL RAYS in warm yellow and warm white with small arrowheads.
+  // 4) Thin warm principal rays with small arrowheads; real rays solid, extensions dashed.
   const endX = 934;
   const centralSlope = (axis - oy) / (lens - ox);
   const parallelSlope = (axis - oy) / fPx;
   const ray1StartX = Math.max(20, ox);
 
-  // Ray 1: parallel to axis from object tip to lens, then refracted through far focus F′.
-  drawRayWithArrow(c, ray1StartX, oy, lens, oy, '#ffd978', 2.4, [], 0.5);
+  drawRay(c, ray1StartX, oy, lens, oy, C_RAY1, 1.6, [], 0.5);
   const ray1EndY = oy + (endX - lens) * parallelSlope;
   const ray1AtScreenY = oy + (sx - lens) * parallelSlope;
-  drawRayWithArrow(c, lens, oy, sx, ray1AtScreenY, '#ffd978', 2.4, [], 0.55);
+  drawRay(c, lens, oy, sx, ray1AtScreenY, C_RAY1, 1.6, [], 0.55);
   if (sx < endX - 6) {
-    line(c, sx, ray1AtScreenY, endX, ray1EndY, 'rgba(255, 217, 120, 0.34)', 1.8, [5, 5]);
+    line(c, sx, ray1AtScreenY, endX, ray1EndY, 'rgba(255, 191, 94, 0.34)', 1.2, [5, 4]);
   }
 
-  // Ray 2: straight through optical center O without deviation.
   const ray2StartX = Math.max(20, ox);
   const ray2StartY = oy + (ray2StartX - ox) * centralSlope;
   const ray2AtScreenY = axis + (sx - lens) * centralSlope;
   const ray2EndY = axis + (endX - lens) * centralSlope;
-  drawRayWithArrow(c, ray2StartX, ray2StartY, lens, axis, '#eef7f5', 2.1, [], 0.5);
-  drawRayWithArrow(c, lens, axis, sx, ray2AtScreenY, '#eef7f5', 2.1, [], 0.55);
+  drawRay(c, ray2StartX, ray2StartY, lens, axis, C_RAY2, 1.4, [], 0.5);
+  drawRay(c, lens, axis, sx, ray2AtScreenY, C_RAY2, 1.4, [], 0.55);
   if (sx < endX - 6) {
-    line(c, sx, ray2AtScreenY, endX, ray2EndY, 'rgba(238, 247, 245, 0.32)', 1.6, [5, 5]);
+    line(c, sx, ray2AtScreenY, endX, ray2EndY, 'rgba(240, 231, 214, 0.30)', 1.2, [5, 4]);
   }
 
-  // Virtual image backward dashed extensions.
   if (imageType === 'virtual' && ix !== null && Number.isFinite(iy)) {
-    // Clip long backward rays gracefully if virtual image lies far off-stage.
     const tClip = ix < 24 ? (24 - lens) / (ix - lens) : 1;
     const vxEnd = lens + (ix - lens) * tClip;
     const vy1End = oy + (iy - oy) * tClip;
     const vy2End = axis + (iy - axis) * tClip;
-    line(c, lens, oy, vxEnd, vy1End, 'rgba(255, 217, 120, 0.65)', 1.8, [6, 5]);
-    line(c, lens, axis, vxEnd, vy2End, 'rgba(238, 247, 245, 0.6)', 1.8, [6, 5]);
+    line(c, lens, oy, vxEnd, vy1End, 'rgba(255, 191, 94, 0.58)', 1.3, [5, 4]);
+    line(c, lens, axis, vxEnd, vy2End, 'rgba(240, 231, 214, 0.52)', 1.3, [5, 4]);
   }
 
-  // Image representation on the bench when on-stage.
+  // On-bench luminous image silhouette when on-stage.
   if (ix !== null && ix > 45 && ix < 936 && Number.isFinite(iy) && Math.abs(iy) < 1200) {
     const imgH = Math.abs(iy - axis);
     const imgDir = iy >= axis ? 1 : -1;
-    drawCandle(c, ix, axis, clamp(imgH, 8, 175), imgDir, imageType === 'real' ? 0.82 : 0.62);
-    const imgColor = imageType === 'real' ? '#6ce8cb' : '#d0a8ff';
-    // Place real-image label above the axis (free of rays and screen handle at y = 397),
-    // and virtual-image label below the axis (free of rays and object handle at y = oy).
+    drawProjectedCandle(c, ix, axis, clamp(imgH, 8, 165), imgDir, imageType === 'real' ? 0.8 : 0.55);
     if (imageType === 'real') {
-      const lblX = clamp(ix, lens + 46, 902);
-      const lblY = lblX >= 736 ? 258 : axis - 16;
-      label(c, lblX, lblY, 'Ảnh thật', imgColor, 14, 'center', 650);
+      let lblX = clamp(ix, lens + 46, 902);
+      if (Math.abs(lblX - sx) < 42) {
+        lblX = clamp(sx > lens + 100 ? sx - 44 : sx + 44, lens + 46, 902);
+      }
+      const lblY = lblX >= 746 ? 210 : axis - 14;
+      uiText(c, lblX, lblY, 'Ảnh thật', C_FOCUS, 13, 'center', 500);
     } else {
       const lblX = clamp(ix, 58, lens - 46);
-      label(c, lblX, axis + 48, 'Ảnh ảo', imgColor, 14, 'center', 650);
+      uiText(c, lblX, axis + 46, 'Ảnh ảo', '#cba6ff', 13, 'center', 500);
     }
   }
 
-  // Subtle focus marker dot where the focused image hits the white screen on the bench.
+  // Subtle focused glow point on the screen face when in sharp focus.
   if (screenFocused && iy !== null && !offStage) {
-    dot(c, sx - 4, clamp(iy, scrTop + 8, scrBot - 8), 5.5, '#fff4cf', '#6ce8cb', 2);
+    dot(c, sx, clamp(iy, 212, 356), 4, '#fff6d6', C_FOCUS, 1.5);
   }
 
-  // 4) FRONT VIEW OF THE SCREEN (top-right inset, below y = 52: 174 x 172).
-  const inX = 762, inY = 56, inW = 174, inH = 172;
-  box(c, inX, inY, inW, inH, 10, '#16222c', screenFocused ? '#6ce8cb' : '#4a6575', screenFocused ? 2 : 1.5);
-  label(c, inX + inW / 2, inY + 21, 'Ảnh trên màn', '#eef4f7', 14, 'center', 700);
-
-  const vx = inX + 8, vy = inY + 28, vw = inW - 16, vh = inH - 36;
+  // 5) Picture seen on the screen: plain dark rectangle with hairline border, no card.
+  const vx = 776, vy = 54, vw = 160, vh = 130;
   const scx = vx + vw / 2;
-  const scy = vy + vh / 2;
-  box(c, vx, vy, vw, vh, 5, '#19222a', '#354b58', 1);
+  const scy = vy + vh / 2 + 6;
+  c.fillStyle = '#0e1214';
+  c.fillRect(vx, vy, vw, vh);
+  c.strokeStyle = screenFocused ? C_FOCUS : C_LINE;
+  c.lineWidth = 1;
+  c.strokeRect(vx + 0.5, vy + 0.5, vw - 1, vh - 1);
 
   c.save();
   c.beginPath();
-  c.roundRect(vx + 1, vy + 1, vw - 2, vh - 2, 4);
+  c.rect(vx + 1, vy + 1, vw - 2, vh - 2);
   c.clip();
 
-  // Faint optical-axis crosshair on the screen front view.
-  line(c, vx, scy, vx + vw, scy, 'rgba(180, 205, 218, 0.14)', 1, [4, 4]);
-  line(c, scx, vy, scx, vy + vh, 'rgba(180, 205, 218, 0.14)', 1, [4, 4]);
+  line(c, vx, scy, vx + vw, scy, 'rgba(168, 179, 175, 0.12)', 1, [3, 3]);
+  line(c, scx, vy + 22, scx, vy + vh, 'rgba(168, 179, 175, 0.12)', 1, [3, 3]);
 
   if (imageType === 'virtual') {
-    const glow = c.createRadialGradient(scx, scy, 4, scx, scy, 70);
-    glow.addColorStop(0, 'rgba(255, 214, 130, 0.24)');
-    glow.addColorStop(0.65, 'rgba(255, 195, 100, 0.08)');
+    const glow = c.createRadialGradient(scx, scy, 4, scx, scy, 62);
+    glow.addColorStop(0, 'rgba(255, 210, 128, 0.22)');
     glow.addColorStop(1, 'rgba(255, 195, 100, 0)');
     c.fillStyle = glow;
     c.fillRect(vx, vy, vw, vh);
-    label(c, scx, scy - 6, 'Không hứng được', '#f0e4ff', 14, 'center', 650);
-    label(c, scx, scy + 15, 'ảnh ảo', '#f0e4ff', 14, 'center', 650);
+    uiText(c, scx, scy - 2, 'Không hứng được', '#d8cfe8', 12.5, 'center', 500);
+    uiText(c, scx, scy + 16, 'ảnh ảo', '#d8cfe8', 12.5, 'center', 500);
   } else if (imageType === 'infinity') {
-    const beam = c.createRadialGradient(scx, scy, 8, scx, scy, 64);
-    beam.addColorStop(0, 'rgba(255, 224, 148, 0.28)');
+    const beam = c.createRadialGradient(scx, scy, 6, scx, scy, 58);
+    beam.addColorStop(0, 'rgba(255, 224, 148, 0.26)');
     beam.addColorStop(1, 'rgba(255, 224, 148, 0)');
     c.fillStyle = beam;
     c.fillRect(vx, vy, vw, vh);
-    label(c, scx, scy - 6, 'Ảnh ở vô cực', '#ffe29c', 14, 'center', 650);
-    label(c, scx, scy + 15, '(tia ló song song)', '#c3d5de', 14, 'center', 550);
+    uiText(c, scx, scy - 2, 'Ảnh ở vô cực', C_WARM, 12.5, 'center', 500);
+    uiText(c, scx, scy + 16, '(tia ló song song)', C_MUTED, 12, 'center', 400);
   } else {
-    // Real inverted image scaled with |magnification|, blurred strictly by defocus |s - d'| / d'.
+    // Existing size & defocus blur computation preserved verbatim.
     const defocus = Math.abs(safeScreen - di) / Math.max(1e-4, di);
     const blurRadius = screenFocused ? 0 : clamp(defocus * 26, 1.2, 26);
     const baseRefH = clamp((setup.objectHeight / 0.05) * 90, 44, 110);
     const projH = clamp(baseRefH * Math.abs(mag), 10, 118);
     const projBaseY = scy - projH * 0.44;
 
-    // Soft illumination pool on the screen behind the projected candle.
-    const poolR = clamp(projH * 0.72 + blurRadius * 1.4, 24, 78);
+    const poolR = clamp(projH * 0.68 + blurRadius * 1.3, 22, 72);
     const pool = c.createRadialGradient(scx, scy, 4, scx, scy, poolR);
-    pool.addColorStop(0, screenFocused ? 'rgba(255, 225, 150, 0.22)' : 'rgba(255, 210, 125, 0.14)');
-    pool.addColorStop(1, 'rgba(255, 210, 125, 0)');
+    pool.addColorStop(0, screenFocused ? 'rgba(255, 222, 145, 0.20)' : 'rgba(255, 206, 120, 0.13)');
+    pool.addColorStop(1, 'rgba(255, 206, 120, 0)');
     c.fillStyle = pool;
     c.fillRect(vx, vy, vw, vh);
 
     drawBlurredProjectedCandle(c, scx, projBaseY, projH, blurRadius);
   }
+  uiText(c, vx + 8, vy + 16, 'Ảnh trên màn', C_MUTED, 12, 'left', 500);
   c.restore();
 
-  // Bottom bench notes (keeps vertical exaggeration statement as required).
-  label(c, 26, 526, Math.abs(objH - setup.objectHeight * scale * 2.5) < 1 ? 'Chiều cao vẽ phóng đại 2,5 lần so với chiều dài' : 'Chiều cao vẽ không theo tỉ lệ chiều dài', '#a9bcc6', 14, 'left', 550);
-  label(c, W - 26, 526, `f = ${formatCm(f)}${mag !== null ? ` · |k| = ${vi(Math.abs(mag), 2)}` : ''}`, '#a9bcc6', 14, 'right', 550);
+  // 6) Quiet bottom bench notes.
+  uiText(
+    c, 26, 524,
+    Math.abs(objH - setup.objectHeight * scale * 2.5) < 1
+      ? 'Chiều cao vẽ phóng đại 2,5 lần so với chiều dài'
+      : 'Chiều cao vẽ không theo tỉ lệ chiều dài',
+    '#8b9692', 12.5, 'left', 400
+  );
+  const runs = [['f', C_MUTED, 'sci'], [` = ${formatCm(f)}`, C_MUTED, 'ui']];
+  if (mag !== null) {
+    runs.push([' · |', C_MUTED, 'ui'], ['k', C_MUTED, 'sci'], [`| = ${vi(Math.abs(mag), 2)}`, C_MUTED, 'ui']);
+  }
+  drawRuns(c, W - 26, 524, runs, { align: 'right', size: 13 });
+
+  const handles = [
+    { id: 'lens-object', x: ox, y: oy, r: 49 },
+    { id: 'lens-screen', x: sx, y: axis + 112, r: 49 }
+  ];
+
+  if (!okRail || !okFoot || !okCandle || !okLens || !okScreen) {
+    repaintOnReady(c, OPTICS_SPRITES, () => {
+      c.clearRect(0, 0, W, H);
+      const res = drawOpticalBench(c, P, opts);
+      res.handles.forEach(h => grip(c, P, h));
+    });
+  }
 
   return {
     state: v,
-    handles: [
-      { id: 'lens-object', x: ox, y: oy, r: 49 },
-      { id: 'lens-screen', x: sx, y: axis + 112, r: 49 }
-    ],
+    handles,
     readouts: [
       ['Vật – kính d', formatCm(d)],
       ['Kính – ảnh d′', formatCm(di)],

@@ -51,7 +51,7 @@ export function createRouter(main, context) {
       if (route === 'simulation') { addExperimentGuide(main, id); studioDispose = installSimulationStudio(main, id, context, { returnHash }); promoteSimulationStage(main,id); }
       dispose = () => { studioDispose(); simulationDispose(); };
       document.title = `${route === 'simulation' ? badge || 'Mô phỏng' : document.querySelector('[data-nav].active span')?.textContent || 'PhysicsLab'} · PhysicsLab | EduLab`;
-      window.scrollTo(0, 0); if (!initialRender) main.focus({ preventScroll: true }); initialRender = false;
+      window.scrollTo({ top: 0, behavior: 'instant' }); if (!initialRender) main.focus({ preventScroll: true }); initialRender = false;
     } catch (error) {
       if (token !== sequence) return;
       if (isLazyModuleLoadFailure(error)) {

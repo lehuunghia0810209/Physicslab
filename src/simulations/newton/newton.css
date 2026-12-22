@@ -1,59 +1,137 @@
-.newton-scene{height:clamp(315px,35vw,455px);position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y;background:radial-gradient(ellipse at 50% 0%,#b7f1e41a,transparent 55%),linear-gradient(#143f49,#0c2934);
-  --nw-weight:#cbb4eb;--nw-normal:#9ad4ab;--nw-accel:#ff85b3;--nw-resultant:#ffd466;--nw-ink:#e8f7f4}
-.newton-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-.newton-svg text{font-family:inherit;fill:var(--nw-ink);paint-order:stroke;stroke:#0b252ecc;stroke-width:3px;stroke-linejoin:round;stroke-dasharray:none}
-.nw-origin{stroke:#8fd3cc;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:5 6}
-.nw-small-label{font-size:13px;opacity:.8}
-#nw-ghosts .nw-ghost-box{fill:#5fd6c7;fill-opacity:.15;stroke:#9ff5e8;stroke-width:1.8;stroke-dasharray:5 3}
-#nw-ghosts .nw-ghost-track{stroke:#9ff5e8;stroke-opacity:.42;stroke-width:1.5;stroke-dasharray:3 4}
-#nw-ghosts .nw-ghost-dot{fill:#c8fff6;stroke:#0c2934;stroke-width:1.4}
-.nw-bench-top{fill:color-mix(in srgb,#d9c6a0 calc(100% - var(--nw-mu,0)*100%),#8b6b44)}
-.nw-rough{fill:#7a5d3a;stroke:#5f4528;stroke-width:.6}
-.nw-ruler line{stroke:#3b2a15;stroke-width:1.4}
-.nw-ruler .nw-ruler-base{stroke-width:1.6}
-.newton-svg .nw-ruler text{font-size:13px;font-weight:700;fill:#2e2112;stroke:none}
-.newton-svg .nw-mu-label{font-size:13.5px;font-weight:850;fill:#2a1d0c;stroke:none}
-.newton-block{cursor:ew-resize;touch-action:none;transition:none!important;outline:none}
-.nw-front{stroke:#bdeee8;stroke-width:1.5}
-.nw-side{fill:#24434c;stroke:#bdeee8;stroke-width:1}
-.nw-plate{fill:#0d2a31;stroke:#9ad8cf;stroke-width:1}
-.newton-svg .nw-mass{font-size:15px;font-weight:850;fill:#fff;stroke:none}
-.newton-svg .nw-mass.is-compact{font-size:13.5px}
-.nw-hit{fill:transparent;stroke:none}
-.newton-block:focus-visible .nw-front,.newton-force-handle:focus-visible .nw-grip{stroke:#ffcb69;stroke-width:4}
-.nw-vec line{stroke-width:4.5;stroke-linecap:round}
-.newton-svg .nw-vec text{font-size:16px;font-weight:850;font-style:italic}
-.newton-svg .nw-vec .nw-sub{font-size:13px;font-style:normal;font-weight:700}
-.nw-break{fill:none;stroke:#0c2934;stroke-width:3}
-.nw-vec--force line{stroke:var(--pve-force);stroke-width:4.5}.nw-vec--force path:not(.nw-break){fill:var(--pve-force)}.newton-svg .nw-vec--force text{fill:var(--pve-force)}
-.nw-vec--friction line{stroke:var(--pve-friction);stroke-width:4}.nw-vec--friction path{fill:var(--pve-friction)}.newton-svg .nw-vec--friction text{fill:var(--pve-friction)}
-/* Balanced vertical pair P and N step back (thinner and paler) so ΣF and a dominate a = ΣF/m. */
-.nw-vec--weight line{stroke:var(--nw-weight);stroke-width:2.4;opacity:.56}.nw-vec--weight path:not(.nw-break){fill:var(--nw-weight);opacity:.56}.newton-svg .nw-vec--weight text{fill:#2f1557;stroke:#dcc49c;font-size:13.5px;font-weight:700}
-.nw-vec--normal line{stroke:var(--nw-normal);stroke-width:2.4;opacity:.56}.nw-vec--normal path:not(.nw-break){fill:var(--nw-normal);opacity:.56}.newton-svg .nw-vec--normal text{fill:var(--nw-normal);font-size:13.5px;font-weight:650}
-.nw-vec--velocity line{stroke:#7de0cc;stroke-width:3.2;stroke-dasharray:7 5;opacity:.85}.nw-vec--velocity path{fill:#7de0cc;opacity:.85}.newton-svg .nw-vec--velocity text{fill:#7de0cc;font-size:14px;opacity:.9}
-/* Dominant pair: ΣF (net force) and a (acceleration) in solid bold weight. */
-.nw-vec--resultant line{stroke:var(--nw-resultant);stroke-width:7;stroke-dasharray:none}.nw-vec--resultant path:not(.nw-break){fill:var(--nw-resultant)}.newton-svg .nw-vec--resultant text{fill:var(--nw-resultant);font-size:18px;font-weight:900}
-.nw-vec--accel line{stroke:var(--nw-accel);stroke-width:7}.nw-vec--accel path:not(.nw-break){fill:var(--nw-accel)}.newton-svg .nw-vec--accel text{fill:var(--nw-accel);font-size:18px;font-weight:900}
-.nw-cg{fill:#fff;stroke:#0c2934;stroke-width:2}
-.newton-force-handle{cursor:ew-resize;touch-action:none;outline:none}
-.nw-grip{fill:#694e2e;stroke:#ffc871;stroke-width:3}
-.nw-grip-arrows{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
-.newton-svg .nw-handle-label{font-size:14px;font-weight:800;fill:#ffe39e;font-style:normal}
-.newton-scene.hide-vectors .newton-vectors,.teacher-hide-vectors .newton-vectors{display:none}
-.nw-legend{position:absolute;z-index:3;right:12px;top:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;max-width:60%;font-size:11.5px;font-weight:750;color:var(--nw-ink);background:#082c32b3;border:1px solid #427b7a;border-radius:9px;padding:6px 10px;pointer-events:none}
-.nw-legend span::before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:currentColor}
-.nw-legend .k-resultant{color:var(--nw-resultant)}.nw-legend .k-force{color:var(--pve-force)}.nw-legend .k-friction{color:var(--pve-friction)}.nw-legend .k-weight{color:var(--nw-weight)}.nw-legend .k-normal{color:var(--nw-normal)}.nw-legend .k-velocity{color:#7de0cc}.nw-legend .k-accel{color:var(--nw-accel)}
-.newton-svg .nw-strobe{font-size:13.5px;font-weight:750;fill:#c6f5ed;opacity:1}
-.newton-direction{position:absolute;z-index:3;bottom:3%;left:12px;background:#173d42ee;color:#b6f2e6;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:800;white-space:nowrap}
-.newton-quick{margin:12px 0 2px}
-.pve-presentation .newton-svg .nw-vec text{font-size:20px}
-.pve-presentation .nw-legend{font-size:13.5px}
-@media(max-width:640px){.newton-scene{height:340px}.nw-legend{display:none}}
-.newton-scene .physics-stage-tip{max-width:42%}
-.newton-svg .nw-ruler text{paint-order:stroke;stroke:#c9ad80;stroke-width:4px}
+/* Newton II free-body studio — digital science atelier */
+#newton-stage.newton-scene.physics-stage {
+  --scene-ink: var(--ink);
+  --scene-muted: var(--muted);
+  --scene-halo: #eef1f0;
+  --scene-bench-halo: #e2e6e4;
+  --nw-wall-top: #e8ecea;
+  --nw-wall-bot: #f2f4f3;
+  --nw-bench: #e2e6e4;
+  --nw-bench-line: #c2cbc7;
+  --nw-tick: #26302e;
+  --vec-weight: #6d3aa3;
+  --vec-normal: #0b5c50;
+  --vec-net: #8a4b0c;
+  --vec-accel: #9c1463;
+  height: clamp(320px, 36vw, 455px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  background: linear-gradient(180deg, var(--nw-wall-top) 0%, var(--nw-wall-bot) 100%) !important;
+  color: var(--scene-ink);
+  border-color: var(--line);
+}
+body[data-theme='dark'] #newton-stage.newton-scene.physics-stage {
+  --scene-halo: #1d2221;
+  --scene-bench-halo: #161a19;
+  --nw-wall-top: #181d1c;
+  --nw-wall-bot: #202625;
+  --nw-bench: #161a19;
+  --nw-bench-line: #343d3a;
+  --nw-tick: #dce3e0;
+  --vec-weight: #cba6ff;
+  --vec-normal: #74cdbb;
+  --vec-net: #f0b36b;
+  --vec-accel: #f47ac6;
+}
+#newton-stage.newton-scene.physics-stage::before { content: none; display: none; }
 
-/* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
-#newton-svg .nw-mu-label{fill:#2a1d0c}
+.newton-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.newton-svg text {
+  font-family: var(--font);
+  font-weight: 500;
+  fill: var(--scene-ink);
+  paint-order: stroke;
+  stroke: var(--scene-halo);
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+}
+.newton-svg .nw-sym { font-family: var(--font-science); font-style: italic; font-weight: 600; }
+.newton-svg .nw-sub { font-family: var(--font); font-style: normal; font-size: 11px; font-weight: 500; }
 
-/* Arrows and decorations never intercept grabs at the centre of the block. */
-#newton-stage :is(.nw-cg, [data-pve-layer="vectors"], [data-pve-layer="labels"], [data-pve-layer="environment"], [data-pve-layer="apparatus"], [data-pve-layer="measurements"], #nw-plate, #nw-mass) { pointer-events: none; }
+/* Environment & track engraving */
+.nw-lab-bench { fill: var(--nw-bench); }
+.nw-bench-edge { stroke: var(--nw-bench-line); stroke-width: 1; }
+.nw-origin { stroke: var(--line-strong); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 4 5; }
+.nw-small-label { fill: var(--scene-muted); font-size: 13px; }
+.nw-ghost-tick { stroke: var(--primary); stroke-width: 1.5; stroke-linecap: round; }
+.nw-ghost-dot { fill: var(--primary); }
+.nw-rough { fill: var(--line-strong); stroke: none; opacity: .55; }
+.nw-ruler line { stroke: var(--nw-tick); stroke-width: 1.1; opacity: .75; }
+.nw-ruler .nw-ruler-base { stroke-width: 1.2; opacity: .55; }
+.newton-svg .nw-ruler text { font-size: 12.5px; font-weight: 500; fill: var(--scene-muted); stroke: var(--scene-bench-halo); stroke-width: 3px; font-variant-numeric: tabular-nums; }
+.newton-svg .nw-mu-label { font-size: 12.5px; fill: var(--scene-muted); stroke: var(--scene-bench-halo); stroke-width: 3px; }
+
+/* Cart interaction & flank mass label */
+.newton-block { cursor: ew-resize; touch-action: none; transition: none !important; outline: none; }
+.nw-hit { fill: transparent; stroke: none; }
+.nw-front { pointer-events: all; }
+.newton-svg .nw-mass { font-size: 15px; font-weight: 600; fill: #f4f2ea; stroke: none; font-variant-numeric: tabular-nums; pointer-events: none; }
+.newton-block:focus-visible .nw-front { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: 5 3; }
+
+/* Vectors: thin shafts (2.5–3 px), slim arrowheads, clean typography */
+#newton-stage :is(.nw-cg, [data-pve-layer='vectors'], [data-pve-layer='environment'], [data-pve-layer='apparatus'], #nw-mass, #nw-cart-sprite, #nw-weights) { pointer-events: none; }
+.newton-scene.hide-vectors .newton-vectors, .teacher-hide-vectors .newton-vectors { display: none; }
+.nw-pair-origin { stroke: var(--line-strong); stroke-width: 1.1; stroke-dasharray: 3 3; }
+.newton-svg .nw-zero-pair { font-size: 13.5px; fill: var(--scene-muted); }
+.nw-cg { fill: var(--surface); stroke: var(--scene-ink); stroke-width: 1.6; }
+.nw-break { fill: none; stroke: var(--scene-halo); stroke-width: 2.6; }
+.nw-vec line { stroke-width: 2.7; stroke-linecap: round; }
+.nw-vec path:not(.nw-break) { stroke: none; }
+.newton-svg .nw-vec text { font-size: 15px; font-weight: 600; }
+
+.nw-vec--force line { stroke: var(--pve-force); stroke-width: 2.8; }
+.nw-vec--force path:not(.nw-break) { fill: var(--pve-force); }
+.newton-svg .nw-vec--force text { fill: var(--pve-force); }
+
+.nw-vec--friction line { stroke: var(--pve-friction); stroke-width: 2.8; }
+.nw-vec--friction.is-static line { stroke-dasharray: 5 4; }
+.nw-vec--friction path:not(.nw-break) { fill: var(--pve-friction); }
+.newton-svg .nw-vec--friction text { fill: var(--pve-friction); }
+
+.nw-vec--weight line { stroke: var(--vec-weight); stroke-width: 2.4; }
+.nw-vec--weight path:not(.nw-break) { fill: var(--vec-weight); }
+.newton-svg .nw-vec--weight text { fill: var(--vec-weight); stroke: var(--scene-bench-halo); font-size: 14px; }
+
+.nw-vec--normal line { stroke: var(--vec-normal); stroke-width: 2.4; }
+.nw-vec--normal path:not(.nw-break) { fill: var(--vec-normal); }
+.newton-svg .nw-vec--normal text { fill: var(--vec-normal); font-size: 14px; }
+
+.nw-vec--velocity line { stroke: var(--pve-velocity); stroke-width: 2.4; stroke-dasharray: 6 4; }
+.nw-vec--velocity path:not(.nw-break) { fill: var(--pve-velocity); }
+.newton-svg .nw-vec--velocity text { fill: var(--pve-velocity); font-size: 14px; }
+
+.nw-vec--resultant line { stroke: var(--vec-net); stroke-width: 3; }
+.nw-vec--resultant path:not(.nw-break) { fill: var(--vec-net); }
+.newton-svg .nw-vec--resultant text { fill: var(--vec-net); font-size: 16px; }
+
+.nw-vec--accel line { stroke: var(--vec-accel); stroke-width: 3; }
+.nw-vec--accel path:not(.nw-break) { fill: var(--vec-accel); }
+.newton-svg .nw-vec--accel text { fill: var(--vec-accel); font-size: 16px; }
+
+/* Calm handle at the tip of F */
+.newton-force-handle { cursor: ew-resize; touch-action: none; outline: none; }
+.nw-grip { fill: var(--surface); stroke: var(--primary); stroke-width: 2; }
+.nw-grip-dot { fill: var(--pve-force); pointer-events: none; }
+.newton-force-handle:hover .nw-grip, .newton-force-handle:focus-visible .nw-grip { stroke: var(--focus); stroke-width: 2.8; }
+.newton-svg .nw-handle-label { font-size: 14px; font-weight: 600; fill: var(--pve-force); font-variant-numeric: tabular-nums; }
+
+/* Quiet inline tip & status — no boxes */
+#newton-stage .physics-stage-tip { color: var(--scene-muted); font-size: 12.5px; font-weight: 500; max-width: 68%; padding: 8px 14px 0; }
+#newton-stage .newton-direction {
+  position: absolute; z-index: 3; bottom: 8px; left: 14px;
+  background: transparent; border: 0; padding: 0;
+  color: var(--scene-muted); font-size: 12.5px; font-weight: 500; white-space: nowrap; pointer-events: none;
+}
+.newton-quick { margin: 12px 0 2px; }
+
+@media (max-width: 640px) {
+  #newton-stage.newton-scene.physics-stage { height: 340px; }
+}
+@media (min-width: 700px) {
+  body.presentation-mode main #newton-stage #newton-svg text { paint-order: stroke; stroke: var(--scene-halo); stroke-width: calc(var(--u, 1px) * 3.2); stroke-linejoin: round; }
+  body.presentation-mode main #newton-stage #newton-svg :is(.nw-vec--weight text, .nw-ruler text, #nw-mu-label) { stroke: var(--scene-bench-halo); }
+  body.presentation-mode main #newton-stage #newton-svg .nw-mass { stroke: none; }
+}
+@media (prefers-reduced-motion: reduce) { #newton-stage * { animation: none; transition: none; } }

@@ -33,7 +33,7 @@ export function installQuickSearch({ registry, navigate }) {
   overlay.className = 'quick-search-overlay';
   overlay.hidden = true;
   overlay.innerHTML = `<section class="quick-search-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-search-title">
-    <div class="quick-search-heading"><div><p class="eyebrow">ĐIỀU HƯỚNG NHANH</p><h2 id="quick-search-title">Bạn muốn khám phá gì?</h2></div><button class="quick-search-close" type="button" aria-label="Đóng tìm kiếm">✕</button></div>
+    <div class="quick-search-heading"><div><h2 id="quick-search-title">Bạn muốn khám phá gì?</h2></div><button class="quick-search-close" type="button" aria-label="Đóng tìm kiếm">✕</button></div>
     <label class="quick-search-field">${icon('search')}<span class="sr-only">Tìm trang hoặc mô phỏng</span><input type="search" id="quick-search-input" aria-label="Tìm trang hoặc mô phỏng" autocomplete="off" placeholder="Thử: ném xiên, điện, thí nghiệm…"></label>
     <div class="quick-search-results" id="quick-search-results" aria-live="polite"></div>
     <p class="quick-search-hint">↑ ↓ Di chuyển · Enter Mở · Esc Đóng · Ctrl K Tìm nhanh</p>

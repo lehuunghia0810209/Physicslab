@@ -4,7 +4,6 @@
   #main > .page-heading .eyebrow, #main > .page-heading .version-pill { display: none; }
   #main > .page-heading h1 { font-size: 22px; line-height: 1.25; }
   #main > .page-heading h1 + p { margin-top: 4px; font-size: 13px; line-height: 1.45; }
-  #main .mobile-break { display: none; }
 
   /* 3D Explorer: the model first, then the view switches. */
   .explorer3d-stage { display: flex; flex-direction: column; min-width: 0; }

@@ -1,20 +1,15 @@
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/shell.css';
-import './styles/dashboard.css';
-import './styles/library.css';
-import './styles/content.css';
-import './styles/polish.css';
+import './styles/stage.css';
 import './styles/graph-experience.css';
 import './styles/simulation-experience.css';
 import './styles/visual-engine.css';
-import './styles/phet-experience.css';
-import './styles/polish-2-0.css';
-import './styles/remake-r4-ux.css';
-import './styles/depth-2-5.css';
 import './styles/presentation.css';
 import './styles/phone-stage.css';
 import './styles/phone-compact.css';
+import { icon } from './app/icons.js';
 import { shell, trackTopbarHeight } from './app/shell.js';
 import { installQuickSearch } from './app/quick-search.js';
 import { installVectorNotation } from './app/vector-notation.js';
@@ -42,7 +37,11 @@ function preferredTheme() {
 function applyTheme(mode = preferredTheme()) {
   document.body.dataset.theme = mode;
   const toggle = document.querySelector('#theme-toggle');
-  if (toggle) toggle.textContent = mode === 'dark' ? '🌙 Tối' : '☀️ Sáng';
+  if (toggle) {
+    toggle.innerHTML = icon(mode === 'dark' ? 'sun' : 'moon');
+    toggle.title = mode === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
   try { localStorage.setItem('physicslab.theme', mode); } catch { /* storage unavailable */ }
 }
 applyTheme();
@@ -62,8 +61,6 @@ function applyRole(role) {
   toggle.title = teacher ? 'Chế độ giáo viên · chuyển sang học sinh' : 'Chế độ học sinh · chuyển sang giáo viên';
   toggle.setAttribute('aria-pressed', String(teacher));
   toggle.setAttribute('aria-label', teacher ? 'GV · Đang ở chế độ giáo viên. Chuyển sang học sinh' : 'HS · Đang ở chế độ học sinh. Chuyển sang giáo viên');
-  document.querySelector('.avatar').textContent = teacher ? 'GV' : 'HS';
-  document.querySelector('.avatar').setAttribute('aria-label', teacher ? 'Giáo viên' : 'Học sinh');
   document.querySelector('#presentation-toggle').hidden = !teacher;
   if (!teacher) togglePresentation(false);
   try { localStorage.setItem('physicslab.role', role); } catch { /* preference is optional */ }
@@ -74,7 +71,7 @@ function togglePresentation(enabled = !document.body.classList.contains('present
   document.body.classList.toggle('presentation-mode', active);
   const button = document.querySelector('#presentation-toggle');
   button.setAttribute('aria-pressed', String(active));
-  button.textContent = active ? '× Thoát trình chiếu' : '▣ Trình chiếu';
+  button.textContent = active ? '× Thoát trình chiếu' : 'Trình chiếu';
   window.dispatchEvent(new Event('resize'));
   window.dispatchEvent(new CustomEvent('physicslab:presentationchange', { detail: { active } }));
   return active;

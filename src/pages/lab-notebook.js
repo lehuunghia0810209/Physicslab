@@ -30,8 +30,8 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
   let activeId = experimentId;
   let saveTimer = 0;
   root.innerHTML = `<section class="student-notebook" aria-labelledby="student-notebook-title">
-    <header class="student-notebook-head"><div><p class="eyebrow">STUDENT LAB NOTEBOOK · LƯU TRÊN THIẾT BỊ</p><h2 id="student-notebook-title">Sổ thực hành điện tử</h2><p id="student-notebook-experiment"></p></div><div class="student-notebook-actions"><button type="button" class="button secondary" data-notebook-refresh>Cập nhật số liệu</button><button type="button" class="button secondary" data-notebook-export>Xuất JSON</button><button type="button" class="button secondary" data-notebook-import>Nhập JSON</button><button type="button" class="button primary" data-notebook-print>In / Lưu PDF</button><input type="file" accept="application/json,.json" data-notebook-file hidden aria-label="Chọn tệp sổ thực hành JSON"></div></header>
-    <div class="student-notebook-evidence"><div><span>THÍ NGHIỆM</span><strong data-notebook-title></strong></div><div><span>SỐ PHÉP ĐO ĐÃ LƯU</span><strong data-notebook-count>0</strong></div><div><span>THIẾT LẬP GẦN NHẤT</span><strong data-notebook-setup>Chưa có dữ liệu</strong></div></div>
+    <header class="student-notebook-head"><div><h2 id="student-notebook-title">Sổ thực hành</h2><p id="student-notebook-experiment"></p></div><div class="student-notebook-actions"><button type="button" class="button secondary" data-notebook-refresh>Cập nhật số liệu</button><button type="button" class="button secondary" data-notebook-export>Xuất JSON</button><button type="button" class="button secondary" data-notebook-import>Nhập JSON</button><button type="button" class="button secondary" data-notebook-print>In hoặc lưu PDF</button><input type="file" accept="application/json,.json" data-notebook-file hidden aria-label="Chọn tệp sổ thực hành JSON"></div></header>
+    <div class="student-notebook-evidence"><div><span>Thí nghiệm</span><strong data-notebook-title></strong></div><div><span>Số phép đo đã lưu</span><strong data-notebook-count>0</strong></div><div><span>Thiết lập gần nhất</span><strong data-notebook-setup>Chưa có dữ liệu</strong></div></div>
     <div class="student-notebook-grid">
       <label>Mục tiêu<textarea data-notebook-field="objective" maxlength="4000" rows="3" placeholder="Bạn muốn kiểm chứng quy luật hoặc mối quan hệ nào?"></textarea><span class="notebook-print-value" data-notebook-print-field="objective"></span></label>
       <label>Giả thuyết ban đầu<textarea data-notebook-field="hypothesis" maxlength="4000" rows="3" placeholder="Nếu thay đổi đại lượng…, tôi dự đoán… vì…"></textarea><span class="notebook-print-value" data-notebook-print-field="hypothesis"></span></label>
@@ -86,7 +86,7 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
     }
     $('[data-notebook-evidence-status]').textContent = rows.length
       ? `${rows.length} phép đo đã lưu. Bảng bên dưới sẽ được in đầy đủ trong báo cáo.`
-      : activeId === 'ohms-law' ? 'Chưa có phép đo. Bấm « ＋ Ghi phép đo » ở bàn lắp mạch; số liệu không được tự tạo từ sơ đồ.' : 'Chưa có phép đo được lưu cho thí nghiệm này.';
+      : activeId === 'ohms-law' ? 'Chưa có phép đo. Bấm “Ghi phép đo” ở bàn lắp mạch; số liệu không được tự tạo từ sơ đồ.' : 'Chưa có phép đo được lưu cho thí nghiệm này.';
     $('[data-notebook-setup]').textContent = setup
       ? Object.entries(setup).map(([key, value]) => `${key}=${value}`).join(' · ')
       : activeId === 'ohms-law' ? 'Sơ đồ mạch được lưu trong bàn lắp mạch' : 'Chưa ghi thiết lập';

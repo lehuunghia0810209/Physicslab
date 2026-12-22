@@ -22,7 +22,7 @@ body.presentation-mode :is(.viewport-panel, .mechanics-viewport, .wave-viewport,
   body.presentation-mode main :is(#inclined-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, #wave-scene, #cwb-stage) { height: var(--fit-h, 60vh); max-height: none; width: 100%; }
   body.presentation-mode main #scene-container { height: var(--fit-h, 60vh); max-height: none; }
   body.presentation-mode main #scene-container > svg { height: calc(var(--fit-h, 60vh) - 12px); max-height: none; }
-  body.presentation-mode main #newton-stage { height: var(--fit-h, 60vh); }
+  body.presentation-mode main #newton-stage.newton-scene.physics-stage { height: var(--fit-h, 60vh); }
   /* HTML blocks and their SVG overlay share pixel coordinates, so the whole stage is zoomed as one piece. */
   body.presentation-mode main .mechanics-scene.mechanics-scene { zoom: var(--zoom, 1); height: calc(var(--fit-h, 60vh) / var(--zoom, 1)); min-height: 0 !important; }
   
@@ -34,7 +34,6 @@ body.presentation-mode :is(.viewport-panel, .mechanics-viewport, .wave-viewport,
   /* A halo keeps letters readable where they cross grid lines, field symbols or rays; positions stay physical. */
   body.presentation-mode main :is(#inclined-scene, .projectile-scene, .mech-apparatus, .newton-svg) text { paint-order: stroke; stroke: var(--scene-halo, #102a33); stroke-width: calc(var(--u) * 3.5); stroke-linejoin: round; }
   body.presentation-mode main :is(#field-stage, #em-scene) text:not([font-size], .em-particle-sign) { paint-order: stroke; stroke: var(--surface, #fff); stroke-width: calc(var(--u) * 4); stroke-linejoin: round; }
-  body.presentation-mode .mechanics-scene--oscillation .oscillator-center::before { font-size: 17px; }
 }
 
 

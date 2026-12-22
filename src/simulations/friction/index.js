@@ -1,31 +1,27 @@
 import '../../styles/mechanics.css';
-import '../simulation-first-half.css';
 import './friction.css';
-import '../../styles/sim-scenes-b.css';
 import { FRICTION_DEFAULTS, createFrictionMotion } from '../../core/friction.js';
-import { format } from '../../core/units.js';
+import { format, clamp } from '../../core/units.js';
 import { Timeline } from '../../engines/timeline.js';
 import { setMarkupParts } from '../../engines/svg.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
 import { parameterFromDragDelta } from '../../core/hands-on-mechanics.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
-import {
-  contactRoughness,
-  frictionBlockSize,
-  frictionCurveGeometry,
-  resolveFrictionLabels
-} from './scene-layout.js';
+import { apparatusMarkup } from '../../engines/apparatus.js';
 
-const sub = (base, small) => `${base}<tspan class="fr-sub" dy="2.5">${small}</tspan><tspan dy="-2.5"></tspan>`;
+const sym = s => `<tspan class="fr-sym">${s}</tspan>`;
+const sub = (base, small) => `${sym(base)}<tspan class="fr-sub" dy="3">${small}</tspan><tspan dy="-3"></tspan>`;
+
+const SURFACE_NAMES = { smooth: 'Thép nhẵn', wood: 'Gỗ bào', rough: 'Nỉ thô' };
 
 const config = {
   id: 'friction',
   title: 'Ma sát nghỉ và ma sát trượt',
-  subtitle: 'Thay đổi lực kéo để quan sát ngưỡng bắt đầu trượt và chuyển động khi có ma sát.',
+  subtitle: 'Đổi bề mặt tiếp xúc và kéo lực kế để quan sát ngưỡng trượt.',
   grade: 10,
   kind: 'friction',
-  sceneLabel: 'KHỐI TRÊN MẶT PHẲNG NGANG',
+  sceneLabel: 'Khối gỗ trên bề mặt nằm ngang',
   defaults: FRICTION_DEFAULTS,
   create: createFrictionMotion,
   normalize: input => ({ ...input, staticCoefficient: Math.max(input.staticCoefficient, input.kineticCoefficient) }),
@@ -59,6 +55,31 @@ const config = {
   ]
 };
 
+function surfacePatternsDefs() {
+  return `<defs>
+    <linearGradient id="fr-slab-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--fr-slab-hi)"/><stop offset="48%" stop-color="var(--fr-slab-mid)"/><stop offset="100%" stop-color="var(--fr-slab-lo)"/></linearGradient>
+    <linearGradient id="fr-top-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--fr-top-hi)"/><stop offset="100%" stop-color="var(--fr-top-lo)"/></linearGradient>
+    <pattern id="fr-pat-smooth" width="72" height="24" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="5" x2="72" y2="5" stroke="var(--fr-tex-a)" stroke-width="0.9"/>
+      <line x1="0" y1="13" x2="72" y2="13" stroke="var(--fr-tex-b)" stroke-width="0.7"/>
+      <line x1="0" y1="20" x2="72" y2="20" stroke="var(--fr-tex-a)" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="fr-pat-wood" width="220" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,7 Q55,3 110,8 T220,7" fill="none" stroke="var(--fr-tex-a)" stroke-width="1.4"/>
+      <path d="M0,16 Q70,20 135,14 T220,16" fill="none" stroke="var(--fr-tex-b)" stroke-width="1"/>
+      <path d="M0,25 Q48,21 115,27 T220,25" fill="none" stroke="var(--fr-tex-a)" stroke-width="1.6"/>
+      <path d="M0,34 Q82,38 150,32 T220,34" fill="none" stroke="var(--fr-tex-b)" stroke-width="0.9"/>
+      <path d="M0,41 Q60,39 125,42 T220,41" fill="none" stroke="var(--fr-tex-a)" stroke-width="1.1"/>
+      <line x1="36" y1="11" x2="54" y2="11" stroke="var(--fr-tex-b)" stroke-width="0.8"/>
+      <line x1="142" y1="29" x2="168" y2="29" stroke="var(--fr-tex-b)" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="fr-pat-rough" width="42" height="34" patternUnits="userSpaceOnUse">
+      <path d="M3,6 l6,-2 M14,4 l4,5 M27,7 l6,2 M36,3 l-4,6 M8,15 l5,4 M19,14 l-5,4 M31,15 l5,-4 M5,24 l7,-1 M18,22 l3,6 M28,26 l6,2 M37,21 l-3,6 M11,31 l5,-3 M23,32 l6,-2" fill="none" stroke="var(--fr-tex-a)" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M9,9 l-4,4 M22,8 l5,3 M34,11 l5,1 M14,19 l6,-1 M25,20 l-4,5 M4,29 l4,4 M32,30 l-5,3" fill="none" stroke="var(--fr-tex-b)" stroke-width="0.95" stroke-linecap="round"/>
+    </pattern>
+  </defs>`;
+}
+
 export function mount(main, context) {
   const { progress } = context;
   let params = { ...config.defaults };
@@ -76,47 +97,46 @@ export function mount(main, context) {
   progress.visit(config.id, config.title);
 
   main.innerHTML = `
-    <div class="page-heading"><div><p class="eyebrow">CƠ HỌC · LỚP ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
     <div class="mechanics-layout physics-first-layout">
       <section class="mechanics-workbench">
         <div class="mechanics-viewport physics-first-panel">
-          <div class="mechanics-viewport-top"><span class="tag">${config.sceneLabel}</span><strong id="mechanics-time">t = 0 s</strong></div>
-          <div class="mechanics-scene mechanics-scene--friction physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
-            <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">ĐỨNG YÊN · MA SÁT NGHỈ</span><span id="stage-right-status">F kéo = 22 N | F mst = 12,26 N</span></div>
+          <div class="mechanics-viewport-top"><strong id="mechanics-time">t = 0 s</strong></div>
+          <div class="mechanics-scene mechanics-scene--friction physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, kéo khối gỗ hoặc vòng lực kế để đổi lực kéo.">
+            <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">Đứng yên · ma sát nghỉ</span><span id="stage-right-status">F kéo = 22 N | F msn = 12,26 N</span></div>
             <svg class="scene-env-svg" id="friction-env-svg" aria-hidden="true"></svg>
             <div class="force-track">
-              <span class="force-label">Lực F</span>
-              <span class="force-arrow" role="slider" aria-label="Kéo ngang để thay đổi lực tác dụng" tabindex="0" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="${params.force}" title="Kéo mũi tên để đổi lực">⟶</span>
-              <span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối để thiết lập lực kéo"><span class="fr-mass">5 kg</span></span>
-              <span class="motion-floor"></span>
+              <span class="force-label sr-only">Lực F</span>
+              <span class="force-arrow" role="slider" aria-label="Kéo vòng lực kế để thay đổi lực kéo" tabindex="0" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="${params.force}" title="Kéo vòng lực kế để đổi lực"></span>
+              <span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối gỗ để thiết lập lực kéo"><span class="fr-mass sr-only">5 kg</span></span>
+              <span class="motion-floor" aria-hidden="true"></span>
             </div>
             <svg class="friction-svg" id="friction-svg" aria-hidden="true">
-              <defs><clipPath id="fr-closeup-clip"><rect id="fr-closeup-clip-rect"/></clipPath></defs>
+              <defs><radialGradient id="fr-shadow"><stop offset="0" stop-color="#0b1211" stop-opacity=".34"/><stop offset="1" stop-color="#0b1211" stop-opacity="0"/></radialGradient></defs>
               <g id="fr-surface-layer"></g>
-              <g id="fr-graph-layer"></g>
               <g id="fr-apparatus-layer"></g>
               <g id="fr-vectors-layer" data-pve-layer="vectors"></g>
+              <g id="fr-scale-layer"></g>
             </svg>
           </div>
           <p id="scene-caption" class="scene-gesture-hint" role="status"></p>
-          <div class="mechanics-quick physics-first-quick" role="group" aria-label="Tình huống thử nhanh">
+          <div class="mechanics-quick physics-first-quick" role="group" aria-label="Chọn bề mặt và lực">
             <button type="button" class="button secondary" data-mech-example="smooth">Mặt nhẵn</button>
             <button type="button" class="button secondary" data-mech-example="wood">Mặt gỗ</button>
             <button type="button" class="button secondary" data-mech-example="rough">Mặt thô</button>
             <button type="button" class="button secondary" data-mech-example="zero">Ngừng đẩy</button>
           </div>
-          <div class="mechanics-visual-key" aria-hidden="true"><span><i></i> Vật mô phỏng</span><span><i></i> Kéo vật để đổi lực kéo</span><span>Thả để quan sát</span></div>
-          <p class="scene-gesture-hint" id="mechanics-gesture-hint">Kéo khối sang trái/phải để tác dụng lực. Thử tìm lực nhỏ nhất khiến vật bắt đầu trượt. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.</p>
+          <p class="scene-gesture-hint" id="mechanics-gesture-hint">Kéo khối gỗ hoặc vòng kéo lực kế để tăng lực. Quan sát kim đỏ vượt vạch Fₘₐₓ trên thước khắc mặt sàn.</p>
           <div class="mechanics-controls">
             <div class="mechanics-playback"><button class="button primary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
             <label class="timeline-label" for="scrubber">Thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Thời điểm trong mô phỏng">
           </div>
-          <div class="mechanics-energy-bars" id="mechanics-energy-bars" hidden><div class="energy-item"><span id="energy-label-one">ĐỘNG NĂNG</span><progress id="energy-one" value="0" max="100"></progress></div><div class="energy-item"><span id="energy-label-two">THẾ NĂNG / CÔNG</span><progress id="energy-two" value="0" max="100"></progress></div></div>
+          <div class="mechanics-energy-bars" id="mechanics-energy-bars" hidden><div class="energy-item"><span id="energy-label-one">Động năng</span><progress id="energy-one" value="0" max="100"></progress></div><div class="energy-item"><span id="energy-label-two">Thế năng / Công</span><progress id="energy-two" value="0" max="100"></progress></div></div>
           <div class="mechanics-measurements physics-first-meters">${config.readouts.map(readout => `<div><span>${readout.label}</span><strong data-readout="${readout.key}">0</strong><small>${readout.unit}</small></div>`).join('')}</div>
         </div>
       </section>
       <aside class="mechanics-panel physics-first-controls">
-        <div class="control-heading"><h2>Thiết lập</h2><span>SI</span></div>
+        <div class="control-heading"><h2>Thiết lập</h2></div>
         <div class="mechanics-parameters">${config.parameters.map(parameter => `<div class="mechanics-parameter"><label for="param-${parameter.key}">${parameter.label}</label><input id="param-${parameter.key}" type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${params[parameter.key]}" aria-label="${parameter.label}"><span data-param-value="${parameter.key}"></span></div>`).join('')}</div>
         <p id="model-note" class="mechanics-note"></p>
         <details class="assumptions"><summary>Giả định vật lý</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
@@ -130,10 +150,9 @@ export function mount(main, context) {
   const envSvg = $('#friction-env-svg');
   const svg = $('#friction-svg');
   const surfaceLayer = $('#fr-surface-layer');
-  const graphLayer = $('#fr-graph-layer');
   const apparatusLayer = $('#fr-apparatus-layer');
   const vectorsLayer = $('#fr-vectors-layer');
-  const closeupClipRect = $('#fr-closeup-clip-rect');
+  const scaleLayer = $('#fr-scale-layer');
   const block = $('#motion-block');
   const forceArrow = $('.force-arrow');
   const play = $('#play');
@@ -170,8 +189,8 @@ export function mount(main, context) {
     }
   });
 
-  let stageW = 680;
-  let stageH = 425;
+  let stageW = 760;
+  let stageH = 448;
   let lastState = model.at(0);
   const measureStage = () => {
     if (stage.clientWidth > 0 && stage.clientHeight > 0) {
@@ -195,280 +214,280 @@ export function mount(main, context) {
   function renderScene(state) {
     lastState = state;
     const travel = Math.max(model.maxDistance, Math.abs(model.at(model.duration).position));
-    const ratio = Math.max(-1, Math.min(1, state.position / Math.max(0.1, travel)));
-    const { width: bw, height: bh } = frictionBlockSize(params.mass, stageW);
+    const ratio = clamp(state.position / Math.max(0.1, travel), -1, 1);
+    const narrow = stageW < 520;
 
-    const glyph = params.force < 0 ? '⟵' : '⟶';
-    if (forceArrow.textContent !== glyph) forceArrow.textContent = glyph;
+    // Lower 45% of the stage is the close-up slab of the chosen surface.
+    const floorTop = Math.round(stageH * 0.55);
+    const topBand = 24;
+    const restY = floorTop + 13;
+    const frontTop = floorTop + topBand;
+    const frontH = Math.max(80, stageH - frontTop);
+
     const surfaceKind = params.staticCoefficient <= 0.1 ? 'smooth' : params.staticCoefficient >= 0.7 ? 'rough' : 'wood';
     stage.dataset.surface = surfaceKind;
 
-    const cxRaw = stageW * (50 + ratio * 33) / 100;
-    const cx = Math.max(bw / 2 + 8, Math.min(stageW - bw / 2 - 8, cxRaw));
-    const floorTop = stageH - 102;
-    const cy = floorTop - bh / 2;
-    const blockTop = floorTop - bh;
+    // Scale wood-block up to 1.8 on desktop; adapt smoothly on phones.
+    const blockScale = clamp(stageW / 440, 0.92, 1.8);
+    const bw = Math.round(124 * blockScale);
+    const bh = Math.round(66 * blockScale);
+    const force = params.force;
+    const s = force >= 0 ? 1 : -1;
 
+    const maxTravel = Math.max(36, stageW * 0.30);
+    const cx = clamp(stageW * 0.5 + ratio * maxTravel, bw / 2 + 14, stageW - bw / 2 - 14);
+    const cy = restY - bh * 0.5;
+    const blockTop = restY - bh;
+
+    // Align transparent interactive #motion-block hit area 1:1 over the Blender wood-block sprite.
     block.style.width = `${bw}px`;
     block.style.height = `${bh}px`;
     block.style.left = `${cx.toFixed(1)}px`;
+    block.style.setProperty('--block-bottom', `${(stageH - restY).toFixed(1)}px`);
     block.style.transform = 'translateX(-50%)';
     block.querySelector('.fr-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
 
-    // 0. Heavy timber workshop workbench + preset-reactive surface plate behind the block
-    const envParts = [
-      '<defs><linearGradient id="fr-apron-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--fr-apron-top)"/><stop offset="100%" stop-color="var(--fr-apron-bot)"/></linearGradient></defs>'
-    ];
-    const wallLineY = Math.max(20, floorTop - 140);
-    envParts.push(`<line class="fr-wall-line" x1="0" y1="${wallLineY.toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${wallLineY.toFixed(1)}"/>`);
-    const plateH = 18;
-    const apronY = floorTop + plateH;
-    const apronH = Math.max(20, stageH - apronY);
-    // Solid timber table apron and recessed leg silhouettes
-    envParts.push(`<rect class="fr-bench-apron" x="0" y="${apronY.toFixed(1)}" width="${stageW.toFixed(1)}" height="${apronH.toFixed(1)}"/>`);
-    envParts.push(`<rect class="fr-bench-leg" x="18" y="${(apronY + apronH * 0.62).toFixed(1)}" width="26" height="${(apronH * 0.42).toFixed(1)}" opacity="0.28"/>`);
-    envParts.push(`<rect class="fr-bench-leg" x="${(stageW - 44).toFixed(1)}" y="${(apronY + apronH * 0.62).toFixed(1)}" width="26" height="${(apronH * 0.42).toFixed(1)}" opacity="0.28"/>`);
-    for (let gy0 = apronY + 14; gy0 < stageH - 6; gy0 += 16) {
-      envParts.push(`<path class="fr-bench-grain" d="M0,${gy0.toFixed(1)} Q${(stageW * 0.32).toFixed(1)},${(gy0 - 3).toFixed(1)} ${(stageW * 0.64).toFixed(1)},${(gy0 + 2).toFixed(1)} T${stageW.toFixed(1)},${gy0.toFixed(1)}"/>`);
-    }
-    envParts.push(`<line class="fr-bench-edge" x1="0" y1="${apronY.toFixed(1)}" x2="${stageW.toFixed(1)}" y2="${apronY.toFixed(1)}"/>`);
-
-    // Interchangeable top test surface plate
-    envParts.push(`<rect class="fr-surf-plate" x="0" y="${floorTop.toFixed(1)}" width="${stageW.toFixed(1)}" height="${plateH}"/>`);
-    envParts.push(`<rect class="fr-surf-plate-bot" x="0" y="${(floorTop + plateH - 5).toFixed(1)}" width="${stageW.toFixed(1)}" height="5"/>`);
+    // 1. Close-up surface slab (lower 45% of stage) with material-specific cheap SVG pattern texture.
+    const patId = `fr-pat-${surfaceKind}`;
+    const envParts = [surfacePatternsDefs()];
+    // Perspective top deck of the slab where the wood block rests.
+    envParts.push(`<rect class="fr-slab-top" x="0" y="${floorTop}" width="${stageW.toFixed(1)}" height="${topBand}"/>`);
+    envParts.push(`<rect x="0" y="${floorTop}" width="${stageW.toFixed(1)}" height="${topBand}" fill="url(#${patId})" opacity="0.5"/>`);
+    // Tall close-up cross-section face filling the lower edge.
+    envParts.push(`<rect class="fr-slab-front" x="0" y="${frontTop}" width="${stageW.toFixed(1)}" height="${frontH}"/>`);
+    envParts.push(`<rect x="0" y="${frontTop}" width="${stageW.toFixed(1)}" height="${frontH}" fill="url(#${patId})" opacity="0.88"/>`);
     if (surfaceKind === 'smooth') {
-      // Polished glass/ice slab with diagonal specular streaks
-      for (let sx = 24; sx < stageW; sx += 92) {
-        envParts.push(`<polygon class="fr-surf-sheen" points="${sx},${(floorTop + 1).toFixed(1)} ${sx + 26},${(floorTop + 1).toFixed(1)} ${sx + 14},${(floorTop + plateH - 2).toFixed(1)} ${sx - 12},${(floorTop + plateH - 2).toFixed(1)}"/>`);
+      // Diagonal specular light reflections across polished steel / ice.
+      for (let sx = 48; sx < stageW; sx += 170) {
+        envParts.push(`<polygon class="fr-smooth-sheen" points="${sx},${floorTop} ${sx + 52},${floorTop} ${sx + 10},${stageH} ${sx - 42},${stageH}"/>`);
       }
-      envParts.push(`<circle class="fr-surf-pin" cx="14" cy="${(floorTop + 9).toFixed(1)}" r="2.2"/><circle class="fr-surf-pin" cx="${(stageW - 14).toFixed(1)}" cy="${(floorTop + 9).toFixed(1)}" r="2.2"/>`);
     } else if (surfaceKind === 'rough') {
-      // Coarse abrasive grit / rubberized mat stippling
-      for (let gx0 = 6; gx0 < stageW - 4; gx0 += 10) {
-        const yOff = (gx0 % 20 === 6) ? 5 : 10;
-        envParts.push(`<rect class="fr-surf-grit" x="${gx0}" y="${(floorTop + yOff).toFixed(1)}" width="3" height="2.4" rx="0.8"/>`);
-        envParts.push(`<rect class="fr-surf-grit" x="${gx0 + 5}" y="${(floorTop + (yOff === 5 ? 11 : 4)).toFixed(1)}" width="2.4" height="2.2" rx="0.8"/>`);
+      // Short wool-felt edge fibres along the contact horizon.
+      let fib = '';
+      for (let fx = 4; fx < stageW - 4; fx += 9) {
+        const fh = 2.5 + ((fx * 7) % 4);
+        const tilt = ((fx % 18) === 4 ? -2 : 2);
+        fib += `M${fx},${floorTop + 1} l${tilt},${-fh} `;
       }
-    } else {
-      // Planed oak plank with joinery seams and wood-grain lines
-      for (let wx = 68; wx < stageW; wx += 84) {
-        envParts.push(`<line class="fr-surf-detail" x1="${wx}" y1="${floorTop.toFixed(1)}" x2="${wx}" y2="${(floorTop + plateH).toFixed(1)}"/>`);
-      }
-      envParts.push(`<path class="fr-surf-detail" d="M0,${(floorTop + 6).toFixed(1)} Q${(stageW * 0.25).toFixed(1)},${(floorTop + 4).toFixed(1)} ${(stageW * 0.5).toFixed(1)},${(floorTop + 7).toFixed(1)} T${stageW.toFixed(1)},${(floorTop + 6).toFixed(1)}"/>`);
-      envParts.push(`<path class="fr-surf-detail" d="M0,${(floorTop + 12).toFixed(1)} Q${(stageW * 0.35).toFixed(1)},${(floorTop + 14).toFixed(1)} ${(stageW * 0.7).toFixed(1)},${(floorTop + 11).toFixed(1)} T${stageW.toFixed(1)},${(floorTop + 12).toFixed(1)}"/>`);
+      envParts.push(`<path class="fr-felt-edge" d="${fib}"/>`);
     }
+    envParts.push(`<line class="fr-slab-horizon" x1="0" y1="${floorTop}" x2="${stageW.toFixed(1)}" y2="${floorTop}"/>`);
+    envParts.push(`<line class="fr-slab-bevel" x1="0" y1="${frontTop}" x2="${stageW.toFixed(1)}" y2="${frontTop}"/>`);
     setMarkupParts(envSvg, envParts);
 
+    // 2. Contact shadow + Blender wood-block + Blender dynamometer with live red pointer inside its window.
     const surfaceParts = [];
-    const graphParts = [];
     const apparatusParts = [];
     const vectorParts = [];
-    const k = Math.min(2.3, stageW * 0.28 / 80);
-    const force = params.force;
-    const s = force > 0 ? 1 : force < 0 ? -1 : 1;
-    const face = cx + s * bw / 2;
+    const scaleParts = [];
+
+    surfaceParts.push(`<ellipse cx="${cx.toFixed(1)}" cy="${(restY + 2).toFixed(1)}" rx="${(66 * blockScale).toFixed(1)}" ry="${(5.5 * blockScale).toFixed(1)}" fill="url(#fr-shadow)"/>`);
+
+    apparatusParts.push(apparatusMarkup('wood-block', cx.toFixed(1), restY.toFixed(1), {
+      scaleX: Number((s * blockScale).toFixed(4)),
+      scaleY: Number(blockScale.toFixed(4))
+    }));
+    // Mass written directly on the block's built-in cream plaque.
+    const plaqueY = restY - 28.1 * blockScale + 5;
+    apparatusParts.push(`<text class="fr-block-mass" x="${(cx - 17 * blockScale).toFixed(1)}" y="${plaqueY.toFixed(1)}" text-anchor="middle">${params.mass.toLocaleString('vi-VN')} kg</text>`);
+
+    // Dynamometer hooked to the block's brass ring, pulling along direction s.
+    const hookX = cx + s * 67.5 * blockScale;
+    const hookY = restY - 30.6 * blockScale;
+    const dynScale = clamp((stageW - bw - 44) / 530, 0.58, 1.18);
+    apparatusParts.push(apparatusMarkup('dynamometer', hookX.toFixed(1), hookY.toFixed(1), {
+      scaleX: Number((s * dynScale).toFixed(4)),
+      scaleY: Number(dynScale.toFixed(4))
+    }));
+
+    // Live engraved ticks & signature red pointer inside the dynamometer's cream window.
+    const winStart = hookX + s * 48 * dynScale;
+    const winSpan = 156 * dynScale;
+    const winTop = hookY - 6.5 * dynScale;
+    const winBot = hookY + 9.5 * dynScale;
+    apparatusParts.push(`<line class="fr-dyn-base" x1="${winStart.toFixed(1)}" y1="${winBot.toFixed(1)}" x2="${(winStart + s * winSpan).toFixed(1)}" y2="${winBot.toFixed(1)}"/>`);
+    for (let n = 0; n <= 80; n += 10) {
+      const tx = winStart + s * (n / 80) * winSpan;
+      const major = n % 20 === 0;
+      apparatusParts.push(`<line class="fr-dyn-tick" x1="${tx.toFixed(1)}" y1="${winBot.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(winBot - (major ? 6.5 : 3.5) * dynScale).toFixed(1)}"/>`);
+    }
+    const ptrX = winStart + s * (clamp(Math.abs(force), 0, 80) / 80) * winSpan;
+    apparatusParts.push(`<line class="fr-dyn-needle" x1="${ptrX.toFixed(1)}" y1="${winTop.toFixed(1)}" x2="${ptrX.toFixed(1)}" y2="${(winBot + 2).toFixed(1)}"/>`);
+    apparatusParts.push(`<path class="fr-dyn-needle-tip" d="M${ptrX.toFixed(1)},${(winBot - 1).toFixed(1)} l-3.2,4.5 h6.4 Z"/>`);
+
+    // Position the calm ring handle (.force-arrow) right on the dynamometer's pull ring.
+    const ringX = clamp(hookX + s * 244 * dynScale, 24, stageW - 24);
+    forceArrow.style.setProperty('--ring-x', `${ringX.toFixed(1)}px`);
+    forceArrow.style.setProperty('--ring-y', `${hookY.toFixed(1)}px`);
+
+    // 3. Engraved horizontal force scale lying across the close-up slab's front face.
+    const padX = narrow ? 20 : 40;
+    const xL = padX;
+    const xR = stageW - padX;
+    const ruleSpan = Math.max(120, xR - xL);
+    const scaleY = Math.round(frontTop + frontH * 0.57);
+
+    const staticLimit = model.staticFrictionLimit;
+    const kineticFriction = params.kineticCoefficient * model.normalForce;
+    const absForce = Math.abs(force);
     const isHolding = model.threshold;
-    const narrow = stageW < 500;
+    const rawMax = Math.max(80, staticLimit * 1.12, absForce);
+    const scaleMax = rawMax <= 80 ? 80 : Math.ceil(rawMax / 50) * 50;
+    const mapF = v => xL + (clamp(v, 0, scaleMax) / scaleMax) * ruleSpan;
 
-    // 1. In-scene mini graph of friction force magnitude Fms (N) vs pulling force magnitude |F| (N)
-    const gw = narrow ? Math.min(234, Math.max(150, stageW - 88)) : Math.min(296, Math.round(stageW * 0.44));
-    const gh = narrow ? 104 : 116;
-    const gx = narrow ? stageW - gw - 10 : Math.min(stageW - gw - 14, Math.max(96, Math.round(stageW * 0.62 - gw / 2)));
-    const gy = narrow ? 12 : 14;
-    const curve = frictionCurveGeometry(model, { x: gx, y: gy, width: gw, height: gh });
-    const { plot, origin, peak, dropEnd, plateauEnd, dot, staticLimit, kineticFriction, hasDrop } = curve;
+    const xStat = mapF(staticLimit);
+    const xKin = mapF(kineticFriction);
+    const xPtr = mapF(absForce);
 
-    graphParts.push(`<rect class="fr-curve-bg" x="${gx.toFixed(1)}" y="${gy}" width="${gw.toFixed(1)}" height="${gh}" rx="9"/>`);
-    if (peak.x > plot.left + 2) {
-      graphParts.push(`<rect class="fr-curve-zone" x="${plot.left.toFixed(1)}" y="${plot.top.toFixed(1)}" width="${(peak.x - plot.left).toFixed(1)}" height="${(plot.bottom - plot.top).toFixed(1)}"/>`);
+    // Quiet engraved material caption (left) & live regime status (right) on upper slab front.
+    const headerY = frontTop + 22;
+    scaleParts.push(
+      `<text class="fr-slab-caption" x="${xL}" y="${headerY}" text-anchor="start">${SURFACE_NAMES[surfaceKind]} · ${sub('μ', 'n')} = ${format(params.staticCoefficient, 2)} · ${sub('μ', 't')} = ${format(params.kineticCoefficient, 2)}</text>`
+    );
+    const regimeText = isHolding
+      ? `Đứng yên · ${sub('F', 'msn')} = ${format(Math.abs(state.frictionForce), 1)} N`
+      : `Đang trượt · ${sub('F', 'mst')} = ${format(Math.abs(state.frictionForce), 1)} N`;
+    if (!narrow) {
+      scaleParts.push(
+        `<text class="fr-slab-status ${isHolding ? 'is-holding' : 'is-sliding'}" x="${xR}" y="${headerY}" text-anchor="end">${regimeText}</text>`
+      );
     }
-    graphParts.push(`<line class="fr-curve-axis-line" x1="${plot.left.toFixed(1)}" y1="${plot.bottom.toFixed(1)}" x2="${plot.left.toFixed(1)}" y2="${plot.top.toFixed(1)}"/>`);
-    graphParts.push(`<line class="fr-curve-axis-line" x1="${plot.left.toFixed(1)}" y1="${plot.bottom.toFixed(1)}" x2="${plot.right.toFixed(1)}" y2="${plot.bottom.toFixed(1)}"/>`);
-    graphParts.push(`<path class="fr-curve-axis-head" d="M${plot.left.toFixed(1)},${(plot.top - 4).toFixed(1)} l-3,6 h6 Z"/>`);
-    graphParts.push(`<path class="fr-curve-axis-head" d="M${(plot.right + 4).toFixed(1)},${plot.bottom.toFixed(1)} l-6,-3 v6 Z"/>`);
-    graphParts.push(`<text class="fr-curve-axis" x="${(gx + 8).toFixed(1)}" y="${(gy + 14).toFixed(1)}" text-anchor="start">${sub('F', 'ms')} (N)</text>`);
-    graphParts.push(`<text class="fr-curve-status ${isHolding ? 'is-holding' : 'is-sliding'}" x="${(gx + gw - 8).toFixed(1)}" y="${(gy + 14).toFixed(1)}" text-anchor="end">${isHolding ? 'Ma sát nghỉ' : 'Ma sát trượt'}</text>`);
-    graphParts.push(`<text class="fr-curve-axis" x="${plot.right.toFixed(1)}" y="${(gy + gh - 5).toFixed(1)}" text-anchor="end">|F| (N)</text>`);
-    graphParts.push(`<text class="fr-curve-tick" x="${plot.left.toFixed(1)}" y="${(plot.bottom + 14).toFixed(1)}" text-anchor="middle">0</text>`);
 
+    // Subtle static-hold band along [0, Fmax].
+    if (xStat > xL + 1) {
+      scaleParts.push(`<rect class="fr-scale-static-band" x="${xL}" y="${scaleY - 3}" width="${(xStat - xL).toFixed(1)}" height="6"/>`);
+    }
+    // Main engraved baseline + ticks + tabular numbers.
+    scaleParts.push(`<line class="fr-scale-line" x1="${xL}" y1="${scaleY}" x2="${xR}" y2="${scaleY}"/>`);
+    const majorStep = scaleMax / 4;
+    const minorStep = majorStep / 4;
+    for (let v = 0; v <= scaleMax + 1e-6; v += minorStep) {
+      const tx = mapF(v);
+      const isMajor = Math.abs(v % majorStep) < 1e-6 || Math.abs(v - scaleMax) < 1e-6;
+      const isMid = !isMajor && Math.abs(v % (majorStep / 2)) < 1e-6;
+      const th = isMajor ? 10 : isMid ? 6.5 : 4;
+      scaleParts.push(`<line class="fr-scale-tick${isMajor ? ' is-major' : ''}" x1="${tx.toFixed(1)}" y1="${scaleY}" x2="${tx.toFixed(1)}" y2="${scaleY + th}"/>`);
+      if (isMajor) {
+        const lbl = `${Math.round(v)}${Math.abs(v - scaleMax) < 1e-6 ? ' N' : ''}`;
+        const anchor = Math.abs(v) < 1e-6 ? 'start' : Math.abs(v - scaleMax) < 1e-6 ? 'end' : 'middle';
+        scaleParts.push(`<text class="fr-scale-num" x="${tx.toFixed(1)}" y="${scaleY + 23}" text-anchor="${anchor}">${lbl}</text>`);
+      }
+    }
+
+    // Notch 2: sliding (kinetic) friction F_mst.
+    if (kineticFriction > 0.05) {
+      scaleParts.push(`<line class="fr-notch fr-notch--kinetic" x1="${xKin.toFixed(1)}" y1="${scaleY - 12}" x2="${xKin.toFixed(1)}" y2="${scaleY + 5}"/>`);
+      scaleParts.push(`<path class="fr-notch-head fr-notch--kinetic" d="M${xKin.toFixed(1)},${scaleY - 1} l-4,-7 h8 Z"/>`);
+    }
+    // Notch 1: maximum static friction F_max.
     if (staticLimit > 0.05) {
-      graphParts.push(`<line class="fr-curve-ref" x1="${peak.x.toFixed(1)}" y1="${peak.y.toFixed(1)}" x2="${peak.x.toFixed(1)}" y2="${plot.bottom.toFixed(1)}"/>`);
-      if (plot.bottom - peak.y >= 12) {
-        graphParts.push(`<line class="fr-curve-tick-mark" x1="${(plot.left - 3).toFixed(1)}" y1="${peak.y.toFixed(1)}" x2="${plot.left.toFixed(1)}" y2="${peak.y.toFixed(1)}"/>`);
-        graphParts.push(`<text class="fr-curve-tick" x="${(plot.left - 5).toFixed(1)}" y="${(peak.y + 4).toFixed(1)}" text-anchor="end">${format(staticLimit, 1)}</text>`);
+      scaleParts.push(`<line class="fr-notch fr-notch--static" x1="${xStat.toFixed(1)}" y1="${scaleY - 14}" x2="${xStat.toFixed(1)}" y2="${scaleY + 5}"/>`);
+      scaleParts.push(`<path class="fr-notch-head fr-notch--static" d="M${xStat.toFixed(1)},${scaleY - 1} l-4.5,-8 h9 Z"/>`);
+    }
+
+    // Non-overlapping notch labels above the engraved rule.
+    const closeNotches = Math.abs(xStat - xKin) < (narrow ? 76 : 98);
+    if (staticLimit > 0.05) {
+      const statAnchor = xStat > xR - 64 ? 'end' : xStat < xL + 64 ? 'start' : 'middle';
+      const statY = scaleY - 18;
+      scaleParts.push(`<text class="fr-notch-label fr-notch--static" x="${xStat.toFixed(1)}" y="${statY}" text-anchor="${statAnchor}">${sub('F', 'max')} = ${format(staticLimit, 1)} N</text>`);
+    }
+    if (kineticFriction > 0.05 && Math.abs(staticLimit - kineticFriction) > 0.05) {
+      const kinAnchor = xKin < xL + 64 ? 'start' : xKin > xR - 64 ? 'end' : 'middle';
+      const kinY = closeNotches ? scaleY - 36 : scaleY - 18;
+      if (closeNotches) {
+        scaleParts.push(`<line class="fr-notch-leader" x1="${xKin.toFixed(1)}" y1="${scaleY - 12}" x2="${xKin.toFixed(1)}" y2="${kinY + 4}"/>`);
       }
-      if (peak.x - plot.left >= 24 && plot.right - peak.x >= 52) {
-        graphParts.push(`<line class="fr-curve-tick-mark" x1="${peak.x.toFixed(1)}" y1="${plot.bottom.toFixed(1)}" x2="${peak.x.toFixed(1)}" y2="${(plot.bottom + 3).toFixed(1)}"/>`);
-        graphParts.push(`<text class="fr-curve-tick" x="${peak.x.toFixed(1)}" y="${(plot.bottom + 14).toFixed(1)}" text-anchor="middle">${format(staticLimit, 1)}</text>`);
-      }
-    }
-    if (hasDrop && kineticFriction > 0.05 && (dropEnd.y - peak.y) >= 13 && (plot.bottom - dropEnd.y) >= 11) {
-      graphParts.push(`<line class="fr-curve-ref" x1="${plot.left.toFixed(1)}" y1="${dropEnd.y.toFixed(1)}" x2="${dropEnd.x.toFixed(1)}" y2="${dropEnd.y.toFixed(1)}"/>`);
-      graphParts.push(`<text class="fr-curve-tick" x="${(plot.left - 5).toFixed(1)}" y="${(dropEnd.y + 4).toFixed(1)}" text-anchor="end">${format(kineticFriction, 1)}</text>`);
-    }
-    if (staticLimit > 1e-6) graphParts.push(`<path class="fr-curve-static" d="${curve.staticPath}"/>`);
-    if (hasDrop) graphParts.push(`<path class="fr-curve-drop" d="${curve.dropPath}"/>`);
-    graphParts.push(`<path class="fr-curve-kinetic" d="${curve.kineticPath}"/>`);
-    if (Math.abs(dot.x - origin.x) > 1.5 && Math.abs(plot.bottom - dot.y) > 1.5) {
-      graphParts.push(`<line class="fr-curve-guide" x1="${dot.x.toFixed(1)}" y1="${dot.y.toFixed(1)}" x2="${dot.x.toFixed(1)}" y2="${plot.bottom.toFixed(1)}"/>`);
-    }
-    graphParts.push(`<circle class="fr-curve-dot ${isHolding ? 'is-holding' : 'is-sliding'}" cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="5"/>`);
-    const gaugeBox = { left: gx - 6, right: gx + gw + 6, top: gy - 6, bottom: gy + gh + 6 };
-
-    // 2. Contact-surface roughness teeth along the floor + magnified contact close-up loupe
-    const rough = contactRoughness(params.staticCoefficient, params.kineticCoefficient);
-    if (rough.floorAmp > 0.05) {
-      let rd = `M0,${floorTop.toFixed(1)}`;
-      for (let rx0 = 0; rx0 < stageW; rx0 += 8) {
-        const h1 = rough.floorAmp * (0.55 + 0.45 * Math.sin(rx0 * 1.3));
-        rd += ` L${(rx0 + 2.6).toFixed(1)},${(floorTop - h1).toFixed(2)} L${(rx0 + 5.2).toFixed(1)},${floorTop.toFixed(1)} L${(rx0 + 8).toFixed(1)},${floorTop.toFixed(1)}`;
-      }
-      surfaceParts.push(`<path class="fr-floor-rough" d="${rd}"/>`);
+      scaleParts.push(`<text class="fr-notch-label fr-notch--kinetic" x="${xKin.toFixed(1)}" y="${kinY}" text-anchor="${kinAnchor}">${sub('F', 'mst')} = ${format(kineticFriction, 1)} N</text>`);
     }
 
-    const cw = narrow ? Math.min(128, Math.max(112, stageW - cx - 24)) : 164; // leaves the P arrow free at 320 px
-    const ch = 58;
-    const cx0 = cx > stageW * 0.62 ? 10 : stageW - cw - 10;
-    const cy0 = floorTop + 21;
-    closeupClipRect.setAttribute('x', (cx0 + 1).toFixed(1));
-    closeupClipRect.setAttribute('y', (cy0 + 16).toFixed(1));
-    closeupClipRect.setAttribute('width', (cw - 2).toFixed(1));
-    closeupClipRect.setAttribute('height', (ch - 17).toFixed(1));
-    closeupClipRect.setAttribute('rx', '6');
+    // Live red pointer (--needle) for pulling force |F|.
+    scaleParts.push(`<line class="fr-scale-needle" x1="${xPtr.toFixed(1)}" y1="${scaleY - 8}" x2="${xPtr.toFixed(1)}" y2="${scaleY + 13}"/>`);
+    scaleParts.push(`<path class="fr-scale-needle-head" d="M${xPtr.toFixed(1)},${scaleY + 1} l-5.5,11 h11 Z"/>`);
+    const ptrAnchor = xPtr > xR - 58 ? 'end' : xPtr < xL + 58 ? 'start' : 'middle';
+    scaleParts.push(`<text class="fr-scale-ptr-label" x="${xPtr.toFixed(1)}" y="${scaleY + 41}" text-anchor="${ptrAnchor}">${sym('F')} = ${format(absForce, 0)} N</text>`);
 
-    // Callout leader connecting block-surface contact interface to the magnifier loupe
-    const contactAnchorX = cx + (cx0 > cx ? bw * 0.25 : -bw * 0.25);
-    const loupeCornerX = cx0 > cx ? cx0 + 8 : cx0 + cw - 8;
-    surfaceParts.push(`<path class="fr-closeup-leader" d="M${contactAnchorX.toFixed(1)},${floorTop.toFixed(1)} L${loupeCornerX.toFixed(1)},${(cy0 + 4).toFixed(1)}"/>`);
-    surfaceParts.push(`<circle class="fr-closeup-pin" cx="${contactAnchorX.toFixed(1)}" cy="${floorTop.toFixed(1)}" r="3"/>`);
-
-    const midY = cy0 + 37;
-    const gap = isHolding ? 1.4 : 3.2;
-    const teethStep = cw / rough.teethCount;
-    const phaseShift = isHolding ? 0 : (state.position * 18) % (teethStep * 2);
-    let topPath = `M${(cx0 - teethStep * 2).toFixed(1)},${(cy0 + 15).toFixed(1)}`;
-    let botPath = `M${(cx0 - teethStep * 2).toFixed(1)},${(cy0 + ch + 2).toFixed(1)}`;
-    if (rough.amplitude <= 0.05) {
-      topPath += ` L${(cx0 + cw + 4).toFixed(1)},${(cy0 + 15).toFixed(1)} L${(cx0 + cw + 4).toFixed(1)},${(midY - 1.5).toFixed(1)} L${(cx0 - teethStep * 2).toFixed(1)},${(midY - 1.5).toFixed(1)} Z`;
-      botPath += ` L${(cx0 - teethStep * 2).toFixed(1)},${(midY + 1.5).toFixed(1)} L${(cx0 + cw + 4).toFixed(1)},${(midY + 1.5).toFixed(1)} L${(cx0 + cw + 4).toFixed(1)},${(cy0 + ch + 2).toFixed(1)} Z`;
-    } else {
-      const topPts = [];
-      const botPts = [];
-      for (let i = rough.teethCount + 2; i >= -2; i--) {
-        const xTop = cx0 + i * teethStep + phaseShift;
-        const tAmp = rough.amplitude * (0.62 + 0.38 * Math.sin(i * 2.1));
-        topPts.push(`L${(xTop + teethStep * 0.5).toFixed(1)},${(midY - gap / 2 + tAmp * 0.55).toFixed(1)}`);
-        topPts.push(`L${xTop.toFixed(1)},${(midY - gap / 2 - tAmp * 0.45).toFixed(1)}`);
-      }
-      for (let i = -2; i <= rough.teethCount + 2; i++) {
-        const xBase = cx0 + i * teethStep;
-        const bAmp = rough.amplitude * (0.62 + 0.38 * Math.cos(i * 2.1));
-        botPts.push(`L${xBase.toFixed(1)},${(midY + gap / 2 + bAmp * 0.45).toFixed(1)}`);
-        botPts.push(`L${(xBase + teethStep * 0.5).toFixed(1)},${(midY + gap / 2 - bAmp * 0.55).toFixed(1)}`);
-      }
-      topPath = `M${(cx0 - teethStep * 2).toFixed(1)},${(cy0 + 15).toFixed(1)} L${(cx0 + cw + teethStep * 2).toFixed(1)},${(cy0 + 15).toFixed(1)} `
-        + topPts.join(' ') + ' Z';
-      botPath = `M${(cx0 - teethStep * 2).toFixed(1)},${(cy0 + ch + 2).toFixed(1)} `
-        + botPts.join(' ') + ` L${(cx0 + cw + teethStep * 2).toFixed(1)},${(cy0 + ch + 2).toFixed(1)} Z`;
-    }
-    surfaceParts.push(`<rect class="fr-closeup-bg" x="${cx0.toFixed(1)}" y="${cy0.toFixed(1)}" width="${cw}" height="${ch}" rx="8"/>`);
-    surfaceParts.push(`<g clip-path="url(#fr-closeup-clip)"><path class="fr-closeup-block" d="${topPath}"/><path class="fr-closeup-floor" d="${botPath}"/></g>`);
-    surfaceParts.push(`<rect class="fr-closeup-frame" x="${cx0.toFixed(1)}" y="${cy0.toFixed(1)}" width="${cw}" height="${ch}" rx="8"/>`);
-    surfaceParts.push(`<text class="fr-closeup-label" x="${(cx0 + cw / 2).toFixed(1)}" y="${(cy0 + 12).toFixed(1)}" text-anchor="middle">Tiếp xúc ${format(params.staticCoefficient)} / ${format(params.kineticCoefficient)}</text>`);
-    const closeupBox = { left: cx0 - 6, right: cx0 + cw + 6, top: cy0 - 4, bottom: cy0 + ch + 4 };
-
-    // 3. Spring scale (lực kế) hooked past the F arrowhead
-    const bodyLen = Math.min(88, stageW * 0.2);
-    const reach = Math.abs(force) * k + 12;
-    const x0 = s > 0 ? Math.min(face + reach, stageW - bodyLen - 18) : Math.max(face - reach, bodyLen + 18);
-    const x1 = x0 + s * bodyLen;
-    const lo = Math.min(x0, x1);
-    apparatusParts.push(`<circle class="fr-hook" cx="${(face + s * 2).toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5"/>`);
-    apparatusParts.push(`<line class="fr-rope" x1="${(face + s * 4).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${cy.toFixed(1)}"/>`);
-    apparatusParts.push(`<rect class="fr-dyn-body" x="${lo.toFixed(1)}" y="${(cy - 9).toFixed(1)}" width="${bodyLen.toFixed(1)}" height="18" rx="9"/>`);
-    for (let i = 0; i <= 4; i++) {
-      const tx = x0 + s * (10 + (bodyLen - 26) * i / 4);
-      apparatusParts.push(`<line class="fr-dyn-tick" x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${(cy - 9).toFixed(1)}" y2="${(cy - (i % 2 ? 4 : 1)).toFixed(1)}"/>`);
-    }
-    const pointer = x0 + s * (10 + (bodyLen - 26) * Math.min(1, Math.abs(force) / 80));
-    apparatusParts.push(`<path class="fr-dyn-ptr" d="M${pointer.toFixed(1)},${(cy - 1).toFixed(1)} l-5,9 h10 Z"/>`);
-    apparatusParts.push(`<circle class="fr-dyn-ring" cx="${(x1 + s * 7).toFixed(1)}" cy="${cy.toFixed(1)}" r="7"/>`);
-    apparatusParts.push(`<text class="fr-dyn-read" x="${((x0 + x1) / 2).toFixed(1)}" y="${(cy + 25).toFixed(1)}" text-anchor="middle">lực kế ${format(Math.abs(force), 0)} N</text>`);
-    const dynBox = { left: lo - 12, right: lo + bodyLen + 12, top: cy - 12, bottom: cy + 32 };
-
-    // 4. Build vector geometry (all forces share scale k; a uses ka)
-    const buildVec = (ax, ay, len, angle, cls, htmlLabel, plainText, maxLen = Infinity) => {
+    // 4. Clean free-body vectors on the block (thin 2.5–3 px shafts, slim heads, italic STIX symbols).
+    const k = clamp((stageW * 0.28) / 80, 1.0, 2.2);
+    const buildVec = (ax, ay, len, angle, cls, maxLen = Infinity, headMax = 11) => {
       const shown = Math.min(len, maxLen);
-      if (!(shown > 1.5)) return { visible: false, markup: '' };
+      if (!(shown > 2)) return { visible: false };
       const dx = Math.cos(angle), dy = -Math.sin(angle);
       const ex = ax + dx * shown, ey = ay + dy * shown;
-      const head = Math.min(13, shown * 0.45), hw = head * 0.5;
-      let mk = `<line class="fr-vec ${cls}" x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${(ex - dx * head * 0.8).toFixed(1)}" y2="${(ey - dy * head * 0.8).toFixed(1)}"/>`
-        + `<path class="fr-head ${cls}" d="M${ex.toFixed(1)},${ey.toFixed(1)} L${(ex - dx * head - dy * hw).toFixed(1)},${(ey - dy * head + dx * hw).toFixed(1)} L${(ex - dx * head + dy * hw).toFixed(1)},${(ey - dy * head - dx * hw).toFixed(1)}Z"/>`;
+      const h = Math.min(headMax, shown * 0.45), hw = h * 0.38;
+      let mk = `<line class="fr-vec ${cls}" x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${(ex - dx * h * 0.82).toFixed(1)}" y2="${(ey - dy * h * 0.82).toFixed(1)}"/>`
+        + `<path class="fr-head ${cls}" d="M${ex.toFixed(1)},${ey.toFixed(1)} L${(ex - dx * h - dy * hw).toFixed(1)},${(ey - dy * h + dx * hw).toFixed(1)} L${(ex - dx * h + dy * hw).toFixed(1)},${(ey - dy * h - dx * hw).toFixed(1)} Z"/>`;
       if (len > maxLen) {
         const mx = ax + dx * shown * 0.52, my = ay + dy * shown * 0.52;
-        mk += `<path class="fr-break" d="M${(mx - 7 * dy - 4 * dx).toFixed(1)},${(my + 7 * dx - 4 * dy).toFixed(1)} l${(14 * dy).toFixed(1)},${(-14 * dx).toFixed(1)} M${(mx - 7 * dy + 4 * dx).toFixed(1)},${(my + 7 * dx + 4 * dy).toFixed(1)} l${(14 * dy).toFixed(1)},${(-14 * dx).toFixed(1)}"/>`;
+        mk += `<path class="fr-break" d="M${(mx - 6 * dy - 3 * dx).toFixed(1)},${(my + 6 * dx - 3 * dy).toFixed(1)} l${(12 * dy).toFixed(1)},${(-12 * dx).toFixed(1)} M${(mx - 6 * dy + 3 * dx).toFixed(1)},${(my + 6 * dx + 3 * dy).toFixed(1)} l${(12 * dy).toFixed(1)},${(-12 * dx).toFixed(1)}"/>`;
       }
-      return { visible: true, x: ax, y: ay, ex, ey, cls, htmlLabel, text: plainText, markup: mk };
+      vectorParts.push(mk);
+      return { visible: true, x: ax, y: ay, ex, ey };
     };
 
     const fMag = Math.abs(state.frictionForce);
     const fSign = state.frictionForce > 0 ? 1 : state.frictionForce < 0 ? -1 : -s;
     const weight = params.mass * params.gravity;
-    const vmaxUp = Math.max(42, Math.min(floorTop - (gy + gh + 18), 115));
-    const vmaxDown = Math.max(46, stageH - cy - 22);
-    const ka = k * 5;
-    const ry = Math.max(gy + gh + 34, blockTop - 38);
-    const rx = cx + (state.netForce < 0 ? -12 : 12);
 
-    const arrows = {
-      force: buildVec(
-        face, cy, Math.abs(force) * k, s > 0 ? 0 : Math.PI, 'fr-force',
-        `F = ${format(Math.abs(force))} N`, `F = ${format(Math.abs(force))} N`,
-        Math.max(0, s > 0 ? stageW - face - 6 : face - 6)
-      ),
-      friction: buildVec(
-        cx + fSign * bw / 2, floorTop, fMag * k, fSign > 0 ? 0 : Math.PI,
-        isHolding ? 'fr-friction is-static' : 'fr-friction',
-        sub('F', `${isHolding ? 'msn' : 'mst'} = ${format(fMag)} N`),
-        `F${isHolding ? 'msn' : 'mst'} = ${format(fMag)} N`,
-        Math.max(20, fSign > 0 ? stageW - (cx + bw / 2) - 10 : cx - bw / 2 - 10)
-      ),
-      weight: buildVec(cx, cy, weight * k, -Math.PI / 2, 'fr-weight', `P = ${format(weight)} N`, `P = ${format(weight)} N`, vmaxDown),
-      normal: buildVec(cx, floorTop, model.normalForce * k, Math.PI / 2, 'fr-normal', `N = ${format(model.normalForce)} N`, `N = ${format(model.normalForce)} N`, vmaxUp),
-      net: buildVec(rx, ry, Math.abs(state.netForce) * k, state.netForce >= 0 ? 0 : Math.PI, 'fr-resultant', `ΣF = ${format(state.netForce)} N`, `ΣF = ${format(state.netForce)} N`, stageW * 0.28),
-      accel: buildVec(rx, ry - 24, Math.abs(state.acceleration) * ka, state.acceleration >= 0 ? 0 : Math.PI, 'fr-accel', `a = ${format(state.acceleration)} m/s²`, `a = ${format(state.acceleration)} m/s²`, stageW * 0.28)
-    };
+    // Pulling force F cleanly above the dynamometer so the cream window stays unobstructed.
+    const fVecY = hookY - 22 * dynScale;
+    const fMaxLen = Math.max(0, s > 0 ? stageW - hookX - 18 : hookX - 18);
+    const vForce = buildVec(hookX, fVecY, absForce * k, s > 0 ? 0 : Math.PI, 'fr-force', fMaxLen, 11);
+    if (vForce.visible) {
+      const fx = clamp(vForce.ex + s * 8, 18, stageW - 18);
+      vectorParts.push(`<text class="fr-label fr-force" x="${fx.toFixed(1)}" y="${(fVecY + 5).toFixed(1)}" text-anchor="${s > 0 ? 'start' : 'end'}">${sym('F')}</text>`);
+    }
 
-    for (const a of Object.values(arrows)) if (a.visible) vectorParts.push(a.markup);
-    vectorParts.push(`<circle class="fr-cg" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5"/>`);
+    // Friction vector along the block–slab contact interface.
+    const fStart = cx + fSign * bw * 0.35;
+    const fMaxFric = Math.max(18, fSign > 0 ? stageW - fStart - 24 : fStart - 24);
+    const vFric = buildVec(fStart, restY, fMag * k, fSign > 0 ? 0 : Math.PI, isHolding ? 'fr-friction is-static' : 'fr-friction', fMaxFric, 11);
+    if (vFric.visible) {
+      const fx = clamp(vFric.ex + fSign * 8, 14, stageW - 14);
+      vectorParts.push(`<text class="fr-label fr-friction" x="${fx.toFixed(1)}" y="${(restY - 8).toFixed(1)}" text-anchor="${fSign > 0 ? 'start' : 'end'}">${sub('F', isHolding ? 'msn' : 'mst')}</text>`);
+    }
 
-    // 5. Resolve non-overlapping label positions across all vectors
-    const placed = resolveFrictionLabels({
-      W: stageW, H: stageH, floorY: floorTop,
-      cx, bw, bh,
-      forceSign: s, frictionSign: fSign,
-      dynBox, gaugeBox, closeupBox, arrows
-    });
-    for (const [key, pos] of Object.entries(placed)) {
-      const a = arrows[key];
-      if (pos && a?.visible) {
-        vectorParts.push(`<text class="fr-label ${a.cls}" x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" text-anchor="${pos.anchor}">${a.htmlLabel}</text>`);
+    // Normal force N straight up from contact, capped safely below top edge.
+    const vNorm = buildVec(cx, restY, model.normalForce * k, Math.PI / 2, 'fr-normal', Math.max(46, restY - 30), 10);
+    if (vNorm.visible) {
+      const nSide = -s;
+      vectorParts.push(`<text class="fr-label fr-normal" x="${(cx + nSide * 10).toFixed(1)}" y="${Math.max(22, vNorm.ey + 4).toFixed(1)}" text-anchor="${nSide > 0 ? 'start' : 'end'}">${sym('N')}</text>`);
+    }
+
+    // Weight P straight down from CG, capped above the engraved force scale on the slab front.
+    const maxP = Math.max(38, frontTop - cy + 2);
+    const vWeight = buildVec(cx, cy, weight * k, -Math.PI / 2, 'fr-weight', maxP, 10);
+    if (vWeight.visible) {
+      const pSide = -fSign;
+      vectorParts.push(`<text class="fr-label fr-weight" x="${(cx + pSide * 10).toFixed(1)}" y="${(vWeight.ey + 2).toFixed(1)}" text-anchor="${pSide > 0 ? 'start' : 'end'}">${sym('P')}</text>`);
+    }
+
+    // Parallel ΣF and a arrows above the block when sliding.
+    if (!isHolding && Math.abs(state.netForce) > 1e-6) {
+      const netDir = state.netForce >= 0 ? 1 : -1;
+      const pairMax = Math.max(24, netDir > 0 ? stageW - cx - 44 : cx - 44);
+      const yNet = Math.max(24, blockTop - 54);
+      const yAcc = Math.max(46, blockTop - 30);
+      vectorParts.push(`<line class="fr-pair-origin" x1="${cx.toFixed(1)}" y1="${yNet - 7}" x2="${cx.toFixed(1)}" y2="${yAcc + 7}"/>`);
+      const vNet = buildVec(cx, yNet, Math.abs(state.netForce) * k, netDir > 0 ? 0 : Math.PI, 'fr-resultant', pairMax, 11);
+      const vAcc = buildVec(cx, yAcc, Math.abs(state.acceleration) * k * 5, netDir > 0 ? 0 : Math.PI, 'fr-accel', pairMax, 11);
+      if (vNet.visible) {
+        vectorParts.push(`<text class="fr-label fr-resultant" x="${(vNet.ex + netDir * 7).toFixed(1)}" y="${(yNet + 5).toFixed(1)}" text-anchor="${netDir > 0 ? 'start' : 'end'}">Σ${sym('F')}</text>`);
+      }
+      if (vAcc.visible) {
+        vectorParts.push(`<text class="fr-label fr-accel" x="${(vAcc.ex + netDir * 7).toFixed(1)}" y="${(yAcc + 5).toFixed(1)}" text-anchor="${netDir > 0 ? 'start' : 'end'}">${sym('a')}</text>`);
       }
     }
 
-    if (isHolding) {
-      vectorParts.push(`<text class="fr-small fr-holding-note" x="${(cx + s * 12).toFixed(1)}" y="${ry.toFixed(1)}" text-anchor="${s > 0 ? 'start' : 'end'}">ΣF = 0 N · a = 0 m/s²</text>`);
-    }
-    apparatusParts.push(`<text class="fr-small" x="12" y="${(stageH - 8).toFixed(1)}">Lực: ${format(k)} px/N · //: rút gọn</text>`);
+    vectorParts.push(`<circle class="fr-cg" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3"/>`);
 
     setMarkupParts(surfaceLayer, surfaceParts);
-    graphLayer.innerHTML = graphParts.join('');
     apparatusLayer.innerHTML = apparatusParts.join('');
     vectorsLayer.innerHTML = vectorParts.join('');
+    scaleLayer.innerHTML = scaleParts.join('');
     $('#scene-caption').textContent = isHolding
-      ? 'Ma sát nghỉ giữ vật đứng yên'
-      : 'Vật trượt; ma sát ngược chiều chuyển động';
+      ? 'Ma sát nghỉ cân bằng lực kéo — vật đứng yên'
+      : 'Lực kéo vượt ngưỡng Fₘₐₓ — vật trượt với ma sát trượt không đổi';
   }
 
   function frame(time) {
@@ -484,7 +503,7 @@ export function mount(main, context) {
       element.textContent = Number.isFinite(value) ? format(value) : '—';
     });
     renderScene(state);
-    $('#stage-left-status').textContent = model.threshold ? 'ĐỨNG YÊN · MA SÁT NGHỈ' : 'ĐANG TRƯỢT · MA SÁT TRƯỢT';
+    $('#stage-left-status').textContent = model.threshold ? 'Đứng yên · ma sát nghỉ' : 'Đang trượt · ma sát trượt';
     $('#stage-right-status').textContent = `F kéo = ${format(params.force)} N | ${model.threshold ? 'F msn' : 'F mst'} = ${format(Math.abs(state.frictionForce))} N`;
     $('#model-note').textContent = config.explain(model);
   }
@@ -546,7 +565,7 @@ export function mount(main, context) {
     persist();
   }, { signal: abort.signal });
 
-  // Force arrow slider (controls force)
+  // Dynamometer pull-ring handle (.force-arrow) controls pulling force
   const forceConfig = config.parameters.find(p => p.key === 'force');
   let forcePointer = null;
   let forceStart = null;
@@ -579,11 +598,11 @@ export function mount(main, context) {
     apply({ ...params, force: quantizeParameter((value - forceConfig.min) / (forceConfig.max - forceConfig.min), forceConfig) });
   }, { signal: abort.signal });
 
-  // Motion block direct handle (controls force)
+  // Wood-block direct drag handle controls pulling force
   block.setAttribute('aria-valuemin', String(forceConfig.min));
   block.setAttribute('aria-valuemax', String(forceConfig.max));
   block.setAttribute('aria-valuenow', String(params.force));
-  block.title = 'Kéo để đổi lực kéo có hướng';
+  block.title = 'Kéo khối gỗ để đổi lực kéo';
   let grabbed = null;
   block.addEventListener('pointerdown', event => {
     if (event.button !== 0 && event.pointerType === 'mouse') return;

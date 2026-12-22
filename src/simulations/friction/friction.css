@@ -1,202 +1,249 @@
-/* Static & kinetic friction stage: threshold F_ms(|F|) mini-graph, magnified contact-surface
-   roughness close-up, spring scale, corner mass plate clear of N/P arrows, and de-collided labels. */
-.mechanics-scene--friction {
+/* Friction stage ("the surface decides") — digital science atelier */
+.mechanics-scene.mechanics-scene--friction {
+  --scene-ink: var(--ink);
+  --scene-muted: var(--muted);
+  --scene-halo: #eef1f0;
+  --fr-wall-top: #e8ecea;
+  --fr-wall-bot: #f2f4f3;
+  --fr-slab-halo: #c79a66;
+  --fr-slab-ink: #1e160e;
+  --fr-slab-muted: #3e2f1e;
+  --fr-slab-hi: #cfa472;
+  --fr-slab-mid: #be915d;
+  --fr-slab-lo: #a97c49;
+  --fr-top-hi: #dec098;
+  --fr-top-lo: #cfa472;
+  --fr-slab-line: #876034;
+  --fr-tex-a: rgba(94, 56, 22, 0.24);
+  --fr-tex-b: rgba(128, 84, 38, 0.16);
+  --fr-static-ink: #084439;
+  --fr-kinetic-ink: #991f17;
+  --fr-needle-ink: var(--needle);
+  --vec-weight: #6d3aa3;
+  --vec-normal: #0b5c50;
+  --vec-net: #8a4b0c;
+  --vec-accel: #9c1463;
   min-height: clamp(410px, 46vw, 465px) !important;
   position: relative;
   overflow: hidden;
   touch-action: pan-y;
+  background: linear-gradient(180deg, var(--fr-wall-top) 0%, var(--fr-wall-bot) 58%) !important;
+  color: var(--scene-ink);
+  border-color: var(--line);
+}
+.mechanics-scene.mechanics-scene--friction[data-surface='smooth'] {
+  --fr-slab-halo: #c8dae2;
+  --fr-slab-ink: #142228;
+  --fr-slab-muted: #314852;
+  --fr-slab-hi: #d6e4ea;
+  --fr-slab-mid: #c0d4dc;
+  --fr-slab-lo: #a8c0ca;
+  --fr-top-hi: #e7f1f5;
+  --fr-top-lo: #d2e2e8;
+  --fr-slab-line: #7d9aa6;
+  --fr-tex-a: rgba(255, 255, 255, 0.42);
+  --fr-tex-b: rgba(48, 78, 92, 0.14);
+}
+.mechanics-scene.mechanics-scene--friction[data-surface='rough'] {
+  --fr-slab-halo: #756d62;
+  --fr-slab-ink: #f7f4ee;
+  --fr-slab-muted: #e2dcd2;
+  --fr-slab-hi: #80786c;
+  --fr-slab-mid: #6e665b;
+  --fr-slab-lo: #5c554c;
+  --fr-top-hi: #91887b;
+  --fr-top-lo: #7c7468;
+  --fr-slab-line: #49433b;
+  --fr-tex-a: rgba(34, 30, 26, 0.34);
+  --fr-tex-b: rgba(240, 234, 224, 0.22);
+  --fr-static-ink: #aef0df;
+  --fr-kinetic-ink: #ffb3aa;
+  --fr-needle-ink: #ff7c5c;
 }
 
-.mechanics-scene--friction .force-track {
+body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction {
+  --scene-halo: #1d2221;
+  --fr-wall-top: #181d1c;
+  --fr-wall-bot: #202625;
+  --fr-slab-halo: #473421;
+  --fr-slab-ink: #f3ece2;
+  --fr-slab-muted: #d5c6b3;
+  --fr-slab-hi: #5e442b;
+  --fr-slab-mid: #4c3621;
+  --fr-slab-lo: #3b2918;
+  --fr-top-hi: #6e5134;
+  --fr-top-lo: #5b422a;
+  --fr-slab-line: #8c6945;
+  --fr-tex-a: rgba(242, 206, 162, 0.14);
+  --fr-tex-b: rgba(20, 12, 6, 0.26);
+  --fr-static-ink: #84dfc9;
+  --fr-kinetic-ink: #ff9a90;
+  --vec-weight: #cba6ff;
+  --vec-normal: #74cdbb;
+  --vec-net: #f0b36b;
+  --vec-accel: #f47ac6;
+}
+body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction[data-surface='smooth'] {
+  --fr-slab-halo: #263840;
+  --fr-slab-ink: #e8f2f5;
+  --fr-slab-muted: #b7cdd6;
+  --fr-slab-hi: #324852;
+  --fr-slab-mid: #273942;
+  --fr-slab-lo: #1d2c33;
+  --fr-top-hi: #3f5864;
+  --fr-top-lo: #314752;
+  --fr-slab-line: #658694;
+  --fr-tex-a: rgba(210, 238, 248, 0.16);
+  --fr-tex-b: rgba(12, 22, 28, 0.28);
+}
+body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction[data-surface='rough'] {
+  --fr-slab-halo: #34302b;
+  --fr-slab-ink: #f2ede5;
+  --fr-slab-muted: #cbc3b8;
+  --fr-slab-hi: #423d37;
+  --fr-slab-mid: #35312c;
+  --fr-slab-lo: #292622;
+  --fr-top-hi: #504a43;
+  --fr-top-lo: #403b35;
+  --fr-slab-line: #696259;
+  --fr-tex-a: rgba(12, 10, 8, 0.42);
+  --fr-tex-b: rgba(235, 228, 218, 0.14);
+}
+.mechanics-scene.mechanics-scene--friction::before { content: none; display: none; }
+
+/* Interactive HTML layer aligned 1:1 over the Blender wood-block and dynamometer ring */
+.mechanics-scene--friction .force-track { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mechanics-scene--friction .force-track > * { pointer-events: auto; }
+.mechanics-scene--friction .motion-floor { display: none; }
+.mechanics-scene.mechanics-scene--friction .motion-block {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.mechanics-scene--friction .force-track > * {
-  pointer-events: auto;
-}
-
-.mechanics-scene--friction .motion-floor {
-  bottom: 84px !important;
-  height: 18px !important;
-  border-top: 2px solid #d5c1a3;
-  pointer-events: none;
-}
-
-.mechanics-scene--friction .motion-block {
-  bottom: 102px !important;
-  border-radius: 12px;
-  display: block;
+  bottom: var(--block-bottom, 185px) !important;
   padding: 0;
-  background: linear-gradient(155deg, #b88e68, #704930);
-  border: 2px solid #f0d2a8;
-  box-shadow: 0 12px 24px rgba(4, 24, 30, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  color: #fff;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline-offset: 2px;
+  cursor: grab;
   transition: none !important;
 }
+.mechanics-scene.mechanics-scene--friction .motion-block:active { cursor: grabbing; }
+.mechanics-scene.mechanics-scene--friction .motion-block:focus-visible { outline: 2.5px dashed var(--focus); }
 
-/* Mass plate sits strictly in the top-left corner, well clear of central N/P arrows. */
-.mechanics-scene--friction .motion-block .fr-mass {
+/* Calm ring handle seated on the dynamometer's pull ring (44x44 hit target) */
+.mechanics-scene.mechanics-scene--friction .force-arrow {
   position: absolute;
-  top: 4px;
-  left: 4px;
-  max-width: calc(50% - 9px);
-  padding: 2px 5px;
-  border-radius: 5px;
-  background: rgba(11, 37, 46, 0.9);
-  border: 1px solid rgba(240, 210, 168, 0.72);
-  color: #fff;
-  font-size: 12px;
-  line-height: 1.25;
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.mechanics-scene--friction .force-label {
-  top: 52px !important;
-  left: 16px !important;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #ffd596;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.mechanics-scene--friction .force-arrow {
-  top: 72px !important;
-  left: 16px !important;
-  width: 58px !important;
+  top: var(--ring-y, 190px) !important;
+  left: var(--ring-x, 520px) !important;
+  width: 44px !important;
   height: 44px !important;
-  min-width: 44px;
-  min-height: 44px;
+  transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  border-radius: 999px;
-  background: #22444ee6;
-  border: 2px solid #f7c272;
-  color: #ffd596 !important;
-  font-size: 24px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   cursor: ew-resize;
+  touch-action: none;
   z-index: 5;
 }
-
-body[data-theme='light'] .mechanics-scene--friction .force-arrow {
-  color: #ffe2b3 !important;
+.mechanics-scene.mechanics-scene--friction .force-arrow::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  box-sizing: border-box;
+}
+.mechanics-scene.mechanics-scene--friction .force-arrow:hover::after,
+.mechanics-scene.mechanics-scene--friction .force-arrow:focus-visible::after {
+  border-color: var(--focus);
+  border-width: 2.8px;
 }
 
-.friction-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-  overflow: visible;
-  --fr-weight: #cfa8ff;
-  --fr-normal: #8fe3a2;
-}
+/* Close-up surface slab SVG */
+.fr-slab-top { fill: url(#fr-top-grad); }
+.fr-slab-front { fill: url(#fr-slab-grad); }
+.fr-slab-horizon { stroke: var(--fr-slab-line); stroke-width: 1.2; }
+.fr-slab-bevel { stroke: rgba(255, 255, 255, 0.32); stroke-width: 1.4; }
+.fr-smooth-sheen { fill: rgba(255, 255, 255, 0.16); }
+.fr-felt-edge { fill: none; stroke: var(--fr-slab-line); stroke-width: 1.1; stroke-linecap: round; opacity: 0.72; }
 
-.friction-svg * {
-  pointer-events: none;
-}
+/* Main apparatus, vector & engraved force-scale SVG */
+.friction-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.friction-svg * { pointer-events: none; }
+.friction-svg text { font-family: var(--font); font-weight: 500; fill: var(--scene-ink); paint-order: stroke; stroke: var(--scene-halo); stroke-width: 3px; stroke-linejoin: round; }
+.friction-svg .fr-sym { font-family: var(--font-science); font-style: italic; font-weight: 600; }
+.friction-svg .fr-sub { font-family: var(--font); font-style: normal; font-size: 10.5px; font-weight: 500; }
+.friction-svg .fr-block-mass { fill: #1a201e; stroke: none; font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.friction-svg text {
-  font-family: inherit;
-  fill: #e8f7f4;
-  paint-order: stroke;
-  stroke: #0b252ecc;
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  stroke-dasharray: none;
-}
+/* Dynamometer live scale & red needle */
+.fr-dyn-base { stroke: #4a5250; stroke-width: 0.8; }
+.fr-dyn-tick { stroke: #222a28; stroke-width: 1; }
+.fr-dyn-needle { stroke: var(--needle); stroke-width: 2; stroke-linecap: round; }
+.fr-dyn-needle-tip { fill: var(--needle); }
 
-.fr-sub { font-size: 11px; }
-.fr-vec { stroke-width: 4.4; stroke-linecap: round; fill: none; }
+/* Engraved horizontal force scale on the close-up slab front */
+.fr-scale-static-band { fill: var(--fr-static-ink); opacity: 0.18; }
+.fr-scale-line { stroke: var(--fr-slab-ink); stroke-width: 1.4; opacity: 0.85; }
+.fr-scale-tick { stroke: var(--fr-slab-ink); stroke-width: 1; opacity: 0.65; }
+.fr-scale-tick.is-major { stroke-width: 1.4; opacity: 0.9; }
+.friction-svg .fr-scale-num { fill: var(--fr-slab-muted); stroke: var(--fr-slab-halo); stroke-width: 2.6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.friction-svg .fr-slab-caption { fill: var(--fr-slab-muted); stroke: var(--fr-slab-halo); stroke-width: 2.6px; font-size: 12.5px; font-weight: 500; }
+.friction-svg .fr-slab-status { stroke: var(--fr-slab-halo); stroke-width: 2.8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.friction-svg .fr-slab-status.is-holding { fill: var(--fr-static-ink); }
+.friction-svg .fr-slab-status.is-sliding { fill: var(--fr-kinetic-ink); }
+
+.fr-notch { stroke-width: 1.8; }
+.fr-notch--static { stroke: var(--fr-static-ink); fill: var(--fr-static-ink); }
+.fr-notch--kinetic { stroke: var(--fr-kinetic-ink); fill: var(--fr-kinetic-ink); }
+.fr-notch-head { stroke: none; }
+.fr-notch-leader { stroke: var(--fr-kinetic-ink); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0.75; }
+.friction-svg .fr-notch-label { stroke: var(--fr-slab-halo); stroke-width: 3px; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.friction-svg .fr-notch-label.fr-notch--static { fill: var(--fr-static-ink); }
+.friction-svg .fr-notch-label.fr-notch--kinetic { fill: var(--fr-kinetic-ink); }
+
+.fr-scale-needle { stroke: var(--fr-needle-ink); stroke-width: 2.2; stroke-linecap: round; }
+.fr-scale-needle-head { fill: var(--fr-needle-ink); }
+.friction-svg .fr-scale-ptr-label { fill: var(--fr-needle-ink); stroke: var(--fr-slab-halo); stroke-width: 3px; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Free-body vectors: thin 2.5–3 px shafts, slim heads */
+.fr-vec { stroke-width: 2.6; stroke-linecap: round; fill: none; }
 .fr-head { stroke: none; }
-.fr-break { fill: none; stroke: #0c2934; stroke-width: 3; }
+.fr-break { fill: none; stroke: var(--scene-halo); stroke-width: 2.6; }
+.fr-pair-origin { stroke: var(--line-strong); stroke-width: 1.1; stroke-dasharray: 3 3; }
+.fr-cg { fill: var(--surface); stroke: var(--scene-ink); stroke-width: 1.6; }
 
-/* Scope vector stroke/fill strictly to shafts and arrowheads so SVG text is never stroked with its fill colour. */
-.fr-vec.fr-force { stroke: var(--pve-force, #ffb35c); }
-.fr-head.fr-force { fill: var(--pve-force, #ffb35c); }
-.fr-vec.fr-friction { stroke: var(--pve-friction, #8ab7ff); }
-.fr-head.fr-friction { fill: var(--pve-friction, #8ab7ff); }
-.fr-vec.fr-friction.is-static { stroke-dasharray: 6 4; }
-.fr-vec.fr-weight { stroke: var(--fr-weight); }
-.fr-head.fr-weight { fill: var(--fr-weight); }
-.fr-vec.fr-normal { stroke: var(--fr-normal); }
-.fr-head.fr-normal { fill: var(--fr-normal); }
-.fr-vec.fr-resultant { stroke: #ffd080; stroke-dasharray: 6 4; }
-.fr-head.fr-resultant { fill: #ffd080; }
-.fr-vec.fr-accel { stroke: #ff9fc0; }
-.fr-head.fr-accel { fill: #ff9fc0; }
+.fr-vec.fr-force { stroke: var(--pve-force); stroke-width: 2.8; }
+.fr-head.fr-force { fill: var(--pve-force); }
+.friction-svg .fr-label.fr-force { fill: var(--pve-force); font-size: 14.5px; font-weight: 600; }
 
-.friction-svg .fr-label { font-size: 12.5px; font-weight: 800; stroke: #0b252ecc; stroke-dasharray: none; }
-.friction-svg .fr-label.fr-force { fill: var(--pve-force, #ffb35c); }
-.friction-svg .fr-label.fr-friction { fill: var(--pve-friction, #8ab7ff); }
-.friction-svg .fr-label.fr-weight { fill: var(--fr-weight); }
-.friction-svg .fr-label.fr-normal { fill: var(--fr-normal); }
-.friction-svg .fr-label.fr-resultant { fill: #ffd080; }
-.friction-svg .fr-label.fr-accel { fill: #ff9fc0; }
+.fr-vec.fr-friction { stroke: var(--pve-friction); stroke-width: 2.8; }
+.fr-vec.fr-friction.is-static { stroke-dasharray: 5 4; }
+.fr-head.fr-friction { fill: var(--pve-friction); }
+.friction-svg .fr-label.fr-friction { fill: var(--pve-friction); font-size: 14px; font-weight: 600; }
 
-.fr-cg { fill: #fff; stroke: #0c2934; stroke-width: 2; }
-.fr-rope { stroke: #e9d7b5; stroke-width: 2.2; }
-.fr-dyn-body { fill: #d9e6e8; stroke: #4e6f76; stroke-width: 1.5; }
-.fr-dyn-tick { stroke: #2c454b; stroke-width: 1.2; }
-.fr-dyn-ptr { fill: #d9534f; }
-.fr-dyn-ring { fill: none; stroke: #d9e6e8; stroke-width: 3; }
-.friction-svg .fr-dyn-read { font-size: 11px; font-weight: 700; fill: #d5ede9; }
+.fr-vec.fr-weight { stroke: var(--vec-weight); stroke-width: 2.4; }
+.fr-head.fr-weight { fill: var(--vec-weight); }
+.friction-svg .fr-label.fr-weight { fill: var(--vec-weight); stroke: var(--fr-slab-halo); font-size: 14px; font-weight: 600; }
 
-/* In-scene F_ms(|F|) mini-graph */
-.fr-curve-bg { fill: rgba(8, 35, 44, 0.9); stroke: rgba(110, 178, 176, 0.55); stroke-width: 1.2; }
-.fr-curve-axis-line { stroke: #b8ded9; stroke-width: 1.3; }
-.fr-curve-axis-head { fill: #b8ded9; stroke: none; }
-.fr-curve-tick-mark { stroke: #b8ded9; stroke-width: 1.1; }
-.fr-curve-ref { stroke: rgba(215, 240, 236, 0.42); stroke-width: 1; stroke-dasharray: 3 3; }
-.fr-curve-static { fill: none; stroke: #8fe3a2; stroke-width: 2.5; stroke-linecap: round; }
-.fr-curve-drop { fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.6; stroke-dasharray: 3 3; }
-.fr-curve-kinetic { fill: none; stroke: #ffb36b; stroke-width: 2.5; stroke-linecap: round; }
-.fr-curve-guide { stroke: rgba(255, 255, 255, 0.48); stroke-width: 1.1; stroke-dasharray: 2 3; }
-.fr-curve-dot { stroke: #fff; stroke-width: 2; }
-.fr-curve-dot.is-holding { fill: #8fe3a2; }
-.fr-curve-dot.is-sliding { fill: #ffb36b; }
-.friction-svg .fr-curve-axis { font-size: 11px; font-weight: 750; fill: #e3f7f3; stroke: none; }
-.friction-svg .fr-curve-tick { font-size: 11px; font-weight: 700; fill: #c6e6e1; stroke: none; }
-.friction-svg .fr-curve-status { font-size: 11px; font-weight: 800; stroke: none; }
-.friction-svg .fr-curve-status.is-holding { fill: #9ef0b0; }
-.friction-svg .fr-curve-status.is-sliding { fill: #ffc58c; }
+.fr-vec.fr-normal { stroke: var(--vec-normal); stroke-width: 2.4; }
+.fr-head.fr-normal { fill: var(--vec-normal); }
+.friction-svg .fr-label.fr-normal { fill: var(--vec-normal); font-size: 14px; font-weight: 600; }
 
-/* Contact-surface roughness strip & magnified close-up */
-.fr-floor-rough { fill: #8d6844; stroke: #5a3e22; stroke-width: 0.7; }
-.mechanics-scene--friction[data-surface='smooth'] .fr-floor-rough { fill: #74bfd9; stroke: #357690; }
-.mechanics-scene--friction[data-surface='rough'] .fr-floor-rough { fill: #7b7466; stroke: #4b473d; }
+.fr-vec.fr-resultant { stroke: var(--vec-net); stroke-width: 2.8; }
+.fr-head.fr-resultant { fill: var(--vec-net); }
+.friction-svg .fr-label.fr-resultant { fill: var(--vec-net); font-size: 15px; font-weight: 600; }
 
-.fr-closeup-bg { fill: rgba(8, 34, 42, 0.92); stroke: none; }
-.fr-closeup-frame { fill: none; stroke: rgba(154, 214, 206, 0.65); stroke-width: 1.2; }
-.fr-closeup-block { fill: #a47852; stroke: #efd0a6; stroke-width: 1; }
-.fr-closeup-floor { fill: #8c623d; stroke: #d7b892; stroke-width: 1; }
-.mechanics-scene--friction[data-surface='smooth'] .fr-closeup-floor { fill: #4f95b0; stroke: #aee6f8; }
-.mechanics-scene--friction[data-surface='rough'] .fr-closeup-floor { fill: #6e6a5d; stroke: #b8b3a5; }
-.friction-svg .fr-closeup-label { font-size: 11px; font-weight: 750; fill: #d8f2ed; stroke: none; }
+.fr-vec.fr-accel { stroke: var(--vec-accel); stroke-width: 2.8; }
+.fr-head.fr-accel { fill: var(--vec-accel); }
+.friction-svg .fr-label.fr-accel { fill: var(--vec-accel); font-size: 15px; font-weight: 600; }
 
-.friction-svg .fr-small { font-size: 11px; font-weight: 700; fill: #cfe9e3; }
-
-.teacher-hide-vectors .friction-svg :is(#fr-vectors-layer, .fr-vec, .fr-head, .fr-label, .fr-break, .fr-cg, .fr-holding-note) {
-  display: none;
-}
+.teacher-hide-vectors .friction-svg #fr-vectors-layer { display: none; }
 
 @media (max-width: 620px) {
-  .mechanics-scene--friction {
-    min-height: 430px !important;
-  }
-  .mechanics-scene--friction .motion-block .fr-mass {
-    font-size: 11px;
-    padding: 2px 3.5px;
-    letter-spacing: -0.02em;
-  }
-  .friction-svg .fr-label { font-size: 11px; }
-  .friction-svg .fr-dyn-read { font-size: 11px; }
+  .mechanics-scene.mechanics-scene--friction { min-height: 430px !important; }
+  .friction-svg .fr-block-mass { font-size: 12px; }
+  .friction-svg .fr-label { font-size: 12.5px; }
+  .friction-svg .fr-notch-label, .friction-svg .fr-scale-ptr-label, .friction-svg .fr-slab-caption { font-size: 11.5px; }
 }

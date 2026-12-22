@@ -90,7 +90,7 @@ async function assertRetired(page) {
     let page = await installLegacyClient(context);
     phase = 'current';
     await page.reload();
-    await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+    await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
     await assertRetired(page);
     console.log('PASS Legacy offline client: 2.5 page unregisters the worker, removes PhysicsLab caches, keeps learner data and foreign caches');
     await context.close();
@@ -115,7 +115,7 @@ async function assertRetired(page) {
     assert.equal(offline.learning, '{"learner":"keep-me"}');
     phase = 'current';
     await page.reload();
-    await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+    await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
     await assertRetired(page);
     console.log('PASS Offline during the upgrade: cached shell and learner data survive, migration completes on the next online navigation');
     await context.close();
@@ -131,7 +131,7 @@ async function assertRetired(page) {
     await page.goto(ORIGIN);
     for (let n = 0; n < 15; n++) {
       await page.reload({ waitUntil: 'load' });
-      await page.getByRole('heading', { name: /Hôm nay/ }).waitFor();
+      await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
     }
     assert.equal((await state(page)).registrations, 0);
     assert.equal(await page.evaluate(() => navigator.serviceWorker.controller), null);

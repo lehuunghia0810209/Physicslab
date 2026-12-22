@@ -18,11 +18,11 @@ test('Scientific readouts use a normalized zero, never negative zero', () => {
 });
 
 test('The mechanics scene is an accessible group, not a nested slider widget', async () => {
- const s = await readFile(resolve(root,'src/simulations/mechanics-view.js'),'utf8');
+ const s = await readFile(resolve(root,'src/simulations/friction/index.js'),'utf8');
  assert.match(s, /physics-stage" tabindex="0" role="group"/);
  assert.doesNotMatch(s, /physics-stage" tabindex="0" role="slider"/);
  assert.match(s, /lostpointercapture/);
- assert.match(s, /if\(run &&/);
+ assert.match(s, /if ?\(run &&/);
 });
 
 test('PhysicsLab 2.5 is online-only: no manifest link, no worker registration, no update prompt', async () => {

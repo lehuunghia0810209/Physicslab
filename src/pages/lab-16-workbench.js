@@ -8,8 +8,7 @@ import { drawOpticalBench } from './benches/optical-bench.js';
 import { clockRate, slowMotionNote } from './benches/motion-cues.js';
 import { phoneFrame } from './benches/phone-frame.js';
 import { onThemeChange, darkTheme } from './benches/theme.js';
-import { whenSpritesReady } from './apparatus-sprites.js';
-import '../styles/lab-1-6.css';
+import { onApparatusLoaded } from '../engines/apparatus.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const guided={
   'inclined-plane':['Thử kéo đầu máng để tạo dốc thấp, bấm Thả xe.','Tăng góc đến khi xe tự trượt; quan sát gia tốc và lực ma sát.','Ghi ba góc khác nhau vào sổ để so sánh.'],
@@ -25,10 +24,10 @@ const science={
 };
 const isWave=id=>id.startsWith('wave-');
 function options(id){
- if(id==='inclined-plane')return `<button type="button" class="lab16-chip" data-lab16-preset="15">Dốc nhẹ 15°</button><button type="button" class="lab16-chip" data-lab16-preset="35">Dốc 35°</button><button type="button" class="lab16-chip" data-lab16-preset="55">Dốc lớn 55°</button><label class="lab16-chip lab16-toggle"><input type="checkbox" data-lab16-vectors checked> Hiện lực</label>`;
- if(id==='thin-lens')return `<button type="button" class="lab16-chip" data-lab16-object="real">Ảnh thật</button><button type="button" class="lab16-chip" data-lab16-object="virtual">Ảnh ảo</button><button type="button" class="lab16-chip" data-lab16-object="infinity">Ở tiêu điểm</button><button type="button" class="lab16-chip lab16-accent" data-lab16-align>Đưa màn vào nét</button>`;
- if(id==='wave-speed')return `<label class="lab16-label">Nguồn <select data-lab16-wave-mode><option value="pulse">Phát xung</option><option value="harmonic">Rung tuần hoàn</option></select></label><label class="lab16-label">Đầu dây <select data-lab16-boundary><option value="fixed">Cố định</option><option value="free">Tự do</option></select></label>`;
- return `<button type="button" class="lab16-chip" data-lab16-phase="0">Đồng pha</button><button type="button" class="lab16-chip" data-lab16-phase="90">Lệch 90°</button><button type="button" class="lab16-chip" data-lab16-phase="180">Ngược pha</button>`;
+ if(id==='inclined-plane')return `<button type="button" class="bench-chip" data-lab16-preset="15">Dốc nhẹ 15°</button><button type="button" class="bench-chip" data-lab16-preset="35">Dốc 35°</button><button type="button" class="bench-chip" data-lab16-preset="55">Dốc lớn 55°</button><label class="bench-chip bench-toggle"><input type="checkbox" data-lab16-vectors checked> Hiện lực</label>`;
+ if(id==='thin-lens')return `<button type="button" class="bench-chip" data-lab16-object="real">Ảnh thật</button><button type="button" class="bench-chip" data-lab16-object="virtual">Ảnh ảo</button><button type="button" class="bench-chip" data-lab16-object="infinity">Ở tiêu điểm</button><button type="button" class="bench-chip" data-lab16-align>Đưa màn vào nét</button>`;
+ if(id==='wave-speed')return `<label class="bench-field">Nguồn <select data-lab16-wave-mode><option value="pulse">Phát xung</option><option value="harmonic">Rung tuần hoàn</option></select></label><label class="bench-field">Đầu dây <select data-lab16-boundary><option value="fixed">Cố định</option><option value="free">Tự do</option></select></label>`;
+ return `<button type="button" class="bench-chip" data-lab16-phase="0">Đồng pha</button><button type="button" class="bench-chip" data-lab16-phase="90">Lệch 90°</button><button type="button" class="bench-chip" data-lab16-phase="180">Ngược pha</button>`;
 }
 export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParameterChange,onCapture}){
  if(!LAB16_IDS.includes(experiment.id))throw new RangeError('Bàn thí nghiệm chưa có chế độ chuyên sâu.');
@@ -37,15 +36,18 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  let release=0,screenDistance=0.22,probe=isWave(experiment.id)?Number(setup.distance||2):0;
  let waveMode='pulse',boundary='fixed',vectors=true,focused='';
  const id=experiment.id;
- host.innerHTML=`<section class="lab16-workbench" data-lab16-id="${id}" aria-label="${escapeHtml(experiment.title)}">
- <div class="lab16-bar"><div class="lab16-controls">${options(id)}</div><div class="lab16-run"><button type="button" class="button primary" data-lab16-play ${id==='thin-lens'?'hidden':''}>${id==='inclined-plane'?'▶ Thả xe':'▶ Phát sóng'}</button><button type="button" class="button secondary" data-lab16-reset>↺ Thử lại</button><button type="button" class="button secondary" data-lab16-slow aria-pressed="false" ${id==='thin-lens'?'hidden':''}>½× Chậm</button></div></div>
- <div class="lab16-frame"><div class="lab16-stage-scroller"><canvas data-lab16-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${escapeHtml(experiment.title)}. Kéo các tay nắm phát sáng. Dùng Tab đến nút điều khiển, dùng mũi tên khi chọn canvas."></canvas></div><div class="lab16-status-chip" data-lab16-chip>Sẵn sàng</div></div>
- <button type="button" class="button secondary bench-fit-toggle" data-bench-fit aria-pressed="false">Xem toàn cảnh bàn</button><div class="lab16-meters" aria-live="polite"><div><small data-lab16-r0>KẾT QUẢ</small><strong data-lab16-v0>—</strong></div><div><small data-lab16-r1>KẾT QUẢ</small><strong data-lab16-v1>—</strong></div><div><small data-lab16-r2>KẾT QUẢ</small><strong data-lab16-v2>—</strong></div></div>
- <div class="lab16-education"><section><h4>Thử → Quan sát → Giải thích</h4><ol>${guided[id].map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ol><p class="lab16-feedback" data-lab16-feedback role="status">Kéo tay nắm màu xanh hoặc dùng các nút gợi ý phía trên.</p></section><section><h4>Dụng cụ đo & số liệu</h4><p>Số đọc hiển thị trên bàn thay đổi cùng thí nghiệm. Dùng <strong>Ghi phép đo</strong> để lưu giá trị mô hình vào sổ và đồ thị ở phía dưới.</p><p data-lab16-time>Thời gian: 0,00 s</p><button type="button" class="button primary" data-lab16-capture>＋ Ghi phép đo</button></section></div>
- <details class="lab16-science"><summary>Giải thích mô hình Vật lý và giới hạn</summary><p>${escapeHtml(science[id])}</p></details>
- <p class="lab16-a11y">Hỗ trợ bàn phím: khi chọn vùng thí nghiệm, phím ← → thay đổi ${id==='inclined-plane'?'góc dốc':id==='thin-lens'?'khoảng cách vật':id==='wave-interference'?'độ lệch pha':'vị trí đầu dò'}. Space phát/dừng khi có đồng hồ.</p>
+ host.innerHTML=`<section class="bench" data-lab16-id="${id}" aria-label="${escapeHtml(experiment.title)}">
+ <div class="bench-stage"><div class="bench-scroll"><canvas data-lab16-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${escapeHtml(experiment.title)}. Kéo tay nắm trên bàn. Phím ← → thay đổi ${id==='inclined-plane'?'góc dốc':id==='thin-lens'?'khoảng cách vật':id==='wave-interference'?'độ lệch pha':'vị trí đầu dò'}; Space phát hoặc dừng."></canvas></div><div class="bench-status" data-lab16-chip>Sẵn sàng</div>
+ <button type="button" class="button bench-fit-toggle" data-bench-fit aria-pressed="false">Xem toàn cảnh bàn</button></div>
+ <div class="bench-sheet"><p class="bench-task">${escapeHtml(guided[id][0])}</p>
+ <div class="bench-run"><button type="button" class="button primary" data-lab16-play ${id==='thin-lens'?'hidden':''}>${id==='inclined-plane'?'▶ Thả xe':'▶ Phát sóng'}</button><button type="button" class="button" data-lab16-reset>Thử lại</button><button type="button" class="button" data-lab16-slow aria-label="Chạy chậm một nửa" aria-pressed="false" ${id==='thin-lens'?'hidden':''}>½×</button></div>
+ <div class="bench-options">${options(id)}</div>
+ <div class="bench-readouts" aria-live="polite">${[0,1,2].map(i=>`<div><small data-lab16-r${i}></small><strong data-lab16-v${i}>—</strong></div>`).join('')}</div>
+ <ol class="bench-steps">${guided[id].slice(1).map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ol><p class="bench-feedback" data-lab16-feedback role="status"></p><p class="bench-time" data-lab16-time ${id==='thin-lens'?'hidden':''}>Thời gian: 0,00 s</p>
+ <button type="button" class="button bench-record" data-lab16-capture>Ghi phép đo vào sổ</button></div>
+ <details class="bench-limits"><summary>Giới hạn của mô hình và cách đọc kết quả</summary><p>${escapeHtml(science[id])}</p></details>
  </section>`;
- const $=s=>host.querySelector(s);const canvas=$('[data-lab16-canvas]');const scroller=$('.lab16-stage-scroller');const c=canvas.getContext('2d');const phone=phoneFrame(scroller,canvas,$('[data-bench-fit]'));
+ const $=s=>host.querySelector(s);const canvas=$('[data-lab16-canvas]');const scroller=$('.bench-scroll');const c=canvas.getContext('2d');const phone=phoneFrame(scroller,canvas,$('[data-bench-fit]'));
  if(!c)throw new Error('Trình duyệt không hỗ trợ Canvas 2D.');
  const events=new AbortController();let result;
  function info(text){$('[data-lab16-feedback]').textContent=text;}
@@ -129,6 +131,6 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  const offTheme=onThemeChange(render);render();
  // On narrow touch screens, reveal the apparatus instead of an empty edge of the 960px scene.
  requestAnimationFrame(()=>{if(!disposed)phone.center(id==='wave-interference'||id==='wave-speed'?250:id==='thin-lens'?495:420);});
- if(id==='inclined-plane')whenSpritesReady(['cart-teal'],render);
- return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;pause();offTheme();events.abort();host.replaceChildren();}};
+ const offApparatus=onApparatusLoaded(render);
+ return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;pause();offTheme();offApparatus();events.abort();host.replaceChildren();}};
 }

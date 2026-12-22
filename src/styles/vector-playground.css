@@ -1,0 +1,37 @@
+/* Two forces on a drawing sheet: circles of equal magnitude, the parallelogram, its diagonal. */
+.vector-workbench { margin: 28px 0 40px; }
+:is(.vector-workbench-intro, .motion-probe-head) h2 { font-size: clamp(22px, 2vw, 28px); }
+:is(.vector-workbench-intro, .motion-probe-head) p { margin: 4px 0 12px; max-width: 68ch; color: var(--muted); }
+.vector-workbench-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 336px); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); overflow: clip; }
+.vector-stage-area { min-width: 0; display: flex; flex-direction: column; background: var(--sheet); --sheet: #fdfdfb; }
+body[data-theme=dark] .vector-stage-area { --sheet: #1b201f; }
+.vector-stage-area svg { display: block; width: 100%; height: auto; touch-action: none; }
+.vector-axis { stroke: var(--ink); stroke-width: 1.2; fill: none; }
+.vector-origin { fill: var(--ink); r: 3.5px; }
+.vector-rings circle { fill: none; stroke: var(--line); }
+.vector-rings text { font: 12px var(--font); fill: var(--muted); }
+.vector-area { fill: var(--primary); opacity: .09; }
+.vector-arrow { stroke-width: 3.5; fill: none; }
+.vector-a { stroke: var(--blue); } .vector-b { stroke: var(--amber); } .vector-r { stroke: var(--primary); stroke-width: 5; }
+.vector-tip-a, .vector-label-a { fill: var(--blue); } .vector-tip-b, .vector-label-b { fill: var(--amber); } .vector-tip-r, .vector-label-r { fill: var(--primary); }
+.vector-construction { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 5; fill: none; }
+.vector-handle { fill: var(--sheet); fill-opacity: .7; stroke-width: 2; pointer-events: none; }
+.vector-handle-a { stroke: var(--blue); } .vector-handle-b { stroke: var(--amber); }
+.vector-handle-hit { cursor: grab; touch-action: none; fill: transparent; outline: none; }
+.vector-handle-hit:active { cursor: grabbing; }
+.vector-handle-hit:focus-visible + .vector-handle { stroke: var(--focus); stroke-width: 5; }
+.vector-label { font: italic 600 21px var(--font-science); pointer-events: none; }
+.vector-label:not([id]) { fill: var(--ink); }
+.vector-stage-hint { margin-top: auto; padding: 10px 20px; font-size: 14px; color: var(--muted); }
+.vector-controls { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 20px; border-left: 1px solid var(--line-strong); }
+.vector-input-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.vector-input-group legend { padding: 0; font-size: 16px; font-weight: 600; }
+.vector-input-group label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px; margin: 6px 0 0; font-size: 15px; }
+.vector-input-group input { grid-column: 1 / -1; width: 100%; min-height: 40px; }
+.vector-input-group output { font: 500 18px var(--font-science); font-variant-numeric: tabular-nums; }
+.vector-result { padding: 10px 0; border-block: 1px solid var(--line-strong); }
+.vector-result span { font-size: 15px; color: var(--muted); }
+.vector-result strong { display: block; font: 500 34px/1.15 var(--font-science); font-variant-numeric: tabular-nums; }
+.vector-result p { margin: 4px 0 0; font-size: 15px; }
+@media (max-width: 1000px) { .vector-workbench-layout { grid-template-columns: minmax(0, 1fr); } .vector-controls { border-left: 0; border-top: 1px solid var(--line-strong); } }
+@media (max-width: 599px) { .vector-workbench-layout { margin-inline: -16px; border-inline: 0; border-radius: 0; } .vector-controls { padding-inline: 16px; } .vector-label { font-size: 26px; } .vector-rings text { font-size: 17px; } }

@@ -1,16 +1,37 @@
-/* Work & kinetic energy stage: full-width track, larger block, calibrated metre ruler,
-   equal-time motion cues, and live work/kinetic-energy summary. */
-.mechanics-scene--work {
-  min-height: clamp(395px, 44vw, 470px) !important;
+/* Work & kinetic energy stage — digital science atelier:
+   cart-orange on an engraved metre lane with an aligned energy ledger directly underneath. */
+.mechanics-scene.mechanics-scene--work {
+  --wk-wall-top: #f2f4f3;
+  --wk-wall-bot: #e6eae8;
+  --wk-lane-top: #d9dfdd;
+  --wk-lane-bot: #c3cbc8;
+  --wk-lane-edge: #87938f;
+  --wk-rail-bg: rgba(21, 28, 27, 0.06);
+  --wk-halo: #edf0ef;
+  --wk-post: #424d4a;
+  min-height: clamp(415px, 46vw, 485px) !important;
   position: relative;
   overflow: hidden;
   touch-action: pan-y;
+  background: linear-gradient(180deg, var(--wk-wall-top) 0%, var(--wk-wall-bot) 100%) !important;
+  border-color: var(--line-strong);
+}
+
+body[data-theme='dark'] .mechanics-scene.mechanics-scene--work {
+  --wk-wall-top: #1a1f1e;
+  --wk-wall-bot: #141817;
+  --wk-lane-top: #2c3432;
+  --wk-lane-bot: #212726;
+  --wk-lane-edge: #5d6a66;
+  --wk-rail-bg: rgba(237, 241, 239, 0.07);
+  --wk-halo: #171c1b;
+  --wk-post: #9da9a5;
 }
 
 .mechanics-scene--work .force-track {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   pointer-events: none;
 }
 
@@ -19,91 +40,94 @@
 }
 
 .mechanics-scene--work .motion-floor {
-  bottom: 66px !important;
-  height: 16px !important;
-  background: linear-gradient(180deg, #5c9990, #35635d) !important;
-  border-top: 2px solid #b5f0e7;
-  pointer-events: none;
+  display: none !important;
 }
 
-.mechanics-scene--work .motion-block {
-  bottom: 82px !important;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 6px 8px;
-  background: linear-gradient(155deg, #4f85d4, #284c82);
-  border: 2px solid #bad7ff;
-  box-shadow: 0 12px 24px rgba(4, 24, 30, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  color: #fff;
+/* Transparent hit target aligned 1:1 over the cart-orange sprite */
+.mechanics-scene.mechanics-scene--work .motion-block {
+  position: absolute;
+  left: var(--wk-bx, 120px);
+  top: var(--wk-by, 120px);
+  bottom: auto !important;
+  width: var(--wk-bw, 140px);
+  height: var(--wk-bh, 84px);
+  min-width: 48px;
+  min-height: 48px;
+  transform: translate(-50%, -100%);
+  padding: 0;
+  border: 0 !important;
+  border-radius: var(--radius);
+  background: transparent !important;
+  box-shadow: none !important;
+  color: transparent;
+  transition: none !important;
+  cursor: grab;
+}
+
+.mechanics-scene.mechanics-scene--work .motion-block:hover {
+  outline: 1.5px dashed color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 4px;
+  filter: none;
+}
+
+.mechanics-scene.mechanics-scene--work .motion-block:focus-visible,
+.mechanics-scene.mechanics-scene--work .motion-block.is-grabbed {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  cursor: grabbing;
+  filter: none;
+}
+
+.mechanics-scene--work .motion-block :is(.work-mass, .work-speed) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Calm circular grip handle sitting directly at the tip of force vector F */
+.mechanics-scene.mechanics-scene--work .force-arrow {
+  position: absolute;
+  left: var(--fa-x, 220px);
+  top: var(--fa-y, 160px) !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 44px;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 50%;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0;
+  cursor: ew-resize;
+  z-index: 6;
   transition: none !important;
 }
 
-.mechanics-scene--work .motion-block .work-mass {
-  font-size: 15px;
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.mechanics-scene.mechanics-scene--work .force-arrow::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--pve-force);
 }
 
-.mechanics-scene--work .motion-block .work-speed {
-  font-size: 11px;
-  font-weight: 700;
-  color: #d6ecff;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.mechanics-scene.mechanics-scene--work .force-arrow:hover::after {
+  filter: brightness(1.08);
 }
 
-.mechanics-scene--work .force-label {
-  top: 52px !important;
-  left: 16px !important;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #ffd596;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.mechanics-scene--work .force-arrow {
-  top: 72px !important;
-  left: 16px !important;
-  width: 58px !important;
-  height: 44px !important;
-  min-width: 44px;
-  min-height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: #22444ee6;
-  border: 2px solid #f7c272;
-  color: #ffd596 !important;
-  font-size: 24px;
-  cursor: ew-resize;
-  z-index: 5;
-}
-
-body[data-theme='light'] .mechanics-scene--work .force-arrow {
-  color: #ffe2b3 !important;
-}
-
-.mechanics-scene--work #scene-caption {
-  transform: none;
-  bottom: 8px !important;
-  left: 12px;
-  right: 12px;
-  margin: 0 auto;
-  max-width: calc(100% - 24px);
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #e9f4f2eb;
-  color: #0f3038;
-  font-size: 12.5px;
-  font-weight: 700;
-  z-index: 4;
-  pointer-events: none;
+.mechanics-scene.mechanics-scene--work .force-arrow:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 
 .work-svg {
@@ -116,77 +140,102 @@ body[data-theme='light'] .mechanics-scene--work .force-arrow {
   overflow: visible;
 }
 
-.work-svg text {
-  font-family: inherit;
-  fill: #e8f7f4;
+.mechanics-scene--work svg text {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
   paint-order: stroke;
-  stroke: #0b252ecc;
+  stroke: var(--wk-halo);
   stroke-width: 3px;
   stroke-linejoin: round;
 }
 
-.wk-ruler-line { stroke: #b8e4dd; stroke-width: 1.3; }
-.wk-ruler-tick { stroke: #b8e4dd; stroke-width: 1.2; }
-.wk-ruler-tick.minor { opacity: 0.6; }
-.work-svg .wk-ruler-text {
+.mechanics-scene--work .wk-sym {
+  font-family: var(--font-science);
+  font-style: italic;
+  font-size: 1.08em;
+}
+
+.mechanics-scene--work .wk-sub {
+  font-family: var(--font);
+  font-style: normal;
+  font-size: 0.76em;
+}
+
+.mechanics-scene--work .wk-cart-mass {
+  fill: #f4f2ea;
+  stroke: none;
   font-size: 11px;
-  font-weight: 700;
-  fill: #d9f3ee;
-  stroke-width: 2.5px;
+  font-weight: 600;
 }
 
-.wk-start-line { stroke: #cfe9e3; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.8; }
-.wk-flag-pole { stroke: #f5bdd1; stroke-width: 2; }
-.wk-flag { fill: #e0457b; stroke: #f6c9d9; stroke-width: 1.4; }
-.wk-marker-text { font-size: 11.5px; font-weight: 750; fill: #d7f2ec; }
+/* Road lane, engraved ruler & finish post */
+.wk-lane-body { fill: var(--wk-lane-top); }
+.wk-lane-lower { fill: var(--wk-lane-bot); }
+.wk-lane-edge { stroke: var(--wk-lane-edge); stroke-width: 1.2; }
+.wk-lane-travel { stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; }
+.wk-ruler-tick { stroke: var(--ink); stroke-width: 1.1; }
+.wk-ruler-tick.minor { stroke: var(--muted); stroke-width: 0.9; opacity: 0.65; }
+.mechanics-scene--work .wk-ruler-text { font-size: 12px; fill: var(--muted); stroke: none; }
 
-.wk-strobe-box {
-  fill: #7dc7ff16;
-  stroke: #8fd2ff;
-  stroke-width: 1.5;
-  stroke-dasharray: 4 3;
-}
+.wk-start-guide { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.wk-post-pole { stroke: var(--wk-post); stroke-width: 2; stroke-linecap: round; }
+.wk-post-base { fill: var(--wk-post); }
+.wk-post-flag { fill: var(--needle); }
+.wk-cart-guide { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.wk-needle-ptr { fill: var(--needle); }
+.mechanics-scene--work .wk-marker-text { font-size: 12.5px; font-weight: 500; fill: var(--muted); }
+.mechanics-scene--work .wk-marker-text.is-finish { fill: var(--ink); font-weight: 600; }
 
-.wk-strobe-dot { fill: #8fd2ff; }
-.wk-strobe-note { font-size: 11px; font-weight: 700; fill: #bcece4; }
+.wk-strobe-tick { stroke: var(--pve-velocity); stroke-width: 1.4; opacity: 0.55; }
+.wk-strobe-dot { fill: var(--pve-velocity); }
 
-.wk-dim { stroke: #ffe09e; stroke-width: 1.8; }
-.work-svg .wk-dim-text { font-size: 11.5px; font-weight: 800; fill: #ffe09e; }
-
-.wk-vec { stroke-width: 4.2; stroke-linecap: round; }
+/* Thin, precise physics vectors */
+.wk-vec { stroke-width: 2.6; stroke-linecap: round; }
 .wk-head { stroke: none; }
-.wk-force { stroke: var(--pve-force, #ffb35c); fill: var(--pve-force, #ffb35c); }
-.wk-force.is-comp { stroke-dasharray: 6 4; stroke-width: 3; }
-.wk-friction { stroke: var(--pve-friction, #8ab7ff); fill: var(--pve-friction, #8ab7ff); }
-.wk-velocity { stroke: #7de0cc; fill: #7de0cc; stroke-dasharray: 7 4; stroke-width: 3.4; }
-.wk-comp-guide { stroke: #ffb35c; stroke-width: 1.2; stroke-dasharray: 2 4; opacity: 0.8; }
-.wk-angle { fill: none; stroke: #ffd880; stroke-width: 2; }
-.work-svg .wk-angle-text { font-size: 11.5px; font-weight: 800; fill: #ffd880; }
-.work-svg .wk-label { font-size: 12.5px; font-weight: 800; }
-.work-svg .wk-label.wk-force { fill: var(--pve-force, #ffb35c); }
-.work-svg .wk-label.wk-friction { fill: var(--pve-friction, #8ab7ff); }
-.work-svg .wk-label.wk-velocity { fill: #7de0cc; }
-.work-svg .wk-sub { font-size: 9.5px; }
-.wk-cg { fill: #fff; stroke: #0c2934; stroke-width: 2; }
+.wk-force { stroke: var(--pve-force); fill: var(--pve-force); }
+.wk-force.is-comp { stroke-width: 1.8; stroke-dasharray: 5 4; }
+.wk-friction { stroke: var(--pve-friction); fill: var(--pve-friction); }
+.wk-velocity { stroke: var(--pve-velocity); fill: var(--pve-velocity); stroke-width: 2.4; }
+.wk-comp-guide { stroke: var(--pve-force); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.65; }
+.wk-angle { fill: none; stroke: var(--pve-force); stroke-width: 1.4; }
+.mechanics-scene--work .wk-angle-text { font-size: 12px; fill: var(--pve-force); }
+.mechanics-scene--work .wk-label { font-size: 13px; font-weight: 600; }
+.mechanics-scene--work .wk-label.wk-force { fill: var(--pve-force); }
+.mechanics-scene--work .wk-label.wk-friction { fill: var(--pve-friction); }
+.mechanics-scene--work .wk-label.wk-velocity { fill: var(--pve-velocity); }
 
-.wk-energy-card { fill: #092630d4; stroke: #447d82; stroke-width: 1.4; }
-.wk-energy-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; fill: #bcece4; }
-.wk-energy-track { fill: #ffffff1f; }
-.wk-energy-fill.ke { fill: #62dfc4; }
-.wk-energy-fill.work { fill: #f7b865; }
-.wk-energy-fill.fric { fill: #8ab7ff; }
-.wk-energy-k0 { stroke: #fff; stroke-width: 2; }
-.work-svg .wk-energy-lbl { font-size: 10.5px; font-weight: 750; fill: #e3f8f4; }
+/* Energy ledger directly under the road, sharing its x scale */
+.wk-ledger-divider { stroke: var(--line); stroke-width: 1; }
+.wk-ledger-rail { fill: var(--wk-rail-bg); }
+.wk-ledger-band.work { fill: color-mix(in srgb, var(--pve-force) 26%, transparent); stroke: var(--pve-force); stroke-width: 1.4; }
+.wk-ledger-band.fric { fill: color-mix(in srgb, var(--pve-friction) 22%, transparent); stroke: var(--pve-friction); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.wk-ledger-band.ke { fill: color-mix(in srgb, var(--pve-velocity) 26%, transparent); stroke: var(--pve-velocity); stroke-width: 1.5; }
+.wk-ledger-band.ke.is-neg { fill: color-mix(in srgb, var(--pve-friction) 26%, transparent); stroke: var(--pve-friction); }
+.wk-ledger-cut { stroke: var(--pve-friction); stroke-width: 1.2; stroke-dasharray: 3 3; }
+
+.mechanics-scene--work .wk-ledger-name { font-size: 13px; font-weight: 600; stroke: none; }
+.mechanics-scene--work .wk-ledger-name.work { fill: var(--pve-force); }
+.mechanics-scene--work .wk-ledger-name.fric { fill: var(--pve-friction); }
+.mechanics-scene--work .wk-ledger-name.ke { fill: var(--pve-velocity); }
+.mechanics-scene--work .wk-ledger-name.ke.is-neg { fill: var(--pve-friction); }
+
+.mechanics-scene--work .wk-ledger-val { font-size: 13px; font-weight: 600; }
+.mechanics-scene--work .wk-ledger-val.work { fill: var(--pve-force); }
+.mechanics-scene--work .wk-ledger-val.fric { fill: var(--pve-friction); }
+.mechanics-scene--work .wk-ledger-val.ke { fill: var(--pve-velocity); }
+.mechanics-scene--work .wk-ledger-val.ke.is-neg { fill: var(--pve-friction); }
+.mechanics-scene--work .wk-ledger-eq { font-size: 12.5px; fill: var(--muted); stroke: none; }
 
 .teacher-hide-vectors .work-svg :is(.wk-vec, .wk-head, .wk-label, .wk-angle, .wk-angle-text, .wk-comp-guide) {
   display: none;
 }
 
 @media (max-width: 600px) {
-  .mechanics-scene--work { min-height: 390px !important; }
-  .mechanics-scene--work .motion-block .work-mass { font-size: 13px; }
-  .mechanics-scene--work .motion-block .work-speed { font-size: 11px; }
-  .work-svg .wk-label { font-size: 11px; }
-  .work-svg .wk-energy-title,
-  .work-svg .wk-energy-lbl { font-size: 11px; }
+  .mechanics-scene.mechanics-scene--work { min-height: 390px !important; }
+  .mechanics-scene--work svg text { font-size: 12px; }
+  .mechanics-scene--work .wk-ruler-text,
+  .mechanics-scene--work .wk-ledger-eq { font-size: 11.5px; }
 }
