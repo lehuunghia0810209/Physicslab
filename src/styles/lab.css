@@ -138,5 +138,5 @@ body[data-theme='dark'] { --bench-room: #171c1b; }
   .bench-readouts { gap: 0 12px; }
   .bench-readouts strong { font-size: 19px; }
   .bench-readouts small { font-size: 13px; }
-  .bench-status { left: 10px; right: auto; top: 8px; font-size: 12px; }
+  .bench-status { position: static; display: block; width: fit-content; max-width: none; margin: 8px 10px; }
 }

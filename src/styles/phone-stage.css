@@ -26,8 +26,10 @@
 /* Laboratory canvas benches draw on a 960 px stage; keep it wide enough to read and let it scroll. */
 @media (max-width: 599px) {
   .bench-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-  .bench-scroll canvas { width: 660px; max-width: none; touch-action: pan-x pan-y; }
-  .bench-fit canvas { width: 100%; }
+  .bench-stage .bench-scroll canvas { width: 660px; max-width: none; touch-action: pan-x pan-y; }
+  .bench-stage .bench-fit canvas { width: 100%; }
+  .bench-stage:has(> .bench-fit-toggle) { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .bench-stage > .bench-scroll { grid-column: 1 / -1; }
   .bench-fit-toggle { justify-self: end; margin: 6px 10px; min-height: 44px; font-size: 13px; }
 }
 @media (min-width: 600px) { .bench-fit-toggle { display: none; } }

@@ -1,6 +1,31 @@
-# PhysicsLab — Master Status (2026-12-22)
+# PhysicsLab — Master Status (2026-12-23)
 
-**Trạng thái hiện tại: 2.6, PARTIAL** (mã sẵn sàng để đưa lên Preview; phần cần thiết bị thật, học sinh và giáo viên chưa làm). Đọc mục "Đợt 2.6" ngay dưới. Các mục đánh số là lịch sử từng đợt; [`PHYSICSLAB_2_5_RELEASE_CANDIDATE.md`](PHYSICSLAB_2_5_RELEASE_CANDIDATE.md) mô tả bản 2.5.
+**Trạng thái hiện tại: Digital Science Atelier (2026-12-23), được phép phát hành lên `main`.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
+
+## Digital Science Atelier (2026-12-23)
+
+Chỉ thị "Creative Revolution" của chủ dự án: làm lại nhận diện, giao diện và toàn bộ cảnh; được phép push `main` khi hoàn tất và qua cổng kiểm tra. Ngôn ngữ thiết kế: [`DESIGN.md`](DESIGN.md). Commit chính: `57d2bd7`, tiếp theo là commit chứa mục này.
+
+Ảnh: [`visual-revolution/evidence/atelier/`](visual-revolution/evidence/atelier/) (trước/sau, máy tính, điện thoại giả lập, sáng, tối, đang chạy).
+
+### Thay đổi
+
+- **Khung trang:** thanh ngang có thước chia và kim đỏ chỉ mục đang mở, thay cho sidebar và thẻ bo tròn. Chữ Archivo và STIX Two (tự lưu trữ). Không còn gradient, emoji và nhãn viết hoa hàng loạt.
+- **Dụng cụ:** bộ dụng cụ dựng bằng Blender (`scripts/blender/render-kit.py`), dùng trong trang chủ, các bàn thí nghiệm và mô phỏng. Số đo, kim, mặt số và vectơ vẽ trực tiếp từ mô hình, không nằm trong ảnh.
+- **15 bàn Laboratory:** mỗi bàn một cách bố trí và một dụng cụ đo đặc trưng. Trên điện thoại, bàn canvas giữ khổ đọc được, tự theo vật và có nút xem toàn cảnh.
+- **13 mô phỏng:** mỗi cảnh một không gian riêng. Mô hình tính toán giữ nguyên.
+- **Learning:** danh mục theo chương, bài đọc một cột có mục lục, trang ôn tập hai cột. Dữ liệu 49 bài và 245 câu hỏi không đổi trong đợt này.
+- **Lỗi thật đã sửa:** đổi trang giữ vị trí cuộn trượt, nút Chạy của mặt phẳng nghiêng bị che trên điện thoại, nhiều nút dưới 44 px, bàn thí nghiệm bị thu nhỏ khó đọc trên điện thoại, nhãn đè lên dụng cụ, hướng dẫn nhắc nút "Chạy" không có trên bàn.
+
+### Ai làm gì
+
+- Antigravity Balanced: bản đầu của thư viện, danh sách thí nghiệm, công cụ, trang Learning.
+- Antigravity High: bản đầu của các bàn cơ học, trường, quang học, giao thoa và 12 cảnh mô phỏng; dừng giữa chừng vì hết quota (429).
+- Claude: ngôn ngữ thiết kế, bộ dụng cụ Blender, khung trang, trang chủ, bàn Hooke, mạch điện, sổ thí nghiệm, Explorer 3D, hoàn thiện các cảnh, tích hợp và kiểm tra.
+
+### NOT RUN
+
+Điện thoại và máy tính bảng thật, Safari, trình đọc màn hình, máy chiếu thật, dùng thử với học sinh. Bài học và câu hỏi chưa đối chiếu SGK gốc; bảy điểm chờ giáo viên ở `PHYSICSLAB_LEARNING_INTEGRATION_AUDIT.md` mục 6 vẫn mở.
 
 ## Đợt 2.6 (2026-12-22)
 

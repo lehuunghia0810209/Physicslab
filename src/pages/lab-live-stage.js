@@ -20,7 +20,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmt=v=>Number.isFinite(v)?Number(v).toLocaleString('vi-VN',{maximumFractionDigits:3}):'—';
 // run: the verb of the main button. live: the grip stays on the apparatus while it runs.
 const BENCHES={
- 'newton-second-law':{draw:drawNewton,run:'Thả xe'},
+ 'newton-second-law':{draw:drawNewton,center:340,run:'Thả xe'},
  friction:{draw:drawFriction,run:'Kéo vật'},
  'work-energy':{draw:drawWorkEnergy,run:'Kéo xe',live:true},
  'momentum-collision':{draw:drawCollision,run:'Cho va chạm'},

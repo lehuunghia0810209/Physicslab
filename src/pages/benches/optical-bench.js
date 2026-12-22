@@ -355,8 +355,8 @@ export function drawOpticalBench(c, P, opts = {}) {
     drawProjectedCandle(c, ix, axis, clamp(imgH, 8, 165), imgDir, imageType === 'real' ? 0.8 : 0.55);
     if (imageType === 'real') {
       let lblX = clamp(ix, lens + 46, 902);
-      if (Math.abs(lblX - sx) < 42) {
-        lblX = clamp(sx > lens + 100 ? sx - 44 : sx + 44, lens + 46, 902);
+      if (Math.abs(lblX - sx) < 60) {
+        lblX = clamp(sx > lens + 120 ? sx - 62 : sx + 62, lens + 46, 902);
       }
       const lblY = lblX >= 746 ? 210 : axis - 14;
       uiText(c, lblX, lblY, 'Ảnh thật', C_FOCUS, 13, 'center', 500);

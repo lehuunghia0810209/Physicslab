@@ -347,7 +347,7 @@ export function mount(main, context) {
         const compLen = fLen * Math.cos(theta);
         if (compLen > 8) {
           const hx = hookX + compLen;
-          parts.push(arrowMarkup(hookX, hookY, compLen, 0, 'wk-force is-comp', `${sym('F', '∥')} = ${format(model.forceAlong, 1)} N`, {
+          parts.push(arrowMarkup(hookX, hookY, compLen, 0, 'wk-force is-comp', `${sym('F')} cos α = ${format(model.forceAlong, 1)} N`, {
             labelOffset: { x: Math.min(stageW - 44, (hookX + hx) / 2), y: hookY + 18 },
             anchor: 'middle'
           }));

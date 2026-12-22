@@ -30,7 +30,7 @@ Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscri
 | `src/styles/` | Tokens, shell/layout và CSS theo feature |
 | `scripts/` | Static checks, browser QA và online/SW-retirement QA |
 | `tests/` | Node tests cho model, data contract, storage, routing/SW retirement và regressions |
-| `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `apparatus/` sprite dụng cụ render bằng Blender (xem `docs/PHYSICSLAB_APPARATUS_DECISIONS.md`) |
+| `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `kit/` dụng cụ render bằng Blender (xem `docs/DESIGN.md`), `fonts/` Archivo và STIX Two, `sim-cards/` và `lab-cards/` |
 
 Runtime dependencies trong manifest hiện gồm `three`; source hiện không import package này. 3D Explorer đang dùng Canvas 2D, vì vậy không được mô tả là Three.js/WebGL. Cần chủ dự án xác nhận trước khi gỡ hoặc áp dụng.
 
@@ -128,19 +128,13 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 
 ## 9a. Chế độ mô phỏng và Guided Lab (2.5)
 
-- `src/app/simulation-studio.js` thêm nút Khám phá/Phân tích cho cả 13 mô phỏng. Chế độ chỉ đổi class `sim-mode-explore` trên `main` (CSS trong `remake-studio.css` ẩn graphs, data/equations, measurement panel, compare workspace); controls vẫn mounted nên tham số và state model được giữ. Mặc định Khám phá; lựa chọn lưu ở `physicslab.simulation-mode`.
+- `src/app/simulation-studio.js` thêm nút Khám phá/Phân tích cho cả 13 mô phỏng. Chế độ chỉ đổi class `sim-mode-explore` trên `main` (CSS trong `exploration-studio.css` ẩn graphs, data/equations, measurement panel, compare workspace); controls vẫn mounted nên tham số và state model được giữ. Mặc định Khám phá; lựa chọn lưu ở `physicslab.simulation-mode`.
 - Router truyền `returnHash` khi đi từ `#/learning/<id>` sang mô phỏng; studio hiện "← Quay lại bài học".
 - `src/core/lab-guide.js`: thanh gợi ý 3 bước Thử → Quan sát → Kết luận, tính từ bằng chứng thật (đã đổi thiết lập hoặc ghi số đo; ≥3 giá trị khác nhau; đã viết kết luận trong sổ tay hoặc xuất dữ liệu). Không bước nào khoá thao tác và không yêu cầu mở danh mục dụng cụ. Áp dụng cho bàn chung và Hooke, mạch điện, khí lí tưởng; chế độ Tự do ẩn thanh và mở toàn bộ thông số. Trạm thực hành chuyên sâu nằm trong `<details>` đóng mặc định, tự mở với `#/lab/advanced-*`. Link `#/lab/<id>` cuộn thẳng tới bàn.
-- Cảnh trên màn hình nhỏ và máy chiếu: `src/app/phone-stage.js` + `styles/phone-stage.css` (dưới 900 px: cảnh SVG rộng 660 px trong khung vuốt ngang, chữ tối thiểu 11 px, nút toàn cảnh; bàn canvas Lab vuốt ngang dưới 600 px) và `src/app/presentation-fit.js` + `styles/presentation.css` (trình chiếu). Dụng cụ 2.5D: `public/apparatus/`, script dựng `scripts/blender/`.
+- Cảnh trên màn hình nhỏ và máy chiếu: `src/app/phone-stage.js` + `styles/phone-stage.css` (dưới 900 px: cảnh SVG rộng 660 px trong khung vuốt ngang, chữ tối thiểu 11 px, nút toàn cảnh; bàn canvas Lab vuốt ngang dưới 600 px) và `src/app/presentation-fit.js` + `styles/presentation.css` (trình chiếu). Dụng cụ: `public/kit/`, dựng bằng `scripts/blender/render-kit.py`, dùng qua `src/engines/apparatus.js`.
 - Studio chèn `.sim-stage-toolbar` (Khám phá/Phân tích) ngay trước cảnh và nút `⏭ Bước` cạnh `#play` khi mô phỏng có `#scrubber` 0–1000; Bước tạm dừng rồi tua 1% qua scrubber (cùng đường với kéo thanh thời gian).
-- `src/styles/depth-2-5.css` là lớp design system, nạp cuối trong `src/main.js`. Nó gồm:
-  - 3 tầng bề mặt: nền trang → thẻ/panel (`--elevation-1/2`) → toolbar/dock/overlay (`--surface-floating`).
-  - Trạng thái chung cho nút, tab, chip, slider và tay nắm kéo: chỉ đổi `cursor`/`filter`, không đổi vị trí.
-  - `tabular-nums` cho số đo.
-  - Chuyển động qua `--motion-*`/`--ease-*`, về 0 ms khi bật reduced motion.
-  - Cảnh báo: CSS của route lazy (`remake-studio.css`, `lab.css`, CSS mô phỏng) nạp *sau* file này. Override cùng specificity phải đặt trong file sở hữu component.
-  - Token dẫn xuất từ màu theme (`--surface-floating`) khai báo trên `body`, không phải `:root`, để dark mode tính đúng.
-  - Style dùng chung của dock phát và thanh số đo nằm trong `simulation-experience.css` (global), không nằm trong CSS của Ném xiên.
+- Hệ thiết kế: đọc [`DESIGN.md`](DESIGN.md) trước khi sửa giao diện. CSS nạp theo thứ tự `fonts` → `tokens` → `base` → `shell` → `stage` → `graph-experience` → `simulation-experience` → `visual-engine` → `presentation` → `phone-stage` → `phone-compact` (`src/main.js`); mỗi trang và mỗi mô phỏng tự nạp CSS của mình *sau* đó. Không thêm lớp ghi đè mới: sửa file đang sở hữu quy tắc. Các lớp cũ (`depth-2-5`, `polish*`, `phet-experience`, `remake-*`, `sim-scenes-*`, `lab-1-5/1-6`, `dashboard`) đã xóa.
+- Ảnh thư viện: `public/sim-cards/` và `public/lab-cards/` chụp từ cảnh thật, mỗi mục có bản sáng `<id>.webp` và bản tối `<id>-dark.webp`; `cardPicture()` trong `src/app/icons.js` chỉ tải bản của theme đang dùng. Đổi cảnh thì phải chụp lại.
 - Toolbar còn có nút "Nhãn gợi ý" (`physicslab.simulation-mode`/`physicslab.simulation-hints` là preference UI): chỉ ẩn chữ hướng dẫn kéo thả, không ẩn số đo, đơn vị, chú giải khoa học hay cảnh báo.
 - Cảm ứng trên cảnh SVG: Chromium bỏ qua `touch-action` trên phần tử con của SVG, nên cảnh để `pan-y` (cuộn trang được) và `holdTouchOnHandles()` (`src/core/svg-touch-target.js`) chặn `touchstart` chỉ khi chạm vào tay nắm. Mọi phép kéo dùng `getScreenCTM().inverse()` và giữ offset lúc chạm (không nhảy giá trị). Kiểm chứng bằng `scripts/touch-check.cjs` (CDP touch events, 360 px) trong `check:browser`.
 - Đo hiệu năng: `node scripts/perf-audit.cjs [dist] [label]` (không thuộc release gate) đo rAF fps, tỉ lệ bận luồng chính, long tasks ở 1×/4× CPU throttle và heap sau 180/360 lần chuyển trang.

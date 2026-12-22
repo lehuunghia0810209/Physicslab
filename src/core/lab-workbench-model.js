@@ -93,14 +93,14 @@ export function benchHandlePoint(id, setup) {
 
 export function benchGuidance(id) {
   return ({
-    'newton-second-law': ['Dùng chuột kéo mũi tên lực ở đầu xe.', 'Khối lượng không đổi: lực tổng hợp càng lớn thì gia tốc càng lớn.', 'Thử đổi khối lượng để kiểm tra a = ΣF/m.'],
-    friction: ['Kéo lực kế, quan sát khi nào xe bắt đầu trượt.', 'Lực ma sát nghỉ tự điều chỉnh cho đến ngưỡng cực đại.', 'So sánh với ma sát trượt khi vật đã chuyển động.'],
-    'work-energy': ['Kéo mốc ĐÍCH để chọn quãng đường, rồi bấm Chạy.', 'Quan sát A tổng và ΔWđ thay đổi và luôn bằng nhau khi xe chạy.', 'Kết luận: A tổng = ΔWđ (định lí động năng).'],
+    'newton-second-law': ['Kéo mũi tên lực ở đầu xe.', 'Khối lượng không đổi: lực tổng hợp càng lớn thì gia tốc càng lớn.', 'Thử đổi khối lượng để kiểm tra a = ΣF/m.'],
+    friction: ['Kéo lực kế, quan sát khi nào vật bắt đầu trượt.', 'Lực ma sát nghỉ tự điều chỉnh cho đến ngưỡng cực đại.', 'So sánh với ma sát trượt khi vật đã chuyển động.'],
+    'work-energy': ['Kéo mốc ĐÍCH để chọn quãng đường, rồi bấm Kéo xe.', 'Quan sát A tổng và ΔWđ thay đổi và luôn bằng nhau khi xe chạy.', 'Kết luận: A tổng = ΔWđ (định lí động năng).'],
     'momentum-collision': ['Thay đổi vận tốc xe A bằng mũi tên trên xe.', 'Bấm Cho va chạm để thấy hai xe tiến đến và bật ra.', 'Tổng động lượng không đổi nếu hệ cô lập.'],
     'spring-oscillation': ['Kéo vật dọc lò xo để tạo biên độ.', 'Bấm Thả vật để xem dao động theo thời gian.', 'Tìm thời điểm gia tốc hướng về vị trí cân bằng.'],
     'projectile-motion': ['Xoay nòng phóng bằng đầu tay nắm phát sáng.', 'Bấm Phóng để theo dõi viên đạn và quỹ đạo.', 'Đổi góc phóng để kiểm chứng tầm xa (khi hai điểm cùng độ cao).'],
-    'inclined-plane': ['Kéo đầu trên của máng để đổi góc.', 'Bấm Chạy để xem xe bắt đầu trượt hay đứng yên.', 'So sánh với góc ngưỡng của ma sát.'],
-    'wave-speed': ['Kéo cổng đo sang một vị trí mới trên dây.', 'Bấm Chạy để quan sát xung sóng đi qua cổng.', 'Đo quãng đường và thời gian để tính tốc độ.'],
+    'inclined-plane': ['Kéo đầu trên của máng để đổi góc.', 'Bấm Thả xe để xem xe bắt đầu trượt hay đứng yên.', 'So sánh với góc ngưỡng của ma sát.'],
+    'wave-speed': ['Kéo cổng đo sang một vị trí mới trên dây.', 'Bấm Phát sóng để quan sát xung sóng đi qua cổng.', 'Đo quãng đường và thời gian để tính tốc độ.'],
     'wave-interference': ['Dịch nút điều khiển pha của nguồn 2.', 'Quan sát hai sóng và sóng tổng hợp.', 'Thử pha đối nhau để tìm giao thoa triệt tiêu.'],
     'thin-lens': ['Kéo vật sáng đến gần hoặc xa thấu kính.', 'Quan sát các tia cơ bản và vị trí ảnh.', 'Khi vật gần tiêu điểm, ảnh có thể ở rất xa.'],
     'lorentz-force': ['Kéo hướng vận tốc hạt so với từ trường.', 'Quan sát quỹ đạo xoắn hoặc tròn của hạt.', 'Kiểm tra thành phần vận tốc vuông góc với B.'],

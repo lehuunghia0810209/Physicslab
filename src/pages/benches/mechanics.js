@@ -229,7 +229,7 @@ export function drawNewton(c, P, opts) {
     const fricTip = clamp(fStart - state.frictionForce * 3, 24, fStart);
     arrow(c, fStart, railY + 5, fricTip, railY + 5, P.friction, 2.8);
     richText(
-      c, clamp((fStart + fricTip) / 2, 74, 490), railY + 28,
+      c, clamp((fStart + fricTip) / 2, 186, 490), railY + 33, // right of the track foot
       [{ q: 'F', sub: 'ms' }, ` = ${vi(state.frictionForce, 1)} N`],
       P.friction, 13.5, 'center', 600
     );
@@ -276,8 +276,8 @@ export function drawNewton(c, P, opts) {
       label(c, 524, 448, 'Khoảng cách chấm tăng dần', P.accent, 13.5, 'left', 600);
       label(c, 524, 466, 'Vật chuyển động nhanh dần đều', P.muted, 13, 'left', 400);
     } else {
-      label(c, 524, 448, 'Sẵn sàng in chấm', P.ink, 13.5, 'left', 500);
-      label(c, 524, 466, 'Bấm Thả xe để quan sát khoảng chấm', P.muted, 13, 'left', 400);
+      label(c, 524, 448, time > 0 ? 'Đang in chấm' : 'Sẵn sàng in chấm', P.ink, 13.5, 'left', 500);
+      label(c, 524, 466, time > 0 ? 'Quan sát khoảng cách giữa các chấm' : 'Bấm Thả xe để quan sát khoảng chấm', P.muted, 13, 'left', 400);
     }
   }
 
@@ -627,15 +627,15 @@ export function drawWorkEnergy(c, P, opts) {
   richText(c, x0 + 8, 34, ['Diện tích trên đồ thị ', { q: 'F' }, ' – ', { q: 's' }, ' bằng công thực hiện'], P.muted, 13, 'left', 500);
 
   // Left-margin force & work readouts (x = 24..152, clear of rectangles starting at x0 = 166).
-  richText(c, 24, 96, [{ q: 'F', sub: '∥' }, ` = ${vi(state.forceAlong, 1)} N`], P.force, 13.5, 'left', 600);
+  richText(c, 24, 96, [{ q: 'F' }, ` cos α = ${vi(state.forceAlong, 1)} N`], P.force, 13.5, 'left', 600);
   richText(c, 24, 118, [{ q: 'A', sub: 'kéo' }, ` = ${fmtJ(state.appliedWork)} J`], P.force, 13, 'left', 500);
   richText(c, 24, 206, [{ q: 'F', sub: 'ms' }, ` = ${vi(state.frictionForce, 1)} N`], P.friction, 13.5, 'left', 600);
   richText(c, 24, 228, [{ q: 'A', sub: 'ms' }, ` = ${fmtJ(state.frictionWork)} J`], P.friction, 13, 'left', 500);
 
   // Vertical dashed alignment guides tying F–s graph straight down to start, cart, and finish photogate.
-  line(c, x0, botY + 6, x0, 294, P.hairline, 1, [3, 4]);
-  line(c, finishX, axisY, finishX, 294, P.force, 1.2, [4, 4]);
-  line(c, cartX, axisY, cartX, 360, P.accent, 1.2, [4, 4]);
+  line(c, x0, botY + 6, x0, 270, P.hairline, 1, [3, 4]);
+  line(c, finishX, axisY, finishX, 270, P.force, 1.2, [4, 4]);
+  line(c, cartX, axisY, cartX, Math.min(cartX - x0, finishX - cartX) < 48 ? 270 : 360, P.accent, 1.2, [4, 4]);
   dot(c, cartX, axisY, 4.5, P.needle, P.panel, 1.5);
 
   // === RIGHT WALL: Engraved paired energy columns A_tổng = ΔW_đ (no card) ===
@@ -725,7 +725,8 @@ export function drawWorkEnergy(c, P, opts) {
       label(c, hookX + 32 * Math.cos(midA), hookY + 32 * Math.sin(midA) + 4, `${vi(setup.angle, 0)}°`, P.force, 13, 'left', 500);
     }
     arrow(c, hookX, hookY, tipX, tipY, P.force, 2.8);
-    const fLblX = clamp(tipX + 10, 40, W - 78);
+    let fLblX = clamp(tipX + 10, 40, W - 78);
+    if (fLblX > finishX - 100 && fLblX < finishX + 34) fLblX = finishX + 34 < W - 78 ? finishX + 34 : finishX - 104; // clear of the finish photogate
     const fLblY = clamp(tipY + (setup.angle > 0 ? -8 : 4), 296, 426);
     richText(c, fLblX, fLblY, [{ q: 'F' }, ` = ${vi(setup.force, 0)} N`], P.force, 13.5, 'left', 600);
   }

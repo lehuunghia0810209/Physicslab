@@ -347,7 +347,7 @@ export function mount(main, context) {
     }
     main.querySelector('#result-force').textContent = format(model.gravityComponent);
     main.querySelector('#result-normal').textContent = format(model.normal);
-    main.querySelector('#result-threshold').textContent = `F∥ = ${format(model.gravityComponent)} N · Fma sát = ${format(model.friction)} N`;
+    main.querySelector('#result-threshold').textContent = `P sin α = ${format(model.gravityComponent)} N · Fma sát = ${format(model.friction)} N`;
   }
 
   function apply(next) {
