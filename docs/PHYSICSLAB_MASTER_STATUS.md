@@ -1,4 +1,6 @@
-# PhysicsLab — Master Status (2026-12-21)
+# PhysicsLab — Master Status (2026-12-22)
+
+**Trạng thái hiện tại: Release Candidate 2.5**, xem [`PHYSICSLAB_2_5_RELEASE_CANDIDATE.md`](PHYSICSLAB_2_5_RELEASE_CANDIDATE.md). Các mục dưới là lịch sử từng đợt; chỗ nào khác nhau thì theo tài liệu RC.
 
 ## 1. Workspace chính thức
 - Chỉ phát triển tại `D:\EduLab\PhysicsLab`. Không tạo bản sao dự án thứ hai.
@@ -13,7 +15,7 @@
 | Bằng chứng trước hợp nhất | `backup/pre-consolidation-20261221` = `b50e72f` (chỉ local, không phát hành) |
 | `main` local | `0ab56a6`, chậm 1 commit so với `origin/main` |
 
-Trên `develop/2.5` còn **thay đổi chưa commit** (mục 4). Không dùng `git reset --hard` hay `git clean`.
+Mọi thay đổi mã đã được commit local trên `develop/2.5`. Không dùng `git reset --hard` hay `git clean`.
 
 ## 3. Kết quả hợp nhất
 `D:\EduLab\PhysicsLab-vr` là worktree của cùng repository, không phải bản sao rời.
@@ -23,7 +25,7 @@ Trên `develop/2.5` còn **thay đổi chưa commit** (mục 4). Không dùng `g
 - Snapshot `_snapshots\physicslab-vr-20261221`: 228/228 tệp và patch trùng nội dung đang có, không chứa gì độc nhất.
 - Sau khi gate đạt: đã gỡ worktree `PhysicsLab-vr` và xoá snapshot. `git worktree list` chỉ còn thư mục chính.
 
-## 4. Thay đổi giữ lại (chưa commit)
+## 4. Thay đổi giữ lại khi hợp nhất (đã commit ở `5fce983`)
 - Khôi phục 3 quy tắc trình chiếu trong `src/styles/presentation.css` bị mất nhầm trước Preview (ẩn chữ phụ, làm mờ lưới từ trường, viền chữ cảnh thấu kính), kèm một assert trong `browser-check.cjs`.
 - Sửa hình Lorentz: từ trường vẽ ngang khớp với quỹ đạo, hạt đi đúng chiều mũi tên vận tốc, α > 90° trôi ngược, thêm ô "nhìn dọc theo B" (đường tròn, lực hướng tâm).
 - Sửa hình va chạm: hai xe chạm mặt nhau thay vì xuyên qua. Mô hình động lượng không đổi.
