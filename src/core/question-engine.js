@@ -4,16 +4,26 @@ const text=value=>typeof value==='string'&&value.trim().length>0;
 export function normalizeLearningAnswer(value){return String(value??'').trim().toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ');}
 // Parse the entire response: a number and (optionally) a physical unit. Never accept
 // a valid-looking numeric prefix followed by arbitrary text or a second value.
+// `values` holds every reading of the same digits: "66.800" is 66,8 or 66 800 in Vietnamese writing.
+const SUPERSCRIPT='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const POWER_OF_TEN=/^([+-]?[\d.,\s]*\d)\s*[x×*·.]\s*10(?:\s*\^\s*\(?\s*([+-]?\d+)\s*\)?|([+-]\d+))/i;
 function parseNumericResponse(value){
- const source=String(value??'').trim().replace(/[−–]/g,'-');
- const match=source.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?)(.*)$/u);
- if(!match)return {value:NaN,unit:''};
- const unit=match[2].trim();
- if(unit&&!/^[\p{L}\p{M}\d%°Ωλµμ·/²³^\- ]+$/u.test(unit))return {value:NaN,unit:''};
- const number=Number(match[1].replace(',','.'));
- return {value:Number.isFinite(number)?number:NaN,unit};
+ const bad={value:NaN,values:[],unit:''};
+ const source=String(value??'').trim().replace(/[−–]/g,'-')
+  .replace(/10([⁺⁻]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(_,sign,digits)=>`10^${sign==='⁻'?'-':''}${[...digits].map(x=>SUPERSCRIPT.indexOf(x)).join('')}`)
+  .replace(POWER_OF_TEN,(_,mantissa,a,b)=>`${mantissa}e${a??b}`)
+  .replace(/^10\^([+-]?\d+)/,'1e$1');
+ const match=source.match(/^([+-]?)(\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?(?!\d)|\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?(?!\d)|\d{1,3}\.\d{3},\d+|\d+(?:[.,]\d*)?|[.,]\d+)((?:[eE][+-]?\d+)?)(.*)$/u);
+ if(!match)return bad;
+ const [,sign,digits,power]=match,unit=match[4].trim();
+ if(unit&&!/^[\p{L}%°Ωλµμ][\p{L}\p{M}\d%°Ωλµμ·.*/²³^\- ]*$/u.test(unit))return bad;
+ const plain=/[ \u00a0\u202f]|\..*[.,]/.test(digits)?digits.replace(/[ \u00a0\u202f.]/g,''):digits;
+ const readings=[plain.replace(',','.')];
+ if(/^[1-9]\d{0,2}\.\d{3}$/.test(digits))readings.push(digits.replace('.',''));
+ const values=readings.map(x=>Number(sign+x+power)).filter(Number.isFinite);
+ return values.length?{value:values[0],values,unit}:bad;
 }
-const normalizeUnit=unit=>String(unit).replace(/\s+/g,'').replace(/²/g,'2').replace(/³/g,'3');
+const normalizeUnit=unit=>String(unit).replace(/ohm|ôm/i,'Ω').replace(/[\s^·.*]+/g,'').replace(/²/g,'2').replace(/³/g,'3');
 export function parseNumericAnswer(value){return parseNumericResponse(value).value;}
 
 export function questionVersions(questions){return Object.fromEntries(questions.map(q=>[q.id,q.version??1]));}
@@ -51,9 +61,9 @@ export function scoreQuestion(q,response){
   return {correct:score===100,score,details,explanation:q.explanation};
  }
  if(q.type==='numeric'){
-  const {value,unit}=parseNumericResponse(response),absolute=q.tolerance?.absolute??0,relative=(q.tolerance?.relative??0)*Math.abs(q.answer);
-  const rounding=4*Number.EPSILON*Math.max(Math.abs(q.answer),Math.abs(value));
-  const correct=Number.isFinite(value)&&(!unit||normalizeUnit(unit)===normalizeUnit(q.unit))&&Math.abs(value-q.answer)<=Math.max(absolute,relative)+rounding;
+  const {value,values,unit}=parseNumericResponse(response),absolute=q.tolerance?.absolute??0,relative=(q.tolerance?.relative??0)*Math.abs(q.answer);
+  const close=x=>Math.abs(x-q.answer)<=Math.max(absolute,relative)+4*Number.EPSILON*Math.max(Math.abs(q.answer),Math.abs(x));
+  const correct=(!unit||normalizeUnit(unit)===normalizeUnit(q.unit))&&values.some(close);
   return {correct,score:correct?100:0,value,explanation:q.explanation};
  }
  const correct=q.accepted.some(answer=>normalizeLearningAnswer(answer)===normalizeLearningAnswer(response));

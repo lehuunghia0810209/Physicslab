@@ -40,6 +40,19 @@ test('numeric grading rejects wrong or malformed physical units instead of accep
  assert.equal(parseNumericAnswer('2,0,1 m/s²'),NaN);
  assert.equal(parseNumericAnswer('2.0!'),NaN);
 });
+test('numeric grading reads the ways Vietnamese students write large, small and unit-bearing numbers',()=>{
+ const q=(answer,unit)=>({...base,type:'numeric',answer,tolerance:{relative:.01},unit,formula:'x'});
+ for(const [answer,unit,responses] of [
+  [3.313e-19,'J',['3,313×10^-19','3.313x10^-19 J','3,313.10^-19 J','3,313·10⁻¹⁹ J','3,313 * 10^(-19)','3,313×10−19','3,313e-19']],
+  [66800,'J',['66800','66 800','66.800 J','66\u00a0800 J','6,68.10^4','66800,0']],
+  [1e-4,'J',['10^-4','1.10^-4 J','0,0001']],
+  [2,'m/s²',['2 m/s^2','2,0 m/s2']],[6,'kg·m/s',['6 kg.m/s','6 kg*m/s','6kgm/s']],[10,'Ω',['10 ohm','10 Ω']]
+ ])for(const response of responses)assert.equal(scoreQuestion(q(answer,unit),response).correct,true,response);
+ for(const [answer,unit,responses] of [
+  [3.313e-19,'J',['3,313×10^19','3,313','3,313×10^-19 N']],[66800,'J',['66,8','66 80','6 680','66.80']],
+  [2,'m/s²',['2 3','2.10','1 2']],[2003,'J',['2 03','2 0 03']]
+ ])for(const response of responses)assert.equal(scoreQuestion(q(answer,unit),response).correct,false,response);
+});
 test('numeric tolerance metadata cannot contain NaN or Infinity even if another tolerance is valid',()=>{
  for(const invalid of [NaN,Infinity,-0.1]){
   const q={...base,type:'numeric',answer:2,tolerance:{absolute:invalid,relative:.05},unit:'m',formula:'s=vt'};

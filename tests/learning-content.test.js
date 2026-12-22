@@ -66,7 +66,7 @@ test('every Learning true-false question has four independently explained and sc
  assert.equal(trueFalse.length,49);
  assert.equal(trueFalse.filter(question=>question.statements.length===2).length,0);
  assert.equal(trueFalse.filter(question=>question.statements.length===4).length,49);
- const revisedAgain=new Set(['12-nuclear-q2','12-ac-elective-q2','12-quantum-elective-q2','12-induction-q2','12-magnetic-force-q2','12-atom-q2','12-calorimetry-q2','12-isochoric-q2','12-temperature-q2','12-phase-q2','11-current-q2','11-interf-q2','11-osc-energy-q2','10-energy-q2','10-power-q2','10-intro-q2','10-freefall-q2','10-acceleration-q2','10-forces-q2','11-wavelength-q2','11-source-q2','12-isothermal-q2']);
+ const revisedAgain=new Set(['11-damping-q2','11-lens-extension-q2','12-nuclear-q2','12-ac-elective-q2','12-quantum-elective-q2','12-induction-q2','12-magnetic-force-q2','12-atom-q2','12-calorimetry-q2','12-isochoric-q2','12-temperature-q2','12-phase-q2','11-current-q2','11-interf-q2','11-osc-energy-q2','10-energy-q2','10-power-q2','10-intro-q2','10-freefall-q2','10-acceleration-q2','10-forces-q2','11-wavelength-q2','11-source-q2','12-isothermal-q2']);
  assert.ok(trueFalse.every(question=>question.version===(revisedAgain.has(question.id)?3:2)));
  for(const [id,upgrade] of Object.entries(TRUE_FALSE_UPGRADES)){
   const question=trueFalse.find(item=>item.id===id);

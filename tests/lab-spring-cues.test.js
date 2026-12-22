@@ -11,7 +11,7 @@ register(
   ),
   import.meta.url
 );
-const { springCues } = await import('../src/pages/lab-live-stage.js');
+const { springCues } = await import('../src/pages/benches/motion-cues.js');
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
 

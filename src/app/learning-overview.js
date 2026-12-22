@@ -13,7 +13,17 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
   const recent=catalog.find(item=>item.id===savedId);
   let filters={...lastFilters};
   const totals=THPT_GRADES.map(grade=>({grade,count:catalog.filter(item=>item.grade===grade).length}));
-  main.innerHTML=`<div class="page-heading learning-home-heading"><div><p class="eyebrow">LEARNING 3.0 · PHYSICSLAB</p><h1>Học Vật lí THPT</h1><p>Chọn lớp, chọn chủ đề và bắt đầu bài học. Lí thuyết, ví dụ, thí nghiệm và luyện tập ở cùng một nơi.</p></div></div>
+  const gradeLessonNumbers = new Map();
+  for (const grade of THPT_GRADES) {
+    let idx = 0;
+    for (const item of catalog) {
+      if (item.grade === grade) {
+        idx += 1;
+        gradeLessonNumbers.set(item.id, idx);
+      }
+    }
+  }
+  main.innerHTML=`<div class="page-heading learning-home-heading"><div><p class="eyebrow">HỌC TẬP VẬT LÍ THPT</p><h1>Học Vật lí THPT</h1><p>Chọn lớp, chọn chủ đề và bắt đầu bài học. Lí thuyết, ví dụ, thí nghiệm và luyện tập ở cùng một nơi.</p></div></div>
   <section class="learning-home-hero" aria-label="Lộ trình học tập"><div><span class="eyebrow">LỘ TRÌNH LỚP 10–12 · GDPT 2018</span><h2>Học để hiểu hiện tượng</h2><p>${catalog.length} bài học có nội dung · ${catalog.reduce((n,x)=>n+(x.hasExperiment?1:0),0)} bài liên kết mô phỏng hoặc thí nghiệm · Có ôn tập và chữa câu sai.</p><div class="learning-home-actions"><a class="button primary" href="#/learning/revision">Ôn tập & kiểm tra</a>${recent?`<a class="button secondary" href="#/learning/${html(recent.id)}">Tiếp tục: ${html(recent.title)}</a>`:''}</div></div><div class="learning-home-grade-summary" role="group" aria-label="Số bài theo lớp">${totals.map(x=>`<div><span>Lớp ${x.grade}</span><strong>${x.count}</strong><small>bài học</small></div>`).join('')}</div></section>
   <section class="learning-home-browser" aria-label="Danh mục bài học lớp 10 đến lớp 12"><div class="learning-home-section-heading"><div><span class="eyebrow">CHƯƠNG TRÌNH HỌC</span><h2>Chọn lớp và bài học</h2></div><p>Chọn bài theo mạch kiến thức; tìm kiếm hỗ trợ tiếng Việt không dấu.</p></div>
   <div class="learning-home-grade-tabs" role="group" aria-label="Lọc chương trình theo lớp">${[...THPT_GRADES,'all'].map(grade=>`<button type="button" data-learning-grade="${grade}" aria-pressed="${filters.grade===String(grade)}">${gradeLabel(grade)} <span>${grade==='all'?catalog.length:catalog.filter(x=>x.grade===grade).length}</span></button>`).join('')}</div>
@@ -42,7 +52,7 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
     for(const item of visible){const key=`${item.grade}||${item.topic}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
     // Typing re-renders on every keystroke; only filter changes replay the card entrance.
     list.classList.toggle('no-enter',!animate);
-    list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}"><div class="learning-home-topic-heading"><h3>${html(group[0].topic)}</h3><span>Lớp ${group[0].grade} · ${group.length} bài</span></div><div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-home-card-meta">LỚP ${item.grade}${item.elective?' · CHUYÊN ĐỀ TỰ CHỌN':''}${item.hasExperiment?' · CÓ THỰC NGHIỆM':''}</span><strong>${html(item.title)}</strong><span class="learning-home-card-description">${html(item.objective)}</span><span class="learning-home-card-footer">${attempt?`Đã luyện · ${attempt.score}%`:'Bắt đầu học'} <span aria-hidden="true">→</span></span></a>`;}).join('')}</div></section>`).join('');
+    list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}"><div class="learning-home-topic-heading"><h3>${html(group[0].topic)}</h3><span>Lớp ${group[0].grade} · ${group.length} bài</span></div><div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];const lessonNum=gradeLessonNumbers.get(item.id);const stateText=attempt?`Đã kiểm tra ${attempt.score}%`:'Chưa học';return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-home-card-meta">BÀI ${lessonNum} · LỚP ${item.grade} · ${html(item.topic)}${item.elective?' · CHUYÊN ĐỀ TỰ CHỌN':''}${item.hasExperiment?' · CÓ THỰC NGHIỆM':''}</span><strong>${html(item.title)}</strong><span class="learning-home-card-description">${html(item.objective)}</span><span class="learning-home-card-footer"><span class="learning-card-state ${attempt?'is-done':'is-new'}">${stateText}</span> <span aria-hidden="true">→</span></span></a>`;}).join('')}</div></section>`).join('');
     list.querySelectorAll('[data-lesson]').forEach(link=>link.addEventListener('click',()=>progress.session('learning-active',{setup:{lessonId:link.dataset.lesson}})));
   }
   buttons.forEach(button=>button.addEventListener('click',()=>{filters.grade=button.dataset.learningGrade;filters.topic='all';render();}));

@@ -39,7 +39,7 @@ test('old v1 scores survive backup and are identified as earlier question conten
 });
 
 test('newly versioned prompts preserve old score history when content or assumptions change',()=>{
- for(const id of ['12-magnet-q5','12-magnetic-force-q5','n3-num-basic','n3-num-friction','w3-short-node','w3-single-medium','g3-single-kelvin','g3-num-isochoric','g3-num-boyle','10-energy-q3','12-thermal-q1','12-thermal-q3','12-thermal-q5','12-phase-q3','12-specific-heat-q3','12-isothermal-q3','12-isochoric-q3','12-magnet-q3','12-induction-q3','12-magnetic-force-q3','12-nuclear-q3','12-calorimetry-q3','11-potential-q3','11-gravity-elective-q3','11-field-q4','11-osc-q3','11-osc-energy-q3','11-field-q3','11-capacitor-q3','11-current-q3','11-electric-power-q3','11-lens-extension-q3']){
+ for(const id of ['10-forces-q1','10-equilibrium-q3','12-nuclear-q4','12-magnet-q5','12-magnetic-force-q5','n3-num-basic','n3-num-friction','w3-short-node','w3-single-medium','g3-single-kelvin','g3-num-isochoric','g3-num-boyle','10-energy-q3','12-thermal-q1','12-thermal-q3','12-thermal-q5','12-phase-q3','12-specific-heat-q3','12-isothermal-q3','12-isochoric-q3','12-magnet-q3','12-induction-q3','12-magnetic-force-q3','12-nuclear-q3','12-calorimetry-q3','11-potential-q3','11-gravity-elective-q3','11-field-q4','11-osc-q3','11-osc-energy-q3','11-field-q3','11-capacitor-q3','11-current-q3','11-electric-power-q3','11-lens-extension-q3']){
   const question=QUESTION_BANK.find(item=>item.id===id);
   assert.equal(question.version,2,id);
   assert.equal(attemptMatchesQuestions({score:80,wrong:[id]},[question]),false,id);
@@ -48,7 +48,7 @@ test('newly versioned prompts preserve old score history when content or assumpt
 });
 
 test('four-idea revisions keep prior two-idea results as earlier versions',()=>{
- const revisedAgain=new Set(['12-nuclear-q2','12-ac-elective-q2','12-quantum-elective-q2','12-induction-q2','12-magnetic-force-q2','12-atom-q2','12-calorimetry-q2','12-isochoric-q2','12-temperature-q2','12-phase-q2','11-current-q2','11-interf-q2','11-osc-energy-q2','10-energy-q2','10-power-q2','10-intro-q2','10-freefall-q2','10-acceleration-q2','10-forces-q2','11-wavelength-q2','11-source-q2','12-isothermal-q2']);
+ const revisedAgain=new Set(['11-damping-q2','11-lens-extension-q2','12-nuclear-q2','12-ac-elective-q2','12-quantum-elective-q2','12-induction-q2','12-magnetic-force-q2','12-atom-q2','12-calorimetry-q2','12-isochoric-q2','12-temperature-q2','12-phase-q2','11-current-q2','11-interf-q2','11-osc-energy-q2','10-energy-q2','10-power-q2','10-intro-q2','10-freefall-q2','10-acceleration-q2','10-forces-q2','11-wavelength-q2','11-source-q2','12-isothermal-q2']);
  for(const id of Object.keys(TRUE_FALSE_UPGRADES)){
   const question=QUESTION_BANK.find(item=>item.id===id);
   const version=revisedAgain.has(id)?3:2;
@@ -122,6 +122,16 @@ test('microscopic photon energies do not accept zero through an absolute epsilon
  const exact={...q,answer:0,tolerance:{absolute:0}};
  assert.equal(scoreQuestion(exact,'0').correct,true);
  assert.equal(scoreQuestion(exact,'1e-30').correct,false);
+});
+
+test('correct textbook roundings and synonyms are not marked wrong',()=>{
+ const check=(id,response)=>scoreQuestion(QUESTION_BANK.find(q=>q.id===id),response).correct;
+ for(const response of ['300','300,15','300 K'])assert.equal(check('12-temperature-q3',response),true,response);
+ for(const response of ['299','301','-246'])assert.equal(check('12-temperature-q3',response),false,response);
+ assert.equal(check('12-quantum-elective-q3','3,31.10^-19 J'),true);
+ assert.equal(check('12-quantum-elective-q3','3,3.10^-19 J'),false);
+ assert.equal(check('10-acceleration-q4','Gia tốc tức thời'),true);
+ assert.equal(check('10-acceleration-q4','vận tốc'),false);
 });
 
 test('all 52 numeric exercises reject blank, zero, negative and malformed responses and respect tolerance boundaries',()=>{

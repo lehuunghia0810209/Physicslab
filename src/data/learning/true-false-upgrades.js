@@ -136,6 +136,7 @@ export const TRUE_FALSE_UPGRADES = Object.freeze({
   ]
  },
  '11-damping-q2': {
+  version:3,
   prompt:'Một hệ dao động có lực cản; muốn khảo sát cộng hưởng cần thêm ngoại lực tuần hoàn. Đánh giá các nhận định.',
   statements:[
    {id:'c',text:'Lực cản làm cơ năng dao động chuyển hóa một phần thành nội năng.',answer:true,explanation:'Lực cản làm giảm cơ năng cơ học của hệ.'},
@@ -159,7 +160,7 @@ export const TRUE_FALSE_UPGRADES = Object.freeze({
  },
  '11-interf-q2': {
   version:3,
-  prompt:'Hai nguồn sóng cùng tần số, cùng pha và có độ lệch pha ổn định tạo giao thoa trên mặt nước. Đánh giá các nhận định.',
+  prompt:'Hai nguồn sóng kết hợp, dao động cùng pha, tạo giao thoa trên mặt nước. Đánh giá các nhận định.',
   replacements:{
    a:{id:'a',text:'Với hai nguồn cùng pha, hai sóng đến một điểm cách đều hai nguồn có thể tăng cường nhau.',answer:true,explanation:'Hiệu đường đi bằng 0 nên độ lệch pha do truyền sóng bằng 0.'}
   },
@@ -228,12 +229,13 @@ export const TRUE_FALSE_UPGRADES = Object.freeze({
   ]
  },
  '11-lens-extension-q2': {
+  version:3,
   prompt:'Một vật thật đặt trong tiêu cự của thấu kính hội tụ mỏng; dùng quy ước dấu đã nêu trong bài. Đánh giá các nhận định.',
   replacements:{
    a:{id:'a',text:'Ảnh do vật trong tiêu cự tạo ra là ảnh ảo và cùng chiều với vật.',answer:true,explanation:'Các tia ló phân kì; đường kéo dài của chúng tạo ảnh ảo cùng chiều với vật.'}
   },
   statements:[
-   {id:'c',text:'Ảnh tạo bởi vật trong tiêu cự là ảnh ảo, cùng chiều và lớn hơn vật.',answer:true,explanation:'Các tia ló phân kì, đường kéo dài giao nhau tạo ảnh ảo phóng đại cùng phía vật.'},
+   {id:'c',text:'Các tia ló xuất phát từ cùng một điểm của vật là chùm tia phân kì.',answer:true,explanation:'Vật ở trong tiêu cự nên thấu kính chưa đủ làm chùm tia hội tụ; chỉ đường kéo dài của các tia ló gặp nhau, tạo ảnh ảo lớn hơn vật.'},
    {id:'d',text:'Có thể hứng ảnh ảo này trên màn đặt tại vị trí ảnh.',answer:false,explanation:'Ảnh ảo không phải nơi các tia sáng thật sự hội tụ nên không hứng được trên màn.'}
   ]
  },

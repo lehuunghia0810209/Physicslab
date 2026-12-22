@@ -15,7 +15,7 @@ import './styles/depth-2-5.css';
 import './styles/presentation.css';
 import './styles/phone-stage.css';
 import './styles/phone-compact.css';
-import { shell } from './app/shell.js';
+import { shell, trackTopbarHeight } from './app/shell.js';
 import { installQuickSearch } from './app/quick-search.js';
 import { installVectorNotation } from './app/vector-notation.js';
 import { createRouter } from './app/router.js';
@@ -34,6 +34,7 @@ window.addEventListener('load', () => {
 const progress = createProgress(browserStorage());
 const context = { progress, registry: SimulationRegistry, activeSimulation: null, visualScene: null };
 const main = shell(document.querySelector('#app'));
+trackTopbarHeight();
 
 function preferredTheme() {
   try { return localStorage.getItem('physicslab.theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }

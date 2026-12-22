@@ -1,21 +1,21 @@
 /** PhysicsLab 1.7: refined apparatus-first interactive optical, wave and incline labs. */
 import { escapeHtml } from '../app/icons.js';
 import { LAB16_IDS, rampGeometry, opticalBench, waveSpeed, ROPE_LENGTH } from '../core/lab-16-physics.js';
-import { LAB16_SIZE, paintLab16Background, drawRamp, drawOptics, drawWave } from './lab-16-scenes.js';
+import { benchPalette, grip, W, H } from './benches/bench-kit.js';
+import { drawRampBench, drawWaveSpeedBench } from './benches/motion.js';
+import { drawRippleTank } from './benches/ripple-tank.js';
+import { drawOpticalBench } from './benches/optical-bench.js';
+import { clockRate, slowMotionNote } from './benches/motion-cues.js';
+import { phoneFrame } from './benches/phone-frame.js';
+import { onThemeChange, darkTheme } from './benches/theme.js';
 import { whenSpritesReady } from './apparatus-sprites.js';
 import '../styles/lab-1-6.css';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const titles={
-  'inclined-plane':'MÁNG NGHIÊNG & XE TRƯỢT',
-  'thin-lens':'BÀN QUANG HỌC & MÀN HỨNG',
-  'wave-speed':'DÂY SÓNG & ĐỒNG HỒ ĐO',
-  'wave-interference':'HAI NGUỒN SÓNG KẾT HỢP'
-};
 const guided={
   'inclined-plane':['Thử kéo đầu máng để tạo dốc thấp, bấm Thả xe.','Tăng góc đến khi xe tự trượt; quan sát gia tốc và lực ma sát.','Ghi ba góc khác nhau vào sổ để so sánh.'],
   'thin-lens':['Kéo vật sáng về phía trước hoặc sau thấu kính.','Kéo màn hứng tới nơi các tia hội tụ để tạo ảnh rõ.','Đưa vật vào trong tiêu cự: ảnh ảo không hứng được trên màn.'],
-  'wave-speed':['Chọn Phát xung rồi quan sát xung đi qua đầu dò.','Di chuyển đầu dò đến vị trí mới để đo thời gian truyền.','Thử đổi đầu cố định/tự do; quan sát xung phản xạ.'],
-  'wave-interference':['Kéo tay điều khiển pha của nguồn 2 lên/xuống.','Quan sát sóng 1, sóng 2 và sóng tổng hợp.','Thử Δφ = 0° và 180°, rồi ghi phép đo để so sánh.']
+  'wave-speed':['Bấm Phát sóng, đọc đồng hồ khi sóng tới đầu dò.','Kéo đầu dò tới chỗ khác, đo lại d và t rồi tính v = d/t.','Thử đổi đầu cố định/tự do; quan sát xung phản xạ.'],
+  'wave-interference':['Kéo cần gạt để làm nguồn S₂ lệch pha so với S₁.','Quan sát các dải nước dao động mạnh và các dải đứng yên dịch chuyển.','Thử Δφ = 0° và 180°, rồi ghi phép đo để so sánh.']
 };
 const science={
   'inclined-plane':'Máng dài 4 m, xe thả không vận tốc đầu, lực ma sát Coulomb có cùng hệ số trong mô hình. Trượt khi mg sinα > μmg cosα; khi xe đến chân dốc nó dừng tại chặn cuối. Vectơ lực vẽ theo quy ước minh họa. Sổ đo ghi gia tốc lí thuyết theo góc và độ chia dụng cụ, không giả số đo thực nghiệm ngẫu nhiên.',
@@ -39,24 +39,27 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  const id=experiment.id;
  host.innerHTML=`<section class="lab16-workbench" data-lab16-id="${id}" aria-label="${escapeHtml(experiment.title)}">
  <div class="lab16-bar"><div class="lab16-controls">${options(id)}</div><div class="lab16-run"><button type="button" class="button primary" data-lab16-play ${id==='thin-lens'?'hidden':''}>${id==='inclined-plane'?'▶ Thả xe':'▶ Phát sóng'}</button><button type="button" class="button secondary" data-lab16-reset>↺ Thử lại</button><button type="button" class="button secondary" data-lab16-slow aria-pressed="false" ${id==='thin-lens'?'hidden':''}>½× Chậm</button></div></div>
- <div class="lab16-frame"><div class="lab16-stage-scroller"><canvas data-lab16-canvas width="${LAB16_SIZE.width}" height="${LAB16_SIZE.height}" tabindex="0" role="group" aria-label="${escapeHtml(experiment.title)}. Kéo các tay nắm phát sáng. Dùng Tab đến nút điều khiển, dùng mũi tên khi chọn canvas."></canvas></div><div class="lab16-status-chip" data-lab16-chip>● Sẵn sàng · Kéo vật thể để bắt đầu</div></div>
- <p class="lab16-mobile-hint">↔ Vuốt vùng trống trên bàn để xem toàn bộ thiết bị. Kéo tay nắm xanh để thao tác.</p><div class="lab16-meters" aria-live="polite"><div><small data-lab16-r0>KẾT QUẢ</small><strong data-lab16-v0>—</strong></div><div><small data-lab16-r1>KẾT QUẢ</small><strong data-lab16-v1>—</strong></div><div><small data-lab16-r2>KẾT QUẢ</small><strong data-lab16-v2>—</strong></div></div>
+ <div class="lab16-frame"><div class="lab16-stage-scroller"><canvas data-lab16-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${escapeHtml(experiment.title)}. Kéo các tay nắm phát sáng. Dùng Tab đến nút điều khiển, dùng mũi tên khi chọn canvas."></canvas></div><div class="lab16-status-chip" data-lab16-chip>Sẵn sàng</div></div>
+ <button type="button" class="button secondary bench-fit-toggle" data-bench-fit aria-pressed="false">Xem toàn cảnh bàn</button><div class="lab16-meters" aria-live="polite"><div><small data-lab16-r0>KẾT QUẢ</small><strong data-lab16-v0>—</strong></div><div><small data-lab16-r1>KẾT QUẢ</small><strong data-lab16-v1>—</strong></div><div><small data-lab16-r2>KẾT QUẢ</small><strong data-lab16-v2>—</strong></div></div>
  <div class="lab16-education"><section><h4>Thử → Quan sát → Giải thích</h4><ol>${guided[id].map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ol><p class="lab16-feedback" data-lab16-feedback role="status">Kéo tay nắm màu xanh hoặc dùng các nút gợi ý phía trên.</p></section><section><h4>Dụng cụ đo & số liệu</h4><p>Số đọc hiển thị trên bàn thay đổi cùng thí nghiệm. Dùng <strong>Ghi phép đo</strong> để lưu giá trị mô hình vào sổ và đồ thị ở phía dưới.</p><p data-lab16-time>Thời gian: 0,00 s</p><button type="button" class="button primary" data-lab16-capture>＋ Ghi phép đo</button></section></div>
  <details class="lab16-science"><summary>Giải thích mô hình Vật lý và giới hạn</summary><p>${escapeHtml(science[id])}</p></details>
  <p class="lab16-a11y">Hỗ trợ bàn phím: khi chọn vùng thí nghiệm, phím ← → thay đổi ${id==='inclined-plane'?'góc dốc':id==='thin-lens'?'khoảng cách vật':id==='wave-interference'?'độ lệch pha':'vị trí đầu dò'}. Space phát/dừng khi có đồng hồ.</p>
  </section>`;
- const $=s=>host.querySelector(s);const canvas=$('[data-lab16-canvas]');const scroller=$('.lab16-stage-scroller');const c=canvas.getContext('2d');
+ const $=s=>host.querySelector(s);const canvas=$('[data-lab16-canvas]');const scroller=$('.lab16-stage-scroller');const c=canvas.getContext('2d');const phone=phoneFrame(scroller,canvas,$('[data-bench-fit]'));
  if(!c)throw new Error('Trình duyệt không hỗ trợ Canvas 2D.');
  const events=new AbortController();let result;
  function info(text){$('[data-lab16-feedback]').textContent=text;}
  function status(text){$('[data-lab16-chip]').textContent=text;}
  function pointer(e){const b=canvas.getBoundingClientRect();return{x:(e.clientX-b.left)*960/b.width,y:(e.clientY-b.top)*540/b.height};}
  function format(num){return Number(num).toLocaleString('vi-VN',{maximumFractionDigits:3});}
- function render(){if(disposed)return; c.clearRect(0,0,960,540);paintLab16Background(c,titles[id]);
-   try {result=id==='inclined-plane'?drawRamp(c,setup,time,release,{vectors})
-     :id==='thin-lens'?drawOptics(c,setup,screenDistance,{})
-     :drawWave(c,id,setup,time,probe,{waveMode,boundary});
-    result.telemetry.forEach(([label,val],i)=>{$(`[data-lab16-r${i}]`).textContent=label;$(`[data-lab16-v${i}]`).textContent=val;});
+ function render(){if(disposed)return; const P=benchPalette(darkTheme());c.clearRect(0,0,W,H);
+   try {result=id==='inclined-plane'?drawRampBench(c,P,{setup,time,release,vectors})
+     :id==='thin-lens'?drawOpticalBench(c,P,{setup,screenDistance})
+     :id==='wave-interference'?drawRippleTank(c,P,{setup,time})
+     :drawWaveSpeedBench(c,P,{setup,time,probe,waveMode,boundary});
+    if(id!=='inclined-plane'||!playing)result.handles.forEach(h=>grip(c,P,h));
+    if(playing)phone.follow(result.focus);
+    result.readouts.forEach(([label,val],i)=>{$(`[data-lab16-r${i}]`).textContent=label;$(`[data-lab16-v${i}]`).textContent=val;});
    }catch(error){info(`Cần chỉnh lại thông số: ${error.message}`);}
    $('[data-lab16-time]').textContent=`Thời gian: ${format(time)} s`;
  }
@@ -66,11 +69,11 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
   setup={...setup,[key]:adjusted}; time=0; release=0;onParameterChange(key,adjusted); render();
  }
  function maxTime(){if(id==='inclined-plane'){const a=Math.max(.03,result?.state?.acceleration||0);return Math.min(12,Math.sqrt(8/a)+.5);}if(id==='wave-speed')return Math.min(18,Math.max(3,2*ROPE_LENGTH/waveSpeed(setup)+.95));return 12;}
- function pause(){playing=false;cancelAnimationFrame(raf);raf=0;last=0;const button=$('[data-lab16-play]');if(button)button.textContent=id==='inclined-plane'?'▶ Thả xe':'▶ Phát sóng';status('● Tạm dừng · Có thể thay đổi dụng cụ');}
- function tick(now){if(!playing||disposed)return;if(last)time+=Math.min(.05,(now-last)/1000)*($('[data-lab16-slow]').getAttribute('aria-pressed')==='true'?.5:1);last=now;
-  if(time>=maxTime()){time=maxTime();pause();}render();if(playing)raf=requestAnimationFrame(tick);
+ function pause(){playing=false;cancelAnimationFrame(raf);raf=0;last=0;const button=$('[data-lab16-play]');if(button)button.textContent=id==='inclined-plane'?'▶ Thả xe':'▶ Phát sóng';status(time>=maxTime()?'Đã xong':'Tạm dừng');if(result&&!disposed)render();}
+ function tick(now){if(!playing||disposed)return;if(last)time+=Math.min(.05,(now-last)/1000)*clockRate(id,setup,1)*($('[data-lab16-slow]').getAttribute('aria-pressed')==='true'?.5:1);last=now;
+  if(time>=maxTime()){time=maxTime();pause();}else render();if(playing)raf=requestAnimationFrame(tick);
  }
- function play(){if(id==='thin-lens')return;if(playing){pause();return;}if(time>=maxTime())time=0;playing=true;last=0;$('[data-lab16-play]').textContent='Ⅱ Tạm dừng';status('● Đang quan sát · Kéo vật để đổi điều kiện');raf=requestAnimationFrame(tick);}
+ function play(){if(id==='thin-lens')return;if(playing){pause();return;}if(time>=maxTime())time=0;playing=true;phone.start();last=0;$('[data-lab16-play]').textContent='Ⅱ Tạm dừng';status(slowMotionNote(clockRate(id,setup,1)));raf=requestAnimationFrame(tick);}
  function restart(){pause();time=0;release=0;render();info(id==='thin-lens'?'Hãy kéo vật sáng và màn hứng.':'Đã đặt lại thời gian và vị trí ban đầu.');}
  function hit(p){const items=result?.handles||[];const away=h=>Math.hypot(p.x-h.x,p.y-h.y);
   return items.filter(h=>away(h)<h.r).sort((a,b)=>away(a)-away(b))[0]?.id||null;}
@@ -123,9 +126,9 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  $('[data-lab16-wave-mode]')?.addEventListener('change',e=>{waveMode=e.target.value;restart();},{signal:events.signal});
  $('[data-lab16-boundary]')?.addEventListener('change',e=>{boundary=e.target.value;restart();},{signal:events.signal});
  host.querySelectorAll('[data-lab16-phase]').forEach(btn=>btn.addEventListener('click',()=>{setParam('phaseDifference',Number(btn.dataset.lab16Phase));info('Đã đổi độ lệch pha giữa hai nguồn.');},{signal:events.signal}));
- render();
+ const offTheme=onThemeChange(render);render();
  // On narrow touch screens, reveal the apparatus instead of an empty edge of the 960px scene.
- requestAnimationFrame(()=>{if(!disposed && scroller.scrollWidth>scroller.clientWidth){scroller.scrollLeft=id==='wave-speed'?65:id==='wave-interference'?170:190;}});
- whenSpritesReady(['cart-teal'],render);
- return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;pause();events.abort();host.replaceChildren();}};
+ requestAnimationFrame(()=>{if(!disposed)phone.center(id==='wave-interference'||id==='wave-speed'?250:id==='thin-lens'?495:420);});
+ if(id==='inclined-plane')whenSpritesReady(['cart-teal'],render);
+ return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;pause();offTheme();events.abort();host.replaceChildren();}};
 }

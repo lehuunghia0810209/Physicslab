@@ -305,7 +305,9 @@ async function ensureBrowserServer() {
   ]){
     await page.evaluate(lesson=>window.PhysicsLabApp.navigate('learning/'+lesson),lesson);
     const field=page.locator('[data-question="'+id+'"]');await field.waitFor();
-    assert.equal(await field.locator('select').count(),4);
+    const statements=await field.locator('input[data-statement]').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.dataset.statement))]);
+    assert.equal(statements.length,4);
+    const answer=(i,value)=>field.locator(`label:has(input[data-statement="${statements[i]}"][value="${value}"])`).click();
     if(id==='w3-tf-phase'){
       const viewport=page.viewportSize();
       for(const width of [1440,320]){
@@ -316,14 +318,15 @@ async function ensureBrowserServer() {
       }
       await page.setViewportSize(viewport);
     }
-    for(let i=0;i<4;i++)await field.locator('select').nth(i).selectOption(answers[i]);
+    for(let i=0;i<4;i++)await answer(i,answers[i]);
     await field.locator('[data-check]').click();
     assert.match(await field.locator('[data-feedback]').textContent(),/^Đúng\./);
-    await field.locator('select').first().selectOption(answers[0]==='true'?'false':'true');
+    await answer(0,answers[0]==='true'?'false':'true');
     await field.locator('[data-check]').click();
     assert.match(await field.locator('[data-feedback]').textContent(),/75%/);
     await page.locator('[data-mode="test"]').click();
-    await page.locator('[data-submit]').click();
+    // Unanswered questions ask for a second press before the test is handed in.
+    await page.locator('[data-submit]').click();await page.locator('[data-submit]').click();
     assert.equal(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson].questionVersions[id],{lesson,id}),id==='11-source-q2'?3:2);
     await page.reload();await page.locator('[data-question="'+id+'"]').waitFor();
     assert.ok(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).practiceWrong[lesson].includes(id),{lesson,id}));
@@ -354,7 +357,7 @@ async function ensureBrowserServer() {
 
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/revision'));await page.locator('.revision-home').waitFor();
   assert.equal(await page.locator('[data-revision-assessment] fieldset').count(),10);assert.equal(await page.locator('[data-revision-assessment] [data-question]').evaluateAll(nodes=>new Set(nodes.map(node=>node.dataset.question)).size),10);
-  assert.equal(await page.locator('[data-revision-assessment] [data-check]:visible').count(),0);await page.locator('[data-revision-assessment] [data-submit]').click();assert.match(await page.locator('[data-assessment-status]').textContent(),/Đã nộp/);
+  assert.equal(await page.locator('[data-revision-assessment] [data-check]:visible').count(),0);for(let i=0;i<2;i++)await page.locator('[data-revision-assessment] [data-submit]').click();assert.match(await page.locator('[data-assessment-status]').textContent(),/Đã nộp/);
   await page.reload();await page.locator('.revision-home').waitFor();assert.match(await page.locator('.revision-home').textContent(),/Kết quả lịch sử của bộ câu đã làm/);assert.ok(Number((await page.locator('[data-revision-mode="wrong"]').textContent()).match(/\d+/)?.[0])>=10);
   await page.locator('[data-revision-grade]').selectOption('11');assert.equal(await page.locator('[data-revision-assessment] fieldset').count(),10);
   ok('Revision Home builds unique graded tests, saves results, restores them and filters by grade');

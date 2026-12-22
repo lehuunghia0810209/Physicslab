@@ -26,15 +26,18 @@
 /* Laboratory canvas benches draw on a 960 px stage; keep it wide enough to read and let it scroll. */
 @media (max-width: 599px) {
   .lab15-canvas-frame { overflow-x: auto !important; overscroll-behavior-x: contain; }
-  .lab15-canvas-frame canvas { width: 660px !important; max-width: none !important; touch-action: pan-x pan-y !important; }
+  :is(.lab15-canvas-frame, .lab16-stage-scroller) canvas { width: 660px !important; max-width: none !important; touch-action: pan-x pan-y !important; }
+  .bench-fit canvas { width: 100% !important; }
+  /* One frame is enough on a phone: the bench gets the width the nested panels used to take. */
+  #lab-generic-workspace { padding-inline: 6px; }
+  #lab-generic-workspace .generic-apparatus { padding-inline: 0; border-inline: 0; }
 }
+@media (min-width: 600px) { .bench-fit-toggle { display: none; } }
 
 /* Student-first on phones: no repeated title, no keyboard hint on touch screens, say that wide benches swipe. */
 @media (max-width: 599px) {
   .lab16-head p, .lab16-head h3 { display: none; }
-  .lab15-tool-label small::after { content: ' · Vuốt ngang để xem cả bàn'; }
 }
 @media (hover: none) {
-  .lab15-shortcuts { display: none; }
 }
 body.presentation-mode svg#cwb-stage#cwb-stage text:not([font-size], .none) { font-size: calc(var(--u) * 12.5) !important; }

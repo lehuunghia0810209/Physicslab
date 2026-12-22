@@ -14,6 +14,7 @@ test('Charge perpendicular to B: starts moving up, and seen along B it stays on 
 
 test('Velocity along or against B drifts straight in the matching direction', () => {
   assert.equal(lorentzView({ ...setup, pitchAngle: 0 }, 1).radius, 0);
+  assert.ok(lorentzView({ ...setup, charge: 10, magneticField: 2 }, 1).radius >= 16, 'a tight orbit stays a visible circle');
   assert.ok(lorentzView({ ...setup, pitchAngle: 0 }, 1).x > 0);
   assert.ok(lorentzView({ ...setup, pitchAngle: 180 }, 1).x < 0);
 });

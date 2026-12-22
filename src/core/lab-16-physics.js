@@ -11,7 +11,7 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 export function rampGeometry(angle) {
   if (!Number.isFinite(angle) || angle < 5 || angle > 80) throw new RangeError('Góc nghiêng không hợp lệ.');
   const rad = angle * Math.PI / 180;
-  const pixels = Math.min(580, 305 / Math.sin(rad));
+  const pixels = Math.min(480, 305 / Math.sin(rad));
   const foot = Object.freeze({ x: 130, y: 475 });
   const top = Object.freeze({ x: foot.x + pixels * Math.cos(rad), y: foot.y - pixels * Math.sin(rad) });
   return Object.freeze({ foot, top, angle, lengthMetres: 4 });

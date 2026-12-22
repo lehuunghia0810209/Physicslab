@@ -12,7 +12,7 @@ register(
   ),
   import.meta.url
 );
-const { motionCues } = await import('../src/pages/lab-live-stage.js');
+const { motionCues, clockRate, slowMotionNote } = await import('../src/pages/benches/motion-cues.js');
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
 
@@ -108,4 +108,15 @@ test('Static friction stays at rest; slow and fast acceleration both stay truthf
   const cFast = motionCues(fast, fast.duration);
   assert.ok(cFast.x <= cFast.x0 + cFast.span + 1e-9, 'fast acceleration never clips off ruler');
   close(cFast.x, cFast.x0 + cFast.state.position * cFast.ppm, 1e-9);
+});
+
+test('Fast periodic benches run in slow motion and say so; ordinary settings keep the normal clock', () => {
+  const lorentz = defaultLabSetup('lorentz-force'), fast = { ...lorentz, charge: 10, mass: .1, magneticField: 2 };
+  assert.equal(clockRate('lorentz-force', lorentz), .75);
+  assert.equal(slowMotionNote(.75), 'Đang chạy');
+  const period = 2 * Math.PI * .1 / 20;
+  assert.ok(Math.abs(period / clockRate('lorentz-force', fast) - 1) < 1e-9, 'one turn lasts one second on screen');
+  assert.match(slowMotionNote(clockRate('lorentz-force', fast)), /chậm 32 lần/);
+  assert.equal(clockRate('wave-interference', { frequency: 10 }, 1), .1);
+  assert.equal(clockRate('newton-second-law', defaultLabSetup('newton-second-law')), .75);
 });

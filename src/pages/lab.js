@@ -12,6 +12,7 @@ import { mountLab16Workbench } from './lab-16-workbench.js';
 import { LAB16_IDS } from '../core/lab-16-physics.js';
 import { installLabDiscovery } from './lab-discovery.js';
 import '../styles/remake-studio.css';
+import '../styles/lab-library.css';
 import { mountCircuitWorkbench } from './circuit-workbench.js';
 import { mountHookeWorkbench } from './hooke-workbench.js';
 import { mountLabNotebook } from './lab-notebook.js';
@@ -80,8 +81,8 @@ export function mount(main, context = {}) {
   let liveStage = null;
   let genericAbort = new AbortController();
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">PHÒNG THÍ NGHIỆM ẢO</p><h1>Khám phá và thực hành</h1><p>Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.</p></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div><span class="version-pill">PHYSICSLAB 2.5 · VIRTUAL LAB</span></div></div>
-    <section class="lab-discovery" aria-label="Chọn thí nghiệm"><div class="lab-discovery-head"><strong>Chọn bàn thí nghiệm</strong><span>Chạm một thí nghiệm để bắt đầu</span></div><div class="lab-discovery-grid"><button type="button" class="lab-discovery-card" id="lab-open-circuit" aria-pressed="true"><span class="lab-discovery-icon">🔌</span><strong>Lắp mạch điện tương tác</strong><small>Lắp linh kiện · Nối dây · Đo dòng điện</small></button><button type="button" class="lab-discovery-card" id="lab-open-hooke" aria-pressed="false"><span class="lab-discovery-icon">🪀</span><strong>Lò xo Hooke</strong><small>Treo quả cân · Quan sát dao động · Đo lực</small></button><button type="button" class="lab-discovery-card" id="lab-open-gas" aria-pressed="false"><span class="lab-card-preview gas-lab-preview" aria-hidden="true"><svg viewBox="0 0 240 90"><rect x="26" y="14" width="188" height="62" rx="12" fill="none" stroke="#66cfbf" stroke-width="3"/><g fill="#e9a34f"><circle cx="46" cy="27" r="4"/><circle cx="75" cy="42" r="4"/><circle cx="49" cy="61" r="4"/><circle cx="109" cy="37" r="4"/><circle cx="94" cy="61" r="4"/><circle cx="135" cy="26" r="4"/><circle cx="119" cy="65" r="4"/></g><rect x="155" y="14" width="12" height="62" rx="3" fill="#66cfbf"/><path d="M168 44h46" stroke="#66cfbf" stroke-width="5"/></svg></span><strong>Bình khí & piston</strong><small>Bơm khí · Gia nhiệt · Kéo piston · Đo áp suất</small></button>${GENERIC_EXPERIMENTS.map(item=>`<button type="button" class="lab-discovery-card" data-open-lab="${item.id}" aria-pressed="false"><span class="lab-discovery-icon">${({mechanics:'⚙',electricity:'⚡'})[item.category]||'◇'}</span><strong>${item.title}</strong><small>${item.description}</small></button>`).join('')}</div></section>
+  main.innerHTML = `<div class="page-heading lab-page-heading"><div><h1>Khám phá và thực hành</h1><p>Chọn thí nghiệm, thao tác trên mô hình rồi ghi số đo. Dữ liệu của từng thí nghiệm được lưu riêng.</p></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div></div></div>
+    <section class="lab-discovery" aria-label="Chọn thí nghiệm"><div class="lab-discovery-head"><strong>Chọn bàn thí nghiệm</strong><span>Chạm một thí nghiệm để bắt đầu</span></div><div class="lab-discovery-grid"><button type="button" class="lab-discovery-card" id="lab-open-circuit" aria-pressed="true"><span class="lab-card-body"><span class="lab-card-head"><strong>Lắp mạch điện tương tác</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Lắp linh kiện, nối dây và đo cường độ dòng điện.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-hooke" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Lò xo Hooke</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Treo quả cân, đo độ dãn lò xo và xác định độ cứng.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-gas" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Bình khí & piston</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Bơm khí, gia nhiệt, kéo piston và đo áp suất.</small></span></button>${GENERIC_EXPERIMENTS.map(item=>`<button type="button" class="lab-discovery-card" data-open-lab="${item.id}" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>${item.title}</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>${item.description}</small></span></button>`).join('')}</div></section>
     <section class="lab-guide" data-guide-for="circuit" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="circuit-workspace" hidden></div><section class="lab-guide" data-guide-for="hooke" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="hooke-workspace" hidden></div><section class="lab-guide" data-guide-for="gas" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="gas-workspace" hidden></div><section class="panel generic-lab" id="lab-generic-workspace" aria-labelledby="generic-lab-title" hidden>
       <div class="header-row"><div><span class="tag">THÍ NGHIỆM THEO CHỦ ĐỀ</span><h2 id="generic-lab-title">Bàn thí nghiệm Vật lý</h2><p>Quan sát hình bố trí, điều chỉnh điều kiện, ghi số đo theo độ chia dụng cụ và rút kết luận.</p></div></div>
       <section class="lab-guide" id="lab-guide" data-guide-for="generic" aria-label="Các bước thí nghiệm có hướng dẫn"><ol id="lab-guide-steps"></ol><p class="lab-guide-hint" id="lab-guide-hint" role="status" aria-live="polite"></p></section>
@@ -98,12 +99,18 @@ export function mount(main, context = {}) {
   const disposeAdvanced = mountAdvancedLab(main.querySelector('#advanced-physics-stations'),advancedRequested||'induction');
   const notebook = mountLabNotebook(main.querySelector('#student-lab-notebook'), { progress, experimentId: 'ohms-law' });
 
-  // Visual previews are generated from our own apparatus scenes, not copied PhET assets.
+  // Real bench photos with SVG apparatus fallback if an image fails to load.
   for(const button of main.querySelectorAll('.lab-discovery-card')) {
     const simulationId=button.dataset.openLab||({'lab-open-circuit':'ohms-law','lab-open-gas':'gas-law'})[button.id]||'hooke-law';
     const experiment=LAB_EXPERIMENTS.find(item=>item.id===simulationId);
     if(!experiment)continue;
-    button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true">${labPreviewMarkup(experiment)}</span>`);
+    button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true"><img src="/lab-cards/${simulationId}.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span>`);
+    const preview=button.querySelector('.lab-card-preview');
+    const img=preview?.querySelector('img');
+    img?.addEventListener('error',()=>{
+      preview.classList.add('is-fallback');
+      preview.innerHTML=labPreviewMarkup(experiment);
+    },{once:true,signal:genericAbort.signal});
   }
   const hashLabId=location.hash.slice('#/lab/'.length);
   const initialGrade=hashLabId.startsWith('advanced-')?(hashLabId==='advanced-interference'?11:12):hashLabId?labGrade(hashLabId):11;
@@ -180,7 +187,7 @@ export function mount(main, context = {}) {
     const experiment = selectedExperiment();
     const apparatus = main.querySelector('#generic-apparatus');
     liveStage?.destroy();
-    apparatus.innerHTML = `<h3>${experiment.title}</h3><p class="lab-stage-lead">${experiment.description}</p><div class="lab15-shortcuts">🖱️ Kéo dụng cụ trên bàn · ⌨️ Dùng Tab để chọn điều khiển · Ghi số đo vào sổ phía dưới</div><div id="lab15-scene-host"></div><details class="lab-apparatus-details"><summary>Danh mục dụng cụ thực hành</summary><ul>${experiment.apparatus.map(item => `<li>${item}</li>`).join('')}</ul></details>`;
+    apparatus.innerHTML = `<h3>${experiment.title}</h3><p class="lab-stage-lead">${experiment.description}</p><div id="lab15-scene-host"></div><details class="lab-apparatus-details"><summary>Danh mục dụng cụ thực hành</summary><ul>${experiment.apparatus.map(item => `<li>${item}</li>`).join('')}</ul></details>`;
     liveStage = (LAB16_IDS.includes(experiment.id) ? mountLab16Workbench : mountLabLiveStage)(apparatus.querySelector('#lab15-scene-host'), {
       experiment, setup: genericSetup,
       onParameterChange: (key, value) => {
