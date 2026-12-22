@@ -60,7 +60,12 @@
 .optics-ray-toggle{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 8px;color:var(--ink);font-size:14px;cursor:pointer}
 .optics-ray-toggle input{width:18px;height:18px;accent-color:var(--primary)}
 #optics-scene .optics-projected-spot{fill:var(--amber);opacity:.66;stroke:var(--surface);stroke-width:1.5;pointer-events:none}
-#optics-scene .optics-spot-label{fill:var(--amber);font-size:12px;font-weight:750;pointer-events:none}
+#optics-scene .optics-spot-pill{fill:color-mix(in srgb,var(--surface) 92%,transparent);stroke:color-mix(in srgb,var(--amber) 65%,var(--line));stroke-width:1.4;pointer-events:none}
+#optics-scene .optics-spot-pill.is-focused{stroke:var(--primary)}
+#optics-scene .optics-spot-label{fill:var(--amber);font-size:12px;font-weight:800;pointer-events:none}
+#optics-scene .optics-spot-label.is-focused{fill:var(--primary)}
+#optics-scene .optics-vscale-note{font-size:12px;font-weight:750;fill:var(--muted)}
+#optics-scene .optics-point-label,#optics-scene .optics-mark-label{paint-order:stroke;stroke:color-mix(in srgb,var(--surface-alt) 92%,transparent);stroke-width:3.5px;stroke-linejoin:round}
 
 /* 2.5: draggable focal point F changes the focal length directly. */
 #optics-scene .optics-focus-knob {fill:var(--amber);stroke:var(--surface);stroke-width:3;cursor:ew-resize;transition:transform var(--motion-micro) var(--ease-out);}

@@ -8,6 +8,7 @@ import { Timeline } from '../../engines/timeline.js';
 import { quantizeParameter } from '../../core/direct-manipulation.js';
 import { mountMeasurementPanel } from '../../app/measurement-panel.js';
 import { VisualScene, bindDragHandle } from '../../engines/visual-engine.js';
+import { resolveNewtonForceLabels } from './scene-layout.js';
 
 const LIMITS = { mass: [1,30,.5], force: [-80,80,1], friction: [0,1,.05], gravity: [1,25,.1] };
 const fmt = number => format(Math.abs(number) < .0005 ? 0 : number);
@@ -101,21 +102,6 @@ export function mount(main, context) {
     ruler.innerHTML=parts.join('');
     attr(node('#nw-origin'),{x1:cx,x2:cx,y1:FLOOR-212,y2:FLOOR});attr(node('#nw-origin-label'),{x:cx+6,y:FLOOR-202}); // above the ΣF/a/v rows
   }
-  function arrow(item,x,y,len,angle,text,sub='',maxLen=Infinity,{mid=false,side=1}={}){
-    const shown=Math.min(len,maxLen);
-    if(!(shown>1.5)){item.g.setAttribute('visibility','hidden');return;}
-    item.g.setAttribute('visibility','visible');
-    const dx=Math.cos(angle),dy=-Math.sin(angle),ex=x+dx*shown,ey=y+dy*shown,head=Math.min(15,shown*.45),hw=head*.5;
-    attr(item.line,{x1:x,y1:y,x2:ex-dx*head*.8,y2:ey-dy*head*.8});
-    item.head.setAttribute('d',`M${ex},${ey} L${ex-dx*head-dy*hw},${ey-dy*head+dx*hw} L${ex-dx*head+dy*hw},${ey-dy*head-dx*hw} Z`);
-    const horizontal=Math.abs(dx)>.5;
-    // Labels sit beyond the arrow head (or above the shaft for F) so they never cover the block or a neighbouring vector.
-    const room=(text.length+sub.length)*8.6+10,out=dx>0?ex+room<W:ex-room>0;
-    if(horizontal)attr(item.label,mid?{x:(x+ex)/2,y:ey+22,'text-anchor':'middle'}:out?{x:ex+(dx>0?7:-7),y:ey+6,'text-anchor':dx>0?'start':'end'}:{x:ex,y:ey-11,'text-anchor':dx>0?'end':'start'});
-    else attr(item.label,{x:ex+side*10,y:ey+(dy>0?-4:-6),'text-anchor':side>0?'start':'end'}); // upward labels sit above the head, clear of the block's mass plate
-    const html=`${text}${sub?`<tspan class="nw-sub">${sub}</tspan>`:''}`;if(item.html!==html){item.label.innerHTML=html;item.html=html;}
-    if(item.brk){if(len>maxLen){const mx=x+dx*shown*.55,my=y+dy*shown*.55;item.brk.setAttribute('d',`M${mx-8},${my-3} l16,-5 M${mx-8},${my+4} l16,-5`);item.brk.setAttribute('visibility','visible');}else item.brk.setAttribute('visibility','hidden');}
-  }
   function drawScene(s,time){
     layoutStatic();
     const {w,h,d}=blockSize(),cx=W/2,travel=.31*W,perMeter=travel/extent();
@@ -139,27 +125,39 @@ export function mount(main, context) {
     $('#nw-strobe').textContent=count?`Hoạt nghiệm · Δt = ${fmt(dt)} s`:'';
     // Free-body diagram: one scale (units per newton) for F, Fms, P, N so their lengths compare honestly.
     const k=forceScale(),sign=s.force>=0?1:-1,face=x+sign*(w/2+(sign>0?d*.5:0)),vmax=Math.min(140,H-cy-14);
-    arrow(vec.force,face,cy,Math.abs(s.force)*k,sign>0?0:Math.PI,'F','',Infinity,{mid:true});
-    // Friction acts along the contact surface, drawn from the trailing bottom edge so it never hides under the block.
+    const drawVec=(item,ax,ay,len,angle,text,sub='',maxLen=Infinity)=>{
+      const shown=Math.min(len,maxLen);
+      if(!(shown>1.5)){item.g.setAttribute('visibility','hidden');return {visible:false};}
+      item.g.setAttribute('visibility','visible');
+      const dx=Math.cos(angle),dy=-Math.sin(angle),ex=ax+dx*shown,ey=ay+dy*shown,head=Math.min(15,shown*.45),hw=head*.5;
+      attr(item.line,{x1:ax,y1:ay,x2:ex-dx*head*.8,y2:ey-dy*head*.8});
+      item.head.setAttribute('d',`M${ex},${ey} L${ex-dx*head-dy*hw},${ey-dy*head+dx*hw} L${ex-dx*head+dy*hw},${ey-dy*head-dx*hw} Z`);
+      const html=`${text}${sub?`<tspan class="nw-sub">${sub}</tspan>`:''}`;if(item.html!==html){item.label.innerHTML=html;item.html=html;}
+      if(item.brk){if(len>maxLen){const mx=ax+dx*shown*.55,my=ay+dy*shown*.55;item.brk.setAttribute('d',`M${mx-8},${my-3} l16,-5 M${mx-8},${my+4} l16,-5`);item.brk.setAttribute('visibility','visible');}else item.brk.setAttribute('visibility','hidden');}
+      return {visible:true,x:ax,y:ay,ex,ey,text:`${text}${sub}`};
+    };
     const fs=s.frictionSign??-sign; // friction opposes v while sliding, F while held
-    arrow(vec.friction,x+fs*w/2,FLOOR,s.frictionForce*k,fs>0?0:Math.PI,'F',`${s.moving?'mst':'msn'} = ${fmt(s.frictionForce)} N`);
     const weight=params.mass*params.gravity;
-    arrow(vec.weight,x,cy,weight*k,-Math.PI/2,'P',` = ${fmt(weight)} N`,Math.max(60,vmax),{side:1});
-    arrow(vec.normal,x,FLOOR,weight*k,Math.PI/2,'N',` = ${fmt(weight)} N`,Math.max(60,vmax),{side:-sign});
-    // N acts at the contact face; when its head is still inside the block (small screens) lift only the label above the block.
-    if(Number(vec.normal.label.getAttribute('y'))>top-d-6)vec.normal.label.setAttribute('y',String(top-d-6));
-    // Keep the weight label clear of the ruler numbers.
-    if(Number(vec.weight.label.getAttribute('y'))>FLOOR+34)vec.weight.label.setAttribute('y',String(FLOOR+14));
-    // On narrow stages the F label sits right beside the weight label: drop the weight label one line.
-    if(W<400)vec.weight.label.setAttribute('y',String(Math.max(Number(vec.weight.label.getAttribute('y')),Number(vec.force.label.getAttribute('y'))+22)));
+    const gx=clamp(face+sign*(Math.abs(s.force)*k+22),26,W-26);
+    const arrowGeom={
+      force:drawVec(vec.force,face,cy,Math.abs(s.force)*k,sign>0?0:Math.PI,'F',''),
+      friction:drawVec(vec.friction,x+fs*w/2,FLOOR,s.frictionForce*k,fs>0?0:Math.PI,'F',`${s.moving?'mst':'msn'} = ${fmt(s.frictionForce)} N`),
+      weight:drawVec(vec.weight,x,cy,weight*k,-Math.PI/2,'P',` = ${fmt(weight)} N`,Math.max(60,vmax)),
+      normal:drawVec(vec.normal,x,FLOOR,weight*k,Math.PI/2,'N',` = ${fmt(weight)} N`,Math.max(60,vmax)),
+      velocity:drawVec(vec.velocity,x+sign*14,top-d-30,Math.abs(s.velocity)*7,s.velocity>=0?0:Math.PI,'v',` = ${fmt(Math.abs(s.velocity))} m/s`,w*1.5),
+      accel:drawVec(vec.accel,x+sign*14,top-d-58,s.moving?Math.abs(s.acceleration)*14:0,s.acceleration>=0?0:Math.PI,'a',` = ${fmt(Math.abs(s.acceleration))} m/s²`,w*1.5),
+      resultant:drawVec(vec.resultant,x+sign*14,top-d-86,Math.abs(s.netForce)*k,s.netForce>=0?0:Math.PI,'ΣF',` = ${fmt(s.netForce)} N`,w*1.5)
+    };
+    const placedLabels=resolveNewtonForceLabels({
+      W,H,floorY:FLOOR,blockX:x,blockW:w,blockH:h,blockD:d,
+      forceSign:sign,frictionSign:fs,arrows:arrowGeom,handleX:gx,handleY:cy
+    });
+    for(const [key,pos] of Object.entries(placedLabels)){
+      if(pos&&vec[key])attr(vec[key].label,{x:pos.x.toFixed(1),y:pos.y.toFixed(1),'text-anchor':pos.anchor});
+    }
     attr(node('#nw-cg'),{cx:x,cy});
-    // Fixed scales (7 units per m/s, 14 units per m/s²) across runs; break marks show when an arrow is capped.
-    arrow(vec.velocity,x+sign*14,top-d-30,Math.abs(s.velocity)*7,s.velocity>=0?0:Math.PI,'v',` = ${fmt(Math.abs(s.velocity))} m/s`,w*1.5);
-    arrow(vec.accel,x+sign*14,top-d-58,s.moving?Math.abs(s.acceleration)*14:0,s.acceleration>=0?0:Math.PI,'a',` = ${fmt(Math.abs(s.acceleration))} m/s²`,w*1.5);
-    arrow(vec.resultant,x+sign*14,top-d-86,Math.abs(s.netForce)*k,s.netForce>=0?0:Math.PI,'ΣF',` = ${fmt(s.netForce)} N`,w*1.5);
     scaleNote.textContent='Mọi vectơ lực cùng một tỉ lệ; ΣF (nét đứt) là tổng lực. v và a dùng thang riêng. Dấu //: vectơ đã rút gọn cho vừa khung.';
     // Grip sits just beyond the F arrow head, clamped inside the scene.
-    const gx=clamp(face+sign*(Math.abs(s.force)*k+22),26,W-26);
     handle.setAttribute('transform',`translate(${gx.toFixed(2)},${cy.toFixed(2)})`);
     const gripLabel=$('#newton-force-label');attr(gripLabel,gx<70?{x:-19,'text-anchor':'start'}:gx>W-70?{x:19,'text-anchor':'end'}:{x:0,'text-anchor':'middle'});
     $("#newton-force-label").textContent=`${s.force>0?"+":""}${fmt(s.force)} N`;handle.setAttribute("aria-valuenow",String(s.force));handle.setAttribute("aria-valuetext",`${fmt(s.force)} N`);

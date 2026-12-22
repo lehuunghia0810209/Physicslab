@@ -1,0 +1,189 @@
+/* Work & kinetic energy stage: full-width track, larger block, calibrated metre ruler,
+   equal-time motion cues, and live work/kinetic-energy summary. */
+.mechanics-scene--work {
+  min-height: clamp(395px, 44vw, 470px) !important;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.mechanics-scene--work .force-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mechanics-scene--work .force-track > * {
+  pointer-events: auto;
+}
+
+.mechanics-scene--work .motion-floor {
+  bottom: 66px !important;
+  height: 16px !important;
+  background: linear-gradient(180deg, #5c9990, #35635d) !important;
+  border-top: 2px solid #b5f0e7;
+  pointer-events: none;
+}
+
+.mechanics-scene--work .motion-block {
+  bottom: 82px !important;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  background: linear-gradient(155deg, #4f85d4, #284c82);
+  border: 2px solid #bad7ff;
+  box-shadow: 0 12px 24px rgba(4, 24, 30, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+  transition: none !important;
+}
+
+.mechanics-scene--work .motion-block .work-mass {
+  font-size: 15px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mechanics-scene--work .motion-block .work-speed {
+  font-size: 11px;
+  font-weight: 700;
+  color: #d6ecff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mechanics-scene--work .force-label {
+  top: 52px !important;
+  left: 16px !important;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffd596;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mechanics-scene--work .force-arrow {
+  top: 72px !important;
+  left: 16px !important;
+  width: 58px !important;
+  height: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #22444ee6;
+  border: 2px solid #f7c272;
+  color: #ffd596 !important;
+  font-size: 24px;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+body[data-theme='light'] .mechanics-scene--work .force-arrow {
+  color: #ffe2b3 !important;
+}
+
+.mechanics-scene--work #scene-caption {
+  bottom: 8px !important;
+  left: 12px;
+  right: 12px;
+  margin: 0 auto;
+  max-width: calc(100% - 24px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e9f4f2eb;
+  color: #0f3038;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.work-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.work-svg text {
+  font-family: inherit;
+  fill: #e8f7f4;
+  paint-order: stroke;
+  stroke: #0b252ecc;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.wk-ruler-line { stroke: #b8e4dd; stroke-width: 1.3; }
+.wk-ruler-tick { stroke: #b8e4dd; stroke-width: 1.2; }
+.wk-ruler-tick.minor { opacity: 0.6; }
+.work-svg .wk-ruler-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #d9f3ee;
+  stroke-width: 2.5px;
+}
+
+.wk-start-line { stroke: #cfe9e3; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.8; }
+.wk-flag-pole { stroke: #f5bdd1; stroke-width: 2; }
+.wk-flag { fill: #e0457b; stroke: #f6c9d9; stroke-width: 1.4; }
+.wk-marker-text { font-size: 11.5px; font-weight: 750; fill: #d7f2ec; }
+
+.wk-strobe-box {
+  fill: #7dc7ff16;
+  stroke: #8fd2ff;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.wk-strobe-dot { fill: #8fd2ff; }
+.wk-strobe-note { font-size: 11px; font-weight: 700; fill: #bcece4; }
+
+.wk-dim { stroke: #ffe09e; stroke-width: 1.8; }
+.work-svg .wk-dim-text { font-size: 11.5px; font-weight: 800; fill: #ffe09e; }
+
+.wk-vec { stroke-width: 4.2; stroke-linecap: round; }
+.wk-head { stroke: none; }
+.wk-force { stroke: var(--pve-force, #ffb35c); fill: var(--pve-force, #ffb35c); }
+.wk-force.is-comp { stroke-dasharray: 6 4; stroke-width: 3; }
+.wk-friction { stroke: var(--pve-friction, #8ab7ff); fill: var(--pve-friction, #8ab7ff); }
+.wk-velocity { stroke: #7de0cc; fill: #7de0cc; stroke-dasharray: 7 4; stroke-width: 3.4; }
+.wk-comp-guide { stroke: #ffb35c; stroke-width: 1.2; stroke-dasharray: 2 4; opacity: 0.8; }
+.wk-angle { fill: none; stroke: #ffd880; stroke-width: 2; }
+.work-svg .wk-angle-text { font-size: 11.5px; font-weight: 800; fill: #ffd880; }
+.work-svg .wk-label { font-size: 12.5px; font-weight: 800; }
+.work-svg .wk-label.wk-force { fill: var(--pve-force, #ffb35c); }
+.work-svg .wk-label.wk-friction { fill: var(--pve-friction, #8ab7ff); }
+.work-svg .wk-label.wk-velocity { fill: #7de0cc; }
+.work-svg .wk-sub { font-size: 9.5px; }
+.wk-cg { fill: #fff; stroke: #0c2934; stroke-width: 2; }
+
+.wk-energy-card { fill: #092630d4; stroke: #447d82; stroke-width: 1.4; }
+.wk-energy-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; fill: #bcece4; }
+.wk-energy-track { fill: #ffffff1f; }
+.wk-energy-fill.ke { fill: #62dfc4; }
+.wk-energy-fill.work { fill: #f7b865; }
+.wk-energy-fill.fric { fill: #8ab7ff; }
+.wk-energy-k0 { stroke: #fff; stroke-width: 2; }
+.work-svg .wk-energy-lbl { font-size: 10.5px; font-weight: 750; fill: #e3f8f4; }
+
+.teacher-hide-vectors .work-svg :is(.wk-vec, .wk-head, .wk-label, .wk-angle, .wk-angle-text, .wk-comp-guide) {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .mechanics-scene--work { min-height: 390px !important; }
+  .mechanics-scene--work .motion-block .work-mass { font-size: 13px; }
+  .mechanics-scene--work .motion-block .work-speed { font-size: 10px; }
+  .work-svg .wk-label { font-size: 11px; }
+}

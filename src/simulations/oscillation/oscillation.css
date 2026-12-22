@@ -1,0 +1,254 @@
+/* Spring–mass harmonic oscillation stage: enlarged spring and mass, clear equilibrium & ±A limits,
+   and live kinetic / potential energy bar pair inside the canvas. */
+.mechanics-scene--oscillation {
+  min-height: clamp(415px, 46vw, 490px) !important;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.mechanics-scene--oscillation .oscillator-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mechanics-scene--oscillation .oscillator-track > * {
+  pointer-events: auto;
+}
+
+.mechanics-scene--oscillation .oscillator-anchor {
+  left: 16px !important;
+  width: 46px !important;
+  height: 136px !important;
+  background: repeating-linear-gradient(135deg, #9fc3c4 0 3px, transparent 3px 10px), #1f404a !important;
+  border-right: 5px solid #c3dcdf !important;
+  border-radius: 5px 0 0 5px;
+  pointer-events: none;
+}
+
+.mechanics-scene--oscillation .oscillator-rail {
+  left: 62px !important;
+  right: 22px !important;
+  height: 9px !important;
+  border-radius: 5px;
+  background: linear-gradient(#d3e3e5, #7b989d);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.mechanics-scene--oscillation .oscillator-center {
+  display: none;
+}
+
+.mechanics-scene--oscillation .oscillator-track svg.oscillator-spring {
+  background: none !important;
+  height: 76px !important;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mechanics-scene--oscillation .oscillator-spring .coil-back {
+  fill: none;
+  stroke: #567fc4;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+}
+
+.mechanics-scene--oscillation .oscillator-spring .coil-front {
+  fill: none;
+  stroke: #c4dcff;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+}
+
+.mechanics-scene--oscillation .oscillator-spring .coil-lead {
+  fill: none;
+  stroke: #c4dcff;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+}
+
+.mechanics-scene--oscillation .oscillator-mass {
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  background: linear-gradient(155deg, #27a78e, #116b5d);
+  border: 2.5px solid #a8f0e4;
+  box-shadow: 0 14px 28px rgba(4, 24, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+  z-index: 4;
+  transition: none !important;
+}
+
+.mechanics-scene--oscillation .oscillator-mass .osc-mass-val {
+  font-size: 15.5px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mechanics-scene--oscillation .oscillator-mass .osc-vel-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: #d7fbf4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Keep the legacy force span out of visual overlap; crisp SVG renders F_đh & v. */
+.mechanics-scene--oscillation .oscillator-force {
+  display: none !important;
+}
+
+.mechanics-scene--oscillation #scene-caption {
+  bottom: 8px !important;
+  left: 12px;
+  right: 12px;
+  margin: 0 auto;
+  max-width: calc(100% - 24px);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #e9f4f2eb;
+  color: #0f3038;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.oscillation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.oscillation-svg text {
+  font-family: inherit;
+  fill: #e8f7f4;
+  paint-order: stroke;
+  stroke: #0b252ecc;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.osc-band {
+  fill: #64d8c412;
+  stroke: #64d8c433;
+  stroke-width: 1;
+}
+
+.osc-eq-line {
+  stroke: #7ee3d2;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.osc-eq-pill {
+  fill: #0b333ee8;
+  stroke: #6ad3c2;
+  stroke-width: 1.3;
+}
+
+.oscillation-svg .osc-eq-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  fill: #aef7eb;
+  stroke: none;
+}
+
+.osc-amp-line {
+  stroke: #f8be6a;
+  stroke-width: 1.9;
+  stroke-dasharray: 4 4;
+}
+
+.oscillation-svg .osc-amp-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  fill: #ffd591;
+}
+
+.osc-ruler-line { stroke: #b8e4dd; stroke-width: 1.3; }
+.osc-ruler-tick { stroke: #b8e4dd; stroke-width: 1.3; }
+.oscillation-svg .osc-ruler-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #d7f3ee;
+  stroke-width: 2.5px;
+}
+
+.osc-force-line { stroke: var(--pve-force, #ffb35c); stroke-width: 4.4; stroke-linecap: round; }
+.osc-force-head { fill: var(--pve-force, #ffb35c); }
+.oscillation-svg .osc-force-text { font-size: 12.5px; font-weight: 800; font-style: italic; fill: var(--pve-force, #ffb35c); }
+.osc-vel-line { stroke: #7de0cc; stroke-width: 3.6; stroke-dasharray: 7 4; stroke-linecap: round; }
+.osc-vel-head { fill: #7de0cc; }
+.oscillation-svg .osc-vel-text { font-size: 12px; font-weight: 800; fill: #7de0cc; }
+.osc-sub { font-size: 9.5px; font-style: normal; }
+
+.osc-energy-card {
+  fill: #092630db;
+  stroke: #427b80;
+  stroke-width: 1.4;
+}
+
+.oscillation-svg .osc-energy-header {
+  font-size: 11.5px;
+  font-weight: 800;
+  fill: #cceee8;
+}
+
+.osc-energy-track {
+  fill: #ffffff20;
+}
+
+.osc-energy-fill.ke { fill: #5ce0c5; }
+.osc-energy-fill.pe { fill: #f6b662; }
+
+.oscillation-svg .osc-energy-label {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.oscillation-svg .osc-energy-label.ke { fill: #84f2dc; }
+.oscillation-svg .osc-energy-label.pe { fill: #ffd08a; }
+
+.oscillation-svg .osc-energy-val {
+  font-size: 11.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  fill: #e8f7f4;
+}
+
+.teacher-hide-vectors .oscillation-svg :is(.osc-force-line, .osc-force-head, .osc-force-text, .osc-vel-line, .osc-vel-head, .osc-vel-text) {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .mechanics-scene--oscillation {
+    min-height: 410px !important;
+  }
+  .mechanics-scene--oscillation .oscillator-anchor {
+    left: 10px !important;
+    width: 28px !important;
+    height: 118px !important;
+  }
+  .mechanics-scene--oscillation .oscillator-rail {
+    left: 38px !important;
+    right: 14px !important;
+  }
+  .mechanics-scene--oscillation .oscillator-mass .osc-mass-val { font-size: 13px; }
+  .mechanics-scene--oscillation .oscillator-mass .osc-vel-val { font-size: 9.5px; }
+  .oscillation-svg .osc-energy-header { font-size: 10px; }
+  .oscillation-svg .osc-energy-label, .oscillation-svg .osc-energy-val { font-size: 10.5px; }
+}

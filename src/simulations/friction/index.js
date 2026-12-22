@@ -1,5 +1,16 @@
+import '../../styles/mechanics.css';
+import '../simulation-first-half.css';
+import './friction.css';
 import { FRICTION_DEFAULTS, createFrictionMotion } from '../../core/friction.js';
-import { mountMechanicsSimulation } from '../mechanics-view.js';
+import { format } from '../../core/units.js';
+import { Timeline } from '../../engines/timeline.js';
+import { GraphRenderer } from '../../engines/graph.js';
+import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
+import { parameterFromDragDelta } from '../../core/hands-on-mechanics.js';
+import { mountMeasurementPanel } from '../../app/measurement-panel.js';
+import { frictionBlockSize, resolveFrictionLabels } from './scene-layout.js';
+
+const sub = (base, small) => `${base}<tspan class="fr-sub" dy="3.5">${small}</tspan><tspan dy="-3.5"></tspan>`;
 
 const config = {
   id: 'friction',
@@ -34,9 +45,461 @@ const config = {
   explain: model => model.threshold
     ? `Lực kéo ${model.parameters.force} N chưa vượt ngưỡng ma sát nghỉ ${Number(model.staticFrictionLimit.toFixed(2))} N. Ma sát cân bằng lực kéo nên vật đứng yên.`
     : `Vật trượt; Fₘₛₜ = μₜN = ${Number(Math.abs(model.frictionForce).toFixed(2))} N, ngược chiều chuyển động. Giữ μₜ và N không đổi thì ma sát trượt không đổi khi tăng lực kéo. ΣF là tổng các lực, a = ΣF/m.`,
-  assumptions: ['Mặt phẳng ngang, lực kéo song song mặt phẳng.', 'Ma sát nghỉ tự điều chỉnh đến giới hạn μₙN; khi trượt dùng μₜN.', 'Bỏ qua lực cản không khí.']
+  assumptions: [
+    'Mặt phẳng ngang, lực kéo song song mặt phẳng.',
+    'Ma sát nghỉ tự điều chỉnh đến giới hạn μₙN; khi trượt dùng μₜN.',
+    'Bỏ qua lực cản không khí.'
+  ]
 };
 
 export function mount(main, context) {
-  return mountMechanicsSimulation(main, context, config);
+  const { progress } = context;
+  let params = { ...config.defaults };
+  let savedTime = 0;
+  const saved = progress.get().sessions[config.id];
+  if (saved?.parameters) {
+    try {
+      params = config.create(saved.parameters).parameters;
+      savedTime = Number.isFinite(saved.time) ? saved.time : 0;
+    } catch {
+      params = { ...config.defaults };
+    }
+  }
+  let model = config.create(params);
+  progress.visit(config.id, config.title);
+
+  main.innerHTML = `
+    <div class="page-heading"><div><p class="eyebrow">CƠ HỌC · LỚP ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="mechanics-layout physics-first-layout">
+      <section class="mechanics-workbench">
+        <div class="mechanics-viewport physics-first-panel">
+          <div class="mechanics-viewport-top"><span class="tag">${config.sceneLabel}</span><strong id="mechanics-time">t = 0 s</strong></div>
+          <div class="mechanics-scene mechanics-scene--friction physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
+            <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">ĐỨNG YÊN · MA SÁT NGHỈ</span><span id="stage-right-status">F kéo = 22 N | F mst = 12,26 N</span></div>
+            <div class="force-track">
+              <span class="force-label">F tác dụng</span>
+              <span class="force-arrow" role="slider" aria-label="Kéo ngang để thay đổi lực tác dụng" tabindex="0" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="${params.force}" title="Kéo mũi tên để đổi lực">⟶</span>
+              <span class="motion-block scene-grabbable" id="motion-block" tabindex="0" role="slider" aria-label="Kéo khối để thiết lập lực kéo"><span class="fr-mass">5 kg</span></span>
+              <span class="motion-floor"></span>
+            </div>
+            <svg class="friction-svg" id="friction-svg" aria-hidden="true" data-pve-layer="vectors"></svg>
+          </div>
+          <p id="scene-caption" class="scene-gesture-hint" role="status"></p>
+          <div class="mechanics-quick physics-first-quick" role="group" aria-label="Tình huống thử nhanh">
+            <button type="button" class="button secondary" data-mech-example="smooth">Mặt nhẵn</button>
+            <button type="button" class="button secondary" data-mech-example="wood">Mặt gỗ</button>
+            <button type="button" class="button secondary" data-mech-example="rough">Mặt thô</button>
+            <button type="button" class="button secondary" data-mech-example="zero">Ngừng đẩy</button>
+          </div>
+          <div class="mechanics-visual-key" aria-hidden="true"><span><i></i> Vật mô phỏng</span><span><i></i> Kéo vật để đổi lực kéo</span><span>Thả để quan sát</span></div>
+          <p class="scene-gesture-hint" id="mechanics-gesture-hint">Kéo khối sang trái/phải để tác dụng lực. Thử tìm lực nhỏ nhất khiến vật bắt đầu trượt. Dùng phím ← → khi chọn vật; chạm nền để tua thời gian.</p>
+          <div class="mechanics-controls">
+            <div class="mechanics-playback"><button class="button primary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+            <label class="timeline-label" for="scrubber">Thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Thời điểm trong mô phỏng">
+          </div>
+          <div class="mechanics-energy-bars" id="mechanics-energy-bars" hidden><div class="energy-item"><span id="energy-label-one">ĐỘNG NĂNG</span><progress id="energy-one" value="0" max="100"></progress></div><div class="energy-item"><span id="energy-label-two">THẾ NĂNG / CÔNG</span><progress id="energy-two" value="0" max="100"></progress></div></div>
+          <div class="mechanics-measurements physics-first-meters">${config.readouts.map(readout => `<div><span>${readout.label}</span><strong data-readout="${readout.key}">0</strong><small>${readout.unit}</small></div>`).join('')}</div>
+        </div>
+      </section>
+      <aside class="mechanics-panel physics-first-controls">
+        <div class="control-heading"><h2>Thiết lập</h2><span>SI</span></div>
+        <div class="mechanics-parameters">${config.parameters.map(parameter => `<div class="mechanics-parameter"><label for="param-${parameter.key}">${parameter.label}</label><input id="param-${parameter.key}" type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${params[parameter.key]}" aria-label="${parameter.label}"><span data-param-value="${parameter.key}"></span></div>`).join('')}</div>
+        <p id="model-note" class="mechanics-note"></p>
+        <details class="assumptions"><summary>Giả định vật lý</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
+      </aside>
+    </div>
+    <section class="mechanics-graphs"><div class="section-heading"><div><h2>${config.graphHeading}</h2><p>Đồ thị được đồng bộ với thời gian trên mô phỏng.</p></div></div><div class="graphs-grid">${config.graphs.map(graph => `<article class="graph-card" id="graph-${graph.key}"></article>`).join('')}</div></section>
+    <section id="simulation-measurements"></section>`;
+
+  const $ = selector => main.querySelector(selector);
+  const stage = $('.mechanics-scene');
+  const svg = $('#friction-svg');
+  const block = $('#motion-block');
+  const forceArrow = $('.force-arrow');
+  const play = $('#play');
+  const scrubber = $('#scrubber');
+  const valueElements = [...main.querySelectorAll('[data-readout]')];
+  const graphs = config.graphs.map(graph => new GraphRenderer($(`#graph-${graph.key}`), graph));
+  const abort = new AbortController();
+  const bind = (selector, event, listener) => $(selector).addEventListener(event, listener, { signal: abort.signal });
+
+  const timeline = new Timeline(model.duration, frame, () => {
+    progress.complete(config.id);
+    persist();
+  });
+
+  mountMeasurementPanel($('#simulation-measurements'), {
+    columns: [
+      { key: 't', label: 'Thời gian', unit: 's', csv: 't_s' },
+      ...config.readouts.map(item => ({
+        ...item,
+        csv: `${item.key}_${item.unit || 'ratio'}`.replaceAll('²', '2').replaceAll('·', '_').replaceAll('/', '_')
+      }))
+    ],
+    state: () => ({ ...model.at(timeline.state.get().time), t: timeline.state.get().time }),
+    filename: `physicslab-${config.id}-measurements.csv`,
+    signal: abort.signal,
+    experiment: {
+      id: config.id,
+      title: config.title,
+      parameters: () => ({ ...params }),
+      assumptions: config.assumptions.join(' '),
+      reset: () => { timeline.reset(model.duration); persist(); },
+      seek: time => { timeline.seek(time); persist(); },
+      subscribe: fn => timeline.state.subscribe(fn)
+    }
+  });
+
+  let stageW = 680;
+  let stageH = 425;
+  let lastState = model.at(0);
+  const measureStage = () => {
+    if (stage.clientWidth > 0 && stage.clientHeight > 0) {
+      stageW = stage.clientWidth;
+      stageH = stage.clientHeight;
+    }
+    svg.setAttribute('viewBox', `0 0 ${stageW.toFixed(1)} ${stageH.toFixed(1)}`);
+  };
+  const resizeObserver = typeof ResizeObserver === 'function'
+    ? new ResizeObserver(() => { measureStage(); renderScene(lastState); })
+    : null;
+  resizeObserver?.observe(stage);
+  measureStage();
+
+  function persist() {
+    progress.session(config.id, { parameters: { ...params }, time: timeline.state.get().time });
+  }
+
+  function renderScene(state) {
+    lastState = state;
+    const travel = Math.max(model.maxDistance, Math.abs(model.at(model.duration).position));
+    const ratio = Math.max(-1, Math.min(1, state.position / Math.max(0.1, travel)));
+    const { width: bw, height: bh } = frictionBlockSize(params.mass, stageW);
+
+    const glyph = params.force < 0 ? '⟵' : '⟶';
+    if (forceArrow.textContent !== glyph) forceArrow.textContent = glyph;
+    stage.dataset.surface = params.staticCoefficient <= 0.1 ? 'smooth' : params.staticCoefficient >= 0.7 ? 'rough' : 'wood';
+
+    const cx = stageW * (50 + ratio * 33) / 100;
+    const floorTop = stageH - 102;
+    const cy = floorTop - bh / 2;
+    const blockTop = floorTop - bh;
+
+    block.style.width = `${bw}px`;
+    block.style.height = `${bh}px`;
+    block.style.left = `${cx.toFixed(1)}px`;
+    block.style.transform = 'translateX(-50%)';
+    block.querySelector('.fr-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
+
+    const parts = [];
+    const k = Math.min(2.3, stageW * 0.28 / 80);
+    const force = params.force;
+    const s = force > 0 ? 1 : force < 0 ? -1 : 1;
+    const face = cx + s * bw / 2;
+
+    // 1. Threshold gauge at the top (well clear of force handle on left and vectors below)
+    const limit = model.staticFrictionLimit;
+    const gMax = Math.max(80, limit * 1.15);
+    const narrow = stageW < 500;
+    const gw = Math.min(250, narrow ? stageW - 110 : stageW * 0.42);
+    const gx = narrow ? stageW - gw - 16 : stageW * 0.58 - gw / 2;
+    const gy = narrow ? 76 : 68;
+    const isHolding = model.threshold;
+    const lx = gx + gw * Math.min(1, limit / gMax);
+    parts.push(`<rect class="fr-gauge-track" x="${gx.toFixed(1)}" y="${gy}" width="${gw.toFixed(1)}" height="10" rx="5"/>`);
+    parts.push(`<rect class="fr-gauge-fill ${isHolding ? 'is-holding' : 'is-sliding'}" x="${gx.toFixed(1)}" y="${gy}" width="${(gw * Math.min(1, Math.abs(force) / gMax)).toFixed(1)}" height="10" rx="5"/>`);
+    parts.push(`<line class="fr-gauge-limit" x1="${lx.toFixed(1)}" x2="${lx.toFixed(1)}" y1="${gy - 5}" y2="${gy + 15}"/>`);
+    parts.push(`<text class="fr-gauge-text" x="${Math.max(gx + 34, Math.min(gx + gw - 34, lx)).toFixed(1)}" y="${gy + 28}" text-anchor="middle">${sub('F', `msn,max = ${format(limit)} N`)}</text>`);
+    parts.push(`<text class="fr-gauge-title ${isHolding ? 'is-holding' : 'is-sliding'}" x="${(gx + gw / 2).toFixed(1)}" y="${gy - 8}" text-anchor="middle">${isHolding ? '|F| ≤ Fmsn,max → đứng yên' : '|F| > Fmsn,max → vật trượt'}</text>`);
+    const gaugeBox = { left: gx - 10, right: gx + gw + 10, top: gy - 24, bottom: gy + 34 };
+
+    // 2. Spring scale (lực kế) hooked past the F arrowhead
+    const bodyLen = Math.min(88, stageW * 0.2);
+    const reach = Math.abs(force) * k + 12;
+    const x0 = s > 0 ? Math.min(face + reach, stageW - bodyLen - 18) : Math.max(face - reach, bodyLen + 18);
+    const x1 = x0 + s * bodyLen;
+    const lo = Math.min(x0, x1);
+    parts.push(`<line class="fr-rope" x1="${face.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${cy.toFixed(1)}"/>`);
+    parts.push(`<rect class="fr-dyn-body" x="${lo.toFixed(1)}" y="${(cy - 9).toFixed(1)}" width="${bodyLen.toFixed(1)}" height="18" rx="9"/>`);
+    for (let i = 0; i <= 4; i++) {
+      const tx = x0 + s * (10 + (bodyLen - 26) * i / 4);
+      parts.push(`<line class="fr-dyn-tick" x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${(cy - 9).toFixed(1)}" y2="${(cy - (i % 2 ? 4 : 1)).toFixed(1)}"/>`);
+    }
+    const pointer = x0 + s * (10 + (bodyLen - 26) * Math.min(1, Math.abs(force) / 80));
+    parts.push(`<path class="fr-dyn-ptr" d="M${pointer.toFixed(1)},${(cy - 1).toFixed(1)} l-5,9 h10 Z"/>`);
+    parts.push(`<circle class="fr-dyn-ring" cx="${(x1 + s * 7).toFixed(1)}" cy="${cy.toFixed(1)}" r="7"/>`);
+    parts.push(`<text class="fr-dyn-read" x="${((x0 + x1) / 2).toFixed(1)}" y="${(cy + 25).toFixed(1)}" text-anchor="middle">lực kế ${format(Math.abs(force), 0)} N</text>`);
+    const dynBox = { left: lo - 12, right: lo + bodyLen + 12, top: cy - 12, bottom: cy + 32 };
+
+    // 3. Build vector geometry (all forces share scale k; a uses ka)
+    const buildVec = (ax, ay, len, angle, cls, htmlLabel, plainText, maxLen = Infinity) => {
+      const shown = Math.min(len, maxLen);
+      if (!(shown > 1.5)) return { visible: false, markup: '' };
+      const dx = Math.cos(angle), dy = -Math.sin(angle);
+      const ex = ax + dx * shown, ey = ay + dy * shown;
+      const head = Math.min(13, shown * 0.45), hw = head * 0.5;
+      let mk = `<line class="fr-vec ${cls}" x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${(ex - dx * head * 0.8).toFixed(1)}" y2="${(ey - dy * head * 0.8).toFixed(1)}"/>`
+        + `<path class="fr-head ${cls}" d="M${ex.toFixed(1)},${ey.toFixed(1)} L${(ex - dx * head - dy * hw).toFixed(1)},${(ey - dy * head + dx * hw).toFixed(1)} L${(ex - dx * head + dy * hw).toFixed(1)},${(ey - dy * head - dx * hw).toFixed(1)}Z"/>`;
+      if (len > maxLen) {
+        const mx = ax + dx * shown * 0.52, my = ay + dy * shown * 0.52;
+        mk += `<path class="fr-break" d="M${(mx - 7 * dy - 4 * dx).toFixed(1)},${(my + 7 * dx - 4 * dy).toFixed(1)} l${(14 * dy).toFixed(1)},${(-14 * dx).toFixed(1)} M${(mx - 7 * dy + 4 * dx).toFixed(1)},${(my + 7 * dx + 4 * dy).toFixed(1)} l${(14 * dy).toFixed(1)},${(-14 * dx).toFixed(1)}"/>`;
+      }
+      return { visible: true, x: ax, y: ay, ex, ey, cls, htmlLabel, text: plainText, markup: mk };
+    };
+
+    const fMag = Math.abs(state.frictionForce);
+    const fSign = state.frictionForce > 0 ? 1 : state.frictionForce < 0 ? -1 : -s;
+    const weight = params.mass * params.gravity;
+    const vmaxUp = Math.max(46, Math.min(floorTop - 120, 120));
+    const vmaxDown = Math.max(46, stageH - cy - 22);
+    const ka = k * 5;
+    const ry = Math.max(126, blockTop - 28);
+    const rx = cx + (state.netForce < 0 ? -12 : 12);
+
+    const arrows = {
+      force: buildVec(
+        face, cy, Math.abs(force) * k, s > 0 ? 0 : Math.PI, 'fr-force',
+        `F = ${format(Math.abs(force))} N`, `F = ${format(Math.abs(force))} N`,
+        Math.max(0, s > 0 ? stageW - face - 6 : face - 6)
+      ),
+      friction: buildVec(
+        cx + fSign * bw / 2, floorTop, fMag * k, fSign > 0 ? 0 : Math.PI,
+        isHolding ? 'fr-friction is-static' : 'fr-friction',
+        sub('F', `${isHolding ? 'msn' : 'mst'} = ${format(fMag)} N`),
+        `F${isHolding ? 'msn' : 'mst'} = ${format(fMag)} N`,
+        Math.max(20, fSign > 0 ? stageW - (cx + bw / 2) - 10 : cx - bw / 2 - 10)
+      ),
+      weight: buildVec(cx, cy, weight * k, -Math.PI / 2, 'fr-weight', `P = ${format(weight)} N`, `P = ${format(weight)} N`, vmaxDown),
+      normal: buildVec(cx, floorTop, model.normalForce * k, Math.PI / 2, 'fr-normal', `N = ${format(model.normalForce)} N`, `N = ${format(model.normalForce)} N`, vmaxUp),
+      net: buildVec(rx, ry, Math.abs(state.netForce) * k, state.netForce >= 0 ? 0 : Math.PI, 'fr-resultant', `ΣF = ${format(state.netForce)} N`, `ΣF = ${format(state.netForce)} N`, stageW * 0.28),
+      accel: buildVec(rx, ry - 26, Math.abs(state.acceleration) * ka, state.acceleration >= 0 ? 0 : Math.PI, 'fr-accel', `a = ${format(state.acceleration)} m/s²`, `a = ${format(state.acceleration)} m/s²`, stageW * 0.28)
+    };
+
+    for (const a of Object.values(arrows)) if (a.visible) parts.push(a.markup);
+    parts.push(`<circle class="fr-cg" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5"/>`);
+
+    // 4. Resolve non-overlapping label positions across all vectors
+    const placed = resolveFrictionLabels({
+      W: stageW, H: stageH, floorY: floorTop,
+      cx, bw, bh,
+      forceSign: s, frictionSign: fSign,
+      dynBox, gaugeBox, arrows
+    });
+    for (const [key, pos] of Object.entries(placed)) {
+      const a = arrows[key];
+      if (pos && a?.visible) {
+        parts.push(`<text class="fr-label ${a.cls}" x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" text-anchor="${pos.anchor}">${a.htmlLabel}</text>`);
+      }
+    }
+
+    if (isHolding) {
+      parts.push(`<text class="fr-small" x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" text-anchor="middle">ΣF = 0 N · a = 0 m/s²</text>`);
+    }
+    parts.push(`<text class="fr-small" x="12" y="${(stageH - 22).toFixed(1)}">Lực: ${format(k)} px/N · //: rút gọn</text>`);
+    parts.push(`<text class="fr-small" x="12" y="${(stageH - 8).toFixed(1)}">a: ${format(ka)} px/(m/s²) · ΣF: tổng lực</text>`);
+
+    svg.innerHTML = parts.join('');
+    $('#scene-caption').textContent = isHolding
+      ? 'Ma sát nghỉ giữ vật đứng yên'
+      : 'Vật trượt; ma sát ngược chiều chuyển động';
+  }
+
+  function frame(time) {
+    const state = model.at(time);
+    graphs.forEach(graph => graph.update(time));
+    $('#mechanics-time').textContent = `t = ${format(state.time)} s`;
+    $('#duration-label').textContent = `/ ${format(model.duration)} s`;
+    scrubber.value = String((state.time / Math.max(model.duration, 1e-9)) * 1000);
+    scrubber.setAttribute('aria-valuetext', `${format(state.time)} giây`);
+    play.textContent = timeline.state.get().playing ? 'Tạm dừng' : (state.time >= model.duration ? 'Chạy lại' : 'Chạy');
+    valueElements.forEach(element => {
+      const value = state[element.dataset.readout];
+      element.textContent = Number.isFinite(value) ? format(value) : '—';
+    });
+    renderScene(state);
+    $('#stage-left-status').textContent = model.threshold ? 'ĐỨNG YÊN · MA SÁT NGHỈ' : 'ĐANG TRƯỢT · MA SÁT TRƯỢT';
+    $('#stage-right-status').textContent = `F kéo = ${format(params.force)} N | ${model.threshold ? 'F msn' : 'F mst'} = ${format(Math.abs(state.frictionForce))} N`;
+    $('#model-note').textContent = config.explain(model);
+  }
+
+  function apply(next) {
+    try {
+      const normalized = config.normalize ? config.normalize(next) : next;
+      model = config.create(normalized);
+      params = { ...model.parameters };
+      for (const parameter of config.parameters) {
+        $(`#param-${parameter.key}`).value = params[parameter.key];
+        $(`[data-param-value="${parameter.key}"]`).textContent = `${format(params[parameter.key])} ${parameter.unit}`;
+      }
+      forceArrow.setAttribute('aria-valuenow', String(params.force));
+      timeline.reset(model.duration);
+      graphs.forEach(graph => graph.setModel(model));
+      frame(0);
+      persist();
+    } catch (error) {
+      $('#model-note').textContent = error.message;
+    }
+  }
+
+  for (const parameter of config.parameters) {
+    $(`[data-param-value="${parameter.key}"]`).textContent = `${format(params[parameter.key])} ${parameter.unit}`;
+    bind(`#param-${parameter.key}`, 'input', event => apply({ ...params, [parameter.key]: Number(event.target.value) }));
+  }
+
+  // Scene background time scrubbing
+  let gestureId = null;
+  const seekFromPointer = event => timeline.seek(normalizePointerX(event.clientX, stage.getBoundingClientRect()) * model.duration);
+  stage.addEventListener('pointerdown', event => {
+    if (event.target.closest('.force-arrow,.scene-grabbable')) return;
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
+    if (gestureId !== null) return;
+    gestureId = event.pointerId;
+    stage.classList.add('scene-is-dragging');
+    stage.setPointerCapture?.(event.pointerId);
+    seekFromPointer(event);
+  }, { signal: abort.signal });
+  stage.addEventListener('pointermove', event => { if (event.pointerId === gestureId) seekFromPointer(event); }, { signal: abort.signal });
+  const finishGesture = event => {
+    if (event.pointerId !== gestureId) return;
+    gestureId = null;
+    stage.classList.remove('scene-is-dragging');
+    persist();
+  };
+  stage.addEventListener('pointerup', finishGesture, { signal: abort.signal });
+  stage.addEventListener('pointercancel', finishGesture, { signal: abort.signal });
+  stage.addEventListener('lostpointercapture', finishGesture, { signal: abort.signal });
+  stage.addEventListener('keydown', event => {
+    if (event.target !== stage) return;
+    const step = model.duration / 40;
+    const offset = event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : null;
+    const destination = event.key === 'Home' ? 0 : event.key === 'End' ? model.duration : offset === null ? null : timeline.state.get().time + offset;
+    if (destination === null) return;
+    event.preventDefault();
+    timeline.seek(destination);
+    persist();
+  }, { signal: abort.signal });
+
+  // Force arrow slider (controls force)
+  const forceConfig = config.parameters.find(p => p.key === 'force');
+  let forcePointer = null;
+  let forceStart = null;
+  const moveForce = event => {
+    if (!forceStart) return;
+    const width = Math.max(180, forceStart.width);
+    const raw = forceStart.value + (event.clientX - forceStart.clientX) / width * (forceConfig.max - forceConfig.min);
+    const force = quantizeParameter((Math.max(forceConfig.min, Math.min(forceConfig.max, raw)) - forceConfig.min) / (forceConfig.max - forceConfig.min), forceConfig);
+    apply({ ...params, force });
+    forceArrow.title = `Lực kéo ${format(params.force)} N`;
+  };
+  forceArrow.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.stopPropagation();
+    timeline.pause();
+    forcePointer = event.pointerId;
+    forceStart = { clientX: event.clientX, value: params.force, width: stage.getBoundingClientRect().width };
+    forceArrow.setPointerCapture?.(event.pointerId);
+  }, { signal: abort.signal });
+  forceArrow.addEventListener('pointermove', event => { if (event.pointerId === forcePointer) moveForce(event); }, { signal: abort.signal });
+  forceArrow.addEventListener('pointerup', () => { forcePointer = null; forceStart = null; persist(); }, { signal: abort.signal });
+  forceArrow.addEventListener('pointercancel', () => { forcePointer = null; forceStart = null; }, { signal: abort.signal });
+  forceArrow.addEventListener('lostpointercapture', () => { forcePointer = null; forceStart = null; }, { signal: abort.signal });
+  forceArrow.addEventListener('keydown', event => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const value = event.key === 'Home' ? forceConfig.min : event.key === 'End' ? forceConfig.max
+      : params.force + (event.key === 'ArrowRight' ? forceConfig.step : -forceConfig.step);
+    apply({ ...params, force: quantizeParameter((value - forceConfig.min) / (forceConfig.max - forceConfig.min), forceConfig) });
+  }, { signal: abort.signal });
+
+  // Motion block direct handle (controls force)
+  block.setAttribute('aria-valuemin', String(forceConfig.min));
+  block.setAttribute('aria-valuemax', String(forceConfig.max));
+  block.setAttribute('aria-valuenow', String(params.force));
+  block.title = 'Kéo để đổi lực kéo có hướng';
+  let grabbed = null;
+  block.addEventListener('pointerdown', event => {
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
+    if (grabbed !== null) return;
+    event.stopPropagation();
+    event.preventDefault();
+    timeline.pause();
+    grabbed = { id: event.pointerId, startX: event.clientX, value: params.force, width: stage.getBoundingClientRect().width };
+    block.classList.add('is-grabbed');
+    block.setPointerCapture?.(event.pointerId);
+  }, { signal: abort.signal });
+  block.addEventListener('pointermove', event => {
+    if (grabbed?.id !== event.pointerId) return;
+    const force = parameterFromDragDelta(event.clientX - grabbed.startX, grabbed.width, grabbed.value, forceConfig);
+    apply({ ...params, force });
+    block.setAttribute('aria-valuenow', String(params.force));
+    block.setAttribute('aria-valuetext', `${format(params.force)} N`);
+  }, { signal: abort.signal });
+  const releaseBlock = (event, run) => {
+    if (grabbed?.id !== event.pointerId) return;
+    grabbed = null;
+    block.classList.remove('is-grabbed');
+    persist();
+    if (run && !model.threshold) timeline.play();
+  };
+  block.addEventListener('pointerup', event => releaseBlock(event, true), { signal: abort.signal });
+  block.addEventListener('pointercancel', event => releaseBlock(event, false), { signal: abort.signal });
+  block.addEventListener('lostpointercapture', event => releaseBlock(event, false), { signal: abort.signal });
+  block.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.stopPropagation();
+    event.preventDefault();
+    timeline.pause();
+    const val = event.key === 'Home' ? forceConfig.min : event.key === 'End' ? forceConfig.max
+      : params.force + (event.key === 'ArrowRight' ? 1 : -1) * forceConfig.step;
+    const next = quantizeParameter((val - forceConfig.min) / (forceConfig.max - forceConfig.min), forceConfig);
+    apply({ ...params, force: next });
+    block.setAttribute('aria-valuenow', String(params.force));
+    persist();
+  }, { signal: abort.signal });
+
+  const examples = {
+    smooth: { staticCoefficient: 0.05, kineticCoefficient: 0.03 },
+    wood: { staticCoefficient: 0.4, kineticCoefficient: 0.25 },
+    rough: { staticCoefficient: 0.85, kineticCoefficient: 0.65 },
+    zero: { force: 0 }
+  };
+  main.querySelectorAll('[data-mech-example]').forEach(button => button.addEventListener('click', () => {
+    const changes = examples[button.dataset.mechExample];
+    if (!changes) return;
+    const next = { ...params, ...changes };
+    if (next.kineticCoefficient > next.staticCoefficient) next.kineticCoefficient = next.staticCoefficient;
+    apply(next);
+  }, { signal: abort.signal }));
+
+  bind('#play', 'click', () => timeline.state.get().playing ? timeline.pause() : timeline.play());
+  bind('#reset', 'click', () => { timeline.reset(model.duration); persist(); });
+  bind('#scrubber', 'input', event => { timeline.seek(Number(event.target.value) / 1000 * model.duration); persist(); });
+  bind('#playback-rate', 'change', event => timeline.rate(Number(event.target.value)));
+
+  const unsubscribe = timeline.state.subscribe(state => {
+    play.textContent = state.playing ? 'Tạm dừng' : (state.time >= model.duration ? 'Chạy lại' : 'Chạy');
+  });
+  graphs.forEach(graph => graph.setModel(model));
+  timeline.reset(model.duration);
+  timeline.seek(savedTime);
+  frame(savedTime);
+  persist();
+
+  context.activeSimulation = () => ({
+    id: config.id,
+    parameters: { ...params },
+    state: timeline.state.get(),
+    measurements: model.at(timeline.state.get().time),
+    graphs: config.graphs.map(graph => graph.key)
+  });
+
+  return () => {
+    persist();
+    abort.abort();
+    unsubscribe();
+    timeline.destroy();
+    resizeObserver?.disconnect();
+    context.activeSimulation = null;
+  };
 }

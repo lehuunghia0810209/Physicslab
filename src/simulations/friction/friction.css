@@ -1,0 +1,156 @@
+/* Static & kinetic friction stage: clear contact surface, larger block, spring scale,
+   threshold gauge, and fully de-collided force labels (F, F_ms, P, N, ΣF, a). */
+.mechanics-scene--friction {
+  min-height: clamp(410px, 46vw, 480px) !important;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.mechanics-scene--friction .force-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mechanics-scene--friction .force-track > * {
+  pointer-events: auto;
+}
+
+.mechanics-scene--friction .motion-floor {
+  bottom: 84px !important;
+  height: 18px !important;
+  border-top: 2px solid #d5c1a3;
+  pointer-events: none;
+}
+
+.mechanics-scene--friction .motion-block {
+  bottom: 102px !important;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  background: linear-gradient(155deg, #b88e68, #704930);
+  border: 2px solid #f0d2a8;
+  box-shadow: 0 12px 24px rgba(4, 24, 30, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  color: #fff;
+  transition: none !important;
+}
+
+.mechanics-scene--friction .motion-block .fr-mass {
+  font-size: 14.5px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mechanics-scene--friction .force-label {
+  top: 52px !important;
+  left: 16px !important;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffd596;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mechanics-scene--friction .force-arrow {
+  top: 72px !important;
+  left: 16px !important;
+  width: 58px !important;
+  height: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #22444ee6;
+  border: 2px solid #f7c272;
+  color: #ffd596 !important;
+  font-size: 24px;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+body[data-theme='light'] .mechanics-scene--friction .force-arrow {
+  color: #ffe2b3 !important;
+}
+
+.friction-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+  --fr-weight: #cfa8ff;
+  --fr-normal: #8fe3a2;
+}
+
+.friction-svg text {
+  font-family: inherit;
+  fill: #e8f7f4;
+  paint-order: stroke;
+  stroke: #0b252ecc;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.fr-sub { font-size: 9.5px; }
+.fr-vec { stroke-width: 4.4; stroke-linecap: round; }
+.fr-head { stroke: none; }
+.fr-break { fill: none; stroke: #0c2934; stroke-width: 3; }
+
+.fr-force { stroke: var(--pve-force, #ffb35c); fill: var(--pve-force, #ffb35c); }
+.fr-friction { stroke: var(--pve-friction, #8ab7ff); fill: var(--pve-friction, #8ab7ff); }
+.fr-vec.fr-friction.is-static { stroke-dasharray: 6 4; }
+.fr-weight { stroke: var(--fr-weight); fill: var(--fr-weight); }
+.fr-normal { stroke: var(--fr-normal); fill: var(--fr-normal); }
+.fr-resultant { stroke: #ffd080; fill: #ffd080; stroke-dasharray: 6 4; }
+.fr-head.fr-resultant { stroke: none; }
+.fr-accel { stroke: #ff9fc0; fill: #ff9fc0; }
+
+.friction-svg .fr-label { font-size: 12.5px; font-weight: 800; }
+.friction-svg .fr-label.fr-force { fill: var(--pve-force, #ffb35c); }
+.friction-svg .fr-label.fr-friction { fill: var(--pve-friction, #8ab7ff); }
+.friction-svg .fr-label.fr-weight { fill: var(--fr-weight); }
+.friction-svg .fr-label.fr-normal { fill: var(--fr-normal); }
+.friction-svg .fr-label.fr-resultant { fill: #ffd080; }
+.friction-svg .fr-label.fr-accel { fill: #ff9fc0; }
+
+.fr-cg { fill: #fff; stroke: #0c2934; stroke-width: 2; }
+.fr-rope { stroke: #e9d7b5; stroke-width: 2.2; }
+.fr-dyn-body { fill: #d9e6e8; stroke: #4e6f76; stroke-width: 1.5; }
+.fr-dyn-tick { stroke: #2c454b; stroke-width: 1.2; }
+.fr-dyn-ptr { fill: #d9534f; }
+.fr-dyn-ring { fill: none; stroke: #d9e6e8; stroke-width: 3; }
+.friction-svg .fr-dyn-read { font-size: 11px; font-weight: 700; fill: #d5ede9; }
+
+.fr-gauge-track { fill: #ffffff20; stroke: #ffffff40; }
+.fr-gauge-fill.is-holding { fill: #8fe3a2; }
+.fr-gauge-fill.is-sliding { fill: #ffb36b; }
+.fr-gauge-limit { stroke: #fff; stroke-width: 2.5; }
+.friction-svg .fr-gauge-text { font-size: 11px; font-weight: 750; fill: #e3f7f3; }
+.friction-svg .fr-gauge-title { font-size: 12.5px; font-weight: 800; }
+.friction-svg .fr-gauge-title.is-holding { fill: #a9f0b9; }
+.friction-svg .fr-gauge-title.is-sliding { fill: #ffc58c; }
+
+.friction-svg .fr-small { font-size: 11px; font-weight: 700; fill: #cfe9e3; }
+
+.teacher-hide-vectors .friction-svg :is(.fr-vec, .fr-head, .fr-label, .fr-break) {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .mechanics-scene--friction {
+    min-height: 440px !important;
+  }
+  .friction-svg .fr-label { font-size: 11px; }
+  .friction-svg .fr-gauge-title { font-size: 11px; }
+  .friction-svg .fr-gauge-text, .friction-svg .fr-dyn-read { font-size: 10px; }
+}
