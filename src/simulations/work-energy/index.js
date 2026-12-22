@@ -279,7 +279,6 @@ export function mount(main, context) {
       const dimY = floorTop + 7;
       parts.push(`<line class="wk-dim" x1="${track.startX.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${dimY.toFixed(1)}" y2="${dimY.toFixed(1)}"/>`);
       if (cx - track.startX > 52) {
-        parts.push(`<text class="wk-dim-text" x="${((track.startX + cx) / 2).toFixed(1)}" y="${(floorTop - 5).toFixed(1)}" text-anchor="middle">d = ${format(state.position)} m</text>`);
       }
     }
 

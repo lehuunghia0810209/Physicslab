@@ -6,7 +6,7 @@ import '../styles/sim-compact.css';
 import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
 import { VisualScene } from '../engines/visual-engine.js';
 import { installPresentationFit } from './presentation-fit.js';
-import { installPhoneStage } from './phone-stage.js';
+import { installPhoneStage, installPhoneTransport } from './phone-stage.js';
 /** Classroom-first controls: a reversible visual-focus mode shared by every simulation.
  * Never changes simulation model state, saved sessions, DOM control IDs or graph data.
  */
@@ -15,6 +15,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  const abort=new AbortController();
  installPresentationFit(main,abort.signal);
  installPhoneStage(main,abort.signal);
+ installPhoneTransport(main,abort.signal);
  // Time scrubbers have 1000 fine steps for dragging; arrow keys move 2 % (Page keys 10 %) so keyboard users can reach a moment.
  main.addEventListener('keydown',event=>{
   const s=event.target;if(!(s instanceof HTMLInputElement)||s.type!=='range'||s.id!=='scrubber')return;

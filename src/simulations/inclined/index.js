@@ -77,7 +77,7 @@ export function mount(main, context) {
       const ty = end.y + (stop.y - end.y) * f;
       const ox = -nx * 7, oy = -ny * 7;
       return `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(tx + ox).toFixed(1)}" y2="${(ty + oy).toFixed(1)}" class="inclined-tick"/>`
-        + (m !== 5 || geom.length >= 280 ? `<text x="${(tx + ox * 2.5).toFixed(1)}" y="${(ty + oy * 2.5 + 3).toFixed(1)}" text-anchor="middle" class="inclined-tick-label">${m} m</text>` : '');
+        + (m !== 0 && (m !== 5 || geom.length >= 280) ? `<text x="${(tx + ox * 2.5).toFixed(1)}" y="${(ty + oy * 2.5 + 3).toFixed(1)}" text-anchor="middle" class="inclined-tick-label">${m} m</text>` : '');
     }).join('');
     main.querySelector('#inclined-ticks').innerHTML = ticks;
 
@@ -136,8 +136,8 @@ export function mount(main, context) {
       const fStr = `Fms = ${format(state.friction)} N`;
       const qStr = `Q >= ${format(state.stopForce)} N`;
       main.querySelector('#inclined-vector-markers').innerHTML =
-        `<line x1="${(cx - ux * 74).toFixed(1)}" y1="${(cy - uy * 74).toFixed(1)}" x2="${(cx + ux * 112).toFixed(1)}" y2="${(cy + uy * 112).toFixed(1)}" class="inclined-axis"/><text x="${(cx + ux * 118).toFixed(1)}" y="${(cy + uy * 118 + 4).toFixed(1)}" class="inclined-axis-label">x</text>`
-        + `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${yAxisEndX.toFixed(1)}" y2="${yAxisEndY.toFixed(1)}" class="inclined-axis"/><text x="${(yAxisEndX - 14).toFixed(1)}" y="${(yAxisEndY + 6).toFixed(1)}" class="inclined-axis-label">y</text>`
+        `<line x1="${(cx - ux * 74).toFixed(1)}" y1="${(cy - uy * 74).toFixed(1)}" x2="${(cx + ux * 112).toFixed(1)}" y2="${(cy + uy * 112).toFixed(1)}" class="inclined-axis"/>`
+        + `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${yAxisEndX.toFixed(1)}" y2="${yAxisEndY.toFixed(1)}" class="inclined-axis"/>`
         + `<line x1="${cx.toFixed(1)}" y1="${(cy + pLen).toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" class="inclined-guide"/><line x1="${cx.toFixed(1)}" y1="${(cy + pLen).toFixed(1)}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}" class="inclined-guide"/>`
         + arrow(cx, cy, ux, uy, model.gravityComponent * k, 'inclined-component', `P<tspan class="it-sub" dy="4">x</tspan><tspan dy="-4"> = ${format(model.gravityComponent)} N</tspan>`, pxStr.length, -10, 4, 'end')
         + arrow(cx, cy, -nx, -ny, model.normal * k, 'inclined-component', `P<tspan class="it-sub" dy="4">y</tspan><tspan dy="-4"> = ${format(model.normal)} N</tspan>`, pyStr.length, 10, 14, 'start')

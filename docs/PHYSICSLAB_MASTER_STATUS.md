@@ -101,3 +101,53 @@ Claude là lead developer; Antigravity Balanced/High được trực tiếp vi�
 - Claude viết: đầu trang gọn và thứ tự cảnh/nút trên điện thoại (`sim-compact.css`, `phone-compact.css`), bảng số đo theo độ không đảm bảo (`format-reading.js`), giải thích dấu âm ở bàn Ma sát, vật/ảnh bàn Thấu kính cao hơn (tỉ lệ dọc 2,5, có ghi trên cảnh), sửa lỗi của đợt Anti (chữ Động lượng bị viền đè; `top !important` làm lò xo lệch ray), hàng thẻ chủ đề một nhóm trên máy tính.
 - Kiểm: `npm run check:release` EXIT 0 (398/398, 76 PASS) trên cây gộp; 15/15 Lab máy tính và điện thoại 0 lỗi; `git diff --check` sạch. Các commit trung gian không chạy gate riêng. `/verify` (gstack-checks) không chạy: repo chưa được tin cậy.
 - Còn mở: nhãn khối lượng bị mũi tên lực cắt qua (Newton, mặt phẳng nghiêng); 6 mô phỏng còn lại (ném xiên, sóng, mạch điện, điện trường, từ trường, khí) mới sửa bố cục, chưa nâng đồ hoạ; Teacher Studio và trình chiếu chưa rà lại bằng mắt; Blender chưa dùng; chưa kiểm thiết bị thật, Safari, Firefox; chưa đối chiếu SGK gốc.
+
+## Đợt 4 và nghiệm thu (2026-12-22) — kết luận: PARTIAL
+
+Phạm vi nâng cấp đã làm và kiểm trên Chromium giả lập; phần cần thiết bị thật và người dùng thật là NOT RUN, nên không ghi COMPLETE.
+
+Tác giả: Anti High viết đồ hoạ 6 mô phỏng còn lại (`*-visuals.js`, `tests/sim2-*.test.js`). Claude viết phần sửa nghiệm thu: 8 nhóm nhãn đè nhau, nút Chạy ngay dưới cảnh trên điện thoại, kéo được giữa khối Newton, vectơ v của bàn Va chạm, “ẩn vectơ” cho Điện trường/Từ trường, dòng bấm mở 44 px, 2 kiểm tra mới trong `browser-check.cjs`. Anti Balanced không viết thêm trong đợt này. Blender: không dùng.
+
+### Mô phỏng (máy tính 1366 và điện thoại 390; chuột và cảm ứng CDP)
+
+Cột: ban đầu / đang chạy / tạm dừng / đổi thông số / đặt lại / kéo trực tiếp.
+
+| Mô phỏng | Trạng thái | Kéo | Điểm riêng để quan sát | Còn lại |
+| --- | --- | --- | --- | --- |
+| Ném xiên | 5/5 PASS | PASS | vị trí theo Δt đều, vₓ không đổi, vᵧ đổi | — |
+| Mặt phẳng nghiêng | 5/5 PASS | PASS | phân tích P thành Px, Py | mũi tên cắt qua nhãn khối lượng |
+| Định luật Newton | 5/5 PASS | PASS | ΣF, a, v; ảnh hoạt nghiệm | như trên; gần giống bàn Ma sát |
+| Ma sát | 5/5 PASS | PASS | ngưỡng ma sát nghỉ, lực kế | như trên |
+| Công – động năng | 5/5 PASS | PASS | thanh Wđ, A kéo, A ms | — |
+| Va chạm | 5/5 PASS | PASS | thẻ p trước/sau, vectơ v | nhiều số trên điện thoại |
+| Lò xo | 5/5 PASS | PASS | ±A, VTCB, thanh Wđ/Wt | — |
+| Sóng trên dây | 5/5 PASS | PASS | phần tử chỉ dao động lên xuống | — |
+| Mạch điện | ban đầu PASS; không có chạy/tạm dừng | lắp linh kiện (browser-check) | chiều dòng điện, độ sáng theo công suất | — |
+| Điện trường | ban đầu, thông số, đặt lại PASS | PASS | E₁ + E₂ = E | — |
+| Từ trường | 5/5 PASS | nút góc (thanh trượt) | q, B, v, F và chiều quay | — |
+| Thấu kính | ban đầu, thông số PASS; cảnh tĩnh | PASS | tia sáng, ảnh thật/ảo, tỉ lệ dọc ghi trên cảnh | — |
+| Khí lí tưởng | 5/5 PASS | PASS | tốc độ hạt theo T, va chạm thành | nút Chạy hụt ~8 px dưới màn hình đầu ở 390 |
+
+### Laboratory
+
+| Bàn | Chạy/tạm dừng | Thông số, đặt lại | Kéo (chuột, cảm ứng) | Ghi số đo |
+| --- | --- | --- | --- | --- |
+| Newton, Ma sát, Công, Va chạm, Lò xo dao động, Lorentz, Cảm ứng, Ném xiên, Mặt phẳng nghiêng, Tốc độ sóng | PASS | PASS | PASS | PASS |
+| Giao thoa | PASS | PASS | PASS; điện thoại phải vuốt ngang tới núm pha | PASS |
+| Thấu kính | cảnh tĩnh | PASS | PASS | PASS |
+| Hooke, Mạch Ohm, Khí | theo browser-check | theo browser-check | theo browser-check và touch-check | theo browser-check |
+
+15/15 bàn mở đúng, giữ số đo và phiên sau tải lại (`labcheck`), máy tính và điện thoại, 0 lỗi.
+
+### Toàn trang
+
+- 34 trang × 320/390/768/1366/1920: 0 cuộn ngang, 0 lỗi console, 0 control thiếu tên; nút dưới 44 px đã sửa.
+- Trình chiếu 1280×720, 1366×768, 1920×1080: không nhãn chồng, thoát khôi phục kích thước; Teacher Studio có đủ 13/13.
+- CPU chậm 4 lần: 31–47 khung hình/giây, tối đa 2 khung > 50 ms trong 1,5 s.
+- `npm run check:release` EXIT 0 (414/414, 76 PASS), `git diff --check` sạch.
+
+### NOT RUN / cần giáo viên xác nhận
+
+- NOT RUN: điện thoại/tablet thật, Safari, Firefox, máy chiếu, máy yếu thật, trình đọc màn hình, đo độ tương phản (axe), học sinh dùng thử.
+- Giáo viên xác nhận: đối chiếu SGK Kết nối tri thức gốc; quy tắc bàn tay trái ở cảnh Lorentz; tỉ lệ vẽ dọc của thấu kính; vòng va chạm và vệt tốc độ ở cảnh Khí chỉ là minh hoạ; dấu âm của lực ma sát.
+- Trên điện thoại, cảnh Khí/Từ trường/Thấu kính đổi thứ tự hiển thị bằng CSS nên thứ tự Tab khác thứ tự nhìn.

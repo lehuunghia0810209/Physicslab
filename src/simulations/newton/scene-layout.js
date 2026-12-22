@@ -66,7 +66,7 @@ export function resolveNewtonForceLabels({
     // Block body
     { left: blockX - blockW / 2 - 2, right: blockX + blockW / 2 + blockD + 2, top: top - blockD * 0.6 - 2, bottom: floorY + 2 },
     // Force grip circle + its top label
-    { left: handleX - 38, right: handleX + 38, top: handleY - 46, bottom: handleY + 22 },
+    { left: handleX - 50, right: handleX + 50, top: handleY - 46, bottom: handleY + 22 },
     // Ruler numbers band along the bench face
     { left: 20, right: W - 20, top: floorY + 34, bottom: floorY + 56 },
     // Bottom-right surface caption (Mặt bàn · μ = ...)
@@ -121,8 +121,10 @@ export function resolveNewtonForceLabels({
     const a = arrows.force;
     const midX = (a.x + a.ex) / 2;
     result.force = choosePlacement([
+      { x: midX, y: cy + 20, anchor: 'middle' }, // below the shaft: the drag grip's value sits above it
       { x: midX, y: cy - 12, anchor: 'middle' },
-      { x: midX, y: cy + 20, anchor: 'middle' },
+      // Past the grip, when a short arrow leaves no room between block and grip.
+      { x: handleX + forceSign * 32, y: handleY + 5, anchor: forceSign > 0 ? 'start' : 'end' },
       { x: a.x + forceSign * 14, y: cy - 14, anchor: forceSign > 0 ? 'start' : 'end' }
     ], a.text, placed, obstacles, W, H);
   }

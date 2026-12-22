@@ -52,3 +52,20 @@ export function installPhoneStage(main, signal) {
   signal.addEventListener('abort', () => { button.remove(); box.replaceWith(stage); });
   apply();
 }
+
+const TRANSPORT = '.playback-row,.mechanics-playback,.wave-playback,.em-playback,.gas-playback';
+const STAGES = `${SCENES},.mechanics-scene,#newton-stage`;
+
+/** Phones: Run/Pause sit directly under the scene, so pressing Run never leaves the phenomenon off screen. */
+export function installPhoneTransport(main, signal) {
+  const stage = main.querySelector(STAGES), row = main.querySelector(TRANSPORT);
+  if (!stage || !row || typeof window.matchMedia !== 'function') return;
+  const phone = window.matchMedia('(max-width: 599px)');
+  const home = document.createComment('transport');
+  row.before(home);
+  // The scene may since have been wrapped in the sideways-scrolling box.
+  const apply = () => { if (phone.matches) (stage.closest('.phone-stage') || stage).after(row); else home.after(row); };
+  phone.addEventListener('change', apply, { signal });
+  signal.addEventListener('abort', () => { home.after(row); home.remove(); });
+  apply();
+}

@@ -947,6 +947,10 @@ async function ensureBrowserServer() {
       const top = await phone.evaluate(() => document.querySelector('#hooke-workspace:not([hidden]),#lab-generic-workspace:not([hidden]) #generic-apparatus').getBoundingClientRect().top);
       assert.ok(top >= 0 && top < 200, `${id}: the bench is on the first screen (${Math.round(top)})`);
     }
+    // Run/Pause sit right under the scene, and the middle of the Newton block (under its arrows) can be grabbed.
+    await phone.goto(`${base}/#/simulation/newton`); await phone.locator('#newton-stage').waitFor(); await phone.waitForTimeout(300);
+    assert.ok(await phone.evaluate(() => document.querySelector('#newton-stage').nextElementSibling?.matches('.playback-row')), 'phone: transport follows the scene');
+    assert.ok(await phone.evaluate(() => { const block = document.querySelector('#newton-block'); block.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = document.querySelector('#nw-front').getBoundingClientRect(); return block.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'phone: the block centre is draggable');
     await context.close();
   }
   ok('Phone: scenes keep readable labels, offer the whole view, and lab links open on the bench');

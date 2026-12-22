@@ -49,3 +49,6 @@
 
 /* 2.5 final contrast pass (measured against rendered pixels, WCAG 1.4.3) */
 #newton-svg .nw-mu-label{fill:#2a1d0c}
+
+/* Arrows and the centre dot are drawn over the block; grabbing the middle of the block must still drag it. */
+#newton-stage :is(.nw-cg, [data-pve-layer="vectors"], [data-pve-layer="labels"]) { pointer-events: none; }

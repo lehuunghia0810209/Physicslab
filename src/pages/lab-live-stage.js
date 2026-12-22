@@ -76,8 +76,13 @@ function mechanics(c,id,s,t){
   const model=createCollision(s);const state=model.at(Math.min(t,model.duration));
   const {a:x1,b:x2}=collisionCartCentres(state);
   cart(c,x1,360,`A · ${fmt(s.mass1)} kg`,palette.mint,110);cart(c,x2,360,`B · ${fmt(s.mass2)} kg`,palette.orange,110);
-  arrow(c,220,290,220+clamp(s.velocity1*9,-155,155),290,palette.mint,5);
-  arrow(c,450,290,450+clamp(s.velocity2*9,-155,155),290,palette.orange,5);
+  // Before the run the arrows set the starting velocities; during it they ride on the carts and show the live ones.
+  const live=t>0,num=v=>(+v.toFixed(2)).toLocaleString('vi-VN');
+  for(const [name,v,at,color] of [['vA',live?state.v1:s.velocity1,live?x1:220,palette.mint],['vB',live?state.v2:s.velocity2,live?x2:450,palette.orange]]){
+   const tip=at+clamp(v*9,-155,155);
+   arrow(c,at,290,tip,290,color,5);
+   label(c,at-18,name==='vA'?262:240,`${name} = ${num(v)} m/s`,color,15);
+  }
   pill(c,55,113,`p trước = ${fmt(model.momentumBefore)} kg·m/s`);
   pill(c,55,154,`p hiện tại = ${fmt(state.momentum)} kg·m/s`);
   label(c,90,460,'ĐƯỜNG RAY KHÔNG MA SÁT',palette.muted,15);
@@ -118,7 +123,7 @@ function mechanics(c,id,s,t){
    }else pill(c,58,152,`a = ΣF/m = ${fmt(cue.state.acceleration)} m/s²`);
   }
  }
- if(!t||!['newton-second-law','friction'].includes(id))handle(c,primary);
+ if(!t||!['newton-second-law','friction'].includes(id))if(!(isCollision&&t>0))handle(c,primary); // the starting-velocity grip belongs to the start position
 }
 function drawIncline(c,s,t){
  const theta=Number(s.angle)*Math.PI/180;

@@ -11,3 +11,8 @@
   .explorer3d-stage > :is(.explorer3d-view-presets, .explorer3d-layer-toggles, .explorer3d-experiments) { order: 1; margin-top: 10px; }
   .explorer3d-stage > :is(.explorer3d-equation, .simulation-measurement-actions) { order: 2; }
 }
+
+/* Disclosure rows are touch targets too. */
+@media (max-width: 599px) {
+  .lab-apparatus-details > summary, .cwb-side summary, .cwb-learn summary, .cwb-shell details > summary { display: flex; align-items: center; min-height: 44px; }
+}

@@ -17,11 +17,26 @@ main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
   /* Scene before the buttons that change it. */
   :is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }
   :is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions, .optics-quick-actions) { order: 1; margin-top: 10px; }
-  :is(.gas-live-legend, .gas-playback, .gas-readouts, .em-playback, .em-readouts, .optics-readouts) { order: 2; }
+  :is(.gas-live-legend, .gas-readouts, .em-readouts, .optics-readouts) { order: 2; }
 }
 
 /* The circuit bench repeated the page title; keep only the one line that says how to wire it. */
 main:has(.sim-stage-toolbar) .cwb-heading :is(.cwb-eyebrow, h2) { display: none; }
 @media (max-width: 599px) {
   main:has(.sim-stage-toolbar) .cwb-heading .cwb-chip { display: none; }
+}
+
+/* Keep scene and Run button together on the first phone screen. */
+@media (max-width: 599px) {
+  main:has(.sim-stage-toolbar) .sim-stage-toolbar { margin-block: 0 8px; padding-block: 4px; }
+  main:has(.sim-stage-toolbar) :is(.playback-row, .mechanics-playback, .wave-playback, .em-playback, .gas-playback) { margin-top: 4px; }
+  main:has(.sim-stage-toolbar) .mechanics-scene { margin-bottom: 0; }
+  /* The angle slider repeats the knob drawn in the scene: show the scene first. */
+  .em-workbench > label, .em-workbench > .em-direct-control { order: 1; }
+}
+
+@media (max-width: 599px) {
+  /* The page title already says this is the ideal gas model. */
+  .gas-topline > .tag { display: none; }
+  .gas-topline { justify-content: flex-end; margin: 0; min-height: 0; }
 }

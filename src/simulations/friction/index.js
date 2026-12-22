@@ -295,7 +295,7 @@ export function mount(main, context) {
     if (isHolding) {
       parts.push(`<text class="fr-small" x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" text-anchor="middle">ΣF = 0 N · a = 0 m/s²</text>`);
     }
-    parts.push(`<text class="fr-small" x="12" y="${(stageH - 22).toFixed(1)}">Lực: ${format(k)} px/N · //: rút gọn</text>`);
+    parts.push(`<text class="fr-small" x="12" y="${(stageH - 30).toFixed(1)}">Lực: ${format(k)} px/N · //: rút gọn</text>`);
     parts.push(`<text class="fr-small" x="12" y="${(stageH - 8).toFixed(1)}">a: ${format(ka)} px/(m/s²) · ΣF: tổng lực</text>`);
 
     svg.innerHTML = parts.join('');
