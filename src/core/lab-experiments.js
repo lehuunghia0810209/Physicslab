@@ -92,7 +92,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
     }
   }),
   Object.freeze({
-    id: 'friction', title: 'Khảo sát lực ma sát', description: 'Thay đổi lực kéo, đo lực ma sát và xác định ngưỡng trượt.',
+    id: 'friction', title: 'Khảo sát lực ma sát', signNote: 'Dấu − ở F ma sát: lực ma sát ngược chiều lực kéo (chiều kéo là chiều dương).', description: 'Thay đổi lực kéo, đo lực ma sát và xác định ngưỡng trượt.',
     fit: false,
     apparatus: ['Xe lăn', 'Mặt tiếp xúc có thể thay đổi', 'Cảm biến lực', 'Gia tốc kế'], xKey: 'force', xLabel: 'F kéo (N)', yKey: 'frictionForce', yLabel: 'F ma sát (N)',
     instruments: Object.freeze({ force: 'force-sensor', frictionForce: 'force-sensor' }),

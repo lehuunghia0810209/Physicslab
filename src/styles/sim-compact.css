@@ -1,0 +1,27 @@
+/* Student first: on every simulation the phenomenon is on the first screen, so the page heading stays small. */
+main:has(.sim-stage-toolbar) > .page-heading { margin: 0 0 12px; gap: 12px; flex-wrap: nowrap; }
+main:has(.sim-stage-toolbar) > .page-heading .eyebrow { margin-bottom: 4px; }
+main:has(.sim-stage-toolbar) > .page-heading h1 { font-size: clamp(22px, 2.3vw, 30px); margin: 0; }
+main:has(.sim-stage-toolbar) > .page-heading h1 + p { margin-top: 4px; }
+main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
+
+@media (max-width: 599px) {
+  main:has(.sim-stage-toolbar) > .page-heading { align-items: center; margin-bottom: 8px; }
+  main:has(.sim-stage-toolbar) > .page-heading .eyebrow { display: none; }
+  main:has(.sim-stage-toolbar) > .page-heading h1 { font-size: 19px; line-height: 1.25; }
+  /* One short line on what to try; the full instructions stay under the stage. */
+  main:has(.sim-stage-toolbar) > .page-heading p:not(.eyebrow) { font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  /* The bottom navigation already leads back to the library. */
+  main:has(.sim-stage-toolbar) > .page-heading a[href="#/simulations"] { display: none; }
+
+  /* Scene before the buttons that change it. */
+  :is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }
+  :is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions, .optics-quick-actions) { order: 1; margin-top: 10px; }
+  :is(.gas-live-legend, .gas-playback, .gas-readouts, .em-playback, .em-readouts, .optics-readouts) { order: 2; }
+}
+
+/* The circuit bench repeated the page title; keep only the one line that says how to wire it. */
+main:has(.sim-stage-toolbar) .cwb-heading :is(.cwb-eyebrow, h2) { display: none; }
+@media (max-width: 599px) {
+  main:has(.sim-stage-toolbar) .cwb-heading .cwb-chip { display: none; }
+}

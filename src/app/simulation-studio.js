@@ -2,6 +2,7 @@ import { EXPLORATION_MISSIONS, applyExplorationPreset } from '../data/exploratio
 import { guideForSimulation } from '../data/experiment-guides.js';
 import '../styles/remake-studio.css';
 import '../styles/exploration-studio.css';
+import '../styles/sim-compact.css';
 import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
 import { VisualScene } from '../engines/visual-engine.js';
 import { installPresentationFit } from './presentation-fit.js';

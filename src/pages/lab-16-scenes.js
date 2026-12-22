@@ -52,7 +52,7 @@ export function drawOptics(c,setup,screenDistance,flags){
  line(c,ox,axis,ox,oy,C.orange,7);arrow(c,ox,axis,ox,oy,C.orange,5);
  rounded(c,ox-29,axis+4,58,17,4,'#e6a17d');
  c.save();c.shadowColor=C.blue;c.shadowBlur=18;line(c,lens,128,lens,424,C.blue,11);c.restore();
- rounded(c,lens-14,410,28,54,9,'#456984');text(c,'THẤU KÍNH',lens,113,14,C.blue,'center');
+ rounded(c,lens-14,410,28,54,9,'#456984');text(c,'THẤU KÍNH',lens,113,14,C.blue,'center');text(c,'Chiều cao vẽ phóng đại 2,5 lần so với chiều dài',930,113,13,C.sub,'right',500);
  line(c,sx,177,sx,420,v.screenFocused?'#a1ffe5':'#67838b',12);rounded(c,sx-34,417,68,14,5,'#7496a5');text(c,'MÀN',sx,160,13,C.sub,'center');
  // Two principal rays obey paraxial imaging. Ray 1: parallel then through far focus.
  const endX=930, centralSlope=(axis-oy)/(lens-ox), parallelSlope=(axis-oy)/f;
@@ -62,17 +62,17 @@ export function drawOptics(c,setup,screenDistance,flags){
    ray(c,lens,oy,ix,iy,C.amber,2,[6,5]);ray(c,lens,axis,ix,iy,C.mint,2,[6,5]);
  }
  if(ix!==null && ix>45 && ix<940 && Number.isFinite(iy) && Math.abs(iy)<1200){
-  line(c,ix,axis,ix,iy,v.imageType==='real'?'#9cebc4':C.purple,5, [v.imageType==='virtual'?5:1]);
+  arrow(c,ix,axis,ix,iy,v.imageType==='real'?'#9cebc4':C.purple,5);
   text(c,v.imageType==='real'?'ẢNH THẬT':'ẢNH ẢO',ix,clamp(v.imageType==='real'?Math.max(iy+29,axis+72):iy+29,120,454),13,v.imageType==='real'?C.mint:C.purple,'center');
  }
  if(v.screenFocused && iy!==null){circle(c,sx,clamp(iy,178,405),13,'#d4fff1','#8bffd5');}
- grip(c,ox,oy,'KÉO VẬT');grip(c,sx,axis+21,'KÉO MÀN');
+ grip(c,ox,oy,'KÉO VẬT');grip(c,sx,axis+112,'KÉO MÀN',{dx:30,dy:4,align:'left'});
  const d=v.imageDistance;
  const type=d===null?'Ảnh ở vô cực':d>0?'Ảnh thật, ngược chiều':'Ảnh ảo, cùng chiều';
  pill(c,type,34,99, d===null?'#4e4559':d>0?'#1a4d4a':'#453653');
  text(c,d===null?'d′ = ∞':`d′ = ${vi(d*100,1)} cm`,40,160,22,C.mint);
  text(c,v.screenFocused?'✓ Màn đang đúng vị trí ảnh thật':d!==null&&d<0?'Ảnh ảo: không hứng được trên màn':'Hãy kéo màn tới vị trí ảnh để lấy nét',40,200,16,C.sub);
- return {state:v,handles:[{id:'lens-object',x:ox,y:oy,r:49},{id:'lens-screen',x:sx,y:axis+21,r:49}],telemetry:[['KHOẢNG CÁCH VẬT',`${vi(setup.objectDistance,2)} m`],['KHOẢNG CÁCH ẢNH',d===null?'Vô cực':`${vi(d,3)} m`],['MÀN HỨNG',v.screenFocused?'Đã lấy nét':`${vi(screenDistance,2)} m`]]};
+ return {state:v,handles:[{id:'lens-object',x:ox,y:oy,r:49},{id:'lens-screen',x:sx,y:axis+112,r:49}],telemetry:[['KHOẢNG CÁCH VẬT',`${vi(setup.objectDistance,2)} m`],['KHOẢNG CÁCH ẢNH',d===null?'Vô cực':`${vi(d,3)} m`],['MÀN HỨNG',v.screenFocused?'Đã lấy nét':`${vi(screenDistance,2)} m`]]};
 }
 const mapX=x=>125+710*x/ROPE_LENGTH;
 export function drawWave(c,experimentId,setup,time,probe,flags){

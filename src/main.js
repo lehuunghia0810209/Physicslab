@@ -14,6 +14,7 @@ import './styles/remake-r4-ux.css';
 import './styles/depth-2-5.css';
 import './styles/presentation.css';
 import './styles/phone-stage.css';
+import './styles/phone-compact.css';
 import { shell } from './app/shell.js';
 import { installQuickSearch } from './app/quick-search.js';
 import { installVectorNotation } from './app/vector-notation.js';

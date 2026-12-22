@@ -1,4 +1,5 @@
 import { installPhoneStage } from '../app/phone-stage.js';
+import { formatReading, formatUncertainty } from '../core/format-reading.js';
 import '../styles/lab.css';
 import { icon } from '../app/icons.js';
 import { EQUIPMENT_CATALOG, getEquipment, measureWithInstrument } from '../core/equipment.js';
@@ -161,7 +162,8 @@ export function mount(main, context = {}) {
     main.querySelector('#generic-x-heading').textContent = `${experiment.xLabel} (đã đo)`;
     main.querySelector('#generic-y-heading').textContent = `${experiment.yLabel} (đã đo)`;
     main.querySelector('#generic-table-summary').textContent = rows.length ? `${rows.length} phép đo đã lưu cục bộ · tối thiểu 3 phép đo để hoàn tất báo cáo.` : 'Chưa ghi phép đo.';
-    main.querySelector('#generic-table-body').innerHTML = rows.length ? rows.map((row, index) => `<tr><td>${index + 1}</td><td>${row.readings.measuredX}</td><td>${row.readings.measuredY}</td><td>±${row.uncertainties.x} ${row.xUnit}</td><td>±${row.uncertainties.y} ${row.yUnit}</td><td>${getEquipment(row.instruments.xId).shortLabel} · ${getEquipment(row.instruments.yId).shortLabel}</td></tr>`).join('') : '<tr><td colspan="6" class="empty-cell">Chưa có phép đo trong thí nghiệm này.</td></tr>';
+    if (experiment.signNote) main.querySelector('#generic-table-summary').append(` ${experiment.signNote}`);
+    main.querySelector('#generic-table-body').innerHTML = rows.length ? rows.map((row, index) => `<tr><td>${index + 1}</td><td>${formatReading(row.readings.measuredX, row.uncertainties.x)}</td><td>${formatReading(row.readings.measuredY, row.uncertainties.y)}</td><td>±${formatUncertainty(row.uncertainties.x)} ${row.xUnit}</td><td>±${formatUncertainty(row.uncertainties.y)} ${row.yUnit}</td><td>${getEquipment(row.instruments.xId).shortLabel} · ${getEquipment(row.instruments.yId).shortLabel}</td></tr>`).join('') : '<tr><td colspan="6" class="empty-cell">Chưa có phép đo trong thí nghiệm này.</td></tr>';
     const ready = rows.length > 0;
     main.querySelector('#generic-export').disabled = !ready;
     main.querySelector('#generic-report').disabled = rows.length < 2;

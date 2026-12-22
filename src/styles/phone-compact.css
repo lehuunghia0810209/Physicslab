@@ -1,0 +1,13 @@
+/* Phones: the first screen shows content, not the introduction to the content. */
+@media (max-width: 599px) {
+  #main > .page-heading { margin: 0 0 12px; gap: 10px; }
+  #main > .page-heading .eyebrow, #main > .page-heading .version-pill { display: none; }
+  #main > .page-heading h1 { font-size: 22px; line-height: 1.25; }
+  #main > .page-heading h1 + p { margin-top: 4px; font-size: 13px; line-height: 1.45; }
+  #main .mobile-break { display: none; }
+
+  /* 3D Explorer: the model first, then the view switches. */
+  .explorer3d-stage { display: flex; flex-direction: column; min-width: 0; }
+  .explorer3d-stage > :is(.explorer3d-view-presets, .explorer3d-layer-toggles, .explorer3d-experiments) { order: 1; margin-top: 10px; }
+  .explorer3d-stage > :is(.explorer3d-equation, .simulation-measurement-actions) { order: 2; }
+}

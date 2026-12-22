@@ -46,7 +46,8 @@ export function opticalBench(setup, screenDistance = 0.15) {
   const scale = 520;
   const lensX = 495, axisY = 285;
   const objectX = lensX - d * scale;
-  const objectHeightPx = clamp(setup.objectHeight * scale, 18, 105); // symbol enhanced for visibility
+  // Heights are drawn 2.5 times taller than lengths so A′B′ can be seen; h′/h and every ray intersection are unchanged.
+  const objectHeightPx = clamp(setup.objectHeight * scale * 2.5, 36, 130);
   const imageX = di === null ? null : lensX + di * scale;
   const imageHeightPx = di === null ? null : -objectHeightPx * di / d;
   const screenX = clamp(lensX + screenDistance * scale, lensX + 16, 929);

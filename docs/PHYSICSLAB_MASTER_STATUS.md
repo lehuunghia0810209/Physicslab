@@ -93,3 +93,11 @@ Claude là lead developer; Antigravity Balanced/High được trực tiếp vi�
 Đợt 1: Anti High — ảnh cách đều thời gian, thước mét, mũi tên v cho bàn Newton/Ma sát (`motionCues`, `tests/lab-motion-cues.test.js`). Anti Balanced — bố cục bàn thí nghiệm trên điện thoại (`lab-1-5.css`). Claude — thấu kính (nhãn, d′ theo cm), dấu phẩy thập phân ở `lab-16-scenes.js`, tiêu đề ô số đo, tích hợp và QA. Đợt này đóng mục 3 (chuyển động khó thấy) trong bảng ưu tiên.
 
 Đợt 2 (`0910596`): Anti High — mũi tên v, a ở bàn Lò xo (`springCues`, `tests/lab-spring-cues.test.js`). Anti Balanced — bỏ tiêu đề lặp và nhãn phiên bản ở các bàn `lab16`, gọn trên điện thoại. Đóng mục 4 (tiêu đề đôi) trong bảng ưu tiên. Gate 389/389, 76 PASS. Còn mở: mục 2 (thuật ngữ, số lẻ, dấu ma sát ở bảng số đo).
+
+## Đợt 3 (2026-12-22): toàn bộ mô phỏng, thư viện, màn hình đầu
+
+- Anti Balanced viết: thư viện mô phỏng (`library.js`, `library.css`): hình theo hiện tượng, nhóm theo chủ đề, thẻ ngang trên điện thoại.
+- Anti High viết: 7 cảnh mô phỏng (va chạm, công–động năng, lò xo, mặt phẳng nghiêng, thấu kính, Newton, ma sát), các `scene-layout.js` và 3 tệp test `tests/sim-*.test.js`.
+- Claude viết: đầu trang gọn và thứ tự cảnh/nút trên điện thoại (`sim-compact.css`, `phone-compact.css`), bảng số đo theo độ không đảm bảo (`format-reading.js`), giải thích dấu âm ở bàn Ma sát, vật/ảnh bàn Thấu kính cao hơn (tỉ lệ dọc 2,5, có ghi trên cảnh), sửa lỗi của đợt Anti (chữ Động lượng bị viền đè; `top !important` làm lò xo lệch ray), hàng thẻ chủ đề một nhóm trên máy tính.
+- Kiểm: `npm run check:release` EXIT 0 (398/398, 76 PASS) trên cây gộp; 15/15 Lab máy tính và điện thoại 0 lỗi; `git diff --check` sạch. Các commit trung gian không chạy gate riêng. `/verify` (gstack-checks) không chạy: repo chưa được tin cậy.
+- Còn mở: nhãn khối lượng bị mũi tên lực cắt qua (Newton, mặt phẳng nghiêng); 6 mô phỏng còn lại (ném xiên, sóng, mạch điện, điện trường, từ trường, khí) mới sửa bố cục, chưa nâng đồ hoạ; Teacher Studio và trình chiếu chưa rà lại bằng mắt; Blender chưa dùng; chưa kiểm thiết bị thật, Safari, Firefox; chưa đối chiếu SGK gốc.
