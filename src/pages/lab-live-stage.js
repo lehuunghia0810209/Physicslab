@@ -146,12 +146,30 @@ function drawProjectile(c,s,t){
  pill(c,42,109,`Góc phóng = ${fmt(s.angle)}°`);pill(c,42,152,`Tầm xa = ${fmt(model.range)} m`);
  label(c,18,394,'MÁY PHÓNG',palette.muted,15);handle(c,benchHandlePoint('projectile-motion',s));
 }
+/** On-screen body position and signed velocity/acceleration arrow cues for the spring bench. */
+export function springCues(model,t,{x0=400,ppm=140,maxPx=100,minPx=4}={}){
+ const duration=model.duration||0,time=duration?((Number(t)||0)%duration+duration)%duration:0;
+ const state=model.at(time),A=model.parameters.amplitude,w=model.angularFrequency;
+ const vMax=A*w,aMax=A*w*w;
+ const px=(val,max)=>{const len=max>0?(val/max)*maxPx:0;return Math.abs(len)<minPx?0:len;};
+ const velocityPx=px(state.velocity,vMax),accelerationPx=px(state.acceleration,aMax);
+ return {x0,massX:x0+state.position*ppm,time,state,vMax,aMax,velocityPx,accelerationPx,velocityDir:Math.sign(velocityPx),accelerationDir:Math.sign(accelerationPx)};
+}
 function drawSpring(c,s,t){
- const model=createOscillation(s);const x=model.at(t%model.duration).position;const massX=400+x*140;
+ const model=createOscillation(s),cue=springCues(model,t),{massX,state:{position:x}}=cue;
  line(c,120,274,120,367,'#a5b8c6',16);line(c,120,320,800,320,'#5b798a',3,[5,7]);
  spring(c,150,massX-62,320);cart(c,massX,316,`${fmt(s.mass)} kg`,palette.orange);
- line(c,400,221,400,408,palette.blue,2,[6,6]);pill(c,45,115,`x = ${fmt(x)} m`);pill(c,45,157,`T = ${fmt(model.period)} s`);
- label(c,425,421,'VỊ TRÍ CÂN BẰNG',palette.muted,15);handle(c,benchHandlePoint('spring-oscillation',s));
+ line(c,400,221,400,422,palette.blue,2,[6,6]);pill(c,45,115,`x = ${fmt(x)} m`);pill(c,45,157,`T = ${fmt(model.period)} s`);
+ const dropY=cue.accelerationPx?408:cue.velocityPx?374:0;
+ if(dropY)line(c,massX,353,massX,dropY,palette.muted,1.5,[3,4]);
+ const vec=(px,dir,y,name,color)=>{if(!px)return;const tip=massX+px;circle(c,massX,y,3.5,color);arrow(c,massX,y,tip,y,color,4);label(c,tip+dir*10,y+5,name,color,15,dir>0?'left':'right');};
+ vec(cue.velocityPx,cue.velocityDir,374,'v',palette.blue);
+ vec(cue.accelerationPx,cue.accelerationDir,408,'a',palette.gold);
+ circle(c,400,408,4,palette.gold,'#0d2433');
+ for(const d of [-1,1]){const tx=400+d*8,sx=400+d*24;line(c,sx,432,tx,432,palette.gold,2);line(c,tx,432,tx+d*6,428,palette.gold,2);line(c,tx,432,tx+d*6,436,palette.gold,2);}
+ circle(c,400,432,3.5,palette.blue,'#0d2433');
+ label(c,400,452,'VỊ TRÍ CÂN BẰNG (O)',palette.muted,14,'center');label(c,400,470,'a luôn hướng về O',palette.gold,13,'center');
+ handle(c,benchHandlePoint('spring-oscillation',s));
 }
 function drawWaves(c,id,s,t){
  const isSpeed=id==='wave-speed',freq=s.frequency,wave=waveLength(s);

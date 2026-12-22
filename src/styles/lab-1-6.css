@@ -1,10 +1,5 @@
 /* PhysicsLab 1.6 — Real experimental benches. The apparatus dominates the workspace. */
 .lab16-workbench{display:grid;gap:14px;max-width:1200px;margin:16px auto 22px;min-width:0;color:var(--ink)}
-.lab16-head{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:5px 2px}
-.lab16-head h3{font-size:clamp(19px,2.2vw,27px);line-height:1.25;margin:3px 0 7px}
-.lab16-head p{margin:0;font-size:14px;line-height:1.6;color:var(--muted);max-width:760px}
-.lab16-eyebrow{font-weight:800;letter-spacing:.09em;font-size:11px;color:var(--primary)}
-.lab16-label-tag{flex:none;background:color-mix(in srgb,var(--primary) 12%,var(--surface-alt));border-radius:999px;border:1px solid var(--line);padding:8px 12px;font-size:11px;font-weight:800}
 .lab16-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface-alt)}
 .lab16-controls,.lab16-run{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lab16-controls{flex:1;min-width:0}
@@ -13,7 +8,7 @@
 .lab16-chip:hover{border-color:var(--primary)}
 .lab16-chip.lab16-accent{background:color-mix(in srgb,var(--primary) 13%,var(--surface));border-color:var(--primary)}
 .lab16-toggle input{accent-color:var(--primary);width:17px;height:17px}
-.lab16-label select{min-height:30px;min-width:98px;border:0;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.lab16-label select{min-height:44px;min-width:98px;border:0;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
 .lab16-run .button{min-height:44px;font-size:14px;padding:9px 15px}
 .lab16-run [aria-pressed=true]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 15%,var(--surface))}
 .lab16-frame{position:relative;min-width:0;background:#0c2533;border-radius:20px;overflow:hidden;border:1px solid #385866;box-shadow:0 15px 35px rgba(5,22,30,.12)}
@@ -35,7 +30,7 @@
 .lab16-science{border:1px solid var(--line);border-radius:13px;padding:6px 16px;background:var(--surface-alt)}
 .lab16-science summary{cursor:pointer;padding:11px 2px;font-size:14px;font-weight:800}.lab16-science p{font-size:14px;line-height:1.7;margin:2px 0 13px}
 .lab16-a11y{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
-@media(max-width:930px){.lab16-education{grid-template-columns:1fr}.lab16-head{flex-wrap:wrap}}
+@media(max-width:930px){.lab16-education{grid-template-columns:1fr}}
 @media(max-width:600px){.lab16-bar{padding:9px}.lab16-controls,.lab16-run{width:100%}.lab16-run .button{flex:1}.lab16-chip{flex:1;justify-content:center}.lab16-status-chip{position:static;max-width:100%;border-radius:0}.lab16-meters{grid-template-columns:1fr 1fr}.lab16-meters>div:last-child{grid-column:1/-1}.lab16-meters strong{font-size:21px}.lab16-education section{padding:14px}.lab16-frame{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.lab16-frame,.lab16-chip{transition:none}}
 
@@ -45,3 +40,4 @@
 .lab16-stage-scroller canvas{width:100%;max-width:100%}
 .lab16-mobile-hint{display:none}
 @media(max-width:600px){.lab16-controls .lab16-chip{flex:0 1 auto;min-width:98px}.lab16-stage-scroller canvas{width:760px;max-width:none}.lab16-mobile-hint{display:block;font-size:12px;line-height:1.6;color:var(--muted);margin:0 4px}.lab16-frame .lab16-status-chip{position:sticky;bottom:0;right:auto;top:auto;max-width:none}.lab16-meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.lab16-workbench{gap:10px;margin:10px auto 14px}.lab16-bar{padding:8px;gap:8px;border-radius:12px}.lab16-controls,.lab16-run{gap:6px}.lab16-chip,.lab16-label{min-height:44px;padding:6px 10px;font-size:12px;border-radius:10px}.lab16-label{flex:1 1 auto;justify-content:space-between;padding:0 10px}.lab16-label select{min-height:44px;min-width:88px}.lab16-run .button{min-height:44px;padding:8px 10px;font-size:13px}.lab16-frame{border-radius:12px}.lab16-status-chip{padding:6px 10px;font-size:11px}.lab16-meters{gap:8px}.lab16-meters>div{padding:10px 12px;gap:4px;border-radius:10px}.lab16-meters small{font-size:11px}.lab16-meters strong{font-size:18px}.lab16-education{gap:8px}.lab16-education section{padding:12px;border-radius:12px}.lab16-education h4{font-size:15px;margin:0 0 6px}.lab16-education li,.lab16-education p{font-size:13px;line-height:1.5}.lab16-education button{min-height:44px;width:100%}.lab16-science{padding:4px 12px;border-radius:10px}.lab16-science summary{min-height:44px;display:flex;align-items:center;padding:8px 2px;font-size:13px}.lab16-a11y{font-size:11px}}
