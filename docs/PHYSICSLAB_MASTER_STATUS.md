@@ -1,12 +1,23 @@
 # PhysicsLab — Master Status (2026-12-23)
 
-**Trạng thái hiện tại: Digital Science Atelier (2026-12-23), được phép phát hành lên `main`.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
+**Trạng thái hiện tại: Digital Science Atelier (2026-12-23), đã phát hành lên production.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
 
 ## Digital Science Atelier (2026-12-23)
 
 Chỉ thị "Creative Revolution" của chủ dự án: làm lại nhận diện, giao diện và toàn bộ cảnh; được phép push `main` khi hoàn tất và qua cổng kiểm tra. Ngôn ngữ thiết kế: [`DESIGN.md`](DESIGN.md). Commit chính: `57d2bd7`, tiếp theo là commit chứa mục này.
 
 Ảnh: [`visual-revolution/evidence/atelier/`](visual-revolution/evidence/atelier/) (trước/sau, máy tính, điện thoại giả lập, sáng, tối, đang chạy).
+
+### Phát hành
+
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/ |
+| Commit production | `ebe0904` (tag local `atelier-20261223`), `main` tiến thẳng từ `369773e`, không force push |
+| Deployment Cloudflare Pages | `778ef83f-dd65-47d0-8f4c-ec3ca0864c4c`, success |
+| Kiểm tra trước khi push | `npm run check:release`: 425/425 unit test, 76 mục PASS, exit 0 |
+| Kiểm tra production | 36 route ở 1366 và 390 px (72/72) có nội dung và không tràn ngang; chạy bàn Newton; phép đo còn sau khi tải lại; không có Service Worker |
+| Quay lui | Cloudflare Pages → Deployments → bản của `369773e` → Rollback; hoặc `git revert --no-edit 369773e..ebe0904` rồi push `main` |
 
 ### Thay đổi
 
