@@ -83,4 +83,11 @@ Phần đứng yên của bàn thí nghiệm chỉ vẽ một lần rồi giữ 
 
 ## Phát hành
 
-Kết quả phát hành được ghi ở đây sau khi kiểm tra production.
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/ |
+| Commit production | `1814cbe` (tag local `signature-20261223`), `main` tiến thẳng từ `ebe0904`, không force push |
+| Deployment Cloudflare Pages | `030eeee4-6c6b-4ca4-917f-3492860f8a60`, success |
+| Kiểm tra trước khi push | `npm run check:release`: 427/427 unit test, 76 mục PASS, exit 0. Sau đó chỉ xóa hai khoảng trắng cuối dòng và chạy lại `npm run check`: PASS |
+| Kiểm tra production | 36 route ở 1366 và 390 px (72/72); 120 ảnh dụng cụ và ảnh thẻ khớp từng byte với bản local; không có Service Worker |
+| Quay lui | Cloudflare Pages → Deployments → bản của `ebe0904` → Rollback; hoặc `git revert --no-edit ebe0904..1814cbe` rồi push `main`. Tag local: `rollback-before-signature` |

@@ -1,12 +1,19 @@
 # PhysicsLab — Master Status (2026-12-23)
 
-**Trạng thái hiện tại: Signature Edition (2026-12-23).** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
+**Trạng thái hiện tại: Signature Edition (2026-12-23), đã phát hành lên production.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
 
 ## Signature Edition (2026-12-23)
 
 Báo cáo đầy đủ, ảnh trước và sau, hiệu năng: [`PHYSICSLAB_SIGNATURE_EDITION.md`](PHYSICSLAB_SIGNATURE_EDITION.md).
 
-Kết quả phát hành được ghi ở đây sau khi kiểm tra production.
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/ |
+| Commit production | `1814cbe` (tag local `signature-20261223`), `main` tiến thẳng từ `ebe0904`, không force push |
+| Deployment Cloudflare Pages | `030eeee4-6c6b-4ca4-917f-3492860f8a60`, success |
+| Kiểm tra trước khi push | `npm run check:release`: 427/427 unit test, 76 mục PASS, exit 0. Sau đó chỉ xóa hai khoảng trắng cuối dòng và chạy lại `npm run check`: PASS |
+| Kiểm tra production | 36 route ở 1366 và 390 px (72/72); 120 ảnh dụng cụ và ảnh thẻ khớp từng byte với bản local; không có Service Worker |
+| Quay lui | Cloudflare Pages → Deployments → bản của `ebe0904` → Rollback; hoặc `git revert --no-edit ebe0904..1814cbe` rồi push `main`. Tag local: `rollback-before-signature` |
 
 Còn mở: thử trên điện thoại, Safari, máy chiếu và trình đọc màn hình thật; học sinh dùng thử; đối chiếu SGK gốc. Bốn mô phỏng (điện trường, từ trường, mạch điện, khí) mới chỉ đổi dụng cụ, chưa vẽ lại. Mô phỏng va chạm chậm hơn bản trước khoảng 4 ms mỗi khung khi giả lập máy yếu.
 
