@@ -1,0 +1,38 @@
+/* Simple pendulum on a lab frame, same quiet wall and floor as the other mechanics scenes */
+.pendulum-visual.physics-stage {
+  --scene-halo: #eef1f0; --pd-wall-top: #e8ecea; --pd-wall-bot: #f2f4f3; --pd-floor: #dfe4e2; --pd-floor-line: #bec7c3; --pd-string: #3b4442; --pd-angle: #9e6208;
+  display: block; min-height: 0; margin: 12px 0; padding: 0; overflow: clip;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--pd-wall-top), var(--pd-wall-bot)) !important;
+}
+body[data-theme='dark'] .pendulum-visual.physics-stage {
+  --scene-halo: #1d2221; --pd-wall-top: #181d1c; --pd-wall-bot: #202625; --pd-floor: #151918; --pd-floor-line: #343d3a; --pd-string: #d3dad7; --pd-angle: #f0b36b;
+}
+.pendulum-visual.physics-stage::before { content: none; display: none; }
+#pendulum-scene { display: block; width: 100%; height: auto; min-height: 240px; max-height: 540px; touch-action: pan-y; }
+#pendulum-scene text { font-family: var(--font); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--scene-halo); stroke-width: 3px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.pd-floor { fill: var(--pd-floor); }
+.pd-floor-line { stroke: var(--pd-floor-line); stroke-width: 1.2; }
+.pd-clamp, .pd-pivot { fill: var(--pve-apparatus); }
+.pd-dial { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+#pendulum-scene :is(.pd-dial-text, .pd-height-text) { fill: var(--muted); font-size: 12px; }
+.pd-rest { stroke: var(--line-strong); stroke-dasharray: 4 5; }
+.pd-swing { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.pd-arc { fill: none; stroke: var(--pd-angle); stroke-width: 2.2; }
+#pendulum-scene .pd-angle { fill: var(--pd-angle); font-size: 15px; font-weight: 600; }
+.pd-height { fill: none; stroke: var(--muted); stroke-width: 1.1; }
+.pd-string { stroke: var(--pd-string); stroke-width: 1.8; }
+.pd-ghost { fill: none; stroke: var(--pve-field); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.pd-hit { fill: transparent; cursor: grab; touch-action: none; }
+.pd-hit:active { cursor: grabbing; }
+.pd-hit:focus-visible { outline: none; stroke: var(--primary); stroke-width: 2.5; }
+.is-weight { --pd-force: var(--pve-field); }
+.is-tension { --pd-force: var(--pve-measurement); }
+.is-restoring { --pd-force: var(--pve-force); }
+.is-drag { --pd-force: var(--pve-friction); }
+.pd-vec { stroke: var(--pd-force); stroke-width: 2.6; stroke-linecap: round; }
+.pd-head { fill: var(--pd-force); }
+#pendulum-scene .pd-label { fill: var(--pd-force); font-family: var(--font-science); font-size: 15px; font-style: italic; font-weight: 600; }
+.pd-toggles { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.pd-toggles label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.pd-energy [hidden] { display: none; }

@@ -33,6 +33,6 @@ test('PhysicsLab 2.5 is online-only: no manifest link, no worker registration, n
  assert.match(main,/retireServiceWorker\(/);
 });
 
-test('All 13 simulation identifiers remain available for the learning and classroom routes',()=>{
- assert.equal(SimulationRegistry.all().filter(item=>item.status==='available').length,13);
+test('All 14 simulation identifiers remain available for the learning and classroom routes',()=>{
+ assert.equal(SimulationRegistry.all().filter(item=>item.status==='available').length,14);
 });

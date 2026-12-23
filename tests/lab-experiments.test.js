@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { LAB_EXPERIMENTS, defaultLabSetup, getLabExperiment, measureLabExperiment } from '../src/core/lab-experiments.js';
 
 test('Reusable lab catalog covers mechanics, circuits, waves, optics, and thermal physics', () => {
-  assert.equal(LAB_EXPERIMENTS.length, 15);
+  assert.equal(LAB_EXPERIMENTS.length, 16);
   assert.deepEqual(new Set(LAB_EXPERIMENTS.map(experiment => experiment.id)), new Set([
     'newton-second-law', 'hooke-law', 'ohms-law', 'wave-speed', 'thin-lens', 'gas-law',
     'friction', 'work-energy', 'momentum-collision', 'spring-oscillation',
-    'wave-interference', 'lorentz-force', 'electromagnetic-induction', 'projectile-motion', 'inclined-plane'
+    'wave-interference', 'lorentz-force', 'electromagnetic-induction', 'projectile-motion', 'inclined-plane', 'archimedes'
   ]));
   for (const experiment of LAB_EXPERIMENTS) {
     const reading = measureLabExperiment(experiment.id, defaultLabSetup(experiment.id));

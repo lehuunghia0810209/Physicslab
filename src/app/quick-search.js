@@ -6,7 +6,8 @@ const destinations = [
   { id: 'learning', label: 'Học tập tương tác', detail: 'Bài học, câu hỏi và tiến độ', icon: 'book' },
   { id: 'lab', label: 'Phòng thí nghiệm', detail: 'Dụng cụ, phép đo và báo cáo', icon: 'lab' },
   { id: 'tools', label: 'Công cụ Vật lý', detail: 'Máy tính, đơn vị và dữ liệu đo', icon: 'tools' },
-  { id: 'explorer3d', label: 'Khám phá 3D', detail: 'Quan sát chuyển động trong không gian', icon: 'orbit' }
+  { id: 'explorer3d', label: 'Khám phá 3D', detail: 'Quan sát chuyển động trong không gian', icon: 'orbit' },
+  { id: 'worksheet', label: 'Soạn phiếu học tập', detail: 'Chọn câu hỏi, in phiếu hoặc chiếu từng câu', icon: 'book' }
 ];
 
 export function normalizeSearch(text) {

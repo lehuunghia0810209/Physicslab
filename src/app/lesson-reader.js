@@ -1,5 +1,6 @@
 import { cardPicture, escapeHtml } from './icons.js';
 import { mountLessonAssessment } from './lesson-assessment.js';
+import { tasksForLesson } from '../data/learning/lesson-tasks.js';
 import { installLessonNoteAutosave } from '../core/note-autosave.js';
 
 const list = items => `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
@@ -10,17 +11,17 @@ export function mountLessonReader(root, { content, questions, progress, store })
     return;
   }
 
+  const tasks = tasksForLesson(content.id);
+  const taskLink = ({ type, id, task, look }) => `<a class="lesson-media-link" href="#/${type === 'lab' ? 'lab' : 'simulation'}/${escapeHtml(id)}">${cardPicture(`/${type === 'lab' ? 'lab' : 'sim'}-cards/${escapeHtml(id)}`)}<span class="lesson-media-copy"><strong>${type === 'lab' ? 'Thí nghiệm' : 'Mô phỏng'}: ${escapeHtml(task)}</strong><small>Trả lời: ${escapeHtml(look)}</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`;
   const mediaLinks = [
-    content.experiment.simulationId
-      ? `<a class="lesson-media-link" href="#/simulation/${escapeHtml(content.experiment.simulationId)}">${cardPicture(`/sim-cards/${escapeHtml(content.experiment.simulationId)}`)}<span class="lesson-media-copy"><strong>Mở mô phỏng</strong><small>Thay đổi đại lượng và quan sát trực tiếp hiện tượng</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`
-      : '',
-    content.experiment.labId
-      ? `<a class="lesson-media-link" href="#/lab/${escapeHtml(content.experiment.labId)}">${cardPicture(`/lab-cards/${escapeHtml(content.experiment.labId)}`)}<span class="lesson-media-copy"><strong>Mở bàn thí nghiệm</strong><small>Đo đạc trực tiếp với dụng cụ thí nghiệm</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`
-      : '',
+    ...tasks.map(taskLink),
     content.experiment.stationUrl
       ? `<a class="lesson-media-link" href="${escapeHtml(content.experiment.stationUrl)}"><span class="lesson-media-copy"><strong>Mở trạm thực nghiệm</strong><small>Thực hành theo quy trình trạm</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`
       : ''
   ].filter(Boolean).join('');
+
+  // A suggestion, not a gate: every step stays open at any time.
+  const path = [['lesson-theory', 'Hiểu kiến thức'], tasks.some(x => x.type === 'simulation') && ['lesson-practice', 'Quan sát mô phỏng'], ['lesson-practice', tasks.some(x => x.type === 'lab') ? 'Thử nghiệm' : 'Làm hoạt động'], ['lesson-exercises', 'Làm bài và xem phản hồi'], ['lesson-summary', 'Tự tóm tắt']].filter(Boolean);
 
   root.innerHTML = `<article class="complete-lesson">
     <nav class="lesson-toc" aria-label="Mục lục bài học">
@@ -37,6 +38,9 @@ export function mountLessonReader(root, { content, questions, progress, store })
         <h2>${escapeHtml(content.title)}</h2>
         <p class="lesson-meta">Thời lượng dự kiến: khoảng ${content.duration} phút</p>
       </header>
+      <nav class="lesson-path" aria-label="Gợi ý cách học bài này">
+        <ol>${path.map(([anchor, label]) => `<li><button type="button" data-lesson-jump="${anchor}">${label}</button></li>`).join('')}</ol>
+      </nav>
       <section id="lesson-objectives">
         <h3>Mục tiêu và chuẩn bị</h3>
         ${list(content.objectives)}
@@ -108,11 +112,12 @@ export function mountLessonReader(root, { content, questions, progress, store })
     });
   };
 
-  tocButtons.forEach(button => button.addEventListener('click', () => {
-    const id = button.dataset.lessonAnchor;
+  const jump = id => {
     setActiveAnchor(id);
     root.querySelector('#' + id)?.scrollIntoView({ block: 'start', behavior: 'auto' });
-  }));
+  };
+  tocButtons.forEach(button => button.addEventListener('click', () => jump(button.dataset.lessonAnchor)));
+  root.querySelectorAll('[data-lesson-jump]').forEach(button => button.addEventListener('click', () => jump(button.dataset.lessonJump)));
 
   if (typeof IntersectionObserver === 'function') {
     const sections = tocButtons.map(b => root.querySelector('#' + b.dataset.lessonAnchor)).filter(Boolean);

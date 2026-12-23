@@ -25,6 +25,27 @@ function parseNumericResponse(value){
 }
 const normalizeUnit=unit=>String(unit).replace(/ohm|ôm/i,'Ω').replace(/[\s^·.*]+/g,'').replace(/²/g,'2').replace(/³/g,'3');
 export function parseNumericAnswer(value){return parseNumericResponse(value).value;}
+// "15 cm" is a right answer to a question asked in metres. Only plain SI units take a prefix here; compound units must match.
+const PREFIXES={n:1e-9,'μ':1e-6,'µ':1e-6,u:1e-6,m:1e-3,c:1e-2,k:1e3,M:1e6};
+const PLAIN_UNITS=new Set(['m','s','N','J','W','V','A','Pa','g','Hz','F','C','Ω','eV','T','Bq','L','Wb']);
+const splitUnit=unit=>PLAIN_UNITS.has(unit)?[1,unit]:PREFIXES[unit[0]]&&PLAIN_UNITS.has(unit.slice(1))?[PREFIXES[unit[0]],unit.slice(1)]:[1,unit];
+/** Factor that turns a number written in `from` into the unit `to`; null when the units measure different things. */
+function unitFactor(from,to){
+ const [a,x]=splitUnit(normalizeUnit(from)),[b,y]=splitUnit(normalizeUnit(to));
+ return x===y?a/b:null;
+}
+function numericReason(q,value,factor,correct){
+ if(correct)return '';
+ if(!Number.isFinite(value))return 'Chưa đọc được số. Hãy nhập một số, có thể kèm đơn vị, ví dụ 0,05 hoặc 3,3×10^-19.';
+ if(factor===null)return `Đơn vị chưa phù hợp: câu này cần đáp án theo ${q.unit}.`;
+ const x=value*factor,ratio=x/q.answer;
+ if(!Number.isFinite(ratio)||!ratio)return '';
+ if(Math.abs(ratio+1)<.01)return 'Độ lớn đúng nhưng sai dấu. Xem lại chiều dương hoặc quy ước dấu.';
+ const power=Math.log10(Math.abs(ratio)),shift=Math.round(power);
+ if(ratio>0&&shift&&Math.abs(power-shift)<.004)return `Các chữ số đúng nhưng kết quả ${shift>0?'lớn':'nhỏ'} hơn 10${Math.abs(shift)>1?'^'+Math.abs(shift):''} lần. Kiểm tra phép đổi đơn vị hoặc số mũ.`;
+ if(Math.abs(ratio-1)<.03)return 'Rất gần đáp án. Kiểm tra lại cách làm tròn.';
+ return '';
+}
 
 export function questionVersions(questions){return Object.fromEntries(questions.map(q=>[q.id,q.version??1]));}
 export function attemptMatchesQuestions(attempt,questions){
@@ -62,10 +83,11 @@ export function scoreQuestion(q,response){
  }
  if(q.type==='numeric'){
   const {value,values,unit}=parseNumericResponse(response),absolute=q.tolerance?.absolute??0,relative=(q.tolerance?.relative??0)*Math.abs(q.answer);
-  const close=x=>Math.abs(x-q.answer)<=Math.max(absolute,relative)+4*Number.EPSILON*Math.max(Math.abs(q.answer),Math.abs(x));
-  const correct=(!unit||normalizeUnit(unit)===normalizeUnit(q.unit))&&values.some(close);
-  return {correct,score:correct?100:0,value,explanation:q.explanation};
+  const factor=unit?unitFactor(unit,q.unit):1;
+  const close=raw=>{const x=raw*factor;return Math.abs(x-q.answer)<=Math.max(absolute,relative)+4*Number.EPSILON*Math.max(Math.abs(q.answer),Math.abs(x));};
+  const correct=factor!==null&&values.some(close);
+  return {correct,score:correct?100:0,value,reason:numericReason(q,value,factor,correct),explanation:q.explanation};
  }
  const correct=q.accepted.some(answer=>normalizeLearningAnswer(answer)===normalizeLearningAnswer(response));
- return {correct,score:correct?100:0,explanation:q.explanation};
+ return {correct,score:correct?100:0,explanation:q.explanation,...(!correct&&{reason:`Đáp án được chấp nhận: ${q.accepted[0]}.`})};
 }

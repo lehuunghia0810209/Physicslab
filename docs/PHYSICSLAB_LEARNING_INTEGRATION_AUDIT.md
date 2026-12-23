@@ -145,6 +145,16 @@ Nguồn:
 1. Quyết định 764/QĐ-BGDĐT ngày 8/3/2024. Đọc qua bài tường thuật trên luatvietnam.vn và hoatieu.vn, chưa đọc bản gốc: môn Vật lí có Phần I 18 câu 4 phương án, Phần II 4 câu Đúng/Sai 4 ý, Phần III 6 câu trả lời ngắn.
 2. Bản chép Thông tư 32/2018/TT-BGDĐT do [một trường THPT đăng](https://locthanhbaoloc.lamdong.edu.vn/home/uploads/news/2024_08/thong-tu-32.docx). Đã tìm trong phần môn Vật lí. Chưa đối chiếu sách giáo khoa.
 
+## 6a. Bản cuối (2026-12-23)
+
+Số liệu ở mục 3 là của đợt trước. Hiện có 321 câu: 110 câu bốn phương án, 60 đúng/sai, 102 số, 49 trả lời ngắn; nhận biết 96, thông hiểu 132, vận dụng 73, vận dụng cao 20.
+
+- 95 câu lựa chọn cũ được bổ sung đủ bốn phương án, giữ nguyên `id` và tăng `version`. Vấn đề "câu ba phương án" đã đóng.
+- 76 câu mới tự soạn (15 lựa chọn, 11 đúng/sai, 50 số), đáp án được tính lại trong `tests/new-questions.test.js`.
+- Cả 321 câu đã được trả lời sai rồi trả lời đúng trên giao diện thật ở 390 px: bộ chấm phản hồi đúng, điểm và ghi chú cũ còn nguyên.
+- Anti Balanced soát độc lập các câu mới và chỉ ra một đề có hai cách hiểu (`11-wavelength-q6`, "nhấp nhô 10 lần"); đã sửa thành "10 dao động toàn phần".
+- `10-forces-q1`, `11-damping-q2`, `11-lens-extension-q2`: INTERNAL VERIFIED — TEACHER REVIEW PENDING.
+
 ## 7. Giới hạn
 
 - Người rà là một mô hình AI, đọc và giải lại từng câu; không thay thế việc duyệt của giáo viên bộ môn.

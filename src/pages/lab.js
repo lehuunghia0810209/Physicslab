@@ -125,7 +125,7 @@ export function mount(main, context = {}) {
     });
   }
   function defaultsForEquipment(type) {
-    const defaults = { ruler: 'ruler-0.1mm', 'distance-tape': 'distance-tape-0.01m', 'force-sensor': 'force-sensor-0.01n', ammeter: 'ammeter-0.001a', voltmeter: 'voltmeter-0.01v', 'pressure-sensor': 'pressure-sensor-10pa', 'volume-sensor': 'volume-sensor-0.0001m3', thermometer: 'thermometer-0.1k', 'frequency-counter': 'frequency-counter-0.01hz', accelerometer: 'accelerometer-0.01ms2', 'velocity-sensor': 'velocity-sensor-0.01ms', 'energy-meter': 'energy-meter-0.01j', 'momentum-analyzer': 'momentum-analyzer-0.001kgms', 'magnetic-field-sensor': 'magnetic-field-sensor-0.001t', stopwatch: 'stopwatch-0.01s', balance: 'balance-0.001kg', protractor: 'protractor-1deg' };
+    const defaults = { ruler: 'ruler-0.1mm', 'distance-tape': 'distance-tape-0.01m', 'force-sensor': 'force-sensor-0.01n', ammeter: 'ammeter-0.001a', voltmeter: 'voltmeter-0.01v', 'pressure-sensor': 'pressure-sensor-10pa', 'volume-sensor': 'volume-sensor-0.0001m3', 'measuring-cylinder': 'measuring-cylinder-1cm3', thermometer: 'thermometer-0.1k', 'frequency-counter': 'frequency-counter-0.01hz', accelerometer: 'accelerometer-0.01ms2', 'velocity-sensor': 'velocity-sensor-0.01ms', 'energy-meter': 'energy-meter-0.01j', 'momentum-analyzer': 'momentum-analyzer-0.001kgms', 'magnetic-field-sensor': 'magnetic-field-sensor-0.001t', stopwatch: 'stopwatch-0.01s', balance: 'balance-0.001kg', protractor: 'protractor-1deg' };
     return defaults[type];
   }
   function renderRail(section, state, completeText) {

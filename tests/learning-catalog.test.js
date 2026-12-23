@@ -45,7 +45,7 @@ test('AUD-001: actual catalog template renders all lessons by selected class and
  const nodes=new Map(['#learning-search','#learning-topic','#learning-results','#learning-filter-count','#learning-filter-empty','#learning-reset'].map(id=>[id,node(id)]));
  const buttons=['10','11','12','all'].map(grade=>({dataset:{learningGrade:grade},setAttribute(){},addEventListener(event,handler){handlers.set(`grade:${grade}:${event}`,handler);}}));
  const main={innerHTML:'',querySelector:id=>nodes.get(id),querySelectorAll:selector=>selector==='[data-learning-grade]'?buttons:[]};
- mountLearningOverview(main,{catalog,legacy:lessons,learningStore:{get:()=>({attempts:{}})},progress:{get:()=>({sessions:{}}),session(){}}});
+ mountLearningOverview(main,{catalog,legacy:lessons,learningStore:{get:()=>({attempts:{},notes:{},practiceWrong:{}})},progress:{get:()=>({sessions:{}}),session(){}}});
  const count=()=>[...nodes.get('#learning-results').innerHTML.matchAll(/class="learning-home-card"/g)].length;
  assert.equal(count(),17);
  for(const [grade,n] of [['11',16],['12',16],['all',49]]){

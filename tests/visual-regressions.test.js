@@ -16,6 +16,6 @@ test('Hero equation wraps as HTML instead of SVG text at a fixed width', () => {
 });
 test('The original simulation registry and local progress data contract remain present', () => {
   const registry = file('../src/data/registry.js');
-  for (const id of ['projectile-motion','newton','inclined-plane','friction','work-energy','momentum-collision','spring-oscillation','wave-on-string','electric-circuits','electric-field','magnetic-field','lens','ideal-gas']) assert.ok(registry.includes(`id: '${id}'`), id);
+  for (const id of ['projectile-motion','newton','inclined-plane','friction','work-energy','momentum-collision','spring-oscillation','simple-pendulum','wave-on-string','electric-circuits','electric-field','magnetic-field','lens','ideal-gas']) assert.ok(registry.includes(`id: '${id}'`), id);
   assert.match(file('../src/core/progress.js'), /physicslab\.progress\.v1/);
 });

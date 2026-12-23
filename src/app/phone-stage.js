@@ -6,7 +6,7 @@
 import { unitsPerPixel } from './presentation-fit.js';
 
 const PHONE = '(max-width: 899px)';
-const SCENES = '#scene-container,#inclined-scene,#wave-scene,#field-stage,#em-scene,#optics-scene,#gas-scene';
+const SCENES = '#scene-container,#inclined-scene,#pendulum-scene,#wave-scene,#field-stage,#em-scene,#optics-scene,#gas-scene';
 
 export function installPhoneStage(main, signal) {
   const stage = main.querySelector(SCENES);

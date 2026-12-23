@@ -39,7 +39,7 @@ test('THPT map links to 49 complete, distinct lessons across 3 grades',()=>{
   assert.ok(lesson,`Missing complete lesson for ${item.id}`);
   assert.equal(lesson.grade,item.grade);
   assert.equal(lesson.topic,item.theme);
-  assert.equal(lesson.exercises.length,5);
+  assert.equal(lesson.exercises.length,QUESTION_BANK.filter(q=>q.lessonId===lesson.id).length);
   if(item.elective) assert.ok(['Chuyên đề tự chọn','Học liệu mở rộng'].includes(lesson.topic));
  }
  assert.equal(validateLessonContents(COMPLETE_LESSONS,QUESTION_BANK),true);
@@ -56,12 +56,12 @@ test('standing-wave lesson explains node cancellation and antinode reinforcement
  assert.match(explanation,/nút kề bụng cách nhau λ\/4/);
 });
 
-test('new lessons have 60 original worked examples and 150 lesson-linked exercises',()=>{
+test('new lessons have 60 original worked examples and 195 lesson-linked exercises',()=>{
  const added=COMPLETE_LESSONS.filter(x=>x.grade>=11&&!['wave-discovery','ideal-gas-discovery'].includes(x.id));
  const newBank=QUESTION_BANK.filter(q=>q.grade>=11&&!['wave-discovery','ideal-gas-discovery'].includes(q.lessonId));
  assert.equal(added.length,30);
  assert.equal(added.reduce((n,l)=>n+l.examples.length,0),60);
- assert.equal(newBank.length,150);
+ assert.equal(newBank.length,195);
  for(const lesson of added){
   assert.ok(lesson.theory.every(t=>t.paragraphs[0].length>=100),lesson.id);
   assert.ok(lesson.examples.every(e=>e.steps.length===3&&e.analysis.length>=10),lesson.id);

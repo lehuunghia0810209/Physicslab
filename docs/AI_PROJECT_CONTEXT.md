@@ -6,9 +6,9 @@
 
 PhysicsLab là web app Vật lý THPT độc lập, miễn phí và local-first bằng tiếng Việt. Ứng dụng hiện có:
 
-- 13 mô phỏng trong `src/data/registry.js`;
+- 14 mô phỏng trong `src/data/registry.js`;
 - 49 bài Learning hoàn chỉnh trong `src/data/learning/lesson-content.js` (17 lớp 10, 16 lớp 11, 16 lớp 12);
-- 15 cấu hình thí nghiệm trong `src/core/lab-experiments.js`;
+- 16 cấu hình thí nghiệm trong `src/core/lab-experiments.js`;
 - Virtual Laboratory, Experiment Studio, Student Notebook và Teacher Studio;
 - hai cảnh 3D Explorer dùng phép chiếu Canvas 2D từ state SI;
 - backup hợp nhất và khôi phục dữ liệu cục bộ; từ 2.5 chạy online-only (PWA/offline đã được retire an toàn);
@@ -44,7 +44,7 @@ Các page và mô phỏng đều dùng dynamic `import()`. Mỗi module export `
 
 ## 4. Simulation và physics pipeline
 
-`SimulationRegistry` là nguồn sự thật cho id, metadata, tham số, phép đo, phương trình và loader của 13 mô phỏng. Luồng chuẩn:
+`SimulationRegistry` là nguồn sự thật cho id, metadata, tham số, phép đo, phương trình và loader của 14 mô phỏng. Luồng chuẩn:
 
 `registry → dynamic simulation module → core physics model → engines/rendering → measurement/progress`
 
@@ -84,7 +84,8 @@ Bảng chuẩn: `docs/standards/PHYSICSLAB_KNTT_NOTATION_MATRIX.md`; kiểm toá
 
 - `src/data/thpt-program.js`: bản đồ chương trình/coverage, không phải toàn bộ nội dung.
 - `src/data/learning/lesson-content.js`: catalog canonical 49 Lesson Reader.
-- `src/data/learning/question-bank.js`: câu hỏi và metadata chấm điểm. `reviewed-questions.js`: 40 câu đổi nội dung ngày 2026-12-23, áp dụng sau cùng và tự tăng `version`.
+- `src/data/learning/question-bank.js`: câu hỏi và metadata chấm điểm. `reviewed-questions.js`: 40 câu đổi nội dung ngày 2026-12-23, tự tăng `version`. `four-option-questions.js`: 95 câu có đủ bốn phương án. `new-questions.js`: 76 câu mới. `explanation-review.js`: lời giải viết lại. `lesson-tasks.js`: nhiệm vụ gắn với mô phỏng và thí nghiệm. `review-status.js`: trạng thái kiểm duyệt; chưa có câu nào được giáo viên duyệt.
+- `src/pages/worksheet.js` (`#/worksheet`): phiếu bài tập, in PDF và chiếu từng câu.
 - `src/core/question-engine.js`, `revision-engine.js`, `lesson-filter.js`: validation, grading, ôn tập và lọc.
 - `src/core/learning-store.js` + `learning-session.js`: attempts/notes local-first.
 - `src/pages/learning.js` và `src/app/learning-*.js`: catalog, reader và flow tương tác.
@@ -97,7 +98,7 @@ Một lesson chỉ được quảng bá khi đạt content contract và mapping 
 
 ## 6. Laboratory và Experiment Studio
 
-`LAB_EXPERIMENTS` chứa 15 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại. Hình của 12 bàn canvas nằm ở `src/pages/benches/` (mỗi hiện tượng một cảnh). Ảnh thẻ chụp từ cảnh thật: `public/lab-cards/`, `public/sim-cards/`.
+`LAB_EXPERIMENTS` chứa 16 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại. Hình của 12 bàn canvas nằm ở `src/pages/benches/` (mỗi hiện tượng một cảnh). Ảnh thẻ chụp từ cảnh thật: `public/lab-cards/`, `public/sim-cards/`.
 
 `experiment-store.js` lưu tối đa 30 runs, 100 rows/run và 1 MB; dữ liệu được validate trước khi commit/import. `experiment-session.js` cung cấp store dùng trong phiên. Notebook chỉ dùng bằng chứng đo thật của đúng experiment; không trộn rows khác loại hoặc tự sinh số đo.
 
@@ -110,7 +111,8 @@ Một lesson chỉ được quảng bá khi đạt content contract và mapping 
 | Store | Key | Vai trò |
 | --- | --- | --- |
 | Progress | `physicslab.progress.v1` | visited, lesson progress, sessions, notebook tương thích cũ |
-| Learning | `physicslab.learning.v1` | attempts, notes và dữ liệu Learning 3.0 |
+| Learning | `physicslab.learning.v1` | attempts, notes, `history` (không bắt buộc) |
+| Circuit workbench | `physicslab.circuit-workbench.v1` | mạch đang lắp, bảng số đo, `task` (không bắt buộc) |
 | Experiments | `physicslab.experiments.v1` | drafts và các lần chạy Experiment Studio |
 
 Store bảo vệ dữ liệu JSON lỗi/khác version bằng cách khóa ghi hoặc giữ raw bytes thay vì silently reset. Multi-tab ghi theo snapshot để tránh overwrite không phát hiện. `src/core/unified-backup.js` dùng format `physicslab-unified-backup` version 2, giới hạn 5 MB, validate cả ba store trước khi mutate và rollback best-effort nếu ghi thất bại. Backup progress v1 cũ chỉ thay Progress, không xóa Learning/Experiments.
@@ -128,7 +130,7 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 
 ## 9a. Chế độ mô phỏng và Guided Lab (2.5)
 
-- `src/app/simulation-studio.js` thêm nút Khám phá/Phân tích cho cả 13 mô phỏng. Chế độ chỉ đổi class `sim-mode-explore` trên `main` (CSS trong `exploration-studio.css` ẩn graphs, data/equations, measurement panel, compare workspace); controls vẫn mounted nên tham số và state model được giữ. Mặc định Khám phá; lựa chọn lưu ở `physicslab.simulation-mode`.
+- `src/app/simulation-studio.js` thêm nút Khám phá/Phân tích cho cả 14 mô phỏng. Chế độ chỉ đổi class `sim-mode-explore` trên `main` (CSS trong `exploration-studio.css` ẩn graphs, data/equations, measurement panel, compare workspace); controls vẫn mounted nên tham số và state model được giữ. Mặc định Khám phá; lựa chọn lưu ở `physicslab.simulation-mode`.
 - Router truyền `returnHash` khi đi từ `#/learning/<id>` sang mô phỏng; studio hiện "← Quay lại bài học".
 - `src/core/lab-guide.js`: thanh gợi ý 3 bước Thử → Quan sát → Kết luận, tính từ bằng chứng thật (đã đổi thiết lập hoặc ghi số đo; ≥3 giá trị khác nhau; đã viết kết luận trong sổ tay hoặc xuất dữ liệu). Không bước nào khoá thao tác và không yêu cầu mở danh mục dụng cụ. Áp dụng cho bàn chung và Hooke, mạch điện, khí lí tưởng; chế độ Tự do ẩn thanh và mở toàn bộ thông số. Trạm thực hành chuyên sâu nằm trong `<details>` đóng mặc định, tự mở với `#/lab/advanced-*`. Link `#/lab/<id>` cuộn thẳng tới bàn.
 - Cảnh trên màn hình nhỏ và máy chiếu: `src/app/phone-stage.js` + `styles/phone-stage.css` (dưới 900 px: cảnh SVG rộng 660 px trong khung vuốt ngang, chữ tối thiểu 11 px, nút toàn cảnh; bàn canvas Lab vuốt ngang dưới 600 px) và `src/app/presentation-fit.js` + `styles/presentation.css` (trình chiếu). Dụng cụ: `public/kit/`, dựng bằng `scripts/blender/render-kit.py`, dùng qua `src/engines/apparatus.js`.

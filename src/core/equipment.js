@@ -12,6 +12,7 @@ export const EQUIPMENT_CATALOG = Object.freeze([
   Object.freeze({ id: 'voltmeter-0.01v', type: 'voltmeter', label: 'Vôn kế 0,01 V', shortLabel: 'Vôn kế', resolution: 0.01, max: 100, unit: 'V' }),
   Object.freeze({ id: 'pressure-sensor-10pa', type: 'pressure-sensor', label: 'Cảm biến áp suất 10 Pa', shortLabel: 'Cảm biến áp suất', resolution: 10, max: 5000000, unit: 'Pa' }),
   Object.freeze({ id: 'volume-sensor-0.0001m3', type: 'volume-sensor', label: 'Cảm biến thể tích 0,0001 m³', shortLabel: 'Cảm biến thể tích', resolution: 0.0001, max: 1, unit: 'm³' }),
+  Object.freeze({ id: 'measuring-cylinder-1cm3', type: 'measuring-cylinder', label: 'Ống đong 1 cm³', shortLabel: 'Ống đong', resolution: 1, max: 250, unit: 'cm³' }),
   Object.freeze({ id: 'thermometer-0.1k', type: 'thermometer', label: 'Nhiệt kế 0,1 K', shortLabel: 'Nhiệt kế', resolution: 0.1, max: 2000, unit: 'K' }),
   Object.freeze({ id: 'stopwatch-0.01s', type: 'stopwatch', label: 'Đồng hồ bấm giây 0,01 s', shortLabel: 'Đồng hồ', resolution: 0.01, max: 3600, unit: 's' }),
   Object.freeze({ id: 'accelerometer-0.01ms2', type: 'accelerometer', label: 'Gia tốc kế 0,01 m/s²', shortLabel: 'Gia tốc kế', resolution: 0.01, max: 500, unit: 'm/s²' }),

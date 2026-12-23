@@ -18,7 +18,7 @@ export function mount(main, context) {
   const { progress } = context;
   const learningStore=getLearningStore();
   const readerCatalog=buildLearningCatalog(COMPLETE_LESSONS,THPT_PROGRAM);
-  const requestedLesson=location.hash.match(/^#\/learning\/([a-z0-9-]+)$/)?.[1];
+  const requestedLesson=location.hash.match(/^#\/learning\/([a-z0-9-]+)(?:\?.*)?$/)?.[1];
   const route=lessonRoute(requestedLesson, new Set(readerCatalog.map(item=>item.id)), new Set(lessons.map(item=>item.id)));
   // Legacy discovery progress and the new Learning store are intentionally distinct.
   const activeId=route.type==='explore'?route.id:lessons[0].id;
@@ -33,7 +33,7 @@ export function mount(main, context) {
 
   function renderLesson() {
     if(route.type==='overview') {
-      mountLearningOverview(main,{catalog:readerCatalog,legacy:lessons,learningStore,progress});
+      mountLearningOverview(main,{catalog:readerCatalog,legacy:lessons,learningStore,progress,contents:COMPLETE_LESSONS,questions:QUESTION_BANK});
       return;
     }
     if(route.type==='missing') {
@@ -42,7 +42,7 @@ export function mount(main, context) {
     }
     if(requestedLesson==='revision'){
       main.innerHTML=`<div class="page-heading"><div><p class="eyebrow">Ôn tập Vật lí THPT</p><h1>Ôn tập và kiểm tra</h1><p>Công thức trọng tâm, câu sai và đề tổng hợp theo lớp.</p></div><a class="button secondary" href="#/learning">Trở lại lộ trình</a></div><div data-revision-home></div>`;
-      mountRevisionHome(main.querySelector('[data-revision-home]'),{contents:COMPLETE_LESSONS,questions:QUESTION_BANK,store:learningStore,progress});return;
+      mountRevisionHome(main.querySelector('[data-revision-home]'),{contents:COMPLETE_LESSONS,questions:QUESTION_BANK,store:learningStore,progress,start:Object.fromEntries(new URLSearchParams(location.hash.split('?')[1]||''))});return;
     }
     const lesson = lessons.find(item => item.id === activeId) || lessons[0];
     const content=route.type==='reader'?completeLesson(route.id):null;

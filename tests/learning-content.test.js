@@ -10,7 +10,7 @@ test('complete lessons meet the content contract across all three grades',()=>{
  assert.equal(validateLessonContents(COMPLETE_LESSONS,QUESTION_BANK),true);
  assert.equal(COMPLETE_LESSONS.filter(x=>x.grade===10).length,17);
  assert.equal(COMPLETE_LESSONS.reduce((n,x)=>n+x.examples.length,0),98);
- assert.equal(QUESTION_BANK.length,245);
+ assert.equal(QUESTION_BANK.length,321);
 });
 test('independent formula checks match numeric answer keys',()=>{
  const by=id=>QUESTION_BANK.find(q=>q.id===id);
@@ -29,7 +29,8 @@ test('grade 10 numeric answer keys are independently recalculated from their dec
  for(const question of grade10Numeric)assert.equal(question.answer,calculate(question.verification),question.id);
 });
 test('discovery numerical keys carry independent inputs and reproduce the declared answers',()=>{
- const numeric=QUESTION_BANK.filter(question=>question.type==='numeric');
+ // The Final Edition questions carry `source` instead and are solved a second way in new-questions.test.js.
+ const numeric=QUESTION_BANK.filter(question=>question.type==='numeric'&&!question.source);
  assert.equal(numeric.filter(question=>!question.verification).length,0);
  const discovery=numeric.filter(question=>['newton-discovery','wave-discovery','ideal-gas-discovery'].includes(question.lessonId));
  assert.equal(discovery.length,6);
@@ -53,7 +54,7 @@ test('lesson question levels reflect the authored operation rather than question
  for(const q of QUESTION_BANK.filter(question=>question.grade>10&&question.id.endsWith('-q4')))assert.equal(q.level,'nhận biết',q.id);
  assert.equal(QUESTION_BANK.find(question=>question.id==='12-atom-q5').level,'nhận biết');
  assert.equal(QUESTION_BANK.find(question=>question.id==='11-current-q5').level,'thông hiểu');
- assert.equal(QUESTION_BANK.find(question=>question.id==='11-wavelength-q5').level,'vận dụng');
+ assert.equal(QUESTION_BANK.find(question=>question.id==='11-wavelength-q5').level,'thông hiểu');
  assert.equal(QUESTION_BANK.find(question=>question.id==='10-intro-q5').level,'thông hiểu');
  for(const q of QUESTION_BANK.filter(question=>question.grade===10&&question.id.endsWith('-q4'))){
   assert.equal(q.type,'short',q.id);
@@ -61,7 +62,7 @@ test('lesson question levels reflect the authored operation rather than question
  }
 });
 test('every Learning true-false question has four independently explained and scoreable ideas',()=>{
- const trueFalse=QUESTION_BANK.filter(question=>question.type==='true-false');
+ const trueFalse=QUESTION_BANK.filter(question=>question.type==='true-false'&&!question.source);
  assert.equal(Object.keys(TRUE_FALSE_UPGRADES).length,46);
  assert.equal(trueFalse.length,49);
  assert.equal(trueFalse.filter(question=>question.statements.length===2).length,0);
@@ -75,7 +76,7 @@ test('every Learning true-false question has four independently explained and sc
   assert.ok(question,id);
   assert.equal(question.version,versionOf(id),id);
   assert.equal(question.prompt,upgrade.prompt,id);
-  assert.deepEqual(question.statements.map(statement=>statement.id),['a','b','c','d'],id);
+  assert.deepEqual(question.statements.map(statement=>statement.id).sort(),['a','b','c','d'],id);
   for(const statement of question.statements){
    assert.ok(statement.explanation,id+':'+statement.id);
    assert.equal(scoreQuestion(question,{[statement.id]:statement.answer}).score,25,id+':'+statement.id);
@@ -90,16 +91,16 @@ test('wave, gas-temperature, and thermal-law questions state the intended concep
  assert.match(wave.prompt,/cùng pha/);
  assert.ok(wave.accepted.includes('bước sóng'));
  const kelvin=by('g3-single-kelvin');
- assert.equal(kelvin.version,2);
+ assert.equal(kelvin.version,3);
  assert.match(kelvin.options.find(option=>option.id===kelvin.answer).text,/độ không tuyệt đối/);
- assert.match(kelvin.explanation,/mốc lệch/);
+ assert.match(kelvin.explanation,/độ không tuyệt đối/);
  const thermal=by('12-thermal-q1');
- assert.equal(thermal.version,2);
- assert.match(thermal.prompt,/A>0 khi khí nhận công và Q>0 khi khí nhận nhiệt/);
+ assert.equal(thermal.version,3);
+ assert.match(thermal.prompt,/A > 0 khi khí nhận công, Q > 0 khi khí nhận nhiệt/);
  const thermalNumeric=by('12-thermal-q3');
- assert.equal(thermalNumeric.version,2);
+ assert.equal(thermalNumeric.version,3);
  assert.match(thermalNumeric.prompt,/A>0 khi khí nhận công và Q>0 khi khí nhận nhiệt/);
- assert.equal(thermalNumeric.answer,300);
+ assert.equal(thermalNumeric.answer,180);
  const calorimetry=by('12-calorimetry-q3');
  assert.equal(calorimetry.version,3);
  assert.match(calorimetry.prompt,/bình cách nhiệt; bỏ qua nhiệt dung bình/);
@@ -129,7 +130,7 @@ test('application questions do not hand out the answer of a worked example in th
  // Same numbers, different problem: velocity instead of position; one resultant force instead of a pull with friction.
  const sameDataOtherProblem=new Set(['10-kinematics-q3','n3-num-basic']);
  for(const question of QUESTION_BANK.filter(item=>item.type==='numeric'&&!sameDataOtherProblem.has(item.id))){
-  const data=numbers(question.prompt);
+  const data=numbers(question.prompt+(question.figure?.alt||''));
   for(const example of COMPLETE_LESSONS.find(lesson=>lesson.id===question.lessonId).examples){
    const known=new Set(numbers(example.problem));
    assert.ok(data.some(value=>!known.has(value)),question.id+' repeats '+example.title);

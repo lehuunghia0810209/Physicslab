@@ -2,6 +2,7 @@ import { GRADE10_LESSONS } from './grade10.js';
 import { GRADE10_MECHANICS_LESSONS } from './grade10-mechanics.js';
 import { GRADE11_LESSONS } from './grade11.js';
 import { GRADE12_LESSONS } from './grade12.js';
+import { NEW_QUESTIONS } from './new-questions.js';
 
 export const COMPLETE_LESSONS=Object.freeze([
  ...GRADE10_LESSONS,
@@ -54,5 +55,5 @@ export const COMPLETE_LESSONS=Object.freeze([
   experiment:{goal:'Kiểm tra hai hệ thức pV = hằng số và p/T = hằng số.',prediction:'Dự đoán chiều biến thiên của p khi nén đẳng nhiệt và khi nung đẳng tích.',simulationId:'ideal-gas',labId:'gas-law',setup:'Dùng cùng lượng khí; chạy riêng quá trình đẳng nhiệt và đẳng tích.',steps:['Ở đẳng nhiệt, ghi ít nhất ba cặp p, V và tính pV.','Ở đẳng tích, ghi ít nhất ba cặp p, T theo kelvin và tính p/T.','Lưu hai lần chạy riêng, so sánh và ghi giới hạn của mô hình.'],measurements:['p (Pa)','V (m³)','T (K)','pV (J)','p/T (Pa/K)'],questions:['Vì sao phải giữ lượng khí không đổi?','Khi nào khí thực lệch đáng kể khỏi mô hình?'],conclusion:'Kết luận dựa trên các đại lượng bảo toàn của từng quá trình; không dùng nhiệt độ Celsius trong tỉ số.'},
   exercises:['g3-single-kelvin','g3-num-isochoric','g3-tf-model','g3-num-boyle','g3-short-temperature'],
   summary:{points:['Phương trình trạng thái khí lí tưởng là pV = nRT.','Các tỉ số nhiệt độ phải dùng kelvin.','Mỗi định luật khí cần giữ đúng các đại lượng đã nêu.'],formulas:['pV = nRT','p₁V₁/T₁ = p₂V₂/T₂'],mistakes:['Dùng °C trong tỉ lệ.','Trộn lít với m³ khi dùng R theo SI.'],nextProgramId:'12-isothermal'}}
-]);
+].map(lesson=>({...lesson,exercises:[...lesson.exercises,...NEW_QUESTIONS.filter(question=>question.lessonId===lesson.id).map(question=>question.id)]})));
 export const completeLesson=id=>COMPLETE_LESSONS.find(lesson=>lesson.id===id)||null;

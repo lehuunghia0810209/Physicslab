@@ -16,7 +16,7 @@ Phân loại theo thao tác người học thực sự phải thực hiện, kh�
 
 ## Dạng câu
 
-- **Lựa chọn:** đặt câu hỏi rõ, chỉ một phương án đúng trong các giả thiết đã nêu. Nhiễu phải hợp lí, gắn với ngộ nhận cụ thể và tương đương về hình thức; giải thích tại sao đáp án đúng và vì sao nhiễu quan trọng sai. Tránh yêu cầu nhớ công thức đơn thuần làm chủ đạo.
+- **Lựa chọn:** đặt câu hỏi rõ, chỉ một phương án đúng trong các giả thiết đã nêu. Nhiễu phải hợp lí, gắn với ngộ nhận cụ thể và tương đương về hình thức; giải thích tại sao đáp án đúng và vì sao nhiễu quan trọng sai. Tránh yêu cầu nhớ công thức đơn thuần làm chủ đạo. Từ 2026-12-23 mọi câu lựa chọn có đúng bốn phương án A–D; phương án đúng không được thường xuyên là câu dài nhất.
 - **Đúng/sai:** ưu tiên một tình huống chung và bốn ý a–d độc lập, bao gồm nhận biết, giải thích, suy luận dữ kiện và áp dụng khi phù hợp; mỗi ý có đáp án và giải thích riêng. Không dùng một mẫu đúng/sai cố định; không thêm ý cho đủ số nếu thiếu dữ kiện. Các câu hai ý cũ vẫn hợp lệ với engine hiện tại và phải được chuyển đổi có kiểm soát.
 - **Số:** nêu dữ kiện, yêu cầu đại lượng có dấu hay độ lớn, đơn vị và quy tắc làm tròn. Lời giải phải cho công thức, điều kiện, thay số, đổi đơn vị và kết luận. Thiết lập dung sai phù hợp độ chính xác của kết quả được yêu cầu; kiểm thử ngay trong và ngoài biên. Không giả định engine hiện tại đổi được các đơn vị tương đương: nếu cần chuyển đổi phải thiết kế và kiểm thử riêng.
 - **Trả lời ngắn bằng từ:** nêu rõ phạm vi đáp án, tránh nhiều cách diễn đạt đúng chưa được chấp nhận; kiểm thử từ đồng nghĩa, dấu tiếng Việt và phản hồi sai.

@@ -5,8 +5,8 @@ import { BENCH_HANDLES, BENCH_SIZE, benchHandleFor, benchHandlePoint, benchValue
 
 const duplicates = new Set(['hooke-law', 'ohms-law', 'gas-law']);
 
-test('All 12 non-dedicated experiments have a live, touch-friendly handle', () => {
-  assert.equal(LAB_EXPERIMENTS.length, 15);
+test('All 13 non-dedicated experiments have a live, touch-friendly handle', () => {
+  assert.equal(LAB_EXPERIMENTS.length, 16);
   for (const lab of LAB_EXPERIMENTS) {
     if (duplicates.has(lab.id)) continue;
     const handle = benchHandleFor(lab.id);
@@ -18,7 +18,7 @@ test('All 12 non-dedicated experiments have a live, touch-friendly handle', () =
     assert.ok(point.x >= 0 && point.x <= BENCH_SIZE.width, `${lab.id} x ${point.x}`);
     assert.ok(point.y >= 0 && point.y <= BENCH_SIZE.height, `${lab.id} y ${point.y}`);
   }
-  assert.equal(Object.keys(BENCH_HANDLES).length, 12);
+  assert.equal(Object.keys(BENCH_HANDLES).length, 13);
 });
 
 test('Dragging the physical handle recovers the current quantized value', () => {

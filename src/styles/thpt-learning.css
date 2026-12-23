@@ -1023,9 +1023,7 @@ input:checked + .lesson-radio-mark::after {
   font-weight: 600;
 }
 .lesson-mark.is-correct { color: var(--primary); }
-.lesson-mark.is-correct::before { content: '✓'; font-weight: 700; }
 .lesson-mark.is-wrong { color: var(--amber); }
-.lesson-mark.is-wrong::before { content: '×'; font-weight: 700; }
 .lesson-row-explain { flex: 1 1 200px; color: var(--muted); }
 
 /* Question summary feedback right under the answer */
@@ -1092,6 +1090,25 @@ input:checked + .lesson-radio-mark::after {
 .revision-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .revision-home .complete-lesson { display: block; }
 
+/* ── 5. Guided path, progress summary and feedback (Learning 4.0) ── */
+.lesson-path { margin: 0 0 20px; border-block: 1px solid var(--line); }
+.lesson-path ol { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.lesson-path li { margin: 0; counter-increment: step; }
+.lesson-path button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: 500 15px var(--font); cursor: pointer; }
+.lesson-path button::before { content: counter(step); color: var(--needle); font-weight: 600; font-variant-numeric: tabular-nums; }
+.lesson-path button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.learning-progress { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 40px; align-items: center; margin-bottom: 24px; padding: 16px 0; border-block: 1px solid var(--line); }
+.learning-progress dl { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }
+.learning-progress dt { font-size: 13px; color: var(--muted); }
+.learning-progress dd { margin: 2px 0 0; font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.learning-progress-next p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; }
+.learning-progress-next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); }
+.learning-card-state.is-started { color: var(--amber); }
+
+.lesson-why { font-weight: 600; }
+.lesson-review-hint { color: var(--muted); }
+
 /* ── Responsive breakpoints (390px phone safe, 0 overflow, 44px targets) ── */
 @media (max-width: 1050px) {
   .complete-lesson {
@@ -1146,6 +1163,8 @@ input:checked + .lesson-radio-mark::after {
 }
 
 @media (max-width: 640px) {
+  .learning-progress { grid-template-columns: minmax(0, 1fr); }
+  .lesson-path ol { gap: 0 18px; }
   .learning-home-filters { grid-template-columns: 1fr; }
   .learning-home-grade-tabs { gap: 4px 18px; }
   .learning-home-card {
@@ -1164,7 +1183,9 @@ input:checked + .lesson-radio-mark::after {
   .lesson-media-link img { width: 76px; height: 52px; }
   .learning-reader-tools { justify-content: stretch; }
   .learning-reader-tools a { flex: 1 1 140px; justify-content: center; }
-  .revision-filters label { width: 100%; }
+  .revision-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .revision-filters label { min-width: 0; }
+  .revision-filters select { width: 100%; }
   .revision-actions > * { flex: 1 1 100%; }
 }
 

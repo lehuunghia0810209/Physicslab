@@ -46,6 +46,14 @@ Final completion additions (Dec 2026):
 - Field colours: E teal, E₁ violet, E₂ blue, F orange. Leads: red from the + pole, black from the − pole, blue in between.
 - Particles in the gas are illustrative and the scene says so.
 
+Final edition additions (Dec 2026):
+
+- The student moves the body itself: the pendulum bob, the hanging block, the rheostat slider and the push button take the pointer and the arrow keys.
+- A comparison shows two bars from two independent routes (P − F from the gauge, ρgV from the overflow), never one number drawn twice.
+- A circuit warning names the fault, its reason and the fix.
+- Answer feedback sits in the row it refers to. Colour is always paired with a mark (✓, ×) and words.
+- Printed worksheets are black on white; answers start on their own page.
+
 ## Files
 
 `fonts.css` → `tokens.css` → `base.css` (elements, controls, instrument slider) → `shell.css` (header, phone tabs, search) → `stage.css` (parts shared by all simulations). Pages own their own file.

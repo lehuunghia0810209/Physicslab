@@ -4,6 +4,9 @@ import { GRADE11_QUESTIONS } from './grade11.js';
 import { GRADE12_QUESTIONS } from './grade12.js';
 import { TRUE_FALSE_UPGRADES } from './true-false-upgrades.js';
 import { REVIEWED_QUESTIONS } from './reviewed-questions.js';
+import { FOUR_OPTION_QUESTIONS } from './four-option-questions.js';
+import { reviewExplanation } from './explanation-review.js';
+import { NEW_QUESTIONS } from './new-questions.js';
 
 const common=(id,lessonId,grade,level,prompt,explanation,review)=>({id,lessonId,grade,level,prompt,explanation,review});
 const baseQuestionBank=Object.freeze([
@@ -49,11 +52,11 @@ const reviewed={
  // Three significant figures (3,31×10⁻¹⁹ J) is a correct rounding of 3,313×10⁻¹⁹ J.
  '12-quantum-elective-q3':q=>({...q,tolerance:{absolute:5e-22}})
 };
-export const QUESTION_BANK=Object.freeze(baseQuestionBank.map(question=>{
+export const QUESTION_BANK=Object.freeze([...baseQuestionBank.map(question=>{
  const upgrade=TRUE_FALSE_UPGRADES[question.id];
  if(!upgrade)return question;
  if(question.type!=='true-false'||question.statements.length!==2)throw new Error(`Câu đúng/sai không khớp dữ liệu nâng cấp: ${question.id}`);
  const statements=question.statements.map(statement=>upgrade.replacements?.[statement.id]||statement);
  return {...question,version:upgrade.version??((question.version||1)+1),level:upgrade.level||question.level,prompt:upgrade.prompt,statements:[...statements,...upgrade.statements]};
-}).map(question=>understandingIds.has(question.id)?{...question,level:'thông hiểu'}:recallIds.has(question.id)?{...question,level:'nhận biết'}:question).map(question=>reviewed[question.id]?.(question)??question).map(question=>REVIEWED_QUESTIONS[question.id]?.(question)??question));
+}).map(question=>understandingIds.has(question.id)?{...question,level:'thông hiểu'}:recallIds.has(question.id)?{...question,level:'nhận biết'}:question).map(question=>reviewed[question.id]?.(question)??question).map(question=>REVIEWED_QUESTIONS[question.id]?.(question)??question).map(question=>reviewExplanation(FOUR_OPTION_QUESTIONS[question.id]?.(question)??question)),...NEW_QUESTIONS]);
 export const questionsForLesson=id=>QUESTION_BANK.filter(q=>q.lessonId===id);

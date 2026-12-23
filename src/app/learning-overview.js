@@ -1,5 +1,6 @@
 import { escapeHtml } from './icons.js';
 import { filterLearningCatalog } from '../core/learning-catalog.js';
+import { topicsToReview, wrongRevisionQuestions } from '../core/revision-engine.js';
 import { THPT_GRADES, THPT_SOURCE } from '../data/thpt-program.js';
 
 const html=escapeHtml;
@@ -7,11 +8,19 @@ const html=escapeHtml;
 let lastFilters={grade:'10',topic:'all',query:''};
 const gradeLabel = grade => grade === 'all' ? 'Tất cả lớp' : `Lớp ${grade}`;
 /** One visible path: grade → topic → complete reader. Legacy adventures remain optional. */
-export function mountLearningOverview(main, { catalog, legacy, learningStore, progress }) {
-  const attempts=learningStore.get().attempts;
+export function mountLearningOverview(main, { catalog, legacy, learningStore, progress, contents = [], questions = [] }) {
+  const learningData=learningStore.get(),attempts=learningData.attempts;
+  const started=item=>Boolean(learningData.notes[item.id]||learningData.practiceWrong[item.id]);
+  const tested=catalog.filter(item=>attempts[item.id]),wrong=wrongRevisionQuestions(questions,learningData);
+  const topics=topicsToReview(contents,questions,learningData).slice(0,3);
   const savedId=progress.get().sessions['learning-active']?.setup?.lessonId;
   const recent=catalog.find(item=>item.id===savedId);
   let filters={...lastFilters};
+  // Next lesson: the first untested one after the lesson opened last, in the same class.
+  const sameGrade=catalog.filter(item=>item.grade===(recent?.grade??Number(filters.grade)));
+  const next=[...sameGrade.slice(sameGrade.indexOf(recent)+1),...sameGrade].find(item=>!attempts[item.id]&&item!==recent);
+  const revisionLink=x=>`#/learning/revision?grade=${x.grade}&topic=${encodeURIComponent(x.topic)}&mode=wrong`;
+  const summary=tested.length||wrong.length?`<section class="learning-progress" aria-label="Tiến độ học tập"><dl><div><dt>Đã kiểm tra</dt><dd>${tested.length}/${catalog.length} bài</dd></div><div><dt>Đang học</dt><dd>${catalog.filter(item=>!attempts[item.id]&&started(item)).length} bài</dd></div><div><dt>Câu cần làm lại</dt><dd>${wrong.length} câu</dd></div></dl><div class="learning-progress-next">${topics.length?`<p><strong>Nên ôn:</strong> ${topics.map(x=>`<a href="${html(revisionLink(x))}">${html(x.topic)} (lớp ${x.grade}, ${x.count} câu)</a>`).join(' ')}</p>`:''}${next?`<p><strong>Bài tiếp theo:</strong> <a href="#/learning/${html(next.id)}">${html(next.title)}</a></p>`:''}</div></section>`:'';
   const gradeLessonNumbers = new Map();
   for (const grade of THPT_GRADES) {
     let idx = 0;
@@ -33,6 +42,7 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
       ${recent?`<a class="button secondary" href="#/learning/${html(recent.id)}">Tiếp tục: ${html(recent.title)}</a>`:''}
     </div>
   </header>
+  ${summary}
   <section class="learning-home-browser" aria-label="Danh mục bài học lớp 10 đến lớp 12">
     <div class="learning-home-grade-tabs" role="group" aria-label="Lọc chương trình theo lớp">${[...THPT_GRADES,'all'].map(grade=>`<button type="button" data-learning-grade="${grade}" aria-pressed="${filters.grade===String(grade)}">${gradeLabel(grade)} <span>${grade==='all'?catalog.length:catalog.filter(x=>x.grade===grade).length}</span></button>`).join('')}</div>
     <div class="learning-home-filters">
@@ -65,7 +75,7 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
     for(const item of visible){const key=`${item.grade}||${item.topic}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
     // Typing re-renders on every keystroke; only filter changes replay the card entrance.
     list.classList.toggle('no-enter',!animate);
-    list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}"><div class="learning-home-topic-heading"><h3>${html(group[0].topic)}</h3><span>Lớp ${group[0].grade} · ${group.length} bài</span></div><div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];const lessonNum=String(gradeLessonNumbers.get(item.id)).padStart(2,'0');const metaParts=[`Lớp ${item.grade}`,item.elective?'Chuyên đề tự chọn':'',item.hasExperiment?'Có thực nghiệm':''].filter(Boolean).join(' · ');const stateText=attempt?`Đã kiểm tra ${attempt.score}%`:'Chưa học';return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-row-num">${lessonNum}</span><span class="learning-row-body"><strong>${html(item.title)}</strong><span class="learning-home-card-meta">${html(metaParts)}</span></span><span class="learning-card-state ${attempt?'is-done':'is-new'}">${stateText}</span></a>`;}).join('')}</div></section>`).join('');
+    list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}"><div class="learning-home-topic-heading"><h3>${html(group[0].topic)}</h3><span>Lớp ${group[0].grade} · ${group.length} bài</span></div><div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];const lessonNum=String(gradeLessonNumbers.get(item.id)).padStart(2,'0');const metaParts=[`Lớp ${item.grade}`,item.elective?'Chuyên đề tự chọn':'',item.hasExperiment?'Có thực nghiệm':''].filter(Boolean).join(' · ');const stateText=attempt?`Đã kiểm tra ${attempt.score}%`:started(item)?'Đang học':'Chưa học';return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-row-num">${lessonNum}</span><span class="learning-row-body"><strong>${html(item.title)}</strong><span class="learning-home-card-meta">${html(metaParts)}</span></span><span class="learning-card-state ${attempt?'is-done':started(item)?'is-started':'is-new'}">${stateText}</span></a>`;}).join('')}</div></section>`).join('');
     list.querySelectorAll('[data-lesson]').forEach(link=>link.addEventListener('click',()=>progress.session('learning-active',{setup:{lessonId:link.dataset.lesson}})));
   }
   buttons.forEach(button=>button.addEventListener('click',()=>{filters.grade=button.dataset.learningGrade;filters.topic='all';render();}));

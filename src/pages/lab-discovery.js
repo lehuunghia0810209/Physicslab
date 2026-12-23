@@ -1,6 +1,6 @@
 import { labGrades } from '../data/thpt-program.js';
 const groups={
-  mechanics: ['newton-second-law','hooke-law','friction','work-energy','momentum-collision','inclined-plane','projectile-motion','spring-oscillation'],
+  mechanics: ['newton-second-law','hooke-law','friction','work-energy','momentum-collision','inclined-plane','projectile-motion','archimedes','spring-oscillation'],
   electricity:['ohms-law'],waves:['wave-speed','wave-interference'],optics:['thin-lens'],thermal:['gas-law','gas-first'],magnetism:['lorentz-force','electromagnetic-induction']
 };
 const labels=[['all','Tất cả'],['mechanics','Cơ học'],['electricity','Điện học'],['waves','Sóng'],['magnetism','Từ trường'],['optics','Quang học'],['thermal','Nhiệt học']];

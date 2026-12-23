@@ -6,7 +6,7 @@ main:has(.sim-stage-toolbar) > .page-heading h1 + p { margin-top: 4px; }
 main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
 
 /* Dragging across a scene must not paint its labels as selected text. */
-:is(#scene-container, #inclined-scene, .mechanics-scene, #newton-stage, #wave-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, .hw-scene, .bench-stage) { -webkit-user-select: none; user-select: none; }
+:is(#scene-container, #inclined-scene, #pendulum-scene, .mechanics-scene, #newton-stage, #wave-scene, #field-stage, #em-scene, #optics-scene, #gas-scene, .hw-scene, .bench-stage) { -webkit-user-select: none; user-select: none; }
 
 /* Scene before the buttons that change it. */
 :is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }

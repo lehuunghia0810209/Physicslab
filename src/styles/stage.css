@@ -74,6 +74,6 @@ body.presentation-mode .page-heading :is(p, .eyebrow, .button), body.presentatio
 body.presentation-mode .page-heading { margin-bottom: 8px; padding: 0; }
 body.presentation-mode .page-heading h1 { font-size: clamp(20px, 2vw, 28px); }
 body.presentation-mode .newton-scene { height: clamp(260px, calc(100vh - 380px), 455px); }
-body.presentation-mode :is(#inclined-scene, #optics-scene, #wave-scene, #em-scene, #field-scene) { max-height: calc(100vh - 300px); }
+body.presentation-mode :is(#inclined-scene, #pendulum-scene, #optics-scene, #wave-scene, #em-scene, #field-scene) { max-height: calc(100vh - 300px); }
 body.presentation-mode #gas-scene { max-height: calc(100vh - 440px); }
 body.presentation-mode #cwb-stage { max-height: calc(100vh - 420px); min-width: 0; }

@@ -30,6 +30,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
   'work-energy':'Kéo vật trên đường để chọn quãng đường thí nghiệm; chạy để quan sát công và động năng.',
   'momentum-collision':'Kéo từng xe để thay vận tốc đầu, rồi quan sát trước và sau va chạm.',
   'spring-oscillation':'Kéo vật và quan sát li độ thay đổi theo thời gian.',
+  'simple-pendulum':'Kéo quả nặng rồi thả; so chu kì đo được với công thức góc nhỏ.',
   'wave-on-string':'Kéo dây lên xuống; quan sát nút, bụng và bước sóng.',
   'electric-circuits':'Chọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.',
   'electric-field':'Di chuyển điện tích và đầu dò trên mặt phẳng.',
@@ -156,12 +157,12 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
    const visualLayer={measurements:'measurements',vectors:'vectors'}[layer];
    if(visualLayer)context.visualScene?.setLayerVisibility(visualLayer,event.target.checked);
    // One state for vectors: the simulation's own "show forces" box follows the teacher switch.
-   const own=layer==='vectors'&&main.querySelector('#newton-show-forces,#inclined-show-vectors');
+   const own=layer==='vectors'&&main.querySelector('#newton-show-forces,#inclined-show-vectors,#pendulum-show-vectors');
    if(own&&own.checked!==event.target.checked){own.checked=event.target.checked;own.dispatchEvent(new Event('change',{bubbles:true}));}
    window.dispatchEvent(new Event('resize'));
  },{signal:abort.signal});
  main.addEventListener('change',event=>{
-  if(!event.target.matches?.('#newton-show-forces,#inclined-show-vectors'))return;
+  if(!event.target.matches?.('#newton-show-forces,#inclined-show-vectors,#pendulum-show-vectors'))return;
   const box=teacher.querySelector('[data-teacher-layer="vectors"]');
   if(box&&box.checked!==event.target.checked){box.checked=event.target.checked;main.classList.toggle('teacher-hide-vectors',!box.checked);context.visualScene?.setLayerVisibility('vectors',box.checked);}
  },{signal:abort.signal});

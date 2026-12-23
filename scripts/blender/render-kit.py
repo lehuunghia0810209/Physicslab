@@ -1081,7 +1081,82 @@ def rod_lock():
     knurl(0, 0, 3.6, 1.15, 0.8, red(), "z", 22)
 
 
+def module_plate_3():
+    """Module plate with a third socket at y = -5 for the rheostat and the changeover switch."""
+    box(0, -1.05, -1.0, 12.6, 10.5, 1.0, mat("d2d6cd", 0, 0.6, bump=0.03, bump_scale=9), 0.4)
+    for x, y in ((-5, 0), (5, 0), (0, -5)):
+        cyl(x, y, -0.05, 1.0, 0.25, dark(), bevel=0.08)
+        lathe([(0.45, 0.2), (0.8, 0.2), (0.8, 0.42), (0.45, 0.42), (0.45, 0.2)], brass(), x=x, y=y)
+    for x in (-5.25, 5.25):
+        for y in (-5.3, 3.3):
+            screw(x, y, 0.06, "z", 0.28)
+
+
+def rheostat():
+    """Slide rheostat, 12 units long: ceramic tube wound with wire under a steel guide rod. The slider is a sprite of its own."""
+    for x in (-5.2, 5.2):
+        box(x, 0, -1.6, 0.9, 5.2, 3.6, dark(), 0.18)
+        screw(x, -1.7, 2.02, "z", 0.3)
+    cyl(0, -0.3, 0.2, 1.35, 9.6, mat("d9d5c8", 0, 0.6), "x", 0.05)
+    helix(8.4, 1.44, 44, 0.085, copper(), x=-4.2, y=-0.3, z=0.2)
+    cyl(0, 1.5, 1.5, 0.24, 10.2, steel(), "x", 0.03)
+
+
+def rheostat_slider():
+    box(0, 0.7, 1.1, 1.7, 3.6, 0.95, dark(), 0.2)
+    box(0, -1.15, 1.2, 0.8, 0.7, 0.7, brass(), 0.08)
+    cyl(0, 1.2, 2.5, 0.62, 1.2, red(), bevel=0.16)
+
+
+def changeover(second):
+    """Two-way knife switch seen from above: common pivot at the left, way 1 at the right, way 2 below."""
+    box(0, -0.2, -1.4, 9.4, 6.2, 0.9, dark(), 0.3)
+    ends = ((3.0, 1.0), (1.4, -2.2))
+    for x, y in ((-3.0, 1.0),) + ends:
+        cyl(x, y, -0.3, 0.75, 0.5, brass(), bevel=0.08)
+        screw(x, y, 0.02, "z", 0.4)
+    x, y = ends[second]
+    a = math.atan2(y - 1.0, x + 3.0)
+    n = math.hypot(x + 3.0, y - 1.0)
+    box(-3.0 + n / 2 * math.cos(a), 1.0 + n / 2 * math.sin(a), 0.32, n + 0.9, 0.75, 0.28, copper(), 0.06, rot=(0, 0, a))
+    cyl(-3.0 + n * 0.82 * math.cos(a), 1.0 + n * 0.82 * math.sin(a), 1.1, 0.62, 1.4, red(), bevel=0.2)
+    cyl(-3.0, 1.0, 0.7, 0.42, 0.3, steel(), bevel=0.05)
+
+
+def push_button(down):
+    box(0, 0, -1.6, 8.4, 6.0, 1.1, dark(), 0.35)
+    cyl(0, 0, -0.35, 2.3, 0.5, steel(), bevel=0.12)
+    cyl(0, 0, 0.05 if down else 0.55, 1.75, 0.8 if down else 1.8, red(), bevel=0.3)
+
+
+def dc_supply():
+    """Small bench supply seen from the front: blank display above, knob below. Origin at its centre."""
+    box(0, 0, -3.4, 10.6, 5.0, 6.8, enamel(), 0.35)
+    box(0, -2.55, -3.1, 9.8, 0.3, 6.2, dark(), 0.12)
+    box(0, -2.75, 0.0, 7.6, 0.2, 2.5, mat("0d1413", 0, 0.25, 0.4), 0.08)
+    knurl(0, -3.0, -1.5, 1.05, 0.9, steel(), "y", 26)
+    for x, m in ((-3.2, red()), (3.2, rubber())):
+        cyl(x, -3.0, -1.5, 0.62, 0.8, m, "y", 0.1)
+
+
+def multimeter():
+    """Hand multimeter seen from the front: blank display above, blank selector disc below. Origin at its centre."""
+    box(0, 0, -4.1, 6.4, 2.6, 8.2, mat("c9931f", 0, 0.45, 0.25), 0.6)
+    box(0, -1.0, -3.7, 5.6, 0.9, 7.4, dark(), 0.35)
+    box(0, -1.5, 0.9, 4.7, 0.2, 2.0, mat("b9c7b4", 0, 0.35, 0.3), 0.08)
+    cyl(0, -1.6, -1.5, 1.7, 0.4, mat("39413f", 0.2, 0.45), "y", 0.08)
+
+
 JOBS = {
+    "module-plate-3": (module_plate_3, {"pitch": 90}),
+    "rheostat": (rheostat, {"pitch": 58}),
+    "rheostat-slider": (rheostat_slider, {"pitch": 58}),
+    "changeover-1": (lambda: changeover(0), {"pitch": 72}),
+    "changeover-2": (lambda: changeover(1), {"pitch": 72}),
+    "button-up": (lambda: push_button(False), {"pitch": 48}),
+    "button-down": (lambda: push_button(True), {"pitch": 48}),
+    "dc-supply": (dc_supply, {"pitch": 10}),
+    "multimeter": (multimeter, {"pitch": 6}),
     "source-positive": (lambda: source_charge(True), {"pitch": 90}),
     "source-negative": (lambda: source_charge(False), {"pitch": 90}),
     "test-charge": (test_charge, {"pitch": 90}),

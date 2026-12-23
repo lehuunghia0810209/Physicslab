@@ -2,6 +2,8 @@
 
 PhysicsLab là sản phẩm độc lập trong hệ sinh thái EduLab: website miễn phí bằng tiếng Việt cho học sinh THPT, gồm mô phỏng, Learning, Virtual Laboratory, Teacher Studio, 3D Explorer và lưu dữ liệu cục bộ. Từ 2.5 website chỉ chạy online (không PWA/offline). Không gộp repository này với EduLab Home hoặc sản phẩm môn học khác.
 
+Trạng thái, quy tắc sửa nội dung và quay lui: [`PHYSICSLAB_FINAL_PROJECT.md`](PHYSICSLAB_FINAL_PROJECT.md). Dự án ở chế độ bảo trì: không thêm tính năng lớn khi chủ dự án chưa yêu cầu.
+
 Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI_PROJECT_CONTEXT.md). Các báo cáo release/QA cũ trong `docs/` là hồ sơ lịch sử, không tự động mô tả trạng thái hiện tại.
 
 ## Workspace chính thức (chủ dự án quy định 2026-12-21)
@@ -25,9 +27,9 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 
 - Vanilla JavaScript ES modules, Vite, CSS; Node.js `>=22.12.0`.
 - `index.html` → `src/main.js` → `src/app/router.js`.
-- `src/data/registry.js` là registry 13 mô phỏng và các dynamic imports.
+- `src/data/registry.js` là registry 14 mô phỏng và các dynamic imports.
 - `src/data/learning/lesson-content.js` là catalog 49 bài hoàn chỉnh.
-- `src/core/lab-experiments.js` là catalog 15 thí nghiệm.
+- `src/core/lab-experiments.js` là catalog 16 thí nghiệm.
 - `public/sw.js` là worker tự gỡ đăng ký để retire offline worker cũ; `src/app/retire-service-worker.js` dọn registration/cache `physicslab-static-*` phía trang.
 - `src/core/progress.js`, `learning-store.js`, `experiment-store.js` và `unified-backup.js` bảo vệ dữ liệu local-first.
 

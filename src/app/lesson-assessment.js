@@ -1,4 +1,5 @@
 import { escapeHtml } from './icons.js';
+import { questionFigure } from './question-figure.js';
 import { scoreQuestion, questionVersions, attemptMatchesQuestions } from '../core/question-engine.js';
 
 const TYPE_LABELS = {
@@ -13,7 +14,7 @@ const STATEMENT_LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 function questionMarkup(q, index) {
   const typeLabel = TYPE_LABELS[q.type] || 'Câu hỏi';
-  const head = `<legend><span class="lesson-q-meta">Câu ${index + 1} · ${escapeHtml(q.level)} · ${escapeHtml(typeLabel)}</span><span class="lesson-q-prompt">${escapeHtml(q.prompt)}</span></legend>${q.figure ? `<figure class="lesson-q-figure"><img src="${escapeHtml(q.figure.src)}" alt="${escapeHtml(q.figure.alt)}"></figure>` : ''}`;
+  const head = `<legend><span class="lesson-q-meta">Câu ${index + 1} · ${escapeHtml(q.level)} · ${escapeHtml(typeLabel)}</span><span class="lesson-q-prompt">${escapeHtml(q.prompt)}</span></legend>${questionFigure(q)}`;
   if (q.type === 'single') {
     const options = q.options.map((x, idx) => {
       const letter = OPTION_LETTERS[idx] || String.fromCharCode(65 + idx);
@@ -41,12 +42,15 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
   let wrongOnly = false;
   let confirmSubmit = false;
   let submitted = false;
+  // Once a solution has been read in this visit, a test no longer measures what the student knows.
+  let solutionsSeen = false;
 
   const snapshot = store.get();
+  const history = (snapshot.history?.[lessonId] ?? []).slice(-5);
   const previous = snapshot.attempts[lessonId];
   const previousWrong = snapshot.practiceWrong?.[lessonId] ?? previous?.wrong ?? [];
 
-  root.innerHTML = `<div class="lesson-assessment-head"><div><span class="tag">Luyện tập có phản hồi</span><h3>Kiểm tra kiến thức (${questions.length} câu)</h3></div><div class="lesson-mode" role="group" aria-label="Chế độ làm bài"><button type="button" data-mode="practice" aria-pressed="${mode === 'practice'}">Luyện tập</button><button type="button" data-mode="test" aria-pressed="${mode === 'test'}">Kiểm tra</button></div></div><div class="lesson-scale" aria-label="Tiến độ bộ câu hỏi"><div class="lesson-scale-track"><span class="lesson-scale-pointer" data-scale-pointer style="left:0%"></span></div><span class="lesson-scale-label" data-scale-label>0/${questions.length} câu đã trả lời</span></div>${previous ? `<p class="lesson-attempt-summary">${attemptMatchesQuestions(previous, questions) ? 'Lần kiểm tra gần nhất' : 'Lần kiểm tra bộ câu/phiên bản trước'}: ${previous.score}% · ${previousWrong.length} câu cần ôn.</p>` : previousWrong.length ? `<p class="lesson-attempt-summary">Đang luyện tập · ${previousWrong.length} câu cần ôn. Chưa có điểm kiểm tra toàn bài.</p>` : ''}<form data-assessment-form>${questions.map(questionMarkup).join('')}<div class="lesson-assessment-actions"><button class="button primary" type="submit" data-submit ${mode === 'test' ? '' : 'hidden'}>Nộp bài kiểm tra</button><button class="button secondary" type="button" data-restart hidden>Làm lại từ đầu</button>${previousWrong.length ? '<button class="button secondary" type="button" data-review-wrong>Chỉ ôn lại câu sai</button>' : ''}<button class="button ghost" type="button" data-show-all hidden>Hiện tất cả câu</button></div></form><p data-assessment-status role="status" aria-live="polite">${mode === 'test' ? 'Lời giải chỉ hiện sau khi nộp toàn bộ bài.' : ''}</p>`;
+  root.innerHTML = `<div class="lesson-assessment-head"><div><span class="tag">Luyện tập có phản hồi</span><h3>Kiểm tra kiến thức (${questions.length} câu)</h3></div><div class="lesson-mode" role="group" aria-label="Chế độ làm bài"><button type="button" data-mode="practice" aria-pressed="${mode === 'practice'}">Luyện tập</button><button type="button" data-mode="test" aria-pressed="${mode === 'test'}">Kiểm tra</button></div></div><div class="lesson-scale" aria-label="Tiến độ bộ câu hỏi"><div class="lesson-scale-track"><span class="lesson-scale-pointer" data-scale-pointer style="left:0%"></span></div><span class="lesson-scale-label" data-scale-label>0/${questions.length} câu đã trả lời</span></div>${previous ? `<p class="lesson-attempt-summary">${attemptMatchesQuestions(previous, questions) ? 'Lần kiểm tra gần nhất' : 'Lần kiểm tra bộ câu/phiên bản trước'}: ${previous.score}% · ${previousWrong.length} câu cần ôn.${history.length > 1 ? ` Các lần làm: ${history.map(x => `${x.score}%`).join(' → ')}.` : ''}</p>` : previousWrong.length ? `<p class="lesson-attempt-summary">Đang luyện tập · ${previousWrong.length} câu cần ôn. Chưa có điểm kiểm tra toàn bài.</p>` : ''}<form data-assessment-form>${questions.map(questionMarkup).join('')}<div class="lesson-assessment-actions"><button class="button primary" type="submit" data-submit ${mode === 'test' ? '' : 'hidden'}>Nộp bài kiểm tra</button><button class="button secondary" type="button" data-restart hidden>Làm lại từ đầu</button>${previousWrong.length ? '<button class="button secondary" type="button" data-review-wrong>Chỉ ôn lại câu sai</button>' : ''}<button class="button ghost" type="button" data-show-all hidden>Hiện tất cả câu</button></div></form><p data-assessment-status role="status" aria-live="polite">${mode === 'test' ? 'Lời giải chỉ hiện sau khi nộp toàn bộ bài.' : ''}</p>`;
 
   const form = root.querySelector('[data-assessment-form]');
   const status = root.querySelector('[data-assessment-status]');
@@ -182,7 +186,8 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
       : q.type === 'true-false'
         ? `× Đúng ${result.score}% số mệnh đề.`
         : '× Chưa đúng.';
-    feedback.textContent = `${prefix} ${result.explanation} Cần ôn: ${q.review}`;
+    solutionsSeen = true;
+    feedback.innerHTML = `<strong>${escapeHtml(prefix)}</strong>${result.reason ? ` <span class="lesson-why">${escapeHtml(result.reason)}</span>` : ''}<p>${escapeHtml(result.explanation)}</p>${result.correct ? '' : `<p class="lesson-review-hint">Cần ôn: ${escapeHtml(q.review)}</p>`}`;
     feedback.className = result.correct ? 'answer-correct' : 'answer-review';
     feedback.hidden = false;
 
@@ -274,6 +279,7 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
 
     confirmSubmit = false;
     submitted = true;
+    const counts = !solutionsSeen;
     firstResults = new Map();
     const runResults = new Map();
     for (const q of activeQuestions) {
@@ -284,9 +290,13 @@ export function mountLessonAssessment(root, { lessonId, questions, progress, sto
     submitButton.hidden = true;
     restartButton.hidden = false;
 
-    if (!wrongOnly && activeQuestions.length === questions.length) {
+    const right = [...runResults.values()].filter(x => x.correct).length;
+    if (!wrongOnly && activeQuestions.length === questions.length && !counts) {
+      const score = Math.round([...runResults.values()].reduce((sum, x) => sum + x.score, 0) / runResults.size);
+      status.textContent = `Kết quả lượt này: ${score}% (${right}/${questions.length} câu đúng hoàn toàn). Em đã xem lời giải trước đó nên điểm này không ghi vào tiến độ. Mở lại bài để làm lượt có tính điểm.`;
+    } else if (!wrongOnly && activeQuestions.length === questions.length) {
       const outcome = persistFull(runResults);
-      status.textContent = `Đã nộp: ${outcome.score}% · ${outcome.wrong.length ? `${outcome.wrong.length} câu cần ôn lại.` : 'Tất cả câu đều đúng.'}`;
+      status.textContent = `Đã nộp: ${outcome.score}% · ${right}/${questions.length} câu đúng hoàn toàn · ${outcome.wrong.length ? `${outcome.wrong.length} câu cần ôn lại.` : 'Tất cả câu đều đúng.'}`;
     } else {
       for (const [id, result] of runResults) store.trackPractice(lessonId, id, result.correct);
       status.textContent = `Đã nộp ${activeQuestions.length} câu ôn lại. Chưa thay đổi điểm bài kiểm tra đầy đủ.`;

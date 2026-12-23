@@ -40,10 +40,12 @@ test('old v1 scores survive backup and are identified as earlier question conten
 
 test('newly versioned prompts preserve old score history when content or assumptions change',()=>{
  // These got new data on 2026-12-23 on top of their version 2 wording.
- const third=new Set(['10-equilibrium-q3','10-energy-q3','12-phase-q3','12-isothermal-q3','12-isochoric-q3','12-induction-q3','12-nuclear-q3','12-calorimetry-q3','11-potential-q3','11-gravity-elective-q3','11-osc-q3','11-capacitor-q3','11-current-q3','11-electric-power-q3']);
+ const third=new Set(['10-equilibrium-q3','10-energy-q3','12-phase-q3','12-isothermal-q3','12-isochoric-q3','12-induction-q3','12-nuclear-q3','12-calorimetry-q3','11-potential-q3','11-gravity-elective-q3','11-osc-q3','11-capacitor-q3','11-current-q3','11-electric-power-q3',
+  // Final Edition: fresh data because a worked example already gave the answer.
+  '12-thermal-q3','12-specific-heat-q3','12-magnet-q3','12-magnetic-force-q3','11-osc-energy-q3','11-field-q3']);
  for(const id of ['10-forces-q1','10-equilibrium-q3','12-nuclear-q4','12-magnet-q5','12-magnetic-force-q5','n3-num-basic','n3-num-friction','w3-short-node','w3-single-medium','g3-single-kelvin','g3-num-isochoric','g3-num-boyle','10-energy-q3','12-thermal-q1','12-thermal-q3','12-thermal-q5','12-phase-q3','12-specific-heat-q3','12-isothermal-q3','12-isochoric-q3','12-magnet-q3','12-induction-q3','12-magnetic-force-q3','12-nuclear-q3','12-calorimetry-q3','11-potential-q3','11-gravity-elective-q3','11-field-q4','11-osc-q3','11-osc-energy-q3','11-field-q3','11-capacitor-q3','11-current-q3','11-electric-power-q3','11-lens-extension-q3']){
-  const question=QUESTION_BANK.find(item=>item.id===id);
-  const version=third.has(id)?3:2;
+  const question=QUESTION_BANK.find(item=>item.id===id); // every single-choice question was rewritten with four options
+  const version=third.has(id)||question.type==='single'?3:2;
   assert.equal(question.version,version,id);
   assert.equal(attemptMatchesQuestions({score:80,wrong:[id]},[question]),false,id);
   assert.deepEqual(questionVersions([question]),{[id]:version});
@@ -138,9 +140,9 @@ test('correct textbook roundings and synonyms are not marked wrong',()=>{
  assert.equal(check('10-acceleration-q4','vận tốc'),false);
 });
 
-test('all 52 numeric exercises reject blank, zero, negative and malformed responses and respect tolerance boundaries',()=>{
+test('all 102 numeric exercises reject blank, zero, negative and malformed responses and respect tolerance boundaries',()=>{
  const numeric=QUESTION_BANK.filter(q=>q.type==='numeric');
- assert.equal(numeric.length,52);
+ assert.equal(numeric.length,102);
  for(const q of numeric){
   assert.ok(q.answer>0,q.id);
   for(const response of ['', ' ', 'NaN', 'Infinity', '0', String(-q.answer), '1 2'])

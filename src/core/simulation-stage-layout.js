@@ -8,6 +8,7 @@ export const SIMULATION_STAGE_SELECTORS = Object.freeze({
   'work-energy':'.simulation-layout,.mechanics-layout',
   'momentum-collision':'.simulation-layout,.mechanics-layout',
   'spring-oscillation':'.simulation-layout,.mechanics-layout',
+  'simple-pendulum':'.simulation-layout,.mechanics-layout',
   'wave-on-string':'.wave-viewport',
   'electric-circuits':'#circuit-construction-workbench',
   'electric-field':'.field-layout',

@@ -18,10 +18,15 @@ body[data-theme='dark'] .cwb { --cwb-board: #252c2b; --cwb-wire: #5f93b4; --cwb-
 .cwb-toolbox { display: grid; grid-template-columns: repeat(6, minmax(92px, 1fr)); overflow-x: auto; border-bottom: 1px solid var(--line-strong); }
 .cwb-tool { display: grid; grid-template-rows: 46px auto; gap: 4px; justify-items: center; align-items: center; padding: 10px 6px 9px; border: 0; background: transparent; color: var(--ink); font: 500 14px/1.2 var(--font); cursor: grab; }
 .cwb-tool + .cwb-tool { border-left: 1px solid var(--line); }
+.cwb-tool:nth-child(6n + 1) { border-left: 0; }
+.cwb-tool:nth-child(n + 7) { border-top: 1px solid var(--line); }
 .cwb-tool:active { cursor: grabbing; }
 .cwb-tool-icon { position: relative; display: grid; place-items: center; }
 .cwb-tool-icon img { display: block; max-width: 74px; max-height: 46px; }
 .cwb-tool-icon b { position: absolute; font: 600 18px/1 var(--font); color: #1c2624; }
+.cwb-tool-icon .cwb-tool-r { right: -14px; bottom: 0; font: italic 500 19px/1 var(--font-science); color: var(--ink); }
+.cwb-task-pick { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.cwb-task-pick select { min-height: 44px; }
 
 .cwb-stage-shell { position: relative; min-width: 0; overflow: hidden; background: var(--cwb-board); }
 #cwb-stage { display: block; width: 100%; height: auto; max-height: 600px; aspect-ratio: 1000/560; touch-action: none; user-select: none; }
@@ -39,6 +44,8 @@ body[data-theme='dark'] #cwb-stage[data-view=photo] { background-image: url('/ki
 #cwb-stage :is(.cwb-part-name, .cwb-part-number, .cwb-part-power) { paint-order: stroke; stroke: var(--cwb-board); stroke-width: 4px; stroke-linejoin: round; }
 #cwb-stage[data-view=diagram] :is(.cwb-part-name, .cwb-part-number, .cwb-part-power) { stroke: var(--surface); }
 .cwb-ink .cwb-face { font-weight: 600; fill: #26302e; }
+.cwb-ink .cwb-led { font-weight: 600; fill: #ff8a5c; }
+#cwb-stage .cwb-slider-hit { cursor: ew-resize; touch-action: none; }
 .cwb-ink .cwb-trace { fill: none; stroke: #8b8f86; stroke-width: 3; }
 .cwb-ink .cwb-plate-shadow { fill: #0b1010; opacity: .2; }
 .cwb-ink .cwb-symbol { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
@@ -81,6 +88,9 @@ body[data-theme='dark'] #cwb-stage[data-view=photo] { background-image: url('/ki
 .cwb-status { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
 .cwb-status[data-mode=running] .cwb-state-mark { color: var(--primary); }
 .cwb-status:is([data-mode=short], [data-mode=conflict]) { color: var(--pve-friction); font-weight: 600; }
+.cwb-fault { display: block; font-weight: 400; color: var(--ink); }
+.cwb-fault b { font-weight: 600; }
+.cwb-status:is([data-mode=short], [data-mode=conflict]) .cwb-fault b { color: var(--pve-friction); }
 .cwb-state-mark { flex: none; font-weight: 600; }
 
 .cwb-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 16px 20px 20px; border-left: 1px solid var(--line-strong); }
@@ -99,11 +109,17 @@ body[data-theme='dark'] #cwb-stage[data-view=photo] { background-image: url('/ki
 .cwb-value-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 14px; }
 .cwb-value-field > span:last-child { display: flex; align-items: center; gap: 6px; }
 .cwb-value-field input { width: 92px; min-height: 44px; }
+.cwb-value-field input[type=range] { width: 130px; }
+.cwb-modes { display: flex; margin-bottom: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); overflow: hidden; }
+.cwb .cwb-modes button { flex: 1; min-height: 44px; padding: 4px; border: 0; background: transparent; color: var(--ink); font: 500 15px/1 var(--font); cursor: pointer; }
+.cwb .cwb-modes button + button { border-left: 1px solid var(--line-strong); }
+.cwb .cwb-modes button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+.cwb-side .cwb-mode-note { margin-bottom: 8px; font-size: 14px; }
 .cwb-inspector-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .cwb-inspector-buttons .button { padding-inline: 8px; font-size: 14px; }
 .cwb-wide { width: 100%; margin-bottom: 10px; }
 .cwb-danger { color: var(--pve-friction); }
-.cwb-challenge ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; font-size: 15px; line-height: 1.45; }
+.cwb-challenge ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 5px; font-size: 15px; line-height: 1.45; }
 .cwb-challenge summary { cursor: pointer; padding: 10px 0 4px; font-size: 14px; color: var(--primary); }
 
 .cwb-flow-legend { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 110ch; }
@@ -126,7 +142,10 @@ body[data-theme='dark'] #cwb-stage[data-view=photo] { background-image: url('/ki
 }
 @media (max-width: 720px) {
   .cwb-stage-tooltip button { min-height: 44px; }
-  .cwb-toolbox { grid-template-columns: repeat(6, 88px); }
+  .cwb-toolbox { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88px; }
+  .cwb .cwb-tool:nth-child(n) { border-top: 0; }
+  .cwb-task-pick { width: 100%; }
+  .cwb-task-pick select { flex: 1; min-width: 0; }
   #cwb-stage { min-width: 700px; touch-action: manipulation; }
   .cwb-stage-shell { overflow-x: auto; overscroll-behavior-x: contain; }
   .cwb-stage-shell.is-fit #cwb-stage { min-width: 0; }

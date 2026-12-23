@@ -4,6 +4,7 @@
 import { getLabExperiment, defaultLabSetup } from './lab-experiments.js';
 import { waveLength } from './lab-16-physics.js';
 import { createProjectile } from './projectile.js';
+import { archimedesState } from './archimedes.js';
 
 export const BENCH_SIZE = Object.freeze({ width: 960, height: 540 });
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -15,6 +16,13 @@ export function projectileView(setup) {
   const span = decade * [1, 2, 4, 5, 10].find(k => k * decade >= model.range - 1e-9);
   const scale = Math.min(700 / span, 300 / Math.max(.1, model.maxHeight));
   return { model, x0, y0: groundY - setup.height * scale, groundY, scale, span };
+}
+
+/** Overflow vessel scene, in canvas pixels. The gauge stops being lowered once a floating body has slackened the string. */
+export const ARCHIMEDES_VIEW = Object.freeze({ x: 400, surfaceY: 306, perCm: 13 });
+export function archimedesHook(setup) {
+  const { x, surfaceY, perCm } = ARCHIMEDES_VIEW, state = archimedesState(setup);
+  return { x, y: surfaceY + perCm * ((state.floating ? Math.min(setup.depth, state.bottom + .7) : setup.depth) - state.height) - 16 };
 }
 
 // Handles are on the physical apparatus, not a disguised slider track.
@@ -30,6 +38,7 @@ export const BENCH_HANDLES = Object.freeze({
   'wave-interference': { key: 'phaseDifference', label: 'Dịch pha nguồn thứ hai', mode: 'horizontal', origin: 200, span: 500 },
   'thin-lens': { key: 'objectDistance', label: 'Dịch chuyển vật sáng', mode: 'lens', origin: 520, span: 200 },
   'lorentz-force': { key: 'pitchAngle', label: 'Đổi hướng vận tốc hạt', mode: 'angle', centerX: 310, centerY: 305 },
+  archimedes: { key: 'depth', label: 'Kéo vật lên hoặc xuống', mode: 'dip' },
   'electromagnetic-induction': { key: 'frequency', label: 'Quay tay phát từ trường', mode: 'dial', centerX: 735, centerY: 395 }
 });
 
@@ -57,6 +66,9 @@ export function benchValueFromPoint(id, point, currentValue, setup) {
   } else if (info.mode === 'launcher') {
     const { x0, y0 } = projectileView(setup || defaultLabSetup(id));
     fraction = (Math.atan2(y0 - point.y, point.x - x0) * 180 / Math.PI - p.min) / (p.max - p.min);
+  } else if (info.mode === 'dip') {
+    const { surfaceY, perCm } = ARCHIMEDES_VIEW;
+    fraction = ((point.y + 16 - surfaceY) / perCm + archimedesState(setup || defaultLabSetup(id)).height - p.min) / (p.max - p.min);
   } else if (info.mode === 'dial') {
     // A generator dial visually connects rotation rate with the frequency parameter.
     const angle = Math.atan2(info.centerY - point.y, point.x - info.centerX);
@@ -87,6 +99,7 @@ export function benchHandlePoint(id, setup) {
     return { x: info.centerX + 105 * Math.cos(angle), y: info.centerY - 105 * Math.sin(angle) };
   }
   if (info.mode === 'launcher') { const { x0, y0 } = projectileView(setup), a = setup.angle * Math.PI / 180; return { x: x0 + 105 * Math.cos(a), y: y0 - 105 * Math.sin(a) }; }
+  if (info.mode === 'dip') return archimedesHook(setup);
   if (info.mode === 'dial') { const angle = -2.4 + fraction * 4.8;return { x:info.centerX+47*Math.cos(angle),y:info.centerY-47*Math.sin(angle) }; }
   return null;
 }
@@ -104,6 +117,7 @@ export function benchGuidance(id) {
     'wave-interference': ['Dịch nút điều khiển pha của nguồn 2.', 'Quan sát hai sóng và sóng tổng hợp.', 'Thử pha đối nhau để tìm giao thoa triệt tiêu.'],
     'thin-lens': ['Kéo vật sáng đến gần hoặc xa thấu kính.', 'Quan sát các tia cơ bản và vị trí ảnh.', 'Khi vật gần tiêu điểm, ảnh có thể ở rất xa.'],
     'lorentz-force': ['Kéo hướng vận tốc hạt so với từ trường.', 'Quan sát quỹ đạo xoắn hoặc tròn của hạt.', 'Kiểm tra thành phần vận tốc vuông góc với B.'],
+    archimedes: ['Kéo vật xuống chất lỏng và theo dõi số chỉ lực kế.', 'Ghi 3 phép đo khi vật chìm một phần, rồi so sánh P − F với trọng lượng phần chất lỏng tràn ra.', 'Hạ sâu thêm khi vật đã chìm hoàn toàn: số chỉ còn đổi không?', 'Đổi chất lỏng hoặc chọn gỗ để xem khi nào vật nổi.'],
     'electromagnetic-induction': ['Kéo tay điều khiển máy phát lên/xuống để thay đổi tần số.', 'Quan sát từ trường quay và kim vôn kế.', 'Tăng số vòng dây và so sánh suất điện động.']
   })[id] || ['Tương tác trực tiếp với vật thể.', 'Quan sát và dự đoán thay đổi.', 'Ghi phép đo, so sánh kết quả.'];
 }

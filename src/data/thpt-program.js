@@ -66,7 +66,7 @@ export function labGrades(id){
  const target=LAB_ALIASES[id]||id;
  const grades=[...new Set(THPT_PROGRAM.filter(item=>item.labId===target).map(item=>item.grade))];
  if(grades.length)return grades.sort();
- if(['newton-second-law','friction','work-energy','momentum-collision','inclined-plane','projectile-motion'].includes(target))return [10];
+ if(['newton-second-law','friction','work-energy','momentum-collision','inclined-plane','projectile-motion','archimedes'].includes(target))return [10];
  if(['wave-speed','wave-interference','spring-oscillation','thin-lens'].includes(target))return [11];
  return [12];
 }

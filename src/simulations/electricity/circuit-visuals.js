@@ -59,6 +59,8 @@ export function computeBulbVisual(powerWatts) {
 }
 
 export function portPoint(part, side) {
+  // Third terminal: below the part, or to its left once the part is turned.
+  if (side === 'c') return part.rotation === 90 ? { x: part.x - 50, y: part.y, dx: -1, dy: 0 } : { x: part.x, y: part.y + 50, dx: 0, dy: 1 };
   const sign = side === 'a' ? -1 : 1;
   return part.rotation === 90
     ? { x: part.x, y: part.y + sign * 50, dx: 0, dy: sign }

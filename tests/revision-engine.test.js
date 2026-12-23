@@ -20,3 +20,14 @@ test('revision question recovery uses corrected practice mistakes over stale gra
  assert.deepEqual(wrongRevisionQuestions([q],{attempts:{[q.lessonId]:{wrong:[q.id]}},practiceWrong:{[q.lessonId]:[]}}),[]);
  assert.deepEqual(wrongRevisionQuestions([q],{practiceWrong:{[q.lessonId]:[q.id]}}),[q]);
 });
+test('a new mixed test avoids questions already seen until the pool runs out',async()=>{
+ const {buildRevisionTest:build,revisionPool:poolOf,topicsToReview:topics}=await import('../src/core/revision-engine.js');
+ const {QUESTION_BANK}=await import('../src/data/learning/question-bank.js'),{COMPLETE_LESSONS}=await import('../src/data/learning/lesson-content.js');
+ const pool=poolOf(COMPLETE_LESSONS,QUESTION_BANK,{grade:10}),seen=new Set();
+ for(let i=0;i<5;i++){const next=build(pool,20,Math.random,seen);assert.equal(next.length,20);for(const q of next){assert.ok(!seen.has(q.id),q.id);seen.add(q.id);}}
+ assert.equal(build(pool,20,Math.random,new Set(pool.map(q=>q.id))).length,20);
+ const hard=poolOf(COMPLETE_LESSONS,QUESTION_BANK,{grade:12,level:'vận dụng cao'});
+ assert.ok(hard.length&&hard.every(q=>q.grade===12&&q.level==='vận dụng cao'));
+ const review=topics(COMPLETE_LESSONS,QUESTION_BANK,{attempts:{'11-osc':{score:0,wrong:['11-osc-q1','11-osc-q3'],at:1}},practiceWrong:{'10-intro':['10-intro-q1']}});
+ assert.deepEqual(review.map(x=>[x.grade,x.count]),[[11,2],[10,1]]);
+});

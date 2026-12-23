@@ -54,5 +54,13 @@ export const REVIEWED_QUESTIONS={
  // Same idea as 10-circular-q5.
  '10-circular-q2':swapStatement('d',{text:'Giữ nguyên bán kính, tốc độ tăng gấp đôi thì gia tốc hướng tâm tăng gấp đôi.',answer:false,explanation:'aₕₜ=v²/r nên tốc độ gấp đôi làm gia tốc hướng tâm gấp bốn.'}),
  // Statements b and c were the two readings of one sum.
- '10-forces-q2':swapStatement('b',{text:'Nếu góc giữa hai lực giảm dần từ 90° về 0°, độ lớn hợp lực giảm dần.',answer:false,explanation:'Góc càng nhỏ, hợp lực càng lớn: từ 10 N khi vuông góc lên 14 N khi cùng chiều.'})
+ '10-forces-q2':swapStatement('b',{text:'Nếu góc giữa hai lực giảm dần từ 90° về 0°, độ lớn hợp lực giảm dần.',answer:false,explanation:'Góc càng nhỏ, hợp lực càng lớn: từ 10 N khi vuông góc lên 14 N khi cùng chiều.'}),
+ // Final Edition: these also repeated the data of a worked example in the same lesson.
+ '10-measure-q3':question=>({...freshData('Lực kế có độ chia nhỏ nhất 0,2 N. Nếu lấy độ không đảm bảo u bằng nửa độ chia thì u bằng bao nhiêu?',0.1,'Quy ước của bài: u bằng nửa độ chia nhỏ nhất. u = 0,2/2 = 0,1 N, vì vị trí kim chỉ đọc chắc chắn đến khoảng nửa vạch chia.',[0.2])(question),unit:'N'}),
+ '11-osc-energy-q3':freshData('Con lắc lò xo lí tưởng có độ cứng 80 N/m dao động với biên độ 5 cm. Cơ năng của con lắc bằng bao nhiêu?',0.1,'Đổi A = 5 cm = 0,05 m. Cơ năng bằng thế năng ở biên: W = kA²/2 = 80·0,05²/2 = 0,1 J. Quên đổi sang mét sẽ ra kết quả lớn gấp 10 000 lần.',[80,0.05]),
+ '11-field-q3':freshData('Điện tích điểm Q = +5 nC đặt trong chân không, k = 9·10⁹ N·m²/C². Độ lớn cường độ điện trường tại điểm cách Q 0,3 m bằng bao nhiêu?',500,'E = k|Q|/r² = 9·10⁹·5·10⁻⁹/0,3² = 45/0,09 = 500 V/m. Nhớ đổi 5 nC = 5·10⁻⁹ C và bình phương khoảng cách.',[9000000000,5e-9,0.3]),
+ '12-thermal-q3':freshData('Khí được nén, nhận công 300 J đồng thời truyền ra ngoài nhiệt lượng 120 J. Theo quy ước A>0 khi khí nhận công và Q>0 khi khí nhận nhiệt, ΔU bằng bao nhiêu?',180,'Khí nhận công nên A = +300 J; khí toả nhiệt nên Q = −120 J. ΔU = A + Q = 300 − 120 = 180 J: nội năng tăng.',[300,120]),
+ '12-magnet-q3':freshData('Hạt có |q| = 3 μC bay với tốc độ 4000 m/s vuông góc với từ trường đều B = 0,2 T. Độ lớn lực từ tác dụng lên hạt bằng bao nhiêu?',0.0024,'v vuông góc B nên sinα = 1: F = |q|vB = 3·10⁻⁶·4000·0,2 = 0,0024 N (2,4 mN).',[0.000003,4000,0.2]),
+ '12-magnetic-force-q3':freshData('Đoạn dây thẳng dài 0,4 m mang dòng điện 5 A, đặt vuông góc với từ trường đều B = 0,2 T. Lực từ tác dụng lên đoạn dây bằng bao nhiêu?',0.4,'Dây vuông góc với từ trường nên F = BIl = 0,2·5·0,4 = 0,4 N.',[0.2,5,0.4]),
+ '12-specific-heat-q3':freshData('Đun 1,5 kg nước từ 20 °C đến 80 °C. Nhiệt dung riêng của nước 4200 J/(kg·K), bỏ qua mất mát nhiệt. Nhiệt lượng nước nhận được bằng bao nhiêu?',378000,'ΔT = 80 − 20 = 60 K. Q = mcΔT = 1,5·4200·60 = 378 000 J = 378 kJ. Phải dùng độ tăng nhiệt độ, không dùng nhiệt độ cuối.',[1.5,4200,60])
 };

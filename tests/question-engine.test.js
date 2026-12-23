@@ -26,9 +26,9 @@ test('short-answer grading does not accept a generic field name for electric-fie
 });
 test('wave questions distinguish propagating oscillation and energy from material transport',()=>{
  const question=QUESTION_BANK.find(item=>item.id==='w3-single-medium');
- assert.equal(question.version,2);
- assert.equal(scoreQuestion(question,'b').correct,true);
- assert.equal(scoreQuestion(question,'a').correct,false);
+ assert.equal(question.version,3);
+ for(const option of question.options)assert.equal(scoreQuestion(question,option.id).correct,option.id===question.answer);
+ assert.match(question.options.find(option=>option.id===question.answer).text,/năng lượng/);
 });
 
 test('numeric grading rejects wrong or malformed physical units instead of accepting a numeric prefix',()=>{
@@ -58,4 +58,15 @@ test('numeric tolerance metadata cannot contain NaN or Infinity even if another 
   const q={...base,type:'numeric',answer:2,tolerance:{absolute:invalid,relative:.05},unit:'m',formula:'s=vt'};
   assert.throws(()=>validateQuestionBank([q],['lesson-1']));
  }
+});
+test('numeric feedback names the mistake: sign, power of ten, unit or unreadable number',()=>{
+ const q={...base,type:'numeric',answer:.15,tolerance:{relative:.01},unit:'m',formula:'x'};
+ const reason=answer=>scoreQuestion(q,answer);
+ for(const answer of ['0,15','15 cm','150 mm','1,5.10^-1 m'])assert.equal(reason(answer).correct,true,answer);
+ for(const [answer,pattern] of [['-0,15',/sai dấu/],['15',/lần/],['1,5',/10 lần/],['0,15 s',/Đơn vị/],['abc',/Chưa đọc được/],['0,153',/làm tròn/]]){
+  assert.equal(reason(answer).correct,false,answer);assert.match(reason(answer).reason,pattern,answer);
+ }
+ // A prefix is converted, never ignored: 0,15 cm is a hundred times too small.
+ assert.equal(scoreQuestion(q,'0,15 cm').correct,false);
+ assert.equal(reason('0,15').reason,'');
 });

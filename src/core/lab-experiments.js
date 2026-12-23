@@ -11,6 +11,7 @@ import { createOscillation } from './oscillation.js';
 import { createElectromagneticModel } from './electromagnetism.js';
 import { createProjectile } from './projectile.js';
 import { createInclinedPlane } from './inclined.js';
+import { archimedesState, SOLIDS, LIQUIDS } from './archimedes.js';
 
 export const LAB_EXPERIMENTS = Object.freeze([
   Object.freeze({
@@ -200,6 +201,17 @@ export const LAB_EXPERIMENTS = Object.freeze([
     measure: setup => {
       const model = createInclinedPlane(setup);
       return { x: setup.angle, y: model.acceleration, values: { acceleration: model.acceleration, normalForce: model.normal, frictionForce: model.friction, netForce: model.netForce, moving: Number(model.moving) } };
+    }
+  }),
+  Object.freeze({
+    id: 'archimedes', title: 'Lực đẩy Ác-si-mét', description: 'Nhúng vật vào chất lỏng, đọc lực kế và so sánh lực đẩy với trọng lượng phần chất lỏng tràn ra.',
+    apparatus: ['Giá đỡ và kẹp trượt', 'Lực kế', 'Khối trụ đáy vuông 5 cm × 5 cm', 'Bình tràn', 'Ống đong 200 cm³'], xKey: 'displaced', xLabel: 'V chiếm chỗ (cm³)', yKey: 'buoyancy', yLabel: 'P − F (N)',
+    instruments: Object.freeze({ displaced: 'measuring-cylinder', buoyancy: 'force-sensor' }),
+    axisInstruments: Object.freeze({ x: 'displaced', y: 'buoyancy' }),
+    parameters: Object.freeze([{ key: 'depth', label: 'Hạ đáy vật xuống dưới mặt chất lỏng', unit: 'cm', min: 0, max: 11, step: 0.5, value: 2 }, { key: 'solid', label: 'Vật làm bằng', unit: '', type: 'select', options: Object.entries(SOLIDS).map(([value, item]) => ({ value, label: `${item.label} · ${item.density} kg/m³` })), value: 'aluminium' }, { key: 'liquid', label: 'Chất lỏng', unit: '', type: 'select', options: Object.entries(LIQUIDS).map(([value, item]) => ({ value, label: `${item.label} · ${item.density} kg/m³` })), value: 'water' }, { key: 'volume', label: 'Thể tích vật', unit: 'cm³', min: 50, max: 200, step: 25, value: 100 }]),
+    measure: setup => {
+      const state = archimedesState(setup);
+      return { x: state.displaced, y: state.weight - state.tension, values: { weight: state.weight, gauge: state.tension, displaced: state.displaced, buoyancy: state.buoyancy, displacedWeight: state.displacedWeight, floating: Number(state.floating) } };
     }
   })
 ]);

@@ -9,7 +9,7 @@ export const unitsPerPixel = (viewWidth, viewHeight, width, height) =>
 /** Bigger projectors get bigger labels: 1 at 1280×720, capped near 1080p. */
 export const labelScale = (width, height) => Math.min(1.45, Math.max(1, Math.min(width / 1280, height / 720)));
 
-const STAGES = '#scene-container,#inclined-scene,#newton-stage,.mechanics-scene,#wave-scene,#cwb-stage,#field-stage,#em-scene,#optics-scene,#gas-scene';
+const STAGES = '#scene-container,#inclined-scene,#pendulum-scene,#newton-stage,.mechanics-scene,#wave-scene,#cwb-stage,#field-stage,#em-scene,#optics-scene,#gas-scene';
 
 export function installPresentationFit(main, signal) {
   let frame = 0;

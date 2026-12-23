@@ -5,7 +5,7 @@ import { addExperimentGuide } from './experiment-guide.js';
 import { installSimulationStudio } from './simulation-studio.js';
 import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
 
-// All 13 routes: show the active phenomenon before long explanations and teacher panels.
+// All simulation routes: show the active phenomenon before long explanations and teacher panels.
 function promoteSimulationStage(main,id){
   const selector=SIMULATION_STAGE_SELECTORS[id];
   if(!selector)return;
@@ -24,7 +24,7 @@ function promoteSimulationStage(main,id){
 const pages = {
   home: () => import('../pages/home.js'), simulations: () => import('../pages/library.js'),
   learning: () => import('../pages/learning.js'), lab: () => import('../pages/lab.js'), tools: () => import('../pages/tools.js'),
-  explorer3d: () => import('../pages/explorer3d.js')
+  explorer3d: () => import('../pages/explorer3d.js'), worksheet: () => import('../pages/worksheet.js')
 };
 export function createRouter(main, context) {
   let dispose = () => {}; let sequence = 0; let current = null;
@@ -32,12 +32,12 @@ export function createRouter(main, context) {
   async function render() {
     const token = ++sequence;
     dispose(); dispose = () => {};
-    const [route, id] = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+    const [route, id] = (location.hash.replace(/^#\/?/, '').split('?')[0] || 'home').split('/');
     // Learning → simulation keeps a way back to the exact lesson the learner came from.
     const returnHash = route === 'simulation' && current?.route === 'learning' && /^[\w-]+$/.test(current.id || '') ? `#/learning/${current.id}` : null;
     current = { route, id };
     const badge = route === 'simulation' ? context.registry.get(id)?.title || 'Mô phỏng' : null;
-    updateNavigation(route, badge);
+    updateNavigation(route === 'worksheet' ? 'tools' : route, badge);
     main.innerHTML = '<div class="loading" role="status">Đang chuẩn bị không gian khám phá…</div>';
     try {
       let module;

@@ -11,6 +11,8 @@ import { benchPalette, grip, dot, line } from './benches/bench-kit.js';
 import { drawNewton, drawFriction, drawWorkEnergy, drawCollision } from './benches/mechanics.js';
 import { drawSpringBench, drawProjectileBench } from './benches/motion.js';
 import { drawLorentz, drawInduction } from './benches/fields.js';
+import { drawArchimedesBench } from './benches/buoyancy.js';
+import { TRIAL } from '../core/archimedes.js';
 import { clockRate, slowMotionNote } from './benches/motion-cues.js';
 import { phoneFrame } from './benches/phone-frame.js';
 import { createRewind } from './benches/rewind.js';
@@ -28,6 +30,7 @@ const BENCHES={
  'spring-oscillation':{draw:drawSpringBench,run:'Thả vật'},
  'projectile-motion':{draw:drawProjectileBench,run:'Phóng'},
  'lorentz-force':{draw:drawLorentz,run:'Bắn hạt',live:true},
+ archimedes:{draw:drawArchimedesBench,run:'Nhấc ra rồi nhúng lại'},
  'electromagnetic-induction':{draw:drawInduction,run:'Quay nam châm',live:true,center:560}
 };
 const SCIENCE_NOTE={
@@ -38,11 +41,12 @@ const SCIENCE_NOTE={
  'spring-oscillation':'Dao động điều hòa lí tưởng; không mô phỏng tắt dần.',
  'projectile-motion':'Bỏ qua sức cản không khí; chuyển động trong trọng trường đều.',
  'lorentz-force':'Từ trường đều; bỏ qua bức xạ và các hiệu ứng tương đối tính.',
+ archimedes:'Chất lỏng đứng yên và đồng chất; bình được châm đầy tới miệng vòi trước mỗi lần nhúng; bỏ qua sức căng bề mặt, lượng chất lỏng dính trên vật và lực đẩy của không khí. g = 9,8 m/s².',
  'electromagnetic-induction':'Từ thông hình sin; suất điện động theo định luật Faraday.'
 };
 
 export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCapture}){
- const abort=new AbortController();let active=true,playing=false,mode='move',time=0,last=0,raf=0,pointerId=null,probe=null;
+ const abort=new AbortController();let active=true,playing=false,mode='move',time=0,last=0,raf=0,pointerId=null,probe=null,grab=0;
  const guide=benchGuidance(experiment.id),handleInfo=benchHandleFor(experiment.id),bench=BENCHES[experiment.id],canProbe=experiment.id==='projectile-motion';
  host.innerHTML=`<section class="bench" data-experiment="${experiment.id}" aria-label="${experiment.title}">
  <div class="bench-stage"><div class="bench-scroll"><canvas data-lab15-canvas width="${W}" height="${H}" tabindex="0" role="group" aria-label="${experiment.title}: ${handleInfo?.label||'thử và quan sát'}; dùng các phím mũi tên trái và phải để điều chỉnh"></canvas></div><div data-lab15-badge class="bench-status">Sẵn sàng</div>
@@ -78,6 +82,7 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
         case 'friction': return createFrictionMotion(setup).duration;
         case 'work-energy': return createWorkEnergyMotion(setup).duration;
         case 'spring-oscillation': return createOscillation(setup).duration;
+        case 'archimedes': return TRIAL.end;
         default: return 30;
       }
     } catch {return 30;}
@@ -97,6 +102,7 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
   // The handle is deliberately large and touch-friendly, but also supports tapping the scene.
   const hp=benchHandlePoint(experiment.id,setup);
   if(!hp||Math.hypot(hp.x-point.x,hp.y-point.y)>105)return;
+  grab=handleInfo.mode==='dip'?hp.y-point.y:0; // the hanging body keeps its place under the finger
   pointerId=e.pointerId;canvas.setPointerCapture?.(e.pointerId);e.preventDefault();
  },{signal:abort.signal});
  // Phones show the bench wider than the screen: a swipe scrolls it, except when it starts on the handle.
@@ -110,7 +116,8 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  });
  canvas.addEventListener('pointermove',e=>{
   if(pointerId!==e.pointerId)return;
-  const value=benchValueFromPoint(experiment.id,getPoint(e),setup[handleInfo.key],setup);
+  const at=getPoint(e);at.y+=grab;
+  const value=benchValueFromPoint(experiment.id,at,setup[handleInfo.key],setup);
   if(value!==null&&value!==setup[handleInfo.key]){pause();time=0;onParameterChange(handleInfo.key,value);draw();}
  },{signal:abort.signal});
  const end=e=>{if(pointerId===e.pointerId){pointerId=null;try{canvas.releasePointerCapture(e.pointerId)}catch{/* may already be released */}}};

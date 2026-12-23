@@ -231,6 +231,8 @@ async function ensureBrowserServer() {
   ok('Learning dashboard updates topic coverage and best quiz scores without counting unattempted lessons');
   // AUD-001: full curriculum must be discoverable from the actual home catalog, not only via hardcoded deep links.
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning'));await page.locator('.learning-home-browser').waitFor();
+  const { QUESTION_BANK } = await import('../src/data/learning/question-bank.js');
+  const questionsOf = lesson => QUESTION_BANK.filter(q => q.lessonId === lesson).length;
   const expectedByGrade = [['10',17],['11',16],['12',16],['all',49]];
   for (const [grade,expected] of expectedByGrade) {
     await page.locator(`[data-learning-grade="${grade}"]`).click();
@@ -244,7 +246,7 @@ async function ensureBrowserServer() {
     const lessonId=href.split('/').pop();
     await page.evaluate(id=>window.PhysicsLabApp.navigate(`learning/${id}`),lessonId);
     await page.waitForFunction(expected=>document.querySelector('.complete-lesson h2')?.textContent.trim()===expected,title,{timeout:10000});
-    assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),5,`Lesson ${lessonId} must have five exercises`);
+    assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),questionsOf(lessonId),`Lesson ${lessonId} must show all its questions`);
     assert.equal(await page.locator('.complete-lesson h2').count(),1);
   }
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning'));await page.locator('.learning-home-browser').waitFor();
@@ -261,7 +263,7 @@ async function ensureBrowserServer() {
   assert.equal(await page.locator('#prediction-form').count(),0,'Colliding bookmark must prioritize complete reader');
   ok('AUD-001 canonical catalog: 17/16/16 grade choices, 49 working reader routes, search, reset and legacy exploration');
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/newton-discovery'));await page.locator('.complete-lesson').waitFor();
-  assert.equal(await page.locator('.worked-example').count(),2);assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),5);
+  assert.equal(await page.locator('.worked-example').count(),2);assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),questionsOf('newton-discovery'));
   const firstLearningQuestion=page.locator('[data-question="n3-single-inertia"]');
   await firstLearningQuestion.locator('input[value="a"]').check();await firstLearningQuestion.locator('[data-check]').click();
   assert.match(await firstLearningQuestion.locator('[data-feedback]').textContent(),/Chưa đúng/);
@@ -275,7 +277,7 @@ async function ensureBrowserServer() {
   await page.locator('[data-review-wrong]').click();assert.equal(await page.locator('[data-lesson-assessment] fieldset:visible').count(),1);
   ok('Learning 3.0 deep link, worked solutions, real grading, wrong-answer review and notes survive reload');
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/10-intro'));await page.locator('.complete-lesson').waitFor();
-  assert.equal(await page.locator('.worked-example').count(),2);assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),5);
+  assert.equal(await page.locator('.worked-example').count(),2);assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),questionsOf('10-intro'));
   assert.equal(await page.locator('a[href*="null"]').count(),0);assert.match(await page.locator('.lesson-offline-activity').textContent(),/không gắn liên kết mô phỏng giả/i);
   await page.reload();await page.locator('.complete-lesson').waitFor();assert.match(await page.locator('.complete-lesson h2').textContent(),/phương pháp nghiên cứu/i);
   ok('Reader-only curriculum lessons deep-link, reload and present offline activities without fake resources');
@@ -283,7 +285,7 @@ async function ensureBrowserServer() {
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/11-interf'));await page.locator('.complete-lesson').waitFor();
   assert.equal(await page.locator('.thpt-learning-map').count(),0,'Large curriculum grid must not precede the reader');
   assert.equal(await page.locator('.worked-example').count(),2);
-  assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),5);
+  assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),questionsOf('11-interf'));
   assert.equal(await page.locator('a[href="#/lab/advanced-interference"]').count(),1);
   const lessonHash=await page.evaluate(() => location.hash);
   await page.locator('[data-lesson-anchor="lesson-examples"]').click();
@@ -293,7 +295,7 @@ async function ensureBrowserServer() {
   assert.match(await page.locator('.complete-lesson h2').textContent(),/Điện tích/i);
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/12-calorimetry'));await page.locator('.complete-lesson').waitFor();
   assert.equal(await page.locator('a[href="#/lab/advanced-calorimetry"]').count(),1);
-  assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),5);
+  assert.equal(await page.locator('[data-lesson-assessment] fieldset').count(),questionsOf('12-calorimetry'));
   ok('Learning 3.0 grade 11/12 lesson readers, real advanced stations, curriculum sequence and hash-safe TOC work');
   for(const [lesson,id,answers] of [
     ['newton-discovery','n3-tf-forces',['true','false','false','true']],
@@ -305,7 +307,7 @@ async function ensureBrowserServer() {
   ]){
     await page.evaluate(lesson=>window.PhysicsLabApp.navigate('learning/'+lesson),lesson);
     const field=page.locator('[data-question="'+id+'"]');await field.waitFor();
-    const statements=await field.locator('input[data-statement]').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.dataset.statement))]);
+    const statements=await field.locator('input[data-statement]').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.dataset.statement))].sort()); // answers above are keyed by statement id, not by position
     assert.equal(statements.length,4);
     const answer=(i,value)=>field.locator(`label:has(input[data-statement="${statements[i]}"][value="${value}"])`).click();
     if(id==='w3-tf-phase'){
@@ -326,8 +328,14 @@ async function ensureBrowserServer() {
     assert.match(await field.locator('[data-feedback]').textContent(),/75%/);
     await page.locator('[data-mode="test"]').click();
     // Unanswered questions ask for a second press before the test is handed in.
-    await page.locator('[data-submit]').click();await page.locator('[data-submit]').click();
-    assert.equal(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson].questionVersions[id],{lesson,id}),id==='11-source-q2'?4:2);
+    const submit=async()=>{await page.locator('[data-submit]').click();await page.locator('[data-submit]').click();};
+    const savedAttempt=()=>page.evaluate(lesson=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson],lesson);
+    const before=await savedAttempt();await submit();
+    assert.deepEqual(await savedAttempt(),before,'a test handed in after reading the solutions must not change saved progress');
+    await page.reload();await field.waitFor();await page.locator('[data-mode="test"]').click();
+    await answer(0,answers[0]==='true'?'false':'true');for(let i=1;i<4;i++)await answer(i,answers[i]);
+    await submit();
+    assert.equal(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson].questionVersions[id],{lesson,id}),QUESTION_BANK.find(q=>q.id===id).version);
     await page.reload();await page.locator('[data-question="'+id+'"]').waitFor();
     assert.ok(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).practiceWrong[lesson].includes(id),{lesson,id}));
   }
@@ -587,7 +595,7 @@ async function ensureBrowserServer() {
     table: document.querySelector('#generic-table-body').innerText
   }))));
   assert.equal(await page.locator('[data-generic-parameter="force"]').inputValue(), '40');
-  for (const id of ['friction', 'work-energy', 'momentum-collision', 'spring-oscillation', 'wave-interference', 'lorentz-force', 'wave-speed', 'thin-lens', 'projectile-motion', 'inclined-plane']) {
+  for (const id of ['friction', 'work-energy', 'momentum-collision', 'spring-oscillation', 'wave-interference', 'lorentz-force', 'wave-speed', 'thin-lens', 'projectile-motion', 'inclined-plane', 'archimedes']) {
     await page.locator('#generic-experiment').selectOption(id);
     await page.locator('#generic-capture').click();
     assert.equal(await page.locator('#generic-table-body tr').count(), 1, `${id} should record one valid measurement`);
@@ -596,7 +604,7 @@ async function ensureBrowserServer() {
       assert.ok((await page.locator('#generic-graph .graph-value').textContent()).includes('không áp dụng hồi quy tuyến tính'), id);
     }
   }
-  ok('Reusable 15-experiment equipment lab captures valid data and uses fits only for linear relationships');
+  ok('Reusable 16-experiment equipment lab captures valid data and uses fits only for linear relationships');
   await page.locator('[data-thpt-grade="11"]').click(); await page.locator('#lab-open-hooke').click();
   const hookeRail = page.locator('[data-guide-for=hooke]');
   await hookeRail.waitFor();
@@ -771,7 +779,7 @@ async function ensureBrowserServer() {
   assert.equal(await page.locator('.simulation-card.ready').count(), availableCount); ok('Simulation library exposes all implemented simulations');
   for (const width of [1920, 1440, 1024, 768, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['home', 'simulations', 'simulation/projectile-motion', 'simulation/newton', 'simulation/inclined-plane', 'simulation/friction', 'simulation/work-energy', 'simulation/momentum-collision', 'simulation/spring-oscillation', 'simulation/wave-on-string', 'simulation/electric-circuits', 'simulation/electric-field', 'simulation/magnetic-field', 'simulation/lens', 'simulation/ideal-gas', 'learning', 'learning/revision', 'lab', 'tools', 'explorer3d']) {
+    for (const route of ['home', 'simulations', 'simulation/projectile-motion', 'simulation/newton', 'simulation/inclined-plane', 'simulation/friction', 'simulation/work-energy', 'simulation/momentum-collision', 'simulation/spring-oscillation', 'simulation/simple-pendulum', 'simulation/wave-on-string', 'simulation/electric-circuits', 'simulation/electric-field', 'simulation/magnetic-field', 'simulation/lens', 'simulation/ideal-gas', 'learning', 'learning/revision', 'lab', 'tools', 'explorer3d']) {
       await page.evaluate(r => window.PhysicsLabApp.navigate(r), route); await page.waitForTimeout(140);
       await page.locator('main h1').waitFor();
       const sizes = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
@@ -784,7 +792,7 @@ async function ensureBrowserServer() {
   ok('All routes at 1920 / 1440 / 1024 / 768 / 390 / 360 / 320 px: no page overflow, control targets >=44px');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.locator('#theme-toggle').click(); assert.equal(await page.locator('body').getAttribute('data-theme'), 'light');
-  for (const route of ['home', 'simulations', 'simulation/projectile-motion', 'simulation/newton', 'simulation/inclined-plane', 'simulation/friction', 'simulation/work-energy', 'simulation/momentum-collision', 'simulation/spring-oscillation', 'simulation/wave-on-string', 'simulation/electric-circuits', 'simulation/electric-field', 'simulation/magnetic-field', 'simulation/lens', 'simulation/ideal-gas', 'learning', 'learning/revision', 'lab', 'tools', 'explorer3d']) {
+  for (const route of ['home', 'simulations', 'simulation/projectile-motion', 'simulation/newton', 'simulation/inclined-plane', 'simulation/friction', 'simulation/work-energy', 'simulation/momentum-collision', 'simulation/spring-oscillation', 'simulation/simple-pendulum', 'simulation/wave-on-string', 'simulation/electric-circuits', 'simulation/electric-field', 'simulation/magnetic-field', 'simulation/lens', 'simulation/ideal-gas', 'learning', 'learning/revision', 'lab', 'tools', 'explorer3d']) {
     await page.evaluate(r => window.PhysicsLabApp.navigate(r), route);
     await page.locator('main h1').waitFor();
     assert.equal(await page.locator('body').getAttribute('data-theme'), 'light', `${route} lost light theme`);
@@ -859,7 +867,54 @@ async function ensureBrowserServer() {
   await page.locator('[data-studio-graphs]').click();
   assert.equal(await page.locator('[data-sim-mode=analyze]').getAttribute('aria-pressed'), 'true');
   assert.ok(await page.locator('.physics-first-graphs').isVisible());
-  ok('All 13 simulations: Explore is default and sits above the scene, Analyze reveals graphs/data, modes keep parameters, Step advances paused model time');
+  ok('All 14 simulations: Explore is default and sits above the scene, Analyze reveals graphs/data, modes keep parameters, Step advances paused model time');
+
+  const centreOf = async selector => { const box = await page.locator(selector).first().boundingBox(); return [box.x + box.width / 2, box.y + box.height / 2]; };
+  const dragFrom = async ([x, y], dx, dy) => { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y + dy, { steps: 6 }); await page.mouse.up(); };
+  await page.evaluate(() => window.PhysicsLabApp.openSimulation('simple-pendulum')); await page.locator('#pendulum-bob').waitFor(); await page.waitForTimeout(400);
+  await page.locator('#pendulum-scene').scrollIntoViewIfNeeded();
+  const angleBefore = Number(await page.locator('#param-angle').inputValue());
+  await dragFrom(await centreOf('#pendulum-bob'), 60, -20); await page.waitForTimeout(300);
+  assert.notEqual(Number(await page.locator('#param-angle').inputValue()), angleBefore, 'dragging the bob must set the release angle');
+  ok('Simple pendulum: the bob is dragged directly and sets the release angle');
+
+  await page.evaluate(() => window.PhysicsLabApp.navigate('lab/archimedes')); await page.locator('.bench[data-experiment=archimedes] canvas').waitFor(); await page.waitForTimeout(500);
+  const bench = page.locator('.bench[data-experiment=archimedes] canvas'); await bench.scrollIntoViewIfNeeded();
+  const benchBox = await bench.boundingBox(), px = benchBox.width / 960;
+  await page.evaluate(() => { const input = document.querySelector('[data-generic-parameter=depth]'); input.value = '2'; input.dispatchEvent(new Event('input', { bubbles: true })); });
+  await dragFrom([benchBox.x + 400 * px, benchBox.y + 300 * px], 0, 39 * px); // 3 cm
+  assert.equal(await page.locator('[data-generic-parameter=depth]').inputValue(), '5');
+  assert.equal((await page.locator('[data-lab15-value="0"]').textContent()).trim(), '1,67 N');
+  assert.equal((await page.locator('[data-lab15-value="2"]').textContent()).trim(), '0,98 N');
+  ok('Archimedes laboratory: the body is lowered by hand; gauge and buoyancy match the hand calculation');
+
+  await page.evaluate(() => window.PhysicsLabApp.navigate('lab/ohms-law')); await page.locator('#cwb-stage').waitFor();
+  const { CIRCUIT_TASKS } = await import('../src/data/circuit-tasks.js');
+  for (const task of CIRCUIT_TASKS) {
+    await page.locator('#cwb-task').selectOption(task.id);
+    assert.equal(await page.locator('#cwb-task-title').textContent(), task.title);
+    assert.ok(!(await page.locator('.cwb-main').innerText()).match(/NaN|undefined|Infinity/), task.id);
+  }
+  await page.locator('#cwb-task').selectOption('inner-resistance');
+  await page.locator('#cwb-stage').scrollIntoViewIfNeeded();
+  const voltmeter = () => page.locator('[data-id=von] .cwb-part-number').innerHTML();
+  assert.equal(await voltmeter(), '4,5 V'); await page.mouse.click(...await centreOf('[data-move-part=k]')); assert.equal(await voltmeter(), '4,09 V');
+  await page.locator('[data-move-part=dongho],[data-move-part=ampe]').first().focus();
+  await page.locator('#cwb-task').selectOption('measure-u'); await page.mouse.click(...await centreOf('[data-move-part=dongho]'));
+  await page.locator('[data-mode-pick=R]').click(); assert.match(await page.locator('#cwb-status').innerText(), /còn điện/);
+  await page.locator('#cwb-task').selectOption('stairs'); await page.locator('[data-move-part=k1]').focus(); await page.keyboard.press('Space');
+  assert.equal((await page.locator('#cwb-current').textContent()).trim(), '0 A');
+  await page.locator('#cwb-preset-series').click();
+  ok('Circuit kit: every ready-made circuit runs; internal resistance, multimeter warning and two-way switches work by mouse and keyboard');
+
+  await page.evaluate(() => window.PhysicsLabApp.navigate('worksheet/11-source')); await page.locator('.sheet-pool li').first().waitFor();
+  await page.locator('[data-task]').first().check(); await page.locator('[data-random]').click();
+  const sheetText = () => page.locator('.sheet-paper').innerText();
+  assert.ok(!(await sheetText()).includes('Đáp án và hướng dẫn'), 'answers stay off the sheet until asked for');
+  await page.locator('[data-key]').check(); assert.ok((await sheetText()).includes('Đáp án và hướng dẫn'));
+  await page.locator('[data-project]').click(); await page.keyboard.press('ArrowRight'); await page.locator('[data-reveal]').click();
+  assert.ok(await page.locator('.slide-answer').isVisible()); await page.locator('[data-close]').click();
+  ok('Teacher worksheet: tasks and questions, optional answers, projection with a hidden key');
   await page.evaluate(() => window.PhysicsLabApp.navigate('learning/explore-projectile-discovery')); await page.locator('#lesson-simulation-link').waitFor();
   await page.locator('#lesson-simulation-link').click(); await page.locator('[data-return-lesson]').waitFor();
   assert.equal(await page.locator('[data-return-lesson]').getAttribute('href'), '#/learning/explore-projectile-discovery');
