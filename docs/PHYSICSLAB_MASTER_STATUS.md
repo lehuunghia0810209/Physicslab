@@ -1,6 +1,21 @@
 # PhysicsLab — Master Status (2026-12-23)
 
-**Trạng thái hiện tại: Signature Edition (2026-12-23), đã phát hành lên production.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
+**Trạng thái hiện tại: Signature Edition đã hoàn thiện (2026-12-23) và đang chạy trên production.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
+
+## Hoàn thiện Signature Edition (2026-12-23)
+
+Báo cáo đầy đủ: [`PHYSICSLAB_FINAL_COMPLETION.md`](PHYSICSLAB_FINAL_COMPLETION.md). Đợt này vẽ lại bốn mô phỏng (điện trường, từ trường, mạch điện, khí), giảm thời gian mỗi khung của mô phỏng va chạm từ 37,2 xuống 21,0 ms (giả lập), và xử lý bảy vấn đề học liệu.
+
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/ |
+| Commit mã trên production | `0a8411a` (tag local `completion-20261223`), `main` tiến thẳng từ `1814cbe`, không force push. Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `02e66a21-a3f8-4402-94cc-bbf185b1b94b`, success |
+| Kiểm tra trước khi push | `npm run check:release`: 431/431 unit test, 76 mục PASS, exit 0 |
+| Kiểm tra production | 36 route ở 1366 và 390 px (72/72); 134 ảnh dụng cụ và ảnh thẻ khớp từng byte; 40/40 câu vừa đổi chấm đúng; điểm cũ còn nguyên; không có Service Worker |
+| Quay lui | Cloudflare Pages → Deployments → bản của `1814cbe` (`030eeee4`) → Rollback; hoặc `git revert --no-edit 1814cbe..main` rồi push `main`. Tag local: `rollback-before-completion` |
+
+Còn mở: hai vấn đề học liệu chờ giáo viên (câu 3 phương án; câu chữ của ba câu); thử trên điện thoại, Safari, máy chiếu và trình đọc màn hình thật; học sinh dùng thử; đối chiếu SGK gốc. Đồ họa giữ ổn định từ đây.
 
 ## Signature Edition (2026-12-23)
 
@@ -15,7 +30,7 @@ Báo cáo đầy đủ, ảnh trước và sau, hiệu năng: [`PHYSICSLAB_SIGNA
 | Kiểm tra production | 36 route ở 1366 và 390 px (72/72); 120 ảnh dụng cụ và ảnh thẻ khớp từng byte với bản local; không có Service Worker |
 | Quay lui | Cloudflare Pages → Deployments → bản của `ebe0904` → Rollback; hoặc `git revert --no-edit ebe0904..1814cbe` rồi push `main`. Tag local: `rollback-before-signature` |
 
-Còn mở: thử trên điện thoại, Safari, máy chiếu và trình đọc màn hình thật; học sinh dùng thử; đối chiếu SGK gốc. Bốn mô phỏng (điện trường, từ trường, mạch điện, khí) mới chỉ đổi dụng cụ, chưa vẽ lại. Mô phỏng va chạm chậm hơn bản trước khoảng 4 ms mỗi khung khi giả lập máy yếu.
+Còn mở lúc phát hành `1814cbe` (hai ý cuối đã xong ở đợt hoàn thiện): thử trên điện thoại, Safari, máy chiếu và trình đọc màn hình thật; học sinh dùng thử; đối chiếu SGK gốc. Bốn mô phỏng (điện trường, từ trường, mạch điện, khí) mới chỉ đổi dụng cụ, chưa vẽ lại. Mô phỏng va chạm chậm hơn bản trước khoảng 4 ms mỗi khung khi giả lập máy yếu.
 
 ## Digital Science Atelier (2026-12-23)
 

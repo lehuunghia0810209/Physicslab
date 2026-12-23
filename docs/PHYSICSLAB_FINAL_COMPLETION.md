@@ -92,7 +92,14 @@ Lần chạy đầu có 8 unit test và 1 mục trình duyệt báo lỗi vì ch
 
 ## 6. Phát hành
 
-Ghi ở commit tài liệu ngay sau khi production được kiểm tra.
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/ |
+| Commit mã trên production | `0a8411a` (tag local `completion-20261223`), `main` tiến thẳng từ `1814cbe`, không force push. Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `02e66a21-a3f8-4402-94cc-bbf185b1b94b`, success |
+| Kiểm tra trước khi push | `npm run check:release`: 431/431 unit test, 76 mục PASS, exit 0 |
+| Kiểm tra production | 36 route ở 1366 và 390 px (72/72); 134 ảnh dụng cụ và ảnh thẻ khớp từng byte; 40/40 câu vừa đổi chấm đúng; điểm cũ còn nguyên; không có Service Worker |
+| Quay lui | Cloudflare Pages → Deployments → bản của `1814cbe` (`030eeee4`) → Rollback; hoặc `git revert --no-edit 1814cbe..main` rồi push `main`. Tag local: `rollback-before-completion` |
 
 ## 7. Việc còn lại
 
