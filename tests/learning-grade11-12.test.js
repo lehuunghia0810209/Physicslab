@@ -84,7 +84,7 @@ test('independent calculations verify all 30 new numeric answers and units',()=>
 
 test('gravity exercise accepts the three-significant-figure result shown in its worked example',()=>{
  const q=QUESTION_BANK.find(question=>question.id==='11-gravity-elective-q3');
- assert.equal(scoreQuestion(q,'4.00e-10 N').correct,true);
+ assert.equal(scoreQuestion(q,'6.67e-10 N').correct,true);
  assert.equal(scoreQuestion(q,'0 N').correct,false);
- assert.equal(scoreQuestion(q,'4.02e-10 N').correct,false);
+ assert.equal(scoreQuestion(q,'6.70e-10 N').correct,false);
 });

@@ -4,29 +4,30 @@ import { format } from '../../core/units.js';
 import { sampleElectricFieldLines } from '../../core/electric-field-lines.js';
 import { minimumSvgHitRadius } from '../../core/svg-touch-target.js';
 import { apparatusMarkup } from '../../engines/apparatus.js';
-import { computeSuperpositionVectors } from './field-visuals.js';
+import { computeSuperpositionVectors, testForce } from './field-visuals.js';
 
 const X_MIN = -3.6, X_MAX = 3.6, Y_MIN = -2.4, Y_MAX = 2.4;
 const WORLD_W = 880, WORLD_H = 560;
-const PLATE_X = 20, PLATE_Y = 18, PLATE_W = 840, PLATE_H = 524;
+// The table top is what shows inside the 18 px bar of the 'field-frame' sprite.
+const PLATE_X = 18, PLATE_Y = 18, PLATE_W = 844, PLATE_H = 524;
 // One scale for both axes (px per metre): angles of field lines and of E stay physical.
-const PX_PER_M = 92, CX = 440, CY = 266;
-const CHARGE_SCALE = 1.28;
+const PX_PER_M = 92, CX = 440, CY = 280;
+const FORCE_LENGTH = 0.78, FORCE_OFFSET = 11;
 const xToPx = x => CX + x * PX_PER_M;
 const yToPx = y => CY - y * PX_PER_M;
 const pxToX = px => (px - CX) / PX_PER_M;
 const pxToY = py => (CY - py) / PX_PER_M;
+// A little wider than the table, so clipped field lines reach the frame.
+const PLATE = { xmin: pxToX(PLATE_X - 6), xmax: pxToX(PLATE_X + PLATE_W + 6), ymin: pxToY(PLATE_Y + PLATE_H + 6), ymax: pxToY(PLATE_Y - 6) };
+const signed = value => value < 0 ? `−${Math.abs(value)}` : String(value);
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+// Seen from straight above: sphere in its insulating cup, sign on top.
 function chargeMarkup(charge) {
-  const shadow = '<ellipse cx="0" cy="78" rx="34" ry="8" fill="url(#field-contact-shadow)" pointer-events="none"/>';
-  if (charge > 0) {
-    return `${shadow}${apparatusMarkup('charge-positive', 0, 0, { scale: CHARGE_SCALE })}<text y="7" text-anchor="middle" class="field-charge-sign">+</text>`;
-  }
-  if (charge < 0) {
-    return `${shadow}${apparatusMarkup('charge-negative', 0, 0, { scale: CHARGE_SCALE })}<text y="7" text-anchor="middle" class="field-charge-sign">−</text>`;
-  }
-  return `${shadow}<line x1="0" y1="26" x2="0" y2="72" class="field-neutral-stem" pointer-events="none"/><ellipse cx="0" cy="75" rx="26" ry="7" class="field-neutral-base" pointer-events="none"/><circle r="27" class="field-neutral-sphere" pointer-events="none"/><text y="7" text-anchor="middle" class="field-charge-sign">0</text>`;
+  const body = charge === 0
+    ? '<circle r="30" class="field-neutral-cup"/><circle r="23" class="field-neutral-sphere"/>'
+    : apparatusMarkup(charge > 0 ? 'source-positive' : 'source-negative', 0, 0);
+  return `<circle cx="5" cy="8" r="39" fill="url(#field-contact-shadow)" pointer-events="none"/>${body}<text y="8" text-anchor="middle" class="field-charge-sign">${charge > 0 ? '+' : charge < 0 ? '−' : '0'}</text>`;
 }
 
 function drawArrow(px, py, vec, lineClass, headClass, headLen, headHalf) {
@@ -71,14 +72,16 @@ export function mount(main, { progress }) {
     x: Number.isFinite(previousProbe?.x) ? clamp(previousProbe.x, -3.4, 3.4) : 0,
     y: Number.isFinite(previousProbe?.y) ? clamp(previousProbe.y, -2.2, 2.2) : 1
   };
+  let testCharge = saved?.setup?.testCharge === -1 ? -1 : 1;
+  let frame = 0;
   const controller = new AbortController();
   let dragging = null;
   let lineMode = true, vectorMode = true;
   progress.visit('electric-field', 'Khám phá điện trường');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện học · Lớp 11</p><h1>Điện trường của điện tích điểm</h1><p>Kéo hai điện tích trên mặt bàn đo, đổi điện lượng và đặt đầu dò để quan sát quy tắc chồng chất điện trường.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
-    <div class="field-layout"><section class="panel field-workbench"><div class="field-stage-top"><span id="field-status" role="status">Kéo điện tích hoặc đầu dò để khảo sát</span></div>
-      <svg id="field-stage" class="field-stage" viewBox="0 0 ${WORLD_W} ${WORLD_H}" role="group" aria-label="Bản đồ vector điện trường từ hai điện tích điểm; kéo đầu dò vòng tròn để đo">
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện học · Lớp 11</p><h1>Điện trường của điện tích điểm</h1><p>Kéo hai điện tích nguồn trên bàn, rồi đưa điện tích thử <var>q</var>₀ đến một điểm để xem điện trường và lực điện tại đó.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="field-layout"><section class="panel field-workbench"><div class="field-stage-top"><span id="field-status" role="status">Kéo điện tích nguồn hoặc điện tích thử để khảo sát</span></div>
+      <svg id="field-stage" class="field-stage" viewBox="0 0 ${WORLD_W} ${WORLD_H}" role="group" aria-label="Bản đồ vector điện trường từ hai điện tích điểm; kéo điện tích thử để đo">
         <defs>
           <radialGradient id="field-plate-bg" cx="50%" cy="46%" r="64%">
             <stop offset="0%" stop-color="var(--plate-top)"/>
@@ -99,18 +102,19 @@ export function mount(main, { progress }) {
           <g id="field-line-arrows" aria-hidden="true"></g>
           <g id="field-probe-vector"></g>
         </g>
+        ${apparatusMarkup('field-frame', CX, WORLD_H / 2)}
         <g id="field-objects"></g>
       </svg>
-      <div class="field-scene-actions" role="group" aria-label="Tình huống điện trường"><button type="button" data-field-preset="dipole">Lưỡng cực +/−</button><button type="button" data-field-preset="positive">Hai điện tích +</button><button type="button" data-field-preset="negative">Hai điện tích −</button><label><input id="field-toggle-lines" type="checkbox" checked> Đường sức</label><label><input id="field-toggle-arrows" type="checkbox" checked> Lưới vectơ</label></div>
-      <div class="field-legend"><span><i class="field-legend-dot positive"></i> Điện tích dương</span><span><i class="field-legend-dot negative"></i> Điện tích âm</span><span><i class="field-legend-dot probe"></i> Đầu dò</span><span><i class="field-legend-dot vec-e1"></i> <var>E</var>₁ (từ <var>q</var>₁)</span><span><i class="field-legend-dot vec-e2"></i> <var>E</var>₂ (từ <var>q</var>₂)</span><span><i class="field-legend-dot vec-sum"></i> <var>E</var> = <var>E</var>₁ + <var>E</var>₂</span></div>
-      <p class="field-assumption">Mô hình điện tích điểm trong chân không, bỏ qua môi trường và chuyển động điện tích. Chiều dài vectơ chuẩn hóa để dễ đọc; giá trị chính xác hiển thị ở bảng số đo.</p>
+      <div class="field-scene-actions" role="group" aria-label="Tình huống điện trường"><button type="button" data-field-preset="dipole">Lưỡng cực +/−</button><button type="button" data-field-preset="positive">Hai điện tích +</button><button type="button" data-field-preset="negative">Hai điện tích −</button><span class="field-test-charge" role="group" aria-label="Điện tích thử q0"><span>Điện tích thử <var>q</var>₀</span><button type="button" data-test-charge="1">+1 nC</button><button type="button" data-test-charge="-1">−1 nC</button></span><label><input id="field-toggle-lines" type="checkbox" checked> Đường sức</label><label><input id="field-toggle-arrows" type="checkbox" checked> Lưới vectơ</label></div>
+      <div class="field-legend"><span><i class="field-legend-line is-line"></i><b>Đường sức</b></span><span><i class="field-legend-line is-e1"></i><b><var>E</var>₁ do <var>q</var>₁</b></span><span><i class="field-legend-line is-e2"></i><b><var>E</var>₂ do <var>q</var>₂</b></span><span><i class="field-legend-line is-sum"></i><b><var>E</var> = <var>E</var>₁ + <var>E</var>₂</b></span><span><i class="field-legend-line is-force"></i><b>Lực <var>F</var> = <var>q</var>₀<var>E</var></b></span></div>
+      <p class="field-assumption">Mô hình điện tích điểm trong chân không, các điện tích được giữ cố định và <var>q</var>₀ không làm thay đổi trường của <var>q</var>₁, <var>q</var>₂. Đường sức là hình vẽ, không phải vật chất chuyển động. Chiều dài vectơ chuẩn hóa để dễ đọc; giá trị chính xác hiển thị ở bảng số đo.</p>
     </section><aside class="panel field-controls"><h2>Thiết lập và đo lường</h2>
       <label class="field-control" for="field-charge-0"><span>Điện tích <var>q</var>₁</span><strong id="field-charge-value-0"></strong><input id="field-charge-0" type="range" min="-5" max="5" step="0.5" value="2"></label>
       <label class="field-control" for="field-charge-1"><span>Điện tích <var>q</var>₂</span><strong id="field-charge-value-1"></strong><input id="field-charge-1" type="range" min="-5" max="5" step="0.5" value="-2"></label>
-      <h3>Vị trí đầu dò (m)</h3>
+      <h3>Vị trí điện tích thử (m)</h3>
       <label class="field-control" for="field-probe-x"><span>Tọa độ <var>x</var></span><strong id="field-probe-x-value"></strong><input id="field-probe-x" type="range" min="-3.4" max="3.4" step="0.1" value="0"></label>
       <label class="field-control" for="field-probe-y"><span>Tọa độ <var>y</var></span><strong id="field-probe-y-value"></strong><input id="field-probe-y" type="range" min="-2.2" max="2.2" step="0.1" value="1"></label>
-      <div class="field-readouts" aria-live="polite"><div><span>|<var>E</var>|</span><strong id="field-magnitude">—</strong><small>V/m</small></div><div><span><var>E</var>ₓ</span><strong id="field-ex">—</strong><small>V/m</small></div><div><span><var>E</var>ᵧ</span><strong id="field-ey">—</strong><small>V/m</small></div><div><span>Điện thế <var>V</var></span><strong id="field-potential">—</strong><small>V</small></div></div>
+      <div class="field-readouts" aria-live="polite"><div><span>|<var>E</var>|</span><strong id="field-magnitude">—</strong><small>V/m</small></div><div><span><var>E</var>ₓ</span><strong id="field-ex">—</strong><small>V/m</small></div><div><span><var>E</var>ᵧ</span><strong id="field-ey">—</strong><small>V/m</small></div><div><span>Điện thế <var>V</var></span><strong id="field-potential">—</strong><small>V</small></div><div class="field-force-readout"><span>Lực lên <var>q</var>₀</span><strong id="field-force">—</strong><small>nN</small></div></div>
       <button class="button secondary full-width" id="field-reset" type="button">Khôi phục điện tích</button>
       <details class="field-theory" open><summary>Công thức và giả định</summary><p><b><var>E</var></b> = Σ <var>k</var><var>q</var>ᵢ<b><var>r</var></b>ᵢ/|<var>r</var>ᵢ|³; <var>V</var> = Σ <var>k</var><var>q</var>ᵢ/|<var>r</var>ᵢ|. Hằng số <var>k</var> ≈ 8,99 × 10⁹ N·m²/C². Đơn vị cường độ điện trường V/m (1 V/m = 1 N/C). 1 nC = 10⁻⁹ C.</p><p>Không lấy mẫu ngay trên điện tích vì cường độ tiến tới vô cực.</p></details>
     </aside></div>`;
@@ -123,9 +127,9 @@ export function mount(main, { progress }) {
   const lineArrows = main.querySelector('#field-line-arrows');
   const probeVector = main.querySelector('#field-probe-vector');
 
-  objects.innerHTML = `<g data-charge="0" class="field-charge" role="slider" tabindex="0" aria-label="Vị trí điện tích 1" aria-valuemin="-3.4" aria-valuemax="3.4" aria-valuenow="-1.2"><circle r="30" class="field-hit"/><g class="field-charge-art"></g><text y="47" text-anchor="middle" class="field-q-label"></text></g>
-    <g data-charge="1" class="field-charge" role="slider" tabindex="0" aria-label="Vị trí điện tích 2" aria-valuemin="-3.4" aria-valuemax="3.4" aria-valuenow="1.2"><circle r="30" class="field-hit"/><g class="field-charge-art"></g><text y="47" text-anchor="middle" class="field-q-label"></text></g>
-    <g data-probe="1" class="field-probe" role="slider" tabindex="0" aria-label="Vị trí đầu dò điện trường" aria-valuemin="-3.4" aria-valuemax="3.4" aria-valuenow="0"><circle r="26" class="field-hit"/><circle r="10" class="field-probe-ring"/><circle r="2.3" class="field-probe-dot"/></g>`;
+  objects.innerHTML = `<g data-charge="0" class="field-charge" role="slider" tabindex="0" aria-label="Vị trí điện tích 1" aria-valuemin="-3.4" aria-valuemax="3.4" aria-valuenow="-1.2"><circle r="30" class="field-hit"/><g class="field-charge-art"></g><text y="50" text-anchor="middle" class="field-q-label"></text></g>
+    <g data-charge="1" class="field-charge" role="slider" tabindex="0" aria-label="Vị trí điện tích 2" aria-valuemin="-3.4" aria-valuemax="3.4" aria-valuenow="1.2"><circle r="30" class="field-hit"/><g class="field-charge-art"></g><text y="50" text-anchor="middle" class="field-q-label"></text></g>
+    <g data-probe="1" class="field-probe" role="slider" tabindex="0" aria-label="Vị trí điện tích thử" aria-valuemin="-3.4" aria-valuemax="3.4" aria-valuenow="0"><circle r="26" class="field-hit"/><circle cx="3" cy="5" r="23" fill="url(#field-contact-shadow)" pointer-events="none"/>${apparatusMarkup('test-charge', 0, 0)}<text y="5.5" text-anchor="middle" class="field-test-sign"></text></g>`;
 
   function resizeHitTargets() {
     const matrix = stage.getScreenCTM();
@@ -140,34 +144,31 @@ export function mount(main, { progress }) {
 
   charges.forEach((charge, i) => { main.querySelector(`#field-charge-${i}`).value = charge.charge; });
 
-  // Quiet engraved slate-plate grid and metre ticks
+  // Engraved table: 0.5 m and 1 m lines; numbers run along the frame, clear of the vectors.
   const gridParts = [];
-  for (let x = -4; x <= 4; x += 0.5) {
-    const px = xToPx(x);
-    if (px < PLATE_X || px > PLATE_X + PLATE_W) continue;
-    gridParts.push(`<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${PLATE_Y}" y2="${PLATE_Y + PLATE_H}" class="field-grid-line"/>`);
-    if (Number.isInteger(x) && x !== 0 && Math.abs(x) <= 3) {
-      gridParts.push(`<text x="${px.toFixed(1)}" y="${(yToPx(0) + 16).toFixed(1)}" text-anchor="middle" class="field-scale-text">${x > 0 ? x : `−${Math.abs(x)}`}</text>`);
-    }
+  for (let x = -4.5; x <= 4.5; x += 0.5) {
+    const px = xToPx(x).toFixed(1), whole = Number.isInteger(x);
+    gridParts.push(`<line x1="${px}" x2="${px}" y1="${PLATE_Y}" y2="${PLATE_Y + PLATE_H}" class="${x === 0 ? 'field-axis-line' : whole ? 'field-grid-line is-metre' : 'field-grid-line'}"/>`);
+    if (whole) gridParts.push(`<text x="${px}" y="${PLATE_Y + PLATE_H - 8}" text-anchor="middle" class="field-scale-text">${signed(x)}</text>`);
   }
   for (let y = -2.5; y <= 2.5; y += 0.5) {
-    const py = yToPx(y);
-    if (py < PLATE_Y || py > PLATE_Y + PLATE_H) continue;
-    gridParts.push(`<line x1="${PLATE_X}" x2="${PLATE_X + PLATE_W}" y1="${py.toFixed(1)}" y2="${py.toFixed(1)}" class="field-grid-line"/>`);
-    if (Number.isInteger(y) && y !== 0 && Math.abs(y) <= 2) {
-      gridParts.push(`<text x="${(xToPx(0) - 9).toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="end" class="field-scale-text">${y > 0 ? y : `−${Math.abs(y)}`}</text>`);
-    }
+    const py = yToPx(y).toFixed(1), whole = Number.isInteger(y);
+    gridParts.push(`<line x1="${PLATE_X}" x2="${PLATE_X + PLATE_W}" y1="${py}" y2="${py}" class="${y === 0 ? 'field-axis-line' : whole ? 'field-grid-line is-metre' : 'field-grid-line'}"/>`);
+    if (whole) gridParts.push(`<text x="${PLATE_X + 9}" y="${Number(py) + 4}" class="field-scale-text">${signed(y)}</text>`);
   }
-  gridParts.push(`<line x1="${PLATE_X}" y1="${yToPx(0)}" x2="${PLATE_X + PLATE_W}" y2="${yToPx(0)}" class="field-axis-line"/>`);
-  gridParts.push(`<line x1="${xToPx(0)}" x2="${xToPx(0)}" y1="${PLATE_Y}" y2="${PLATE_Y + PLATE_H}" class="field-axis-line"/>`);
-  gridParts.push(`<text x="${PLATE_X + PLATE_W - 8}" y="${yToPx(0) - 8}" text-anchor="end" class="field-scale-axis">x (m)</text>`);
-  gridParts.push(`<text x="${xToPx(0) + 8}" y="${PLATE_Y + 16}" class="field-scale-axis">y (m)</text>`);
+  gridParts.push(`<text x="${PLATE_X + PLATE_W - 9}" y="${PLATE_Y + PLATE_H - 8}" text-anchor="end" class="field-scale-text"><tspan class="field-sci">x</tspan> (m)</text>`);
+  gridParts.push(`<text x="${PLATE_X + 9}" y="${PLATE_Y + 19}" class="field-scale-text"><tspan class="field-sci">y</tspan> (m)</text>`);
   grid.innerHTML = gridParts.join('');
 
   const chargeSignCache = [null, null];
 
   function persist() {
-    progress.session('electric-field', { setup: { charge0: { ...charges[0] }, charge1: { ...charges[1] }, probe: { ...probe } } });
+    progress.session('electric-field', { setup: { charge0: { ...charges[0] }, charge1: { ...charges[1] }, probe: { ...probe }, testCharge } });
+  }
+
+  // One redraw per screen frame while something is dragged.
+  function scheduleRedraw() {
+    frame ||= requestAnimationFrame(() => { frame = 0; redraw(); });
   }
 
   function redraw() {
@@ -176,17 +177,16 @@ export function mount(main, { progress }) {
     arrows.style.display = vectorMode ? '' : 'none';
 
     const lineHeads = [];
-    const fieldLines = lineMode ? sampleElectricFieldLines(charges) : [];
+    const fieldLines = lineMode ? sampleElectricFieldLines(charges, { bounds: PLATE }) : [];
     for (const points of fieldLines) {
       const cumulative = [0];
       for (let i = 1; i < points.length; i++) {
         cumulative.push(cumulative[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
       }
       const total = cumulative[cumulative.length - 1];
-      if (!(total > 0.9)) continue;
-      for (const fraction of total > 2.6 ? [0.32, 0.68] : [0.5]) {
-        const index = cumulative.findIndex(value => value >= total * fraction);
-        const point = points[Math.max(0, index)];
+      for (let at = 0.8; at < total; at += 1.6) {
+        const point = points[cumulative.findIndex(value => value >= at)];
+        if (charges.some(c => Math.hypot(point.x - c.x, point.y - c.y) < 0.45) || Math.hypot(point.x - probe.x, point.y - probe.y) < 0.3) continue;
         try {
           const m = measureElectricField(charges, point);
           if (!(m.magnitude > 1e-9)) continue;
@@ -205,11 +205,10 @@ export function mount(main, { progress }) {
 
     if (vectorMode) {
       const segments = [];
-      const minOp = lineMode ? 0.08 : 0.16;
-      const maxOp = lineMode ? 0.30 : 0.62;
-      for (let y = -2.1; y <= 2.1; y += 0.48) {
-        for (let x = -3.3; x <= 3.3; x += 0.55) {
-          if (charges.some(c => Math.hypot(x - c.x, y - c.y) < 0.45)) continue;
+      const maxOp = lineMode ? 0.42 : 0.85;
+      for (let y = -2.64; y <= 2.65; y += 0.48) {
+        for (let x = -4.4; x <= 4.41; x += 0.55) {
+          if (charges.some(c => Math.hypot(x - c.x, y - c.y) < 0.6) || Math.hypot(x - probe.x, y - probe.y) < 0.6) continue;
           try {
             const m = measureElectricField(charges, { x, y });
             const norm = m.magnitude;
@@ -218,7 +217,8 @@ export function mount(main, { progress }) {
             const px = xToPx(x), py = yToPx(y), ux = m.ex / norm, uy = -m.ey / norm;
             const x1 = px - ux * len * 0.5, y1 = py - uy * len * 0.5;
             const x2 = px + ux * len * 0.5, y2 = py + uy * len * 0.5;
-            const op = clamp(minOp + Math.log1p(norm) / 14 * (maxOp - minOp), minOp, maxOp).toFixed(2);
+            // Ink follows the strength of the field, so strong and weak regions read at a glance.
+            const op = (maxOp * clamp((Math.log1p(norm) / Math.log1p(60)) ** 2, 0.08, 1)).toFixed(2);
             const hx = x2 - ux * 4.2, hy = y2 - uy * 4.2;
             segments.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" class="field-lattice-arrow" opacity="${op}"/><path d="M${x2.toFixed(1)},${y2.toFixed(1)}L${(hx - uy * 2.2).toFixed(1)},${(hy + ux * 2.2).toFixed(1)}L${(hx + uy * 2.2).toFixed(1)},${(hy - ux * 2.2).toFixed(1)}Z" class="field-lattice-head" opacity="${op}"/>`);
           } catch { /* singular point */ }
@@ -239,10 +239,12 @@ export function mount(main, { progress }) {
       el.setAttribute('aria-valuetext', `x ${format(charge.x, 2)} mét, y ${format(charge.y, 2)} mét, điện tích ${format(charge.charge, 1)} nanocoulomb`);
       el.dataset.sign = signKey;
       const prefix = charge.charge > 0 ? '+' : '';
-      el.querySelector('.field-q-label').innerHTML = `<tspan class="field-sci">q</tspan>${i ? '₂' : '₁'} = ${prefix}${format(charge.charge, 1)} nC`;
+      el.querySelector('.field-q-label').innerHTML = `<tspan class="field-sci">q</tspan>${i ? '₂' : '₁'} = ${prefix}${format(charge.charge, 1).replace('-', '−')} nC`;
     });
 
     const tip = objects.querySelector('[data-probe]');
+    tip.querySelector('.field-test-sign').textContent = testCharge > 0 ? '+' : '−';
+    main.querySelectorAll('[data-test-charge]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.testCharge) === testCharge)));
     tip.setAttribute('transform', `translate(${xToPx(probe.x).toFixed(1)} ${yToPx(probe.y).toFixed(1)})`);
     tip.setAttribute('aria-valuenow', String(Number(probe.x.toFixed(2))));
     tip.setAttribute('aria-valuetext', `x ${format(probe.x, 2)} mét, y ${format(probe.y, 2)} mét`);
@@ -258,17 +260,18 @@ export function mount(main, { progress }) {
     try {
       const superpos = computeSuperpositionVectors(charges, probe);
       const result = superpos.total;
-      for (const [id, value] of [['field-magnitude', result.magnitude], ['field-ex', result.ex], ['field-ey', result.ey], ['field-potential', result.potential]]) {
+      const force = testForce(result, testCharge);
+      for (const [id, value] of [['field-magnitude', result.magnitude], ['field-ex', result.ex], ['field-ey', result.ey], ['field-potential', result.potential], ['field-force', force.magnitude]]) {
         main.querySelector(`#${id}`).textContent = format(value, 2);
       }
-      main.querySelector('#field-status').textContent = `Đầu dò (${format(probe.x, 1)}; ${format(probe.y, 1)}) m · |E| = ${format(result.magnitude, 2)} V/m`;
+      main.querySelector('#field-status').textContent = `Điểm đo (${format(probe.x, 1)}; ${format(probe.y, 1)}) m · |E| = ${format(result.magnitude, 2)} V/m${result.magnitude > 1e-9 ? ` · F ${testCharge > 0 ? 'cùng' : 'ngược'} chiều E` : ''}`;
 
       const px = xToPx(probe.x), py = yToPx(probe.y);
       const { e1, e2, total } = superpos.vectors;
       const parts = [];
       const placed = [];
       const obstacles = [
-        [px, py, 16],
+        [px, py, 24],
         ...charges.map(c => [xToPx(c.x), yToPx(c.y), 38])
       ];
       const hasE1 = e1.length >= 3, hasE2 = e2.length >= 3, hasSum = total.length >= 3;
@@ -281,6 +284,18 @@ export function mount(main, { progress }) {
       if (hasE1) parts.push(drawArrow(px, py, e1, 'field-comp-vector is-e1', 'field-comp-head is-e1', 9.5, 4));
       if (hasE2) parts.push(drawArrow(px, py, e2, 'field-comp-vector is-e2', 'field-comp-head is-e2', 9.5, 4));
       if (hasSum) parts.push(drawArrow(px, py, total, 'field-live-vector', 'field-live-head', 12, 4.8));
+
+      if (hasSum) {
+        // F lies on the line of E: a positive q₀ would cover it, so F is drawn beside E.
+        const ux = total.dx / total.length, uy = total.dy / total.length;
+        const side = testCharge > 0 ? FORCE_OFFSET : 0;
+        const fx = px - uy * side, fy = py + ux * side;
+        const f = { dx: total.dx * FORCE_LENGTH * testCharge, dy: total.dy * FORCE_LENGTH * testCharge, length: total.length * FORCE_LENGTH };
+        parts.push(drawArrow(fx, fy, f, 'field-force-vector', 'field-force-head', 12, 4.8));
+        const lx = fx + f.dx + (testCharge > 0 ? -uy * 15 : -ux * 15), ly = fy + f.dy + (testCharge > 0 ? ux * 15 : -uy * 15) + 5;
+        placed.push([lx, ly]);
+        parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="field-live-caption is-force"><tspan class="field-sci">F</tspan></text>`);
+      }
 
       // Place labels in priority order (E, E₁, E₂) so none ever overlap
       if (hasSum) {
@@ -300,7 +315,7 @@ export function mount(main, { progress }) {
       probeVector.innerHTML = parts.join('');
     } catch (error) {
       probeVector.innerHTML = '';
-      for (const id of ['field-magnitude', 'field-ex', 'field-ey', 'field-potential']) main.querySelector(`#${id}`).textContent = '—';
+      for (const id of ['field-magnitude', 'field-ex', 'field-ey', 'field-potential', 'field-force']) main.querySelector(`#${id}`).textContent = '—';
       main.querySelector('#field-status').textContent = error.message;
     }
   }
@@ -325,7 +340,7 @@ export function mount(main, { progress }) {
     const pos = getPosition(event);
     if (dragging.which === 'probe') Object.assign(probe, pos);
     else Object.assign(charges[dragging.which], pos);
-    redraw();
+    scheduleRedraw();
   }, { signal: controller.signal });
 
   const stop = event => { if (dragging !== null && dragging.pointer === event.pointerId) { dragging = null; persist(); } };
@@ -354,6 +369,11 @@ export function mount(main, { progress }) {
     persist();
   }, { signal: controller.signal }));
 
+  main.querySelectorAll('[data-test-charge]').forEach(button => button.addEventListener('click', () => {
+    testCharge = Number(button.dataset.testCharge);
+    redraw();
+    persist();
+  }, { signal: controller.signal }));
   main.querySelector('#field-toggle-lines').addEventListener('change', e => { lineMode = e.target.checked; redraw(); }, { signal: controller.signal });
   main.querySelector('#field-toggle-arrows').addEventListener('change', e => { vectorMode = e.target.checked; redraw(); }, { signal: controller.signal });
 
@@ -375,6 +395,7 @@ export function mount(main, { progress }) {
     charges = ELECTRIC_FIELD_DEFAULTS.map(c => ({ ...c }));
     probe.x = 0;
     probe.y = 1;
+    testCharge = 1;
     for (let i = 0; i < 2; i++) main.querySelector(`#field-charge-${i}`).value = charges[i].charge;
     redraw();
     persist();
@@ -382,5 +403,5 @@ export function mount(main, { progress }) {
 
   redraw();
   resizeHitTargets();
-  return () => { hitObserver?.disconnect(); controller.abort(); persist(); };
+  return () => { cancelAnimationFrame(frame); hitObserver?.disconnect(); controller.abort(); persist(); };
 }

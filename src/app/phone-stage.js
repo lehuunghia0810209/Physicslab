@@ -42,8 +42,8 @@ export function installPhoneStage(main, signal) {
     box.style.setProperty('--ratio', `${view.width} / ${view.height}`);
     size();
     sync();
-    // Start where the thing to drag is: launcher and wave source on the left, piston and angle grip on the right.
-    const start = stage.matches('#scene-container,#wave-scene') ? 0 : stage.matches('#gas-scene') ? .4 : stage.matches('#inclined-scene') ? .6 : .5;
+    // Start where the thing to drag is: launcher, wave source and velocity grip on the left, piston and angle grip on the right.
+    const start = stage.matches('#scene-container,#wave-scene,#em-scene') ? 0 : stage.matches('#gas-scene') ? .4 : stage.matches('#inclined-scene') ? .6 : .5;
     box.scrollLeft = start * (box.scrollWidth - box.clientWidth);
   };
   button.addEventListener('click', () => { whole = !whole; apply(); }, { signal });

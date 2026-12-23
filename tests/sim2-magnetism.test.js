@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createElectromagneticModel, ELECTROMAGNETISM_DEFAULTS } from '../src/core/electromagnetism.js';
-import { computeLorentzVisuals, computeInductionVisuals } from '../src/simulations/magnetism/magnetism-visuals.js';
+import { computeLorentzVisuals, computeInductionVisuals, helixSideView } from '../src/simulations/magnetism/magnetism-visuals.js';
 
 const near = (actual, expected, tol = 1e-6) =>
   assert.ok(Math.abs(actual - expected) <= tol, `expected ${expected}, got ${actual}`);
@@ -56,4 +56,20 @@ test('Faraday induction visuals report flux change trend, current direction, and
   assert.equal(atThreeQuarter.fluxTrend, 'increasing');
   assert.equal(atThreeQuarter.flowDirection, -1);
   assert.equal(atThreeQuarter.inducedB, 'out');
+});
+
+test('the side view of the helix advances by v∥T per turn, is flat at 90° and never outgrows its window', () => {
+  const view = { cx: 100, cy: 200, span: 240, pxPerM: 50 };
+  const make = pitchAngle => createElectromagneticModel({ ...ELECTROMAGNETISM_DEFAULTS, mode: 'lorentz', pitchAngle });
+  const tilted = make(60);
+  const side = helixSideView(tilted, view);
+  near(side.pitch, tilted.at(0).parallelSpeed * tilted.period);
+  const depth = side.points.at(-1)[1] - side.points[0][1];
+  near(depth, view.span * Math.cos(Math.PI / 3), 1e-6);
+  const oneTurn = side.place(tilted.at(tilted.period))[1] - side.place(tilted.at(0))[1];
+  near(oneTurn / depth, tilted.period / tilted.duration, 1e-6);
+
+  const flat = helixSideView(make(90), view);
+  near(flat.pitch, 0);
+  assert.ok(flat.points.every(([, y]) => Math.abs(y - view.cy) < 1e-6));
 });

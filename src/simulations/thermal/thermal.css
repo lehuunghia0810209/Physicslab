@@ -3,7 +3,7 @@
 .gas-workbench, .gas-controls { min-width: 0; }
 .gas-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .gas-model-caption { font-size: 14px; font-weight: 500; color: var(--muted); }
-.gas-topline strong { color: var(--primary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.gas-topline strong { white-space: nowrap; color: var(--primary); font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* Direct workbench actions (sentence case, flat instrument buttons) */
 .gas-preset-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
@@ -16,12 +16,6 @@
 /* Stage surface & theme tokens */
 #gas-scene {
   --gas-wall-top: #e1e5e3;
-  --gas-wall-bot: #eef0ef;
-  --gas-bench-hi: #cfa97b;
-  --gas-bench-mid: #dcb88a;
-  --gas-bench-edge: #ba9162;
-  --gas-bench-deep: #a57d50;
-  --gas-bench-ink: #1e160d;
   --gas-tint-normal: rgba(196, 138, 68, 0.08);
   --gas-tint-hot: rgba(214, 90, 42, 0.13);
   --gas-tint-cold: rgba(74, 140, 196, 0.12);
@@ -39,12 +33,6 @@
 
 body[data-theme='dark'] #gas-scene {
   --gas-wall-top: #1a1f1e;
-  --gas-wall-bot: #242a28;
-  --gas-bench-hi: #4b3b29;
-  --gas-bench-mid: #5a4731;
-  --gas-bench-edge: #3d2f20;
-  --gas-bench-deep: #2a2117;
-  --gas-bench-ink: #f1ece4;
   --gas-tint-normal: rgba(212, 152, 82, 0.11);
   --gas-tint-hot: rgba(235, 106, 52, 0.16);
   --gas-tint-cold: rgba(96, 165, 224, 0.15);
@@ -53,8 +41,9 @@ body[data-theme='dark'] #gas-scene {
 
 #gas-scene text { font-family: var(--font); font-size: 13px; fill: var(--ink); }
 #gas-scene .qty { font-family: var(--font-science); font-style: italic; font-size: 1.08em; }
-.gas-bench-rim { stroke: rgba(255, 255, 255, 0.42); stroke-width: 1.4; }
-body[data-theme='dark'] .gas-bench-rim { stroke: rgba(255, 255, 255, 0.14); }
+.gas-wall-day { opacity: .34; }
+.gas-wall-night, body[data-theme='dark'] .gas-wall-day { display: none; }
+body[data-theme='dark'] .gas-wall-night { display: block; }
 .gas-front-sheen { pointer-events: none; }
 .gas-chamber-tint { fill: var(--gas-tint-normal); pointer-events: none; }
 #gas-scene[data-thermal='hot'] .gas-chamber-tint { fill: var(--gas-tint-hot); }
@@ -104,19 +93,18 @@ body[data-theme='dark'] .gas-bench-rim { stroke: rgba(255, 255, 255, 0.14); }
 #gas-scene .gas-thermo-scale text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 #gas-scene .gas-thermo-unit { font-size: 12.5px; font-weight: 600; fill: var(--muted); }
 #gas-scene .gas-thermo-over { font-size: 12px; font-weight: 600; fill: var(--needle); }
-#gas-scene .gas-thermo-value { font-size: 14px; font-weight: 600; fill: var(--gas-bench-ink); font-variant-numeric: tabular-nums; }
+#gas-scene .gas-thermo-value { font-size: 14px; font-weight: 600; fill: #fff3dd; font-variant-numeric: tabular-nums; }
 
 /* Heating coil & ice bath under the cylinder */
-.gas-heat[data-flow='none'] :is(.gas-coil, .gas-ice) { display: none; }
-.gas-heat[data-flow='in'] .gas-ice { display: none; }
-.gas-heat[data-flow='out'] .gas-coil { display: none; }
-.gas-coil-base { fill: #353b3a; stroke: #1e2322; stroke-width: 0.9; }
-.gas-coil-wire { fill: none; stroke: #e05a22; stroke-width: 3; stroke-linecap: round; }
-.gas-heat-wave { fill: none; stroke: #e05a22; stroke-width: 1.3; stroke-linecap: round; opacity: 0.6; }
-.gas-ice-tray { fill: #859194; stroke: #465052; stroke-width: 0.9; }
-.gas-ice-cube { fill: url(#gas-ice-grad); stroke: #5c97bf; stroke-width: 1; stroke-linejoin: round; }
-.gas-ice-facet { stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.3; stroke-linecap: round; }
-#gas-scene .gas-heat-label { font-size: 13.5px; font-weight: 600; fill: var(--gas-bench-ink); }
+.gas-heat[data-flow='none'] :is(.gas-heater-on, .gas-ice), .gas-heat[data-flow='in'] :is(.gas-heater-off, .gas-ice), .gas-heat[data-flow='out'] :is(.gas-heater-off, .gas-heater-on) { display: none; }
+#gas-scene .gas-heat-label { font-size: 13.5px; font-weight: 600; fill: #fff3dd; }
+
+/* Live p–V chart */
+#gas-scene .gas-pv-title { font-size: 14px; font-weight: 600; }
+.gas-pv-axis { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.gas-pv-path { fill: none; stroke: var(--primary); stroke-width: 2.2; stroke-linecap: round; }
+.gas-pv-guide { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.gas-pv-point { fill: var(--needle); stroke: var(--surface); stroke-width: 1.6; }
 
 /* Playback, readouts, controls, and p–V graph */
 .gas-gesture-hint { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }

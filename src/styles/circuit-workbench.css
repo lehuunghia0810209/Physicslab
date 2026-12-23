@@ -1,6 +1,6 @@
 /* Circuit bench: instrument tray, board and worksheet in one frame. */
-.cwb { --cwb-board: #e4e8e6; --cwb-wire: #223330; --cwb-shine: #ffffff66; --cwb-current: #e08a00; min-width: 0; color: var(--ink); }
-body[data-theme='dark'] .cwb { --cwb-board: #1a1f1e; --cwb-wire: #8fa09b; --cwb-shine: #ffffff55; --cwb-current: #ffb84a; }
+.cwb { --cwb-board: #cdd5d1; --cwb-wire: #2c5b78; --cwb-plus: #b3321f; --cwb-minus: #202726; --cwb-shine: #ffffff66; --cwb-current: #e08a00; min-width: 0; color: var(--ink); }
+body[data-theme='dark'] .cwb { --cwb-board: #252c2b; --cwb-wire: #5f93b4; --cwb-plus: #d4553d; --cwb-minus: #4a5452; --cwb-shine: #ffffff55; --cwb-current: #ffb84a; }
 .cwb-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 14px; }
 .cwb-heading h2 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.12; }
 .cwb-heading p { margin-top: 4px; color: var(--muted); max-width: 70ch; }
@@ -27,34 +27,44 @@ body[data-theme='dark'] .cwb { --cwb-board: #1a1f1e; --cwb-wire: #8fa09b; --cwb-
 #cwb-stage { display: block; width: 100%; height: auto; max-height: 600px; aspect-ratio: 1000/560; touch-action: none; user-select: none; }
 #cwb-stage:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
 #cwb-stage[data-view=diagram] { background: var(--surface); }
+#cwb-stage[data-view=photo] { background: center / 100% 100% no-repeat url('/kit/circuit-panel-day.webp'); }
+body[data-theme='dark'] #cwb-stage[data-view=photo] { background-image: url('/kit/circuit-panel-night.webp'); }
 #cwb-stage .cwb-part { cursor: grab; }
 #cwb-stage .cwb-part:active { cursor: grabbing; }
-#cwb-stage text { font-family: var(--font); }
+.cwb-ink text { font-family: var(--font); }
 #cwb-stage .cwb-part-name { font-size: 17px; font-weight: 500; fill: var(--ink); }
 #cwb-stage :is(.cwb-part-number, .cwb-part-power) { font-size: 18px; font-weight: 600; fill: var(--ink); }
 #cwb-stage .cwb-part-power { fill: var(--amber); }
 #cwb-stage .cwb-quantity { font-family: var(--font-science); font-style: italic; }
 #cwb-stage :is(.cwb-part-name, .cwb-part-number, .cwb-part-power) { paint-order: stroke; stroke: var(--cwb-board); stroke-width: 4px; stroke-linejoin: round; }
 #cwb-stage[data-view=diagram] :is(.cwb-part-name, .cwb-part-number, .cwb-part-power) { stroke: var(--surface); }
-#cwb-stage .cwb-face { font-weight: 600; fill: #26302e; }
-#cwb-stage .cwb-lead { fill: none; stroke: var(--cwb-wire); stroke-width: 5; stroke-linecap: round; }
-#cwb-stage .cwb-symbol { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-#cwb-stage .cwb-symbol .cwb-device { fill: var(--surface); }
-#cwb-stage .cwb-symbol text { fill: var(--ink); stroke: none; }
-#cwb-stage .cwb-letter { font-size: 28px; font-weight: 500; }
-#cwb-stage .cwb-pole { font-size: 20px; font-weight: 500; }
-#cwb-stage .cwb-dot { fill: var(--ink); }
+.cwb-ink .cwb-face { font-weight: 600; fill: #26302e; }
+.cwb-ink .cwb-trace { fill: none; stroke: #8b8f86; stroke-width: 3; }
+.cwb-ink .cwb-plate-shadow { fill: #0b1010; opacity: .2; }
+.cwb-ink .cwb-symbol { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.cwb-ink .cwb-symbol .cwb-device { fill: var(--surface); }
+.cwb-ink .cwb-symbol text { fill: var(--ink); stroke: none; }
+.cwb-ink .cwb-letter { font-size: 28px; font-weight: 500; }
+.cwb-ink .cwb-pole { font-size: 20px; font-weight: 500; }
+.cwb-ink .cwb-dot { fill: var(--ink); }
 #cwb-stage [data-move-part], #cwb-stage .cwb-port-hit { touch-action: none; }
 #cwb-stage .cwb-port-hit { cursor: crosshair; fill: transparent; pointer-events: all; }
 #cwb-stage .cwb-port-hit:is(:hover, :focus-visible) { fill: color-mix(in srgb, var(--primary) 20%, transparent); stroke: var(--primary); stroke-width: 2; outline: none; }
-/* Brass binding post on the photograph, a plain node on the diagram */
-#cwb-stage .cwb-port { fill: #d8b25a; stroke: #6d5320; stroke-width: 2; }
+/* A plug in the colour of its lead on the photograph (the free socket is part of the plate), a plain node on the diagram */
+#cwb-stage .cwb-port { fill: var(--cwb-wire); stroke: #0b1010; stroke-width: 1.5; }
+#cwb-stage .cwb-port.is-plus { fill: var(--cwb-plus); }
+#cwb-stage .cwb-port.is-minus { fill: var(--cwb-minus); }
+#cwb-stage[data-view=photo] .cwb-port.is-free { fill: none; stroke: none; }
 #cwb-stage[data-view=diagram] .cwb-port { fill: var(--surface); stroke: var(--ink); }
 #cwb-stage .is-selected .cwb-part-hit { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 5 4; }
 #cwb-stage .cwb-part-hit:focus-visible { stroke: var(--focus); stroke-width: 3; outline: none; }
-#cwb-stage .cwb-wire-body { fill: none; stroke: var(--cwb-wire); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.cwb-ink .cwb-wire-body { fill: none; stroke: var(--cwb-wire); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 #cwb-stage .cwb-wire-shine { fill: none; stroke: var(--cwb-shine); stroke-width: 1.6; stroke-linejoin: round; pointer-events: none; transform: translate(-1.5px, -1.5px); }
-#cwb-stage[data-view=diagram] .cwb-wire-body { stroke: var(--ink); stroke-width: 3; }
+.cwb-ink .cwb-wire-body.is-plus { stroke: var(--cwb-plus); }
+.cwb-ink .cwb-wire-body.is-minus { stroke: var(--cwb-minus); }
+#cwb-stage .cwb-wire-shadow { fill: none; stroke: #0b1010; stroke-opacity: .22; stroke-width: 8; transform: translate(3px, 6px); pointer-events: none; }
+#cwb-stage[data-view=diagram] .cwb-wire-shadow { display: none; }
+.cwb-ink[data-view=diagram] .cwb-wire-body, .cwb-ink[data-view=diagram] .cwb-wire-body:is(.is-plus, .is-minus) { stroke: var(--ink); stroke-width: 3; }
 #cwb-stage[data-view=diagram] .cwb-wire-shine { display: none; }
 #cwb-stage .cwb-wire-hit { fill: none; stroke: transparent; stroke-width: 21; cursor: pointer; pointer-events: stroke; }
 #cwb-stage .cwb-wire.is-selected .cwb-wire-body { stroke: var(--primary); }
@@ -63,7 +73,7 @@ body[data-theme='dark'] .cwb { --cwb-board: #1a1f1e; --cwb-wire: #8fa09b; --cwb-
 #cwb-stage .cwb-electron { fill: var(--cwb-current); stroke: var(--cwb-board); stroke-width: 1; pointer-events: none; }
 #cwb-stage .cwb-draft-wire { fill: none; stroke: var(--primary); stroke-width: 5; stroke-dasharray: 8 7; stroke-linecap: round; pointer-events: none; }
 #cwb-stage .cwb-pending-halo { fill: none; stroke: var(--primary); stroke-width: 3; pointer-events: none; }
-.cwb-stage-tooltip { position: absolute; left: 16px; bottom: 12px; max-width: calc(100% - 32px); font-size: 14px; line-height: 1.45; color: var(--muted); pointer-events: none; }
+.cwb-stage-tooltip { position: sticky; left: 0; padding: 9px 16px; border-top: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; line-height: 1.45; color: var(--muted); pointer-events: none; }
 .cwb-stage-tooltip button { pointer-events: auto; min-height: 32px; margin-left: 6px; padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 
 .cwb-stage-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px; border-top: 1px solid var(--line-strong); }
@@ -74,6 +84,9 @@ body[data-theme='dark'] .cwb { --cwb-board: #1a1f1e; --cwb-wire: #8fa09b; --cwb-
 .cwb-state-mark { flex: none; font-weight: 600; }
 
 .cwb-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 16px 20px 20px; border-left: 1px solid var(--line-strong); }
+.cwb-twin { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.cwb-twin figcaption { margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+.cwb-twin svg { display: block; width: 100%; max-height: 190px; }
 .cwb-side h3 { font-size: 16px; margin-bottom: 6px; }
 .cwb-side h4 { font-size: 20px; margin-bottom: 8px; }
 .cwb-side p { font-size: 15px; line-height: 1.5; color: var(--muted); }
@@ -109,13 +122,15 @@ body[data-theme='dark'] .cwb { --cwb-board: #1a1f1e; --cwb-wire: #8fa09b; --cwb-
 @media (max-width: 1080px) {
   .cwb-layout { grid-template-columns: minmax(0, 1fr); }
   .cwb-side { border-left: 0; border-top: 1px solid var(--line-strong); }
+  .cwb-inspector { order: -1; }
 }
 @media (max-width: 720px) {
+  .cwb-stage-tooltip button { min-height: 44px; }
   .cwb-toolbox { grid-template-columns: repeat(6, 88px); }
   #cwb-stage { min-width: 700px; touch-action: manipulation; }
   .cwb-stage-shell { overflow-x: auto; overscroll-behavior-x: contain; }
   .cwb-stage-shell.is-fit #cwb-stage { min-width: 0; }
-  .cwb-stage-tooltip { position: sticky; display: block; bottom: auto; padding: 6px 0; width: calc(100vw - 64px); font-size: 13px; }
+  .cwb-stage-tooltip { width: 100vw; box-sizing: border-box; }
   .cwb .cwb-zoom { display: inline-flex; align-items: center; }
   .cwb-templates { width: 100%; }
   .cwb .cwb-templates button { flex: 1; padding-inline: 6px; }

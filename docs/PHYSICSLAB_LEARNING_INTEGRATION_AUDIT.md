@@ -1,6 +1,6 @@
 # PhysicsLab — Kiểm định tích hợp học liệu và ngân hàng câu hỏi
 
-Ngày kiểm: 2026-12-22 · Nhánh `develop/2.5` · Người kiểm: Claude (rà nội bộ, **chưa có giáo viên duyệt**)
+Ngày kiểm: 2026-12-22 · Nhánh `develop/2.5` · Người kiểm: Claude (rà nội bộ, **chưa có giáo viên duyệt**) · Cập nhật 2026-12-23: mục 6
 
 ## 1. Kết luận
 
@@ -52,8 +52,10 @@ Nội dung cũ không được chép đè lên bản mới. Bản build 2026-12-
 - `11-lens-extension-q2`: thay ý c trùng ý a (v3).
 - `11-interf-q2`: bỏ cụm từ thừa trong đề.
 - `12-nuclear-q4`: viết lại đề (v2).
-- `12-temperature-q3`: nhận 300 K và 300,15 K.
-- `12-quantum-elective-q3`: nhận 3,31×10⁻¹⁹ J.
+- `12-temperature-q3`: nhận cả cách đổi với 273 và 273,15.
+- `12-quantum-elective-q3`: nhận kết quả làm tròn ba chữ số.
+
+Hai câu cuối và một số câu khác đã đổi số liệu ngày 2026-12-23 (mục 6).
 
 Khi ý nghĩa đề hoặc phương án đổi, `version` được tăng. Điểm cũ của học sinh được giữ và nhận diện là kết quả của phiên bản trước. Mã câu và khoá lưu trữ không đổi.
 
@@ -119,18 +121,29 @@ Mọi câu trong bảng: đáp án **đúng** sau khi giải lại; trạng thá
 | --- | --- | --- |
 | VERIFIED AGAINST ORIGINAL | 0 | Không có sách giáo khoa gốc trong dự án để đối chiếu |
 | VERIFIED AGAINST CURRICULUM | 0 | Mới đối chiếu ở mức chủ đề của bài với `docs/THPT_2018_CURRICULUM_MAP.md`, chưa đối chiếu từng câu |
-| INTERNAL REVIEW ONLY | 239 | |
-| NEEDS TEACHER REVIEW | 6 | Xem mục 6 |
+| INTERNAL REVIEW ONLY | 242 | Gồm 40 câu đổi ngày 2026-12-23 |
+| NEEDS TEACHER REVIEW | 3 | Mục 6, vấn đề 7. Vấn đề 1 áp dụng chung cho 95 câu chọn một |
 
-## 6. Việc cần giáo viên quyết định
+## 6. Bảy vấn đề mở và kết quả xử lý (2026-12-23)
 
-1. Câu chọn một chỉ có **3 phương án**, trong khi định dạng thi tốt nghiệp THPT dùng 4. Có bổ sung phương án thứ tư không?
-2. Nhiều câu `q3` lặp lại gần nguyên ví dụ 1 của bài nhưng ghi mức "vận dụng". Nên đổi số liệu và tình huống, hay hạ mức độ?
-3. `11-circuit-q4` hỏi tên định luật Kirchhoff. Tên này có nằm trong yêu cầu cần đạt mà trường đang dạy không?
-4. `11-source-q2` ý a và c, `12-phase-q2` ý a và c kiểm gần cùng một ý. Có nên thay một ý?
-5. Các cặp câu gần trùng: `10-kinematics-q4` với `10-acceleration-q5`; `10-circular-q2` ý d với `10-circular-q5`; `10-forces-q2` ý b, c với `10-forces-q3`.
-6. Bài thấu kính (`11-lens-extension`) là phần mở rộng ngoài chương trình cốt lõi 2018. Giữ nhãn mở rộng có phù hợp không?
-7. Duyệt cách viết mới của `10-forces-q1`, `11-damping-q2`, `11-lens-extension-q2`.
+Trạng thái: VERIFIED (đã có căn cứ), CORRECTED (đã sửa và có test), NEEDS TEACHER REVIEW (cần giáo viên quyết định).
+
+| # | Vấn đề | Trạng thái | Kết quả | Căn cứ |
+| --- | --- | --- | --- | --- |
+| 1 | Câu chọn một chỉ có 3 phương án | NEEDS TEACHER REVIEW | Giữ nguyên. Cả 95 câu đều có đúng 3 phương án nên đây là cách soạn thống nhất, không phải lỗi dữ liệu. Phù hợp để luyện tập, nhưng **không giống** Phần I của đề thi tốt nghiệp THPT (4 phương án). Trang web không quảng cáo là mô phỏng đề thi. Thêm phương án thứ tư cho 95 câu là quyết định chuyên môn | Đếm trong `question-bank.js`; Quyết định 764/QĐ-BGDĐT [1] |
+| 2 | Câu `q3` lặp lại số liệu của ví dụ | CORRECTED | 34 câu có số liệu mới (danh sách trong `src/data/learning/reviewed-questions.js`). `10-kinematics-q3` giữ nguyên vì hỏi vận tốc, còn ví dụ hỏi tọa độ. Câu thay số một bước có xứng mức "vận dụng" hay không: giáo viên quyết định | Test tính lại mọi đáp số; test mới chặn câu trùng số liệu với ví dụ |
+| 3 | `11-circuit-q4` hỏi tên định luật Kirchhoff | CORRECTED | Chương trình 2018 không có chữ "Kirchhoff". Câu mới hỏi đại lượng bằng nhau trên các nhánh song song. Phần đọc thêm trong bài vẫn nhắc tên định luật | Thông tư 32/2018/TT-BGDĐT, môn Vật lí [2] |
+| 4 | `11-source-q2` và `12-phase-q2`: ý a và c kiểm cùng một điều | CORRECTED | Thay ý c. `11-source-q2`: mạch hở thì U = ℰ (đúng). `12-phase-q2`: nội năng không đổi khi nóng chảy (sai) | U = ℰ − Ir với I = 0; nhiệt lượng nhận vào làm tăng thế năng phân tử. Có test |
+| 5 | Các cặp câu gần trùng | CORRECTED | `10-acceleration-q5` hỏi đọc đồ thị v–t nằm ngang; `10-circular-q2` ý d hỏi aₕₜ khi tốc độ gấp đôi (gấp 4); `10-forces-q2` ý b hỏi hợp lực khi góc giảm (tăng dần) | Tính lại trong test |
+| 6 | Bài thấu kính có nhãn mở rộng | VERIFIED | Giữ nhãn. Chương trình Vật lí 2018 không có nội dung thấu kính | Thông tư 32/2018/TT-BGDĐT, môn Vật lí [2] |
+| 7 | Cách viết mới của `10-forces-q1`, `11-damping-q2`, `11-lens-extension-q2` | NEEDS TEACHER REVIEW | Phần vật lí đã giải lại và đúng. Duyệt câu chữ là việc của giáo viên | Rà nội bộ 2026-12-22 và 2026-12-23 |
+
+Tổng cộng 40 câu đổi nội dung. Mã câu giữ nguyên, `version` tăng 1, nên điểm cũ của học sinh vẫn còn và được ghi là kết quả của phiên bản trước. Số lượng 49 bài, 245 câu và 98 ví dụ không đổi.
+
+Nguồn:
+
+1. Quyết định 764/QĐ-BGDĐT ngày 8/3/2024. Đọc qua bài tường thuật trên luatvietnam.vn và hoatieu.vn, chưa đọc bản gốc: môn Vật lí có Phần I 18 câu 4 phương án, Phần II 4 câu Đúng/Sai 4 ý, Phần III 6 câu trả lời ngắn.
+2. Bản chép Thông tư 32/2018/TT-BGDĐT do [một trường THPT đăng](https://locthanhbaoloc.lamdong.edu.vn/home/uploads/news/2024_08/thong-tu-32.docx). Đã tìm trong phần môn Vật lí. Chưa đối chiếu sách giáo khoa.
 
 ## 7. Giới hạn
 

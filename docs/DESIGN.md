@@ -38,6 +38,14 @@ Signature Edition additions (Dec 2026):
 - A readout keeps value and unit on one line.
 - After changing how a scene looks, retake its cards in `public/sim-cards/` and `public/lab-cards/`, light and dark.
 
+Final completion additions (Dec 2026):
+
+- Field lines, helix and p–V point are drawn from the model over the sprites. Field lines are still: only the test charge and the arrows answer the student. Nothing travels along a field line.
+- Two views of one object share one state: the chamber along B and from the side; the circuit as apparatus and as a diagram.
+- Static scenery is its own SVG layer, rewritten only when the setup or the stage size changes. Per-frame code moves elements with `transform` (`momentum/index.js`).
+- Field colours: E teal, E₁ violet, E₂ blue, F orange. Leads: red from the + pole, black from the − pole, blue in between.
+- Particles in the gas are illustrative and the scene says so.
+
 ## Files
 
 `fonts.css` → `tokens.css` → `base.css` (elements, controls, instrument slider) → `shell.css` (header, phone tabs, search) → `stage.css` (parts shared by all simulations). Pages own their own file.

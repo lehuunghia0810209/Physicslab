@@ -79,3 +79,20 @@ export function computeInductionVisuals(state, params) {
     inducedB
   };
 }
+
+
+/**
+ * The Lorentz path seen from the side, B pointing down the screen.
+ * x is the model's x at pxPerM; depth is parallelSpeed · t on a scale that does not depend on the angle
+ * (box.span px = the way travelled if v were fully along B), so α = 90° is flat and α = 0° a straight line.
+ */
+export function helixSideView(model, { cx, cy, span, pxPerM }) {
+  const { speed, parallelSpeed, period } = model.at(0);
+  const depth = speed > 0 ? span * parallelSpeed / speed : 0;
+  const place = state => [cx + state.x * pxPerM, cy - depth / 2 + depth * state.time / model.duration];
+  return {
+    pitch: parallelSpeed * period,
+    place,
+    points: Array.from({ length: 121 }, (_, i) => place(model.at(model.duration * i / 120)))
+  };
+}

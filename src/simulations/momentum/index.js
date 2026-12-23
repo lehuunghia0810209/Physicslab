@@ -4,7 +4,7 @@ import './momentum.css';
 import { COLLISION_DEFAULTS, createCollision } from '../../core/momentum.js';
 import { format, rulerLabelEvery } from '../../core/units.js';
 import { Timeline } from '../../engines/timeline.js';
-import { setMarkupParts } from '../../engines/svg.js';
+import { setMarkup } from '../../engines/svg.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { normalizePointerX, quantizeParameter } from '../../core/direct-manipulation.js';
 import { velocityFromDrag, parameterFromDragDelta, momentumBalance } from '../../core/hands-on-mechanics.js';
@@ -101,7 +101,7 @@ export function mount(main, context) {
                   <stop offset="100%" stop-color="rgba(10, 14, 14, 0)"/>
                 </radialGradient>
               </defs>
-              <g id="mom-env-layer"></g>
+              <g id="mom-table"></g><g id="mom-strobe"></g><g id="mom-impact"></g><g id="mom-puck-1" class="mom-puck"></g><g id="mom-puck-2" class="mom-puck"></g>
             </svg>
             <div class="collision-track">
               <span class="collision-separation-handle scene-grabbable" id="collision-separation-handle" tabindex="0" role="slider" aria-label="Kéo để đặt khoảng cách ban đầu"></span>
@@ -109,7 +109,7 @@ export function mount(main, context) {
               <span class="collision-block collision-block--two scene-grabbable" id="body-two" tabindex="0" role="slider" aria-label="Kéo để đặt vận tốc đầu đĩa 2"><span class="cart-tag">Đĩa 2</span><span class="cart-mass">m₂</span></span>
               <span class="collision-floor"></span>
             </div>
-            <svg class="momentum-svg" id="momentum-svg" aria-hidden="true" data-pve-layer="vectors"></svg>
+            <svg class="momentum-svg" id="momentum-svg" aria-hidden="true" data-pve-layer="vectors"><g id="mom-fixed"></g><g id="mom-vectors"></g></svg>
             <p id="scene-caption" role="status"></p>
           </div>
           <div class="mechanics-quick physics-first-quick" role="group" aria-label="Tình huống thử nhanh">
@@ -140,7 +140,8 @@ export function mount(main, context) {
   const $ = selector => main.querySelector(selector);
   const stage = $('.mechanics-scene');
   const envSvg = $('#momentum-env-svg');
-  const envLayer = $('#mom-env-layer');
+  const [tableLayer, strobeLayer, impactLayer, puckOne, puckTwo, fixedLayer, vectorLayer] = ['#mom-table', '#mom-strobe', '#mom-impact', '#mom-puck-1', '#mom-puck-2', '#mom-fixed', '#mom-vectors'].map($);
+  const write = (element, text) => { if (element.textContent !== text) element.textContent = text; };
   const svg = $('#momentum-svg');
   const bodyOne = $('#body-one');
   const bodyTwo = $('#body-two');
@@ -201,17 +202,16 @@ export function mount(main, context) {
     progress.session(config.id, { parameters: { ...params }, time: timeline.state.get().time });
   }
 
-  function puckMarkup(cx, cy, r, mass, index, sprite) {
+  // Drawn once around the origin; renderScene() only moves the group.
+  function puckMarkup(r, mass, index, sprite) {
     const massTxt = `${format(mass, mass % 1 ? 1 : 0)} kg`;
-    const massY = cy + Math.min(20, r * 0.48);
-    const idxY = cy - Math.min(16, r * 0.36);
-    return `<g class="mom-puck">`
-      + `<circle cx="${(cx + 3).toFixed(1)}" cy="${(cy + 5).toFixed(1)}" r="${(r * 1.07).toFixed(1)}" fill="url(#mom-puck-shadow)"/>`
-      + apparatusMarkup(sprite, cx.toFixed(1), cy.toFixed(1), { scale: (r / 50).toFixed(4) }) // the rendered bumper ring has radius 50
-      + `<circle class="mom-puck-pin" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2"/>`
-      + `<text class="mom-puck-idx" x="${cx.toFixed(1)}" y="${idxY.toFixed(1)}" text-anchor="middle">${index}</text>`
-      + `<text class="mom-puck-mass" x="${cx.toFixed(1)}" y="${massY.toFixed(1)}" text-anchor="middle">${massTxt}</text>`
-      + `</g>`;
+    const massY = Math.min(20, r * 0.48);
+    const idxY = -Math.min(16, r * 0.36);
+    return `<circle cx="3" cy="5" r="${(r * 1.07).toFixed(1)}" fill="url(#mom-puck-shadow)"/>`
+      + apparatusMarkup(sprite, 0, 0, { scale: (r / 50).toFixed(4) }) // the rendered bumper ring has radius 50
+      + `<circle class="mom-puck-pin" r="3.2"/>`
+      + `<text class="mom-puck-idx" y="${idxY.toFixed(1)}" text-anchor="middle">${index}</text>`
+      + `<text class="mom-puck-mass" y="${massY.toFixed(1)}" text-anchor="middle">${massTxt}</text>`;
   }
 
   function horizontalArrow(x1, x2, y, lineCls, headCls, { halo = false, headSize = 9 } = {}) {
@@ -227,11 +227,14 @@ export function mount(main, context) {
       + `<path class="${headCls}" d="M${x2.toFixed(1)},${y.toFixed(1)} L${(x2 - dir * head).toFixed(1)},${(y - hw).toFixed(1)} L${(x2 - dir * head).toFixed(1)},${(y + hw).toFixed(1)}Z"/>`;
   }
 
+  // What the unmoving layers were last drawn for: they change with the model, the stage size and the impact only.
+  const drawnFor = {};
+
   function renderScene(state) {
     lastState = state;
+    const fresh = drawnFor.model !== model || drawnFor.w !== stageW || drawnFor.h !== stageH || drawnFor.collided !== state.collided;
+    Object.assign(drawnFor, { model, w: stageW, h: stageH, collided: state.collided });
     const compact = stageW < 520;
-    const outcome = momentumBalance(model);
-    stage.dataset.momentumCheck = Math.abs(outcome.drift) < 1e-6 ? 'Bảo toàn động lượng' : 'Kiểm tra mô hình';
 
     // Exact radii matching collisionCartSize so discs touch tangentially at x1 === x2
     const s1 = collisionCartSize(params.mass1, stageW);
@@ -261,71 +264,112 @@ export function mount(main, context) {
 
     // Align transparent circular handles 1:1 over the two pucks
     bodyOne.style.setProperty('--px', `${cx1.toFixed(1)}px`);
-    bodyOne.style.setProperty('--py', `${tableCy.toFixed(1)}px`);
-    bodyOne.style.setProperty('--pd', `${(r1 * 2).toFixed(1)}px`);
-    bodyOne.querySelector('.cart-mass').textContent = `${format(params.mass1)} kg`;
-    bodyOne.dataset.speed = `v₁ ${format(state.v1)} m/s`;
 
     bodyTwo.style.setProperty('--px', `${cx2.toFixed(1)}px`);
-    bodyTwo.style.setProperty('--py', `${tableCy.toFixed(1)}px`);
-    bodyTwo.style.setProperty('--pd', `${(r2 * 2).toFixed(1)}px`);
-    bodyTwo.querySelector('.cart-mass').textContent = `${format(params.mass2)} kg`;
-    bodyTwo.dataset.speed = `v₂ ${format(state.v2)} m/s`;
 
     // Initial-separation dimension line & calm circular grip near top of plate
     const initX1 = mapper.toPx(0);
     const initX2 = mapper.toPx(params.separation);
     const sepY = plateY + 20;
     const sepMidX = Math.max(plateX + 36, Math.min(plateX + plateW - 36, (initX1 + initX2) / 2));
-    sepHandle.style.setProperty('--sx', `${sepMidX.toFixed(1)}px`);
-    sepHandle.style.setProperty('--sy', `${sepY.toFixed(1)}px`);
-    sepHandle.setAttribute('aria-valuenow', String(params.separation));
-    sepHandle.title = `Khoảng cách ban đầu ${format(params.separation, 1)} m`;
+    const moving = [];
 
-    const envParts = [];
-    const svgParts = [];
-
-    // 1. Air table: dark metal rim, corner screws, pale perforated plate, horizontal centerline
-    envParts.push(`<rect class="mom-rim" x="${tableX}" y="${tableY}" width="${tableW.toFixed(1)}" height="${tableH}" rx="6"/>`);
-    envParts.push(`<rect class="mom-plate" x="${plateX}" y="${plateY}" width="${plateW.toFixed(1)}" height="${plateH}" rx="3"/>`);
-    envParts.push(`<rect x="${plateX}" y="${plateY}" width="${plateW.toFixed(1)}" height="${plateH}" rx="3" fill="url(#mom-air-holes)"/>`);
-    for (const sx of [tableX + 3.5, tableX + tableW - 3.5]) {
-      for (const sy of [tableY + 3.5, tableBot - 3.5]) {
-        envParts.push(`<circle class="mom-screw" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="1.8"/>`);
-      }
-    }
-    envParts.push(`<line class="mom-axis" x1="${(plateX + 8).toFixed(1)}" x2="${(plateX + plateW - 8).toFixed(1)}" y1="${tableCy}" y2="${tableCy}"/>`);
+    puckOne.setAttribute('transform', `translate(${cx1.toFixed(1)} ${tableCy})`);
+    puckTwo.setAttribute('transform', `translate(${cx2.toFixed(1)} ${tableCy})`);
 
     // 2. Faint equal-time strobe rings showing approach and separation
     const strobe = computeCollisionStrobe(model, state.time, 8);
     const totalMarks = Math.max(1, strobe.marks.length);
+    const rings = [];
     for (let i = 0; i < strobe.marks.length; i++) {
       const m = strobe.marks[i];
       const op = (0.14 + 0.34 * (i + 1) / totalMarks).toFixed(2);
       const gx1 = mapper.toPx(m.x1) - r1;
       const gx2 = mapper.toPx(m.x2) + r2;
-      envParts.push(`<circle class="mom-strobe-ring c1" cx="${gx1.toFixed(1)}" cy="${tableCy}" r="${r1.toFixed(1)}" opacity="${op}"/>`);
-      envParts.push(`<circle class="mom-strobe-ring c2" cx="${gx2.toFixed(1)}" cy="${tableCy}" r="${r2.toFixed(1)}" opacity="${op}"/>`);
-      envParts.push(`<circle class="mom-strobe-dot c1" cx="${gx1.toFixed(1)}" cy="${tableCy}" r="2.2" opacity="${op}"/>`);
-      envParts.push(`<circle class="mom-strobe-dot c2" cx="${gx2.toFixed(1)}" cy="${tableCy}" r="2.2" opacity="${op}"/>`);
+      rings.push(`<circle class="mom-strobe-ring c1" cx="${gx1.toFixed(1)}" cy="${tableCy}" r="${r1.toFixed(1)}" opacity="${op}"/>`);
+      rings.push(`<circle class="mom-strobe-ring c2" cx="${gx2.toFixed(1)}" cy="${tableCy}" r="${r2.toFixed(1)}" opacity="${op}"/>`);
+      rings.push(`<circle class="mom-strobe-dot c1" cx="${gx1.toFixed(1)}" cy="${tableCy}" r="2.2" opacity="${op}"/>`);
+      rings.push(`<circle class="mom-strobe-dot c2" cx="${gx2.toFixed(1)}" cy="${tableCy}" r="2.2" opacity="${op}"/>`);
     }
 
+    setMarkup(strobeLayer, rings.join(''));
+
+    // 7. Velocity arrows starting at exact puck centres; v₁ label above, v₂ label below (never collide)
+    const maxVelPx = Math.min(126, stageW * 0.22);
+    const velPx = v => {
+      if (Math.abs(v) < 1e-9) return 0;
+      return Math.sign(v) * Math.max(18, Math.min(maxVelPx, Math.abs(v) * (stageW * 0.14 / 12)));
+    };
+    // After the impact the starting velocities stay as thin dashed references above the solid arrows.
+    if (state.collided) {
+      for (const [cx, v] of [[cx1, params.velocity1], [cx2, params.velocity2]]) {
+        const end = Math.max(plateX + 10, Math.min(plateX + plateW - 10, cx + velPx(v)));
+        if (Math.abs(end - cx) >= 2) moving.push(`<g class="mom-vel-before">${horizontalArrow(cx, end, tableCy - 12, 'mom-vel-line', 'mom-vel-head', { headSize: 7 })}</g>`);
+      }
+    }
+    const drawVel = (cx, v, subLabel, labelY) => {
+      const dx = velPx(v);
+      const endX = Math.max(plateX + 10, Math.min(plateX + plateW - 10, cx + dx));
+      if (Math.abs(dx) >= 2) {
+        moving.push(horizontalArrow(cx, endX, tableCy, 'mom-vel-line', 'mom-vel-head', { halo: true, headSize: 10 }));
+        moving.push(`<circle class="mom-vel-pivot" cx="${cx.toFixed(1)}" cy="${tableCy}" r="3.2"/>`);
+      }
+      const txt = Math.abs(v) < 1e-9
+        ? `${sym('v', subLabel)} = 0`
+        : `${sym('v', subLabel)} = ${signedFormat(v, compact ? 1 : 2)} m/s`;
+      const tx = Math.max(plateX + 54, Math.min(plateX + plateW - 54, Math.abs(dx) >= 2 ? (cx + endX) / 2 : cx));
+      moving.push(`<text class="mom-vel-text" x="${tx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${txt}</text>`);
+    };
+    const v1LabelY = Math.max(sepY + 22, tableCy - maxR - 11);
+    const v2LabelY = Math.min(rulerY - 8, tableCy + maxR + 18);
+    drawVel(cx1, state.v1, '1', v1LabelY);
+    drawVel(cx2, state.v2, '2', v2LabelY);
+
+    setMarkup(vectorLayer, moving.join(''));
+    if (!fresh) return;
+
+    const outcome = momentumBalance(model);
+    stage.dataset.momentumCheck = Math.abs(outcome.drift) < 1e-6 ? 'Bảo toàn động lượng' : 'Kiểm tra mô hình';
+    for (const [body, r, mass] of [[bodyOne, r1, params.mass1], [bodyTwo, r2, params.mass2]]) {
+      body.style.setProperty('--py', `${tableCy.toFixed(1)}px`);
+      body.style.setProperty('--pd', `${(r * 2).toFixed(1)}px`);
+      body.querySelector('.cart-mass').textContent = `${format(mass)} kg`;
+    }
+    sepHandle.style.setProperty('--sx', `${sepMidX.toFixed(1)}px`);
+    sepHandle.style.setProperty('--sy', `${sepY.toFixed(1)}px`);
+    sepHandle.setAttribute('aria-valuenow', String(params.separation));
+    sepHandle.title = `Khoảng cách ban đầu ${format(params.separation, 1)} m`;
+    setMarkup(puckOne, puckMarkup(r1, params.mass1, '1', 'puck-teal'));
+    setMarkup(puckTwo, puckMarkup(r2, params.mass2, '2', 'puck-orange'));
+    const svgParts = [];
+
+    const tableParts = [];
+    // 1. Air table: dark metal rim, corner screws, pale perforated plate, horizontal centerline
+    tableParts.push(`<rect class="mom-rim" x="${tableX}" y="${tableY}" width="${tableW.toFixed(1)}" height="${tableH}" rx="6"/>`);
+    tableParts.push(`<rect class="mom-plate" x="${plateX}" y="${plateY}" width="${plateW.toFixed(1)}" height="${plateH}" rx="3"/>`);
+    tableParts.push(`<rect x="${plateX}" y="${plateY}" width="${plateW.toFixed(1)}" height="${plateH}" rx="3" fill="url(#mom-air-holes)"/>`);
+    for (const sx of [tableX + 3.5, tableX + tableW - 3.5]) {
+      for (const sy of [tableY + 3.5, tableBot - 3.5]) {
+        tableParts.push(`<circle class="mom-screw" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="1.8"/>`);
+      }
+    }
+    tableParts.push(`<line class="mom-axis" x1="${(plateX + 8).toFixed(1)}" x2="${(plateX + plateW - 8).toFixed(1)}" y1="${tableCy}" y2="${tableCy}"/>`);
+
+    setMarkup(tableLayer, tableParts.join(''));
+
+    const impactParts = [];
     // 3. Impact line & subtle ring at collision coordinate
     if (model.approaching && model.collisionTime !== null) {
       const impactX = mapper.toPx(model.at(model.collisionTime).x1);
       if (impactX >= plateX + 6 && impactX <= plateX + plateW - 6) {
-        envParts.push(`<line class="mom-impact-line" x1="${impactX.toFixed(1)}" x2="${impactX.toFixed(1)}" y1="${(plateY + 4).toFixed(1)}" y2="${rulerY}"/>`);
-        envParts.push(`<polygon class="mom-impact-diamond" points="${impactX.toFixed(1)},${(rulerY - 5).toFixed(1)} ${(impactX + 4).toFixed(1)},${rulerY} ${impactX.toFixed(1)},${(rulerY + 5).toFixed(1)} ${(impactX - 4).toFixed(1)},${rulerY}"/>`);
+        impactParts.push(`<line class="mom-impact-line" x1="${impactX.toFixed(1)}" x2="${impactX.toFixed(1)}" y1="${(plateY + 4).toFixed(1)}" y2="${rulerY}"/>`);
+        impactParts.push(`<polygon class="mom-impact-diamond" points="${impactX.toFixed(1)},${(rulerY - 5).toFixed(1)} ${(impactX + 4).toFixed(1)},${rulerY} ${impactX.toFixed(1)},${(rulerY + 5).toFixed(1)} ${(impactX - 4).toFixed(1)},${rulerY}"/>`);
         if (state.collided) {
-          envParts.push(`<circle class="mom-impact-ring" cx="${impactX.toFixed(1)}" cy="${tableCy}" r="14"/>`);
+          impactParts.push(`<circle class="mom-impact-ring" cx="${impactX.toFixed(1)}" cy="${tableCy}" r="14"/>`);
         }
       }
     }
-
-    // 4. Two round enamel pucks seen from above
-    envParts.push(puckMarkup(cx1, tableCy, r1, params.mass1, '1', 'puck-teal'));
-    envParts.push(puckMarkup(cx2, tableCy, r2, params.mass2, '2', 'puck-orange'));
-    setMarkupParts(envLayer, envParts);
+    setMarkup(impactLayer, impactParts.join(''));
 
     // 5. Initial-separation dimension line and readout beside the grip
     const sepLeft = Math.max(plateX + 10, Math.min(initX1, initX2));
@@ -351,37 +395,6 @@ export function mount(main, context) {
       }
     }
     svgParts.push(`<text class="mom-ruler-text" x="${(plateX + plateW - 10).toFixed(1)}" y="${rulerY + 17}" text-anchor="end">m</text>`);
-
-    // 7. Velocity arrows starting at exact puck centres; v₁ label above, v₂ label below (never collide)
-    const maxVelPx = Math.min(126, stageW * 0.22);
-    const velPx = v => {
-      if (Math.abs(v) < 1e-9) return 0;
-      return Math.sign(v) * Math.max(18, Math.min(maxVelPx, Math.abs(v) * (stageW * 0.14 / 12)));
-    };
-    // After the impact the starting velocities stay as thin dashed references above the solid arrows.
-    if (state.collided) {
-      for (const [cx, v] of [[cx1, params.velocity1], [cx2, params.velocity2]]) {
-        const end = Math.max(plateX + 10, Math.min(plateX + plateW - 10, cx + velPx(v)));
-        if (Math.abs(end - cx) >= 2) svgParts.push(`<g class="mom-vel-before">${horizontalArrow(cx, end, tableCy - 12, 'mom-vel-line', 'mom-vel-head', { headSize: 7 })}</g>`);
-      }
-    }
-    const drawVel = (cx, v, subLabel, labelY) => {
-      const dx = velPx(v);
-      const endX = Math.max(plateX + 10, Math.min(plateX + plateW - 10, cx + dx));
-      if (Math.abs(dx) >= 2) {
-        svgParts.push(horizontalArrow(cx, endX, tableCy, 'mom-vel-line', 'mom-vel-head', { halo: true, headSize: 10 }));
-        svgParts.push(`<circle class="mom-vel-pivot" cx="${cx.toFixed(1)}" cy="${tableCy}" r="3.2"/>`);
-      }
-      const txt = Math.abs(v) < 1e-9
-        ? `${sym('v', subLabel)} = 0`
-        : `${sym('v', subLabel)} = ${signedFormat(v, compact ? 1 : 2)} m/s`;
-      const tx = Math.max(plateX + 54, Math.min(plateX + plateW - 54, Math.abs(dx) >= 2 ? (cx + endX) / 2 : cx));
-      svgParts.push(`<text class="mom-vel-text" x="${tx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${txt}</text>`);
-    };
-    const v1LabelY = Math.max(sepY + 22, tableCy - maxR - 11);
-    const v2LabelY = Math.min(rulerY - 8, tableCy + maxR + 18);
-    drawVel(cx1, state.v1, '1', v1LabelY);
-    drawVel(cx2, state.v2, '2', v2LabelY);
 
     // 8. THE STAR BELOW THE TABLE: Head-to-tail momentum arrows p₁ + p₂ = Σp, "Trước" & "Sau", shared scale, aligned left, no cards
     const momTop = tableBot + 14;
@@ -463,7 +476,7 @@ export function mount(main, context) {
     drawMomentumRow(row1Y, 'Trước', !state.collided, p1B, p2B, pTotB, false);
     drawMomentumRow(row2Y, 'Sau', Boolean(state.collided), p1A, p2A, pTotA, true);
 
-    svg.innerHTML = svgParts.join('');
+    setMarkup(fixedLayer, svgParts.join(''));
 
     const final = model.at(model.duration);
     $('[data-collision-balance="momentum-before"]').textContent = `${format(model.momentumBefore)} kg·m/s`;
@@ -481,18 +494,18 @@ export function mount(main, context) {
   function frame(time) {
     const state = model.at(time);
     graphs.forEach(graph => graph.update(time));
-    $('#mechanics-time').textContent = `t = ${format(state.time)} s`;
-    $('#duration-label').textContent = `/ ${format(model.duration)} s`;
+    write($('#mechanics-time'), `t = ${format(state.time)} s`);
+    write($('#duration-label'), `/ ${format(model.duration)} s`);
     scrubber.value = String((state.time / Math.max(model.duration, 1e-9)) * 1000);
     scrubber.setAttribute('aria-valuetext', `${format(state.time)} giây`);
-    play.textContent = timeline.state.get().playing ? 'Tạm dừng' : (state.time >= model.duration ? 'Chạy lại' : 'Chạy');
+    write(play, timeline.state.get().playing ? 'Tạm dừng' : (state.time >= model.duration ? 'Chạy lại' : 'Chạy'));
     valueElements.forEach(element => {
       const value = state[element.dataset.readout];
-      element.textContent = Number.isFinite(value) ? format(value) : '—';
+      write(element, Number.isFinite(value) ? format(value) : '—');
     });
     renderScene(state);
-    $('#stage-left-status').textContent = state.collided ? 'Sau va chạm' : 'Trước va chạm';
-    $('#stage-right-status').textContent = `Σp = ${format(state.momentum)} kg·m/s`;
+    write($('#stage-left-status'), state.collided ? 'Sau va chạm' : 'Trước va chạm');
+    write($('#stage-right-status'), `Σp = ${format(state.momentum)} kg·m/s`);
     const ek = Math.max(0, state.kineticEnergy || 0);
     const beforeEk = Math.max(0, model.kineticBefore || 0);
     if (energyRef.model !== model) {
@@ -501,9 +514,9 @@ export function mount(main, context) {
     }
     $('#energy-one').value = 100 * ek / energyRef.value;
     $('#energy-two').value = 100 * beforeEk / energyRef.value;
-    $('#energy-label-one').textContent = `Động năng: ${format(ek)} J`;
-    $('#energy-label-two').textContent = `Động năng trước: ${format(beforeEk)} J`;
-    $('#model-note').textContent = config.explain(model);
+    write($('#energy-label-one'), `Động năng: ${format(ek)} J`);
+    write($('#energy-label-two'), `Động năng trước: ${format(beforeEk)} J`);
+    write($('#model-note'), config.explain(model));
   }
 
   function apply(next) {

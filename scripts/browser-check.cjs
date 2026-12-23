@@ -327,7 +327,7 @@ async function ensureBrowserServer() {
     await page.locator('[data-mode="test"]').click();
     // Unanswered questions ask for a second press before the test is handed in.
     await page.locator('[data-submit]').click();await page.locator('[data-submit]').click();
-    assert.equal(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson].questionVersions[id],{lesson,id}),id==='11-source-q2'?3:2);
+    assert.equal(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).attempts[lesson].questionVersions[id],{lesson,id}),id==='11-source-q2'?4:2);
     await page.reload();await page.locator('[data-question="'+id+'"]').waitFor();
     assert.ok(await page.evaluate(({lesson,id})=>JSON.parse(localStorage.getItem('physicslab.learning.v1')).practiceWrong[lesson].includes(id),{lesson,id}));
   }

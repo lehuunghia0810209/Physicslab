@@ -140,9 +140,9 @@ blue = lambda: mat("22559c", 0.05, 0.3, 0.6)
 glass = lambda: mat("f2fbfb", 0, 0.22, glass=1.0)
 
 
-def clear_glass(tint="eaf4f3", body=0.1):
+def clear_glass(tint="eaf4f3", body=0.1, rough=0.07):
     """Thin laboratory glass: see-through, brighter and more reflective towards the rim."""
-    key = ("clear", tint, body)
+    key = ("clear", tint, body, rough)
     if key in MATS:
         return MATS[key]
     m = bpy.data.materials.new("clear")
@@ -152,7 +152,7 @@ def clear_glass(tint="eaf4f3", body=0.1):
     out, mix, tr, gl = (nt.nodes.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeMixShader", "ShaderNodeBsdfTransparent", "ShaderNodeBsdfGlossy"))
     lw, mr = nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
     tr.inputs[0].default_value = lin(tint)
-    gl.inputs["Roughness"].default_value = 0.07
+    gl.inputs["Roughness"].default_value = rough
     lw.inputs["Blend"].default_value = 0.35
     mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = body, 0.85
     nt.links.new(lw.outputs["Facing"], mr.inputs[0])
@@ -610,7 +610,7 @@ def meter():
 
 def gas_cylinder():
     """Glass cylinder lying on two cradles, closed end at x=0, bore 44 units long and 17 high; origin = axis at the closed end."""
-    lathe([(8.9, 0), (8.9, 46)], clear_glass(), axis="x")
+    lathe([(8.9, 0), (8.9, 46)], clear_glass(rough=0.3), axis="x")     # soft reflections: the gas behind must stay readable
     cyl(-0.7, 0, 0, 9.6, 1.5, enamel(), "x", 0.22)
     cyl(-1.5, 0, 0, 5.4, 0.3, enamel(), "x", 0.1)
     lathe([(8.55, -0.6), (9.45, -0.6), (9.55, -0.45), (9.55, 0.45), (9.45, 0.6), (8.55, 0.6), (8.55, -0.6)], enamel(), x=46, axis="x")
@@ -969,7 +969,133 @@ def breadboard():
             ring(x, y, 0.01, 0.38, 0.05, mat("7d8789", 1, 0.35), "z")
 
 
+def source_charge(positive):
+    """Charged sphere of the field table seen from straight above, seated in an insulating cup; radius 2.3. Origin at its centre."""
+    lathe([(2.0, -1.9), (2.9, -1.9), (3.0, -1.7), (2.9, -1.3), (2.2, -1.1)], dark())
+    ring(0, 0, -1.25, 2.55, 0.12, brass(), "z")
+    ball(0, 0, 0, 2.3, mat("b32d1c", 0.35, 0.36) if positive else mat("22559c", 0.35, 0.36))
+
+
+def test_charge():
+    """Small test charge in a clear insulating ring, seen from above; radius 1. The sign is drawn live."""
+    lathe([(1.45, 0), (1.75, 0), (1.75, 0.35), (1.45, 0.35), (1.45, 0)], brass())
+    ball(0, 0, 0, 1.0, mat("d9dddb", 0.2, 0.34, 0.3))
+
+
+def bezel(w, h, t, m):
+    """Flat rectangular frame seen from above, outer size w x h, bar width t, with a screw in every corner."""
+    for y in (-(h - t) / 2, (h - t) / 2):
+        box(0, y, 0, w, t, 0.8, m, 0.14)
+    for x in (-(w - t) / 2, (w - t) / 2):
+        box(x, 0, 0.01, t, h - 2 * t + 0.2, 0.78, m, 0.14)
+    for x in (-(w - t) / 2, (w - t) / 2):
+        for y in (-(h - t) / 2, (h - t) / 2):
+            screw(x, y, 0.84, "z", 0.42)
+
+
+def field_chamber():
+    """Vacuum chamber between two field coils, seen along the field. Clear window of radius 17; the copper winding makes B."""
+    lathe([(17.0, 0), (17.0, 1.5), (17.2, 1.7), (18.9, 1.7), (19.0, 1.5), (19.0, 0)], enamel())
+    lathe([(17.02, 1.66), (17.5, 1.78), (17.55, 1.6)], steel())
+    for k in range(12):
+        a = (k + 0.5) / 12 * math.tau
+        screw(18.2 * math.cos(a), 18.2 * math.sin(a), 1.76, "z", 0.34)
+    for k in range(6):
+        ring(0, 0, 0.75, 19.3 + k * 0.34, 0.18, mat("b8602f", 1, 0.3), "z")
+    lathe([(21.1, 0), (21.1, 1.3), (21.25, 1.45), (21.65, 1.45), (21.75, 1.3), (21.75, 0)], dark())
+
+
+def coil_edge():
+    """The same field coil seen edge-on (axis vertical), radius 10.5; origin at its centre."""
+    for k in range(7):
+        ring(0, 0, -0.84 + k * 0.28, 10.3, 0.17, mat("b8602f", 1, 0.3), "z")
+    cyl(0, 0, -0.9, 10.2, 1.8, dark(), bevel=0)
+    for z in (-1.3, 1.0):
+        cyl(0, 0, z, 10.9, 0.3, dark(), bevel=0.08)
+
+
+def pivot_stand(height):
+    """Stand with a bearing that carries the spinning magnet; origin at the bearing, foot height units below."""
+    box(0, 0, -height, 6.4, 7, 1.0, enamel(), 0.25)
+    for x in (-2.5, 2.5):
+        screw(x, -3.52, -height + 0.5, r=0.24)
+    cyl(0, 0, -height + 1.0, 1.1, 0.5, dark(), bevel=0.1)
+    cyl(0, 0, -height + 1.0, 0.42, height - 1.4, steel(), bevel=0.05)
+    cyl(0, 0, 0, 1.1, 1.6, enamel(), "y", 0.15)
+
+
+def module_plate():
+    """Plug-in circuit module seen from above, 12.6 x 8.4 units, sockets at x = -5 and 5; origin at its centre."""
+    box(0, 0, -1.0, 12.6, 8.4, 1.0, mat("d2d6cd", 0, 0.6, bump=0.03, bump_scale=9), 0.4)
+    for x in (-5, 5):
+        cyl(x, 0, -0.05, 1.0, 0.25, dark(), bevel=0.08)
+        lathe([(0.45, 0.2), (0.8, 0.2), (0.8, 0.42), (0.45, 0.42), (0.45, 0.2)], brass(), x=x)
+        for y in (-3.3, 3.3):
+            screw(x * 1.05, y, 0.06, "z", 0.28)
+
+
+def circuit_panel(night):
+    """Perforated panel that holds the modules, seen from above: 100 x 56 units, hole pitch 2; origin at its centre."""
+    box(0, 0, -1, 104, 60, 1, mat("2a3130" if night else "c3cbc7", 0, 1.0, bump=0.04, bump_scale=8), 0)
+    hole, cutter = mat("151a19" if night else "9aa5a0", 0, 0.8), None
+    for i in range(49):
+        for j in range(27):
+            x, y = -48 + i * 2, -26 + j * 2
+            if cutter is None:
+                cutter = cyl(x, y, 0.0, 0.2, 0.03, hole, bevel=0, verts=16)
+            else:
+                ob = cutter.copy()                                       # shares the mesh: 1300 holes stay cheap
+                ob.location = (x, y, 0.015)
+                bpy.context.scene.collection.objects.link(ob)
+
+
+def heater(on):
+    """Flat electric heater that lies between the cylinder cradles; origin under its centre."""
+    box(0, 0, 0, 24, 9, 0.8, dark(), 0.2)
+    box(0, 0, 0.8, 23, 8, 0.25, mat("d8d3c6", 0, 0.6), 0.08)
+    glow = mat("ff5a1e", 0, 0.5, emit=2.2) if on else mat("6f655d", 0.8, 0.45)
+    for k in range(3):
+        helix(20, 0.42, 26, 0.13, glow, x=-10, y=-2.4 + k * 2.2, z=1.45)
+    for x in (-11, 11):
+        cyl(x, -4.6, 0.4, 0.3, 0.3, brass(), "y", 0.05)
+
+
+def ice_tray():
+    """Steel tray of ice cubes, same footprint as the heater; origin under its centre."""
+    box(0, 0, 0, 24, 9, 0.25, steel(), 0.08)
+    for y in (-4.4, 4.4):
+        box(0, y, 0.1, 24, 0.22, 0.9, steel(), 0.06)
+    for x in (-11.9, 11.9):
+        box(x, 0, 0.1, 0.22, 8.8, 0.9, steel(), 0.06)
+    ice = mat("cfe9f6", 0, 0.16, 0.4, glass=0.35, bump=0.2, bump_scale=1.4)
+    for i in range(10):
+        for j in range(3):
+            a = math.radians((i * 37 + j * 53) % 50 - 25)
+            box(-10.3 + i * 2.28, -2.8 + j * 2.7, 0.3, 1.9, 1.9, 1.5 + 0.25 * ((i + j) % 3), ice, 0.3, rot=(math.radians((i * 13) % 9 - 4), 0, a))
+
+
+def rod_lock():
+    """Collar on the piston rod with a red clamping screw above it; origin on the rod axis."""
+    lathe([(0.8, -0.9), (1.9, -0.9), (2.0, -0.75), (2.0, 0.75), (1.9, 0.9), (0.8, 0.9), (0.8, -0.9)], enamel(), axis="x")
+    cyl(0, 0, 1.8, 0.34, 2.0, steel(), bevel=0.05)
+    knurl(0, 0, 3.6, 1.15, 0.8, red(), "z", 22)
+
+
 JOBS = {
+    "source-positive": (lambda: source_charge(True), {"pitch": 90}),
+    "source-negative": (lambda: source_charge(False), {"pitch": 90}),
+    "test-charge": (test_charge, {"pitch": 90}),
+    "field-frame": (lambda: bezel(88, 56, 1.8, mat("66716f", 0, 0.85)), {"pitch": 90, "scale": 2, "pad": 0}),
+    "field-chamber": (field_chamber, {"pitch": 90, "scale": 2}),
+    "coil-edge": (coil_edge, {"pitch": 5}),
+    "pivot-stand": (lambda: pivot_stand(15.8), {}),
+    "module-plate": (module_plate, {"pitch": 90}),
+    "circuit-panel-day": (lambda: circuit_panel(False), {"pitch": 90, "scale": 1.5, "frame": (-50, 50, -28, 28)}),
+    "circuit-panel-night": (lambda: circuit_panel(True), {"pitch": 90, "scale": 1.5, "frame": (-50, 50, -28, 28)}),
+    "heater-off": (lambda: heater(False), {"pitch": 12}),
+    "heater-on": (lambda: heater(True), {"pitch": 12}),
+    "ice-tray": (ice_tray, {"pitch": 12}),
+    "rod-lock": (rod_lock, {"pitch": 6}),
     "cart-teal": (lambda: cart(teal()), {}),
     "cart-orange": (lambda: cart(orange()), {}),
     "cart-grey": (lambda: cart(enamel()), {}),
@@ -1009,7 +1135,7 @@ JOBS = {
     "pressure-gauge": (pressure_gauge, {"pitch": 0}),
     "stopwatch": (stopwatch, {"pitch": 0}),
     "meter": (meter, {"pitch": 0}),
-    "gas-cylinder": (gas_cylinder, {"pitch": 6}),
+    "gas-cylinder": (gas_cylinder, {"pitch": 6, "scale": 2}),
     "piston": (piston, {"pitch": 6}),
     "helmholtz": (helmholtz, {}),
     "electron-tube": (electron_tube, {}),

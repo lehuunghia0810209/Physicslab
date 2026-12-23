@@ -1,4 +1,4 @@
-/* Magnetism simulation: dark vacuum chamber (Lorentz) and magnet-coil bench (Faraday–Lenz). */
+/* Magnetism simulation: vacuum chamber between two coils in two linked views (Lorentz) and magnet-coil bench (Faraday–Lenz). */
 .em-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(270px, .78fr);
@@ -51,9 +51,6 @@
 /* Scene canvas */
 #em-scene {
   --em-surround: #e8ecea;
-  --em-rim-hi: #cfd5d3;
-  --em-rim-mid: #7d8784;
-  --em-rim-lo: #3c4442;
   --em-chamber-mid: #141c20;
   --em-chamber-edge: #090e10;
   --em-beam: #86e8d4;
@@ -61,8 +58,6 @@
   --em-field-dark: rgba(196, 170, 245, .42);
   --em-vel-dark: #8fbcff;
   --em-force-dark: #ffb45c;
-  --em-bench-top: #e2e6e4;
-  --em-bench-lip: #c5cdca;
   --em-flux-line: var(--pve-field);
   display: block;
   width: 100%;
@@ -77,24 +72,22 @@
 }
 body[data-theme='dark'] #em-scene {
   --em-surround: #131819;
-  --em-rim-hi: #7c8784;
-  --em-rim-mid: #464f4d;
-  --em-rim-lo: #202625;
-  --em-bench-top: #181e1f;
-  --em-bench-lip: #2b3332;
 }
 #em-scene text { font: 500 13px var(--font); fill: var(--ink); pointer-events: none; }
 .em-sci { font-family: var(--font-science); font-style: italic; font-weight: 600; font-size: 1.08em; }
-.em-muted-text { fill: var(--muted); font-size: 12.5px; }
-.em-chamber-note { fill: #d6e2df; font-size: 13px; }
+#em-scene .em-chamber-note { fill: #d6e2df; font-size: 13px; }
 
 /* Lorentz vacuum chamber */
-.em-chamber-cross { stroke: rgba(190, 214, 210, .10); stroke-width: 1; }
-.em-chamber-bolt { fill: var(--em-rim-lo); stroke: var(--em-rim-hi); stroke-width: .9; }
 .em-field-mark circle,
 .em-field-mark path { fill: none; stroke: var(--em-field-dark); stroke-width: 1.15; }
 .em-trajectory-glow { fill: none; stroke: var(--em-beam-glow); stroke-width: 7; stroke-linecap: round; }
 .em-trajectory { fill: none; stroke: var(--em-beam); stroke-width: 2.1; stroke-linecap: round; }
+.em-trajectory.is-ahead { stroke-width: 1.4; opacity: .5; }
+.em-coil-current { fill: #fff1d6; stroke: #3a1c0c; stroke-width: 1; stroke-linejoin: round; }
+.em-side-field { fill: none; stroke: var(--em-field-dark); stroke-width: 1.2; }
+.em-side-field-head { fill: #c4aaf5; }
+#em-scene .em-view-title { font-weight: 600; }
+#em-scene .em-side-note { font-weight: 500; }
 .em-orbit-chevron { fill: var(--em-beam); opacity: .92; }
 .em-centre { fill: #d8e6e3; }
 .em-radius { stroke: rgba(214, 228, 224, .68); stroke-width: 1.25; stroke-dasharray: 4 3; }
@@ -135,11 +128,8 @@ body[data-theme='dark'] #em-scene {
 .em-particle.is-neg { fill: #3b7de0; stroke: #f8faf9; stroke-width: 1.8; }
 #em-scene .em-particle-sign { fill: #fff; font-size: 13px; font-weight: 600; }
 
-#em-scene .em-note-b { fill: var(--pve-field); font-weight: 600; font-size: 13px; }
 #em-scene .em-note-sign.is-pos { fill: var(--pve-positive); font-weight: 600; font-size: 13px; }
 #em-scene .em-note-sign.is-neg { fill: var(--pve-negative); font-weight: 600; font-size: 13px; }
-#em-scene .em-key-v { fill: var(--pve-velocity); font-weight: 600; }
-#em-scene .em-key-f { fill: var(--pve-force); font-weight: 600; }
 
 /* Direct grip handle (calm ring on the part it moves) */
 #em-scene [data-em-gesture] { touch-action: none; cursor: grab; outline: none; }
@@ -150,13 +140,15 @@ body[data-theme='dark'] #em-scene {
 #em-scene [data-em-gesture]:focus-visible .em-grip-ring { stroke: var(--focus); stroke-width: 3; }
 
 /* Induction bench: magnet, coil, flux lines, winding current, panel-meter */
-.em-bench-line { stroke: var(--em-bench-lip); stroke-width: 1.2; }
+.em-wall-day { opacity: .34; }
+.em-wall-night, body[data-theme='dark'] .em-wall-day { display: none; }
+body[data-theme='dark'] .em-wall-night { display: block; }
+.em-magnet-field { opacity: .5; }
+#em-scene .em-on-wood { fill: #fff3dd; font-size: 13px; }
 .em-flux-curve { fill: none; stroke: var(--em-flux-line); stroke-width: 1.5; stroke-linecap: round; }
 .em-flux-head { fill: var(--em-flux-line); }
 .em-wire-neg { fill: none; stroke: #364147; stroke-width: 2.3; stroke-linecap: round; }
 .em-wire-pos { fill: none; stroke: #b8532a; stroke-width: 2.3; stroke-linecap: round; }
-body[data-theme='dark'] .em-wire-neg { stroke: #7b8c94; }
-body[data-theme='dark'] .em-wire-pos { stroke: #e08a62; }
 .em-current-head { fill: var(--needle); stroke: var(--surface); stroke-width: 1.1; stroke-linejoin: round; }
 .em-galv-arc { fill: none; stroke: #4e5956; stroke-width: 1.2; }
 .em-galv-tick { stroke: #1a2220; stroke-width: 1.1; }
@@ -164,10 +156,7 @@ body[data-theme='dark'] .em-wire-pos { stroke: #e08a62; }
 .em-galv-pivot { fill: #23282a; stroke: #f4f2ea; stroke-width: 1.2; }
 #em-scene .em-galv-mark { fill: #1a2220; font-size: 12px; font-weight: 600; }
 #em-scene .em-magnet-pole { fill: #f7f9f8; font-size: 16px; font-weight: 600; }
-.em-stand-post { stroke: #76807e; stroke-width: 6; stroke-linecap: round; }
-.em-stand-base { fill: #3b4342; }
-.em-turns-rule { stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; }
-.em-turns-tick { stroke: var(--muted); stroke-width: 1; }
+.em-turns-rule { fill: none; stroke: #f0d9b0; stroke-width: 1.5; stroke-linecap: round; }
 #em-scene .em-trend-up { fill: var(--pve-measurement); font-weight: 600; font-size: 13px; }
 #em-scene .em-trend-down { fill: var(--pve-friction); font-weight: 600; font-size: 13px; }
 #em-scene .em-trend-flat { fill: var(--muted); font-weight: 500; font-size: 13px; }

@@ -37,3 +37,9 @@ export function computeSuperpositionVectors(charges, probe) {
     }
   };
 }
+
+
+/** F = q₀E. With q₀ in nC and E in V/m the force comes out in nN. */
+export function testForce(field, q0) {
+  return { fx: q0 * field.ex, fy: q0 * field.ey, magnitude: Math.abs(q0) * field.magnitude };
+}

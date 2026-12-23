@@ -84,7 +84,7 @@ Bảng chuẩn: `docs/standards/PHYSICSLAB_KNTT_NOTATION_MATRIX.md`; kiểm toá
 
 - `src/data/thpt-program.js`: bản đồ chương trình/coverage, không phải toàn bộ nội dung.
 - `src/data/learning/lesson-content.js`: catalog canonical 49 Lesson Reader.
-- `src/data/learning/question-bank.js`: câu hỏi và metadata chấm điểm.
+- `src/data/learning/question-bank.js`: câu hỏi và metadata chấm điểm. `reviewed-questions.js`: 40 câu đổi nội dung ngày 2026-12-23, áp dụng sau cùng và tự tăng `version`.
 - `src/core/question-engine.js`, `revision-engine.js`, `lesson-filter.js`: validation, grading, ôn tập và lọc.
 - `src/core/learning-store.js` + `learning-session.js`: attempts/notes local-first.
 - `src/pages/learning.js` và `src/app/learning-*.js`: catalog, reader và flow tương tác.

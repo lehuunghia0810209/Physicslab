@@ -67,11 +67,13 @@ test('every Learning true-false question has four independently explained and sc
  assert.equal(trueFalse.filter(question=>question.statements.length===2).length,0);
  assert.equal(trueFalse.filter(question=>question.statements.length===4).length,49);
  const revisedAgain=new Set(['11-damping-q2','11-lens-extension-q2','12-nuclear-q2','12-ac-elective-q2','12-quantum-elective-q2','12-induction-q2','12-magnetic-force-q2','12-atom-q2','12-calorimetry-q2','12-isochoric-q2','12-temperature-q2','12-phase-q2','11-current-q2','11-interf-q2','11-osc-energy-q2','10-energy-q2','10-power-q2','10-intro-q2','10-freefall-q2','10-acceleration-q2','10-forces-q2','11-wavelength-q2','11-source-q2','12-isothermal-q2']);
- assert.ok(trueFalse.every(question=>question.version===(revisedAgain.has(question.id)?3:2)));
+ // Third revision of 2026-12-23: one statement of each was replaced because it repeated another statement or question.
+ const versionOf=id=>['10-forces-q2','11-source-q2','12-phase-q2'].includes(id)?4:revisedAgain.has(id)||id==='10-circular-q2'?3:2;
+ assert.ok(trueFalse.every(question=>question.version===versionOf(question.id)));
  for(const [id,upgrade] of Object.entries(TRUE_FALSE_UPGRADES)){
   const question=trueFalse.find(item=>item.id===id);
   assert.ok(question,id);
-  assert.equal(question.version,revisedAgain.has(id)?3:2,id);
+  assert.equal(question.version,versionOf(id),id);
   assert.equal(question.prompt,upgrade.prompt,id);
   assert.deepEqual(question.statements.map(statement=>statement.id),['a','b','c','d'],id);
   for(const statement of question.statements){
@@ -99,13 +101,13 @@ test('wave, gas-temperature, and thermal-law questions state the intended concep
  assert.match(thermalNumeric.prompt,/A>0 khi khí nhận công và Q>0 khi khí nhận nhiệt/);
  assert.equal(thermalNumeric.answer,300);
  const calorimetry=by('12-calorimetry-q3');
- assert.equal(calorimetry.version,2);
+ assert.equal(calorimetry.version,3);
  assert.match(calorimetry.prompt,/bình cách nhiệt; bỏ qua nhiệt dung bình/);
  const potential=by('11-potential-q3');
- assert.equal(potential.version,2);
+ assert.equal(potential.version,3);
  assert.match(potential.prompt,/dịch chuyển từ A đến B/);
  const gravity=by('11-gravity-elective-q3');
- assert.equal(gravity.version,2);
+ assert.equal(gravity.version,3);
  assert.match(gravity.prompt,/khối lượng điểm/);
 });
 test('true-false situations keep every retained assertion consistent with its revised context',()=>{
@@ -121,4 +123,27 @@ test('true-false situations keep every retained assertion consistent with its re
  assert.equal(statement('11-lens-extension-q2','a').answer,true);
  assert.match(statement('12-isochoric-q2','a').text,/T₂>T₁/);
  assert.equal(statement('12-isochoric-q2','a').answer,true);
+});
+test('application questions do not hand out the answer of a worked example in the same lesson',()=>{
+ const numbers=text=>text.replace(/[₀-₉]/g,'').match(/\d+(?:,\d+)?/g)||[];
+ // Same numbers, different problem: velocity instead of position; one resultant force instead of a pull with friction.
+ const sameDataOtherProblem=new Set(['10-kinematics-q3','n3-num-basic']);
+ for(const question of QUESTION_BANK.filter(item=>item.type==='numeric'&&!sameDataOtherProblem.has(item.id))){
+  const data=numbers(question.prompt);
+  for(const example of COMPLETE_LESSONS.find(lesson=>lesson.id===question.lessonId).examples){
+   const known=new Set(numbers(example.problem));
+   assert.ok(data.some(value=>!known.has(value)),question.id+' repeats '+example.title);
+  }
+ }
+});
+test('statements replaced in the 2026-12-23 review follow from the physics',()=>{
+ const answers=id=>Object.fromEntries(QUESTION_BANK.find(question=>question.id===id).statements.map(item=>[item.id,item.answer]));
+ const emf=12,r=1,terminal=current=>emf-current*r;
+ assert.equal(answers('11-source-q2').c,terminal(0)===emf);
+ const centripetal=(v,radius)=>v*v/radius;
+ assert.equal(answers('10-circular-q2').d,centripetal(8,2)===2*centripetal(4,2));
+ const resultant=angle=>Math.hypot(6+8*Math.cos(angle),8*Math.sin(angle));
+ assert.equal(answers('10-forces-q2').b,resultant(0)<resultant(Math.PI/2));
+ // First law at constant volume and temperature change zero: heat taken in while melting is all internal energy.
+ assert.equal(answers('12-phase-q2').c,334000*.1===0);
 });

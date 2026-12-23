@@ -2,6 +2,8 @@
 
 Đợt nâng cấp đồ họa tiếp theo Digital Science Atelier. Nhận diện, bố cục trang, công thức, 49 bài học và 245 câu hỏi giữ nguyên. Phần thay đổi là dụng cụ, cảnh thí nghiệm và cách học sinh quan sát.
 
+> Phần tiếp theo (bốn mô phỏng còn lại, va chạm, bảy câu hỏi mở): [`PHYSICSLAB_FINAL_COMPLETION.md`](PHYSICSLAB_FINAL_COMPLETION.md). Tệp này giữ nguyên số liệu lúc phát hành `1814cbe`.
+
 ## Định hướng
 
 Dụng cụ phải giống đồ thật trong phòng thực hành, và chi tiết thêm vào phải giúp đọc hiện tượng. Mọi số đo, kim, vectơ và chuyển động vẫn vẽ trực tiếp từ mô hình tính toán. Quy tắc đầy đủ: [`DESIGN.md`](DESIGN.md).

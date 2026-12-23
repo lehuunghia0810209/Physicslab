@@ -3,6 +3,7 @@ import { GRADE10_MECHANICS_QUESTIONS } from './grade10-mechanics.js';
 import { GRADE11_QUESTIONS } from './grade11.js';
 import { GRADE12_QUESTIONS } from './grade12.js';
 import { TRUE_FALSE_UPGRADES } from './true-false-upgrades.js';
+import { REVIEWED_QUESTIONS } from './reviewed-questions.js';
 
 const common=(id,lessonId,grade,level,prompt,explanation,review)=>({id,lessonId,grade,level,prompt,explanation,review});
 const baseQuestionBank=Object.freeze([
@@ -40,9 +41,8 @@ const recallIds=new Set(['10-acceleration-q5','12-atom-q5','12-half-life-q5','12
 // 2.6 review: same knowledge, clearer wording. A changed prompt or option raises the version so old scores stay history.
 const reviewed={
  '10-forces-q1':q=>({...q,version:2,prompt:'Hai lực cùng phương, ngược chiều cùng tác dụng lên một vật. Độ lớn hợp lực được tính thế nào?',options:q.options.map((option,i)=>({...option,text:['Bằng tổng độ lớn hai lực','Bằng hiệu độ lớn hai lực (lấy giá trị dương)','Luôn bằng 0'][i]})),explanation:'F = |F₁ − F₂|, cùng chiều với lực lớn hơn; chỉ bằng 0 khi hai lực có độ lớn bằng nhau.'}),
- '10-equilibrium-q3':q=>({...q,version:2,prompt:'Theo phương ngang, một vật chỉ chịu hai lực: 18 N sang phải và 7 N sang trái. Để vật cân bằng, cần thêm một lực ngang có độ lớn bao nhiêu?'}),
+ '10-equilibrium-q3':q=>({...q,version:2}),
  '10-acceleration-q4':q=>({...q,accepted:[...q.accepted,'gia tốc tức thời']}),
- '10-acceleration-q5':q=>({...q,explanation:'Trong khoảng thời gian rất nhỏ, vΔt là độ dịch chuyển; cộng các phần nhỏ đó lại được diện tích đại số dưới đồ thị v–t.'}),
  '12-nuclear-q4':q=>({...q,version:2,prompt:'Đơn vị SI của hoạt độ phóng xạ có kí hiệu Bq. Đơn vị này tên là gì?',explanation:'Đó là becquerel: 1 Bq ứng với một phân rã trong mỗi giây.'}),
  // Textbook exercises convert with 273 as well as 273,15; both readings are right.
  '12-temperature-q3':q=>({...q,tolerance:{absolute:.16}}),
@@ -55,5 +55,5 @@ export const QUESTION_BANK=Object.freeze(baseQuestionBank.map(question=>{
  if(question.type!=='true-false'||question.statements.length!==2)throw new Error(`Câu đúng/sai không khớp dữ liệu nâng cấp: ${question.id}`);
  const statements=question.statements.map(statement=>upgrade.replacements?.[statement.id]||statement);
  return {...question,version:upgrade.version??((question.version||1)+1),level:upgrade.level||question.level,prompt:upgrade.prompt,statements:[...statements,...upgrade.statements]};
-}).map(question=>understandingIds.has(question.id)?{...question,level:'thông hiểu'}:recallIds.has(question.id)?{...question,level:'nhận biết'}:question).map(question=>reviewed[question.id]?.(question)??question));
+}).map(question=>understandingIds.has(question.id)?{...question,level:'thông hiểu'}:recallIds.has(question.id)?{...question,level:'nhận biết'}:question).map(question=>reviewed[question.id]?.(question)??question).map(question=>REVIEWED_QUESTIONS[question.id]?.(question)??question));
 export const questionsForLesson=id=>QUESTION_BANK.filter(q=>q.lessonId===id);

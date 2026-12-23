@@ -29,6 +29,9 @@ const CHAMBER_HEIGHT = 166;
 const GAUGE_CX = 214;
 const GAUGE_CY = 62;
 const GAUGE_R = 46;
+// Live p–V chart on the wall above the piston rod.
+const CHART = { x: 716, y: 40, w: 196, h: 104 };
+const PROCESS = { isothermal: 'Đẳng nhiệt', isobaric: 'Đẳng áp', isochoric: 'Đẳng tích' };
 const THERMO_Y0 = 312; // 0 K
 const THERMO_SPAN = 240; // 0..1000 K
 
@@ -68,13 +71,10 @@ export function mount(main, context) {
   const pistonSprite = apparatusMarkup('piston', 0, 0, { scale: CYL_SCALE });
 
   main.innerHTML = `<div class="page-heading"><div><h1>Khí lí tưởng và các quá trình</h1><p>Điều khiển piston và quan sát mối liên hệ giữa áp suất, thể tích, nhiệt độ cùng trao đổi năng lượng.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
-    <div class="gas-layout"><section class="panel gas-workbench"><div class="gas-topline"><span class="gas-model-caption">Khí lí tưởng đơn nguyên tử</span><strong id="gas-time"></strong></div>
+    <div class="gas-layout"><section class="panel gas-workbench"><div class="gas-topline"><span class="gas-model-caption">Khí lí tưởng đơn nguyên tử · các hạt chỉ là hình minh họa, không đúng tỉ lệ</span><strong id="gas-time"></strong></div>
       <div class="gas-preset-actions" role="group" aria-label="Tình huống thí nghiệm khí"><button type="button" data-gas-preset="expand">Giãn nở</button><button type="button" data-gas-preset="compress">Nén khí</button><button type="button" data-gas-preset="heat">Đẳng tích: gia nhiệt</button></div><div class="gas-apparatus-actions" role="group" aria-label="Thao tác trực tiếp với bình khí"><button type="button" data-gas-action="pump">Bơm khí</button><button type="button" data-gas-action="vent">Xả khí</button><button type="button" data-gas-action="heat">Gia nhiệt</button><button type="button" data-gas-action="cool">Làm lạnh</button></div>
       <svg id="gas-scene" viewBox="0 0 940 420" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Bình khí có piston kéo được, các phân tử khí minh họa chuyển động nhiệt">
         <defs>
-          <linearGradient id="gas-wall-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--gas-wall-top)"/><stop offset="100%" style="stop-color:var(--gas-wall-bot)"/></linearGradient>
-          <linearGradient id="gas-bench-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--gas-bench-hi)"/><stop offset="100%" style="stop-color:var(--gas-bench-mid)"/></linearGradient>
-          <linearGradient id="gas-bench-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--gas-bench-edge)"/><stop offset="100%" style="stop-color:var(--gas-bench-deep)"/></linearGradient>
           <radialGradient id="gas-shadow-grad" cx="50%" cy="50%" r="50%"><stop offset="25%" stop-color="#0b1010" stop-opacity="0.3"/><stop offset="100%" stop-color="#0b1010" stop-opacity="0"/></radialGradient>
           <radialGradient id="gas-sphere-cold" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#dceefa"/><stop offset="48%" stop-color="#5f99c7"/><stop offset="100%" stop-color="#2c5b82"/></radialGradient>
           <radialGradient id="gas-sphere-normal" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#faebd2"/><stop offset="48%" stop-color="#c98b44"/><stop offset="100%" stop-color="#7c4d1a"/></radialGradient>
@@ -82,14 +82,11 @@ export function mount(main, context) {
           <linearGradient id="gas-thermo-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d7e4e6" stop-opacity="0.72"/><stop offset="28%" stop-color="#ffffff" stop-opacity="0.92"/><stop offset="68%" stop-color="#e4ecee" stop-opacity="0.6"/><stop offset="100%" stop-color="#9aa8ab" stop-opacity="0.75"/></linearGradient>
           <radialGradient id="gas-bulb-grad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff8a73"/><stop offset="50%" stop-color="#d5381a"/><stop offset="100%" stop-color="#881d0b"/></radialGradient>
           <linearGradient id="gas-glass-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.36"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-          <linearGradient id="gas-ice-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eaf6fd"/><stop offset="60%" stop-color="#a8d4ee"/><stop offset="100%" stop-color="#76afd4"/></linearGradient>
           <clipPath id="gas-particle-clip"><rect id="gas-clip-rect" x="${CHAMBER_LEFT}" y="${CHAMBER_TOP}" width="216" height="${CHAMBER_HEIGHT}" rx="3"/></clipPath>
         </defs>
         <g class="gas-room" aria-hidden="true">
-          <rect x="0" y="0" width="940" height="${BENCH_Y}" fill="url(#gas-wall-grad)"/>
-          <rect x="0" y="${BENCH_Y - 14}" width="940" height="14" fill="url(#gas-bench-top)"/>
-          <rect x="0" y="${BENCH_Y}" width="940" height="${420 - BENCH_Y}" fill="url(#gas-bench-front)"/>
-          <line class="gas-bench-rim" x1="0" y1="${BENCH_Y}" x2="940" y2="${BENCH_Y}"/>
+          ${apparatusMarkup('wall-day', 470, 210, { attrs: 'class="gas-wall-day"' })}${apparatusMarkup('wall-night', 470, 210, { attrs: 'class="gas-wall-night"' })}
+          ${apparatusMarkup('bench-beech', 470, 376)}
           <ellipse cx="390" cy="${BENCH_Y + 2}" rx="270" ry="9" fill="url(#gas-shadow-grad)"/>
         </g>
         <rect id="gas-chamber-tint" class="gas-chamber-tint" x="${CHAMBER_LEFT}" y="${CHAMBER_TOP - 3}" width="216" height="${CHAMBER_HEIGHT + 6}" aria-hidden="true"/>
@@ -102,23 +99,8 @@ export function mount(main, context) {
         <g id="gas-piston-visual" transform="translate(376 ${CYL_Y})" aria-hidden="true">${pistonSprite}</g>
         <rect class="gas-front-sheen" x="156" y="144" width="468" height="22" rx="4" fill="url(#gas-glass-sheen)" aria-hidden="true"/>
         <g id="gas-heat-exchanger" class="gas-heat" data-flow="none" aria-hidden="true">
-          <g class="gas-coil">
-            <rect class="gas-coil-base" x="272" y="346" width="238" height="7" rx="2"/>
-            <path class="gas-coil-wire" d="M286,346 C286,326 306,326 306,346 C306,326 326,326 326,346 C326,326 346,326 346,346 C346,326 366,326 366,346 C366,326 386,326 386,346 C386,326 406,326 406,346 C406,326 426,326 426,346 C426,326 446,326 446,346 C446,326 466,326 466,346 C466,326 486,326 486,346"/>
-            <path class="gas-heat-wave" d="M324,324 q-3,-5 0,-10 M390,324 q-3,-5 0,-10 M456,324 q-3,-5 0,-10"/>
-          </g>
-          <g class="gas-ice">
-            <rect class="gas-ice-tray" x="272" y="345" width="238" height="8" rx="2"/>
-            <polygon class="gas-ice-cube" points="284,345 292,324 328,324 334,345"/>
-            <polygon class="gas-ice-cube" points="338,345 344,321 384,323 390,345"/>
-            <polygon class="gas-ice-cube" points="396,345 404,323 442,321 448,345"/>
-            <polygon class="gas-ice-cube" points="454,345 460,325 496,324 502,345"/>
-            <line class="gas-ice-facet" x1="296" y1="327" x2="322" y2="327"/>
-            <line class="gas-ice-facet" x1="350" y1="325" x2="378" y2="327"/>
-            <line class="gas-ice-facet" x1="408" y1="326" x2="436" y2="325"/>
-            <line class="gas-ice-facet" x1="464" y1="328" x2="490" y2="327"/>
-          </g>
-          <text id="gas-heat-label" class="gas-heat-label" x="391" y="398" text-anchor="middle"></text>
+          ${apparatusMarkup('heater-off', 391, 352, { attrs: 'class="gas-heater-off"' })}${apparatusMarkup('heater-on', 391, 352, { attrs: 'class="gas-heater-on"' })}${apparatusMarkup('ice-tray', 391, 352, { attrs: 'class="gas-ice"' })}
+          <text id="gas-heat-label" class="gas-heat-label" x="391" y="409" text-anchor="middle"></text>
         </g>
         <g id="gas-thermometer" class="gas-thermometer" role="img" aria-label="Nhiệt kế thang Kelvin">
           <ellipse cx="68" cy="${BENCH_Y}" rx="18" ry="4" fill="url(#gas-shadow-grad)"/>
@@ -131,13 +113,20 @@ export function mount(main, context) {
           <g class="gas-thermo-scale">${thermometerTicksMarkup()}</g>
           <text x="40" y="54" text-anchor="end" class="gas-thermo-unit">K</text>
           <text id="gas-thermo-over" x="68" y="42" text-anchor="middle" class="gas-thermo-over" visibility="hidden">▲ &gt; 1000 K</text>
-          <text id="gas-thermo-value" class="gas-thermo-value" x="68" y="392" text-anchor="middle"></text>
+          <text id="gas-thermo-value" class="gas-thermo-value" x="14" y="409"></text>
         </g>
         <rect x="204" y="131" width="20" height="7" rx="1.5" class="gas-gauge-boss" aria-hidden="true"/>
         <g id="gas-gauge" aria-hidden="true"></g>
         <g id="gas-pressure-meter" role="img" aria-label="Đồng hồ áp suất khí">
           <text id="gas-pressure-scene-value" x="282" y="56" class="gas-meter-digits">-- kPa</text>
           <text id="gas-speed-scene-value" x="282" y="80" class="gas-speed-digits"><tspan class="qty">v</tspan> = 1,00× v₃₀₀</text>
+        </g>
+        <g id="gas-rod-lock" aria-hidden="true">${apparatusMarkup('rod-lock', 0, 0)}</g>
+        <g class="gas-pv" aria-hidden="true">
+          <text id="gas-pv-title" class="gas-pv-title" x="${CHART.x}" y="24"></text>
+          <path class="gas-pv-axis" d="M${CHART.x} ${CHART.y - 6}V${CHART.y + CHART.h}H${CHART.x + CHART.w + 8}"/>
+          <text class="qty" x="${CHART.x - 14}" y="${CHART.y + 4}">p</text><text class="qty" x="${CHART.x + CHART.w + 2}" y="${CHART.y + CHART.h + 16}">V</text>
+          <path id="gas-pv-path" class="gas-pv-path"/><path id="gas-pv-guide" class="gas-pv-guide"/><circle id="gas-pv-point" class="gas-pv-point" r="5"/>
         </g>
         <text id="gas-piston-label" class="gas-volume-label" x="376" y="122" text-anchor="middle"></text>
         <text id="gas-target-label" class="gas-target-label" x="422" y="102" text-anchor="middle"></text>
@@ -187,14 +176,18 @@ export function mount(main, context) {
     internalEnergy: 'energy', work: 'energy', heat: 'energy'
   };
 
+  const found = {};
+  const el = selector => found[selector] ??= main.querySelector(selector);
+  const pvScale = { model: null };
+
   function frame(time) {
     const state = model.at(time);
     for (const key of ['pressure', 'volume', 'temperature', 'internalEnergy', 'work', 'heat']) {
       const value = key === 'work' ? (state.work === 0 ? 0 : -state.work) : state[key]; // A = −W
-      main.querySelector(`#gas-${key}`).textContent = formatGasDisplay(value, READOUT_KINDS[key]);
+      el(`#gas-${key}`).textContent = formatGasDisplay(value, READOUT_KINDS[key]);
     }
-    main.querySelector('#gas-time').textContent = `t = ${format(state.time)} s`;
-    main.querySelector('#gas-pressure-scene-value').textContent = `${formatGasDisplay(state.pressure / 1000, 'pressureKpa')} kPa`;
+    el('#gas-time').textContent = `t = ${format(state.time)} s`;
+    el('#gas-pressure-scene-value').textContent = `${formatGasDisplay(state.pressure / 1000, 'pressureKpa')} kPa${params.process === 'isobaric' ? ' · không đổi' : ''}`;
 
     // Analog gauge over the kit sprite: dial rebuilds only when range status changes; each frame turns the red needle.
     const gaugeStatus = !(state.pressure > 0) ? 'n/a' : state.pressure > GAUGE_MAX_PA ? 'over' : state.pressure < 1000 ? 'under' : 'ok';
@@ -206,65 +199,65 @@ export function mount(main, context) {
     gaugeState.needle?.setAttribute('transform', `rotate(${gaugeAngle(state.pressure, GAUGE_MAX_PA).toFixed(2)} ${GAUGE_CX} ${GAUGE_CY})`);
 
     const thermalBand = state.temperature >= 500 ? 'hot' : state.temperature < 275 ? 'cold' : 'normal';
-    const gasSvg = main.querySelector('#gas-scene');
+    const gasSvg = el('#gas-scene');
     gasSvg.dataset.thermal = thermalBand;
     gasSvg.classList.toggle('is-isochoric', params.process === 'isochoric');
 
     // Thermometer: linear 0–1000 K capillary column.
     const fracT = Math.min(1, Math.max(0, state.temperature / 1000));
     const colY = THERMO_Y0 - fracT * THERMO_SPAN;
-    const colEl = main.querySelector('#gas-thermo-column');
+    const colEl = el('#gas-thermo-column');
     colEl.setAttribute('y', colY.toFixed(1));
     colEl.setAttribute('height', Math.max(6, THERMO_Y0 + 16 - colY).toFixed(1));
-    main.querySelector('#gas-thermo-over').setAttribute('visibility', state.temperature > 1000 ? 'visible' : 'hidden');
-    const thermoText = `${format(state.temperature, 0)} K`, thermoValue = main.querySelector('#gas-thermo-value');
+    el('#gas-thermo-over').setAttribute('visibility', state.temperature > 1000 ? 'visible' : 'hidden');
+    const thermoText = `${format(state.temperature, 0)} K${params.process === 'isothermal' ? ' · không đổi' : ''}`, thermoValue = el('#gas-thermo-value');
     if (thermoValue.textContent !== thermoText) thermoValue.textContent = thermoText;
 
     // Heating coil / ice bath driven strictly by sign of dQ/dt from the thermodynamic model.
     if (heatScale.model !== model) { heatScale.model = model; heatScale.total = Math.max(1, Math.abs(model.at(model.duration).heat)); }
     const dq = model.at(Math.min(model.duration, time + 0.02)).heat - model.at(Math.max(0, time - 0.02)).heat;
-    const heatNode = main.querySelector('#gas-heat-exchanger');
+    const heatNode = el('#gas-heat-exchanger');
     const flow = Math.abs(dq) < 1e-6 * heatScale.total ? 'none' : dq > 0 ? 'in' : 'out';
     if (heatNode.dataset.flow !== flow) {
       heatNode.dataset.flow = flow;
-      main.querySelector('#gas-heat-label').textContent = flow === 'in' ? 'Khí nhận nhiệt (cuộn đốt)' : flow === 'out' ? 'Khí tỏa nhiệt (làm lạnh)' : '';
+      el('#gas-heat-label').textContent = flow === 'in' ? 'Khí nhận nhiệt từ bếp' : flow === 'out' ? 'Khí tỏa nhiệt cho khay đá' : 'Không trao đổi nhiệt';
     }
 
-    main.querySelector('#duration-label').textContent = `/ ${format(model.duration)} s`;
+    el('#duration-label').textContent = `/ ${format(model.duration)} s`;
     scrubber.value = String(state.progress * 1000);
     play.textContent = timeline.state.get().playing ? 'Tạm dừng' : (state.time >= model.duration ? 'Chạy lại' : 'Chạy');
 
     // Exact piston mapping shared with kit piston sprite, clip rect, molecules and drag handler.
     const pistonX = toScenePistonX(Math.max(0.001, Math.min(0.4, state.volume)));
-    main.querySelector('#gas-piston-visual').setAttribute('transform', `translate(${pistonX.toFixed(1)} ${CYL_Y})`);
-    main.querySelector('#gas-piston').setAttribute('x', (pistonX - 60).toFixed(1));
-    main.querySelector('#gas-piston').setAttribute('aria-valuenow', String(params.finalVolume));
-    main.querySelector('#gas-piston').setAttribute('aria-valuetext', `${format(params.finalVolume, 3)} mét khối`);
-    main.querySelector('#gas-handle-hit').setAttribute('x', (pistonX + 20).toFixed(1));
+    el('#gas-piston-visual').setAttribute('transform', `translate(${pistonX.toFixed(1)} ${CYL_Y})`);
+    el('#gas-piston').setAttribute('x', (pistonX - 60).toFixed(1));
+    el('#gas-piston').setAttribute('aria-valuenow', String(params.finalVolume));
+    el('#gas-piston').setAttribute('aria-valuetext', `${format(params.finalVolume, 3)} mét khối`);
+    el('#gas-handle-hit').setAttribute('x', (pistonX + 20).toFixed(1));
     const gripX = (pistonX + KNOB_OFFSET_X).toFixed(1);
-    main.querySelector('#gas-grip-ring').setAttribute('cx', gripX);
-    main.querySelector('#gas-grip-core').setAttribute('cx', gripX);
+    el('#gas-grip-ring').setAttribute('cx', gripX);
+    el('#gas-grip-core').setAttribute('cx', gripX);
 
     const chamberWidth = Math.max(14, pistonX - CHAMBER_LEFT - 2);
-    main.querySelector('#gas-clip-rect').setAttribute('width', chamberWidth.toFixed(1));
-    main.querySelector('#gas-chamber-tint').setAttribute('width', (chamberWidth + 2).toFixed(1));
+    el('#gas-clip-rect').setAttribute('width', chamberWidth.toFixed(1));
+    el('#gas-chamber-tint').setAttribute('width', (chamberWidth + 2).toFixed(1));
 
     // Non-overlapping volume and target labels directly above the cylinder bore.
     const targetX = toScenePistonX(params.process === 'isochoric' ? params.initialVolume : params.finalVolume);
-    const guide = main.querySelector('#gas-target-line');
+    const guide = el('#gas-target-line');
     guide.setAttribute('x1', targetX.toFixed(1));
     guide.setAttribute('x2', targetX.toFixed(1));
     guide.hidden = params.process === 'isochoric';
-    const volLabel = main.querySelector('#gas-piston-label');
+    const volLabel = el('#gas-piston-label');
     const volX = Math.min(620, Math.max(320, pistonX));
     volLabel.setAttribute('x', volX.toFixed(1));
     volLabel.innerHTML = `<tspan class="qty">V</tspan> = ${format(state.volume, 3)} m³`;
-    const targetLabel = main.querySelector('#gas-target-label');
+    const targetLabel = el('#gas-target-label');
     const tgtX = Math.min(640, Math.max(320, targetX));
     targetLabel.setAttribute('x', tgtX.toFixed(1));
     targetLabel.setAttribute('y', Math.abs(tgtX - volX) < 110 ? '100' : '122');
     targetLabel.innerHTML = params.process === 'isochoric'
-      ? 'Piston cố định'
+      ? '<tspan class="qty">V</tspan> không đổi · piston bị khóa'
       : `<tspan class="qty">V</tspan> đích = ${format(params.finalVolume, 3)} m³`;
 
     // 28 molecular spheres with restrained cool-to-warm tint and short motion trails inside the bore.
@@ -274,11 +267,11 @@ export function mount(main, context) {
       chamberLeft: CHAMBER_LEFT, chamberTop: CHAMBER_TOP,
       chamberWidth: Math.max(16, chamberWidth), chamberHeight: CHAMBER_HEIGHT, count: 28
     });
-    main.querySelector('#gas-speed-scene-value').innerHTML = `<tspan class="qty">v̄</tspan> = ${format(kinetics.speedRatio, 2)}× v₃₀₀`;
+    el('#gas-speed-scene-value').innerHTML = `<tspan class="qty">v̄</tspan> = ${format(kinetics.speedRatio, 2)}× v₃₀₀`;
 
     if (particleNodes.length !== kinetics.particles.length) {
-      const layer = main.querySelector('#gas-particles');
-      const trailLayer = main.querySelector('#gas-particle-trails');
+      const layer = el('#gas-particles');
+      const trailLayer = el('#gas-particle-trails');
       layer.replaceChildren();
       trailLayer.replaceChildren();
       particleNodes = kinetics.particles.map(p => {
@@ -319,8 +312,23 @@ export function mount(main, context) {
       return `<line class="gas-piston-arrow" x1="${startX.toFixed(1)}" y1="${ay}" x2="${(tipX - 6).toFixed(1)}" y2="${ay}" stroke-width="${arrowStroke}" opacity="${arrowOpacity}"/><path class="gas-piston-arrow-head" d="M${tipX.toFixed(1)},${ay} L${(tipX - 7.5).toFixed(1)},${ay - 3.6} L${(tipX - 7.5).toFixed(1)},${ay + 3.6} Z" opacity="${arrowOpacity}"/>`;
     }).join('') : '';
 
+    // The collar is clamped on the rod only for the constant-volume process; otherwise it waits on the bench.
+    el('#gas-rod-lock').setAttribute('transform', params.process === 'isochoric' ? `translate(${Math.min(662, pistonX + 290).toFixed(1)} ${CYL_Y})` : 'translate(694 350)');
+
+    if (pvScale.model !== model) {
+      const points = model.sample(40);
+      const vMax = Math.max(...points.map(p => p.volume)) * 1.15, pMax = Math.max(...points.map(p => p.pressure)) * 1.15;
+      Object.assign(pvScale, { model, x: v => CHART.x + v / vMax * CHART.w, y: p => CHART.y + CHART.h * (1 - p / pMax) });
+      el('#gas-pv-path').setAttribute('d', points.map((p, i) => `${i ? 'L' : 'M'}${pvScale.x(p.volume).toFixed(1)} ${pvScale.y(p.pressure).toFixed(1)}`).join(''));
+      el('#gas-pv-title').textContent = PROCESS[params.process];
+    }
+    const pvX = pvScale.x(state.volume).toFixed(1), pvY = pvScale.y(state.pressure).toFixed(1);
+    el('#gas-pv-guide').setAttribute('d', `M${CHART.x} ${pvY}H${pvX}V${CHART.y + CHART.h}`);
+    el('#gas-pv-point').setAttribute('cx', pvX);
+    el('#gas-pv-point').setAttribute('cy', pvY);
+
     const A = state.work === 0 ? 0 : -state.work;
-    main.querySelector('#gas-equation').textContent = `pV = nRT · p = ${formatGasDisplay(state.pressure, 'pressure')} Pa · A = ${formatGasDisplay(A, 'energy')} J · Q = ${formatGasDisplay(state.heat, 'energy')} J · ΔU = A + Q = ${formatGasDisplay(state.changeInInternalEnergy, 'energy')} J`;
+    el('#gas-equation').textContent = `pV = nRT · p = ${formatGasDisplay(state.pressure, 'pressure')} Pa · A = ${formatGasDisplay(A, 'energy')} J · Q = ${formatGasDisplay(state.heat, 'energy')} J · ΔU = A + Q = ${formatGasDisplay(state.changeInInternalEnergy, 'energy')} J`;
     graph.update(time);
   }
 

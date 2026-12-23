@@ -3,15 +3,20 @@ import { createElectromagneticModel, ELECTROMAGNETISM_DEFAULTS } from '../../cor
 import { format } from '../../core/units.js';
 import { GraphRenderer } from '../../engines/graph.js';
 import { Timeline } from '../../engines/timeline.js';
-import { path } from '../../engines/svg.js';
+import { path, setMarkup } from '../../engines/svg.js';
 import { holdTouchOnHandles } from '../../core/svg-touch-target.js';
 import { apparatusMarkup } from '../../engines/apparatus.js';
-import { computeLorentzVisuals, computeInductionVisuals } from './magnetism-visuals.js';
+import { computeLorentzVisuals, computeInductionVisuals, helixSideView } from './magnetism-visuals.js';
 
-const VIEW_W = 760, VIEW_H = 440;
-const CHAMBER_CX = 380, CHAMBER_CY = 220, CHAMBER_R = 188, CHAMBER_RIM = 204;
+const VIEW_W = 760, VIEW_H = 460;
+// View along B: the 'field-chamber' sprite has a clear window of radius 170 and its winding at radius 201.
+const CHAMBER_CX = 205, CHAMBER_CY = 232, CHAMBER_SCALE = 0.85, CHAMBER_R = 170 * CHAMBER_SCALE;
+// Side view of the same apparatus, drawn at SIDE_ZOOM of the view along B.
+const SIDE_ZOOM = 0.66, SIDE = { cx: 590, cy: 232, span: 208 };
 const V_MIN_LEN = 22, V_SPAN_LEN = 66;
-const TURNS_X0 = 216, TURNS_SPAN = 220, TURNS_Y = 406;
+const TURNS_X0 = 216, TURNS_SPAN = 220, TURNS_Y = 430;
+// Induction bench: every foot stands on the bench top at y = 370.
+const COIL = { x: 326, y: 212 }, MAGNET = { x: 616, y: 212 }, METER = { x: 86, y: 296 };
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 function filledArrow(x0, y0, x1, y1, lineCls, headCls, headLen = 11, headHalf = 4.5) {
@@ -24,30 +29,100 @@ function filledArrow(x0, y0, x1, y1, lineCls, headCls, headLen = 11, headHalf = 
   return `<line class="${lineCls}" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}"/><path class="${headCls}" d="M${x1.toFixed(1)},${y1.toFixed(1)}L${p1x.toFixed(1)},${p1y.toFixed(1)}L${p2x.toFixed(1)},${p2y.toFixed(1)}Z"/>`;
 }
 
+const GRIP = '<circle class="em-gesture-hit" r="24"/><circle class="em-grip-ring" r="9.5"/><circle class="em-grip-dot" r="2.2"/>';
+const CONTACT_SHADOW = '<radialGradient id="em-contact-shadow"><stop offset="0%" stop-color="rgba(10,16,16,0.36)"/><stop offset="68%" stop-color="rgba(10,16,16,0.14)"/><stop offset="100%" stop-color="rgba(10,16,16,0)"/></radialGradient>';
+const CHAMBER_GLASS = '<radialGradient id="em-chamber-bg" cx="46%" cy="42%" r="60%"><stop offset="0%" stop-color="var(--em-chamber-mid)"/><stop offset="100%" stop-color="var(--em-chamber-edge)"/></radialGradient>';
+
 function chamberFieldLattice() {
   const marks = [];
   for (let row = -3; row <= 3; row++) {
     for (let col = -3; col <= 3; col++) {
-      const x = CHAMBER_CX + col * 52, y = CHAMBER_CY + row * 52;
-      if (Math.hypot(x - CHAMBER_CX, y - CHAMBER_CY) > CHAMBER_R - 18) continue;
-      marks.push(`<circle cx="${x}" cy="${y}" r="5.5"/><path d="M${x - 3.2} ${y - 3.2}L${x + 3.2} ${y + 3.2}M${x + 3.2} ${y - 3.2}L${x - 3.2} ${y + 3.2}"/>`);
+      const x = CHAMBER_CX + col * 42, y = CHAMBER_CY + row * 42;
+      if (Math.hypot(x - CHAMBER_CX, y - CHAMBER_CY) > CHAMBER_R - 12) continue;
+      marks.push(`<circle cx="${x}" cy="${y}" r="5"/><path d="M${x - 2.9} ${y - 2.9}L${x + 2.9} ${y + 2.9}M${x + 2.9} ${y - 2.9}L${x - 2.9} ${y + 2.9}"/>`);
     }
   }
   return marks.join('');
 }
 
-function chamberBolts() {
-  const bolts = [];
-  const r = (CHAMBER_R + CHAMBER_RIM) / 2;
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4 + Math.PI / 8;
-    bolts.push(`<circle class="em-chamber-bolt" cx="${(CHAMBER_CX + r * Math.cos(a)).toFixed(1)}" cy="${(CHAMBER_CY + r * Math.sin(a)).toFixed(1)}" r="2.6"/>`);
-  }
-  return bolts.join('');
+// Clockwise current seen from the front gives B into the page (right-hand rule).
+function windingArrows() {
+  const rad = 201 * CHAMBER_SCALE;
+  return [45, 135, 225, 315].map(deg => {
+    const a = deg * Math.PI / 180;
+    return `<path class="em-coil-current" transform="translate(${(CHAMBER_CX + rad * Math.cos(a)).toFixed(1)} ${(CHAMBER_CY + rad * Math.sin(a)).toFixed(1)}) rotate(${deg + 90})" d="M9,0L-6,-6.5L-2,0L-6,6.5Z"/>`;
+  }).join('');
 }
 
-const STATIC_FIELD_LATTICE = chamberFieldLattice();
-const STATIC_CHAMBER_BOLTS = chamberBolts();
+/** Everything in the Lorentz scene that never moves; data-live groups are filled by renderScene(). */
+function lorentzScenery() {
+  const top = SIDE.cy - 154, bottom = SIDE.cy + 154, coilScale = CHAMBER_SCALE * SIDE_ZOOM * 435 / 223;
+  const half = CHAMBER_R * SIDE_ZOOM;
+  const lines = [-2, -1, 0, 1, 2].map(i => {
+    const x = SIDE.cx + i * half * 0.42, y = top + 76;
+    return `<path class="em-side-field" d="M${x.toFixed(1)} ${top + 14}V${bottom - 14}"/><path class="em-side-field-head" d="M${x.toFixed(1)} ${y + 5}l-3.8 -9h7.6Z"/>`;
+  }).join('');
+  return `<defs>${CONTACT_SHADOW}${CHAMBER_GLASS}<clipPath id="em-chamber-clip"><circle cx="${CHAMBER_CX}" cy="${CHAMBER_CY}" r="${CHAMBER_R}"/></clipPath></defs>
+    <ellipse cx="${CHAMBER_CX}" cy="${CHAMBER_CY + 10}" rx="205" ry="202" fill="url(#em-contact-shadow)"/>
+    <circle cx="${CHAMBER_CX}" cy="${CHAMBER_CY}" r="${CHAMBER_R + 3}" fill="url(#em-chamber-bg)"/>
+    <g class="em-field-mark">${chamberFieldLattice()}</g>
+    ${apparatusMarkup('field-chamber', CHAMBER_CX, CHAMBER_CY, { scale: CHAMBER_SCALE })}${windingArrows()}
+    <rect x="${SIDE.cx - half}" y="${top}" width="${half * 2}" height="${bottom - top}" fill="url(#em-chamber-bg)"/>
+    ${lines}
+    ${apparatusMarkup('coil-edge', SIDE.cx, top, { scale: coilScale })}${apparatusMarkup('coil-edge', SIDE.cx, bottom, { scale: coilScale })}
+    <text class="em-view-title" x="${CHAMBER_CX}" y="28" text-anchor="middle">Nhìn dọc theo <tspan class="em-sci">B</tspan> · ⊗ vào trang</text>
+    <text class="em-view-title" data-live="b-note" x="${SIDE.cx}" y="28" text-anchor="middle"></text>
+    <g clip-path="url(#em-chamber-clip)"><g data-live="track"></g><g data-live="now"></g></g>
+    <g data-live="side-track"></g><g data-live="side-now"></g>
+    <g data-em-gesture="pitchAngle" aria-hidden="true">${GRIP}</g>
+    <text data-live="q-note" x="${CHAMBER_CX}" y="${VIEW_H - 14}" text-anchor="middle"></text>
+    <text class="em-side-note" data-live="path-note" x="${SIDE.cx}" y="${VIEW_H - 14}" text-anchor="middle"></text>`;
+}
+
+// Field lines of the bar magnet in its own frame: out of N (+x), round, into S (−x).
+function magnetLoops() {
+  return [1, -1].flatMap(side => [[58, 118], [104, 158], [150, 202]].map(([h, reach], i) => {
+    const y0 = side * (4 + i * 4), y1 = side * h;
+    const topY = (y0 * 2 + y1 * 6) / 8;
+    return `<path class="em-flux-curve" d="M92 ${y0}C${reach} ${y1},${-reach} ${y1},-92 ${y0}"/><path class="em-flux-head" d="M-6 ${topY}l10 -4v8Z"/>`;
+  })).join('');
+}
+
+/** Everything in the induction scene that keeps its nodes; the magnet only turns. */
+function inductionScenery() {
+  const { x: mx, y: my } = METER;
+  const dialR = 44, pivotY = my + 18, swing = u => -Math.PI / 2 + u * 0.90;
+  const on = (radius, a) => `${(mx + radius * Math.cos(a)).toFixed(1)} ${(pivotY + radius * Math.sin(a)).toFixed(1)}`;
+  const ticks = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(n => `M${on(dialR - (n % 2 ? 5.5 : 9), swing(n / 4))}L${on(dialR, swing(n / 4))}`).join('');
+  return `<defs>${CONTACT_SHADOW}</defs>
+    ${apparatusMarkup('wall-day', VIEW_W / 2, VIEW_H / 2, { attrs: 'class="em-wall-day"' })}${apparatusMarkup('wall-night', VIEW_W / 2, VIEW_H / 2, { attrs: 'class="em-wall-night"' })}
+    ${apparatusMarkup('bench-beech', VIEW_W / 2, 384, { scaleX: 1, scaleY: 1.3 })}
+    <ellipse cx="${mx}" cy="${my + 62}" rx="58" ry="8" fill="url(#em-contact-shadow)"/>
+    <ellipse cx="${COIL.x}" cy="370" rx="130" ry="12" fill="url(#em-contact-shadow)"/>
+    <ellipse cx="${MAGNET.x}" cy="371" rx="48" ry="8" fill="url(#em-contact-shadow)"/>
+    <path class="em-wire-neg" d="M${COIL.x - 88} ${COIL.y + 108}C190 372,150 376,${mx + 18} ${my + 54}"/>
+    <path class="em-wire-pos" d="M${COIL.x + 42} ${COIL.y + 122}C330 402,130 402,${mx - 18} ${my + 54}"/>
+    <g data-live="flux"></g>
+    ${apparatusMarkup('induction-coil', COIL.x, COIL.y, { scale: 1.42 })}
+    <g data-live="current"></g>
+    ${apparatusMarkup('pivot-stand', MAGNET.x, MAGNET.y)}
+    <g data-live="magnet"><g class="em-magnet-field">${magnetLoops()}</g>${apparatusMarkup('magnet', 0, 0, { scale: 1.08 })}<circle r="6" fill="#d9b566" stroke="#5e4a1f" stroke-width="1.2"/></g>
+    <text class="em-magnet-pole" data-live="pole-s" text-anchor="middle">S</text><text class="em-magnet-pole" data-live="pole-n" text-anchor="middle">N</text>
+    ${apparatusMarkup('panel-meter', mx, my, { scale: 1.22 })}
+    <path class="em-galv-arc" d="M${on(dialR, swing(-1))}A${dialR} ${dialR} 0 0 1 ${on(dialR, swing(1))}"/><path class="em-galv-tick" d="${ticks}"/>
+    <text class="em-galv-mark" x="${mx - 31}" y="${my - 12}" text-anchor="middle">−</text><text class="em-galv-mark" x="${mx}" y="${my - 31}" text-anchor="middle">0</text><text class="em-galv-mark" x="${mx + 31}" y="${my - 12}" text-anchor="middle">+</text><text class="em-galv-mark" x="${mx}" y="${my + 4}" text-anchor="middle">G</text>
+    <line class="em-galv-needle" data-live="needle" x1="${mx}" y1="${pivotY}" x2="${mx + dialR - 3}" y2="${pivotY}"/><circle class="em-galv-pivot" cx="${mx}" cy="${pivotY}" r="3.8"/>
+    <text data-live="trend" x="24" y="30"></text><text data-live="current-note" x="${VIEW_W - 24}" y="30" text-anchor="end"></text>
+    <text x="${mx}" y="${my - 72}" text-anchor="middle">Điện kế</text>
+    <text data-live="turns-note" x="${COIL.x}" y="72" text-anchor="middle"></text>
+    <text x="${MAGNET.x}" y="62" text-anchor="middle">Nam châm quay</text>
+    <path class="em-turns-rule" d="M${TURNS_X0} ${TURNS_Y}h${TURNS_SPAN}M${TURNS_X0} ${TURNS_Y - 5}v10M${TURNS_X0 + TURNS_SPAN} ${TURNS_Y - 5}v10"/>
+    <text class="em-on-wood" x="${TURNS_X0 - 14}" y="${TURNS_Y + 5}" text-anchor="end">Số vòng <tspan class="em-sci">N</tspan></text>
+    <text class="em-on-wood" data-live="turns-value" x="${TURNS_X0 + TURNS_SPAN + 14}" y="${TURNS_Y + 5}"></text>
+    <g data-em-gesture="turns" aria-hidden="true">${GRIP}</g>`;
+}
+
+const LORENTZ_SCENERY = lorentzScenery(), INDUCTION_SCENERY = inductionScenery();
 
 export function mount(main, context) {
   const { progress } = context;
@@ -67,7 +142,7 @@ export function mount(main, context) {
   let model = createElectromagneticModel(params);
   progress.visit(id, 'Khám phá từ trường và cảm ứng điện từ');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện từ học · Lớp 11–12</p><h1>Từ trường và cảm ứng điện từ</h1><p>Khảo sát lực Lorentz lên điện tích trong buồng từ trường và dòng cảm ứng sinh ra trong cuộn dây.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện từ học · Lớp 11–12</p><h1>Từ trường và cảm ứng điện từ</h1><p>Xem lực từ uốn đường đi của điện tích trong buồng chân không, và nam châm quay sinh ra dòng điện trong cuộn dây.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
     <div class="em-layout"><section class="panel em-workbench"><div class="em-heading"><strong id="em-mode-label"></strong></div>
       <div class="em-primary-actions" role="group" aria-label="Các tình huống điện từ"><button type="button" data-em-preset="perpendicular">v ⟂ B</button><button type="button" data-em-preset="parallel">v ∥ B</button><button type="button" data-em-preset="reverse">Đổi dấu q</button><button type="button" data-em-preset="induction">Khảo sát cảm ứng</button></div>
       <label class="em-direct-control" for="em-direct-value"><span id="em-direct-label">Góc giữa v và B</span><strong id="em-direct-reading">90°</strong><input id="em-direct-value" type="range" min="0" max="90" step="1" value="90" aria-label="Góc giữa vận tốc và từ trường"></label>
@@ -131,12 +206,12 @@ export function mount(main, context) {
       configuredMode = params.mode;
     }
     graph.setModel(model);
-    main.querySelector('#em-mode-label').textContent = forceMode ? 'Lực Lorentz · Buồng chân không nhìn từ trên xuống' : 'Cảm ứng điện từ · Nam châm và cuộn dây';
+    main.querySelector('#em-mode-label').textContent = forceMode ? 'Lực Lorentz · Một hạt, hai hướng nhìn' : 'Cảm ứng điện từ · Nam châm và cuộn dây';
     main.querySelector('#em-equation').textContent = forceMode
       ? 'F = |q|vB sinα · r = mv⊥/(|q|B) · T = 2πm/(|q|B)'
       : 'Φ = BS cos(ωt) · ℰ = −N ΔΦ/Δt (Δt → 0) · I = ℰ/R';
     main.querySelector('#em-assumption').textContent = forceMode
-      ? 'Điện tích chuyển động trong từ trường đều vuông góc mặt phẳng buồng; mũi tên F luôn hướng về tâm quỹ đạo tròn. Giá trị F trên đồ thị mang dấu của q.'
+      ? 'Điện tích chuyển động trong từ trường đều, bỏ qua trọng lực. Khi nhìn dọc theo B, F luôn hướng về tâm quỹ đạo. Đường sức từ (tím) không phải đường đi của hạt (xanh). Giá trị F trên đồ thị mang dấu của q.'
       : 'Từ trường biến thiên điều hòa qua cuộn dây N vòng; điện trở toàn mạch là R.';
     if (modeChanged) renderReadouts();
   }
@@ -148,18 +223,34 @@ export function mount(main, context) {
   }
 
   let orbitCache = null;
+  let live = {}, grip = null;
+  function showScenery(markup, label) {
+    setMarkup(scene, markup);
+    scene.setAttribute('aria-label', label);
+    live = Object.fromEntries([...scene.querySelectorAll('[data-live]')].map(el => [el.dataset.live, el]));
+    grip = scene.querySelector('[data-em-gesture]');
+  }
+  let shownMode = null;
   function renderScene(state) {
+    if (shownMode !== params.mode) {
+      shownMode = params.mode;
+      orbitCache = null;
+      if (shownMode === 'lorentz') showScenery(LORENTZ_SCENERY, 'Buồng chân không giữa hai cuộn dây, nhìn dọc theo từ trường và nhìn ngang: điện tích chịu lực Lorentz');
+      else showScenery(INDUCTION_SCENERY, 'Nam châm quay trước cuộn dây đồng nối với điện kế kim đỏ');
+    }
     if (params.mode === 'lorentz') {
       const sign = Math.sign(params.charge || 1);
       const hasOrbit = state.radius > 1e-9 && Number.isFinite(state.radius);
-      const orbitPx = hasOrbit ? clamp(44 + Math.log1p(state.radius) * 26, 52, 128) : 0;
+      const orbitPx = hasOrbit ? clamp(40 + Math.log1p(state.radius) * 21, 46, 106) : 0;
       const scale = hasOrbit ? orbitPx / state.radius : 1;
       const toScreen = (px, py) => [CHAMBER_CX + px * scale, CHAMBER_CY - (py - sign * state.radius) * scale];
 
-      if (orbitCache?.model !== model || orbitCache?.orbitPx !== orbitPx) {
+      const redrawTrack = orbitCache?.model !== model;
+      if (redrawTrack) {
         const samples = Array.from({ length: 121 }, (_, i) => model.at(model.duration * i / 120));
-        orbitCache = { model, orbitPx, coords: samples.map(pt => toScreen(pt.x, pt.y)) };
+        orbitCache = { model, coords: samples.map(pt => toScreen(pt.x, pt.y)), side: helixSideView(model, { ...SIDE, pxPerM: scale * SIDE_ZOOM }) };
       }
+      const side = orbitCache.side;
 
       const [currentX, currentY] = hasOrbit ? toScreen(state.x, state.y) : [CHAMBER_CX, CHAMBER_CY];
       const lorentz = computeLorentzVisuals(model, state, params);
@@ -199,11 +290,11 @@ export function mount(main, context) {
         const outNorm = Math.hypot(outX, outY) || 1;
         const vLblX = (currentX + vx2) / 2 + (outX / outNorm) * 16;
         const vLblY = (currentY + vy2) / 2 + (outY / outNorm) * 16 + 5;
-        const vSub = params.pitchAngle < 90 ? '⊥' : '';
+        const vSub = params.pitchAngle < 90 ? '<tspan font-size="11" dy="3">⊥</tspan>' : '';
         vMarkup = `${filledArrow(currentX, currentY, vx2, vy2, 'em-velocity', 'em-velocity-head', 11, 4.5)}
           <text class="em-velocity-label" x="${vLblX.toFixed(1)}" y="${vLblY.toFixed(1)}" text-anchor="middle"><tspan class="em-sci">v</tspan>${vSub}</text>`;
       } else if (lorentz.isParallel) {
-        vMarkup = `<text class="em-chamber-note" x="${CHAMBER_CX}" y="${CHAMBER_CY + 34}" text-anchor="middle"><tspan class="em-sci">v</tspan> ∥ <tspan class="em-sci">B</tspan> (vào trang) · <tspan class="em-sci">F</tspan> = 0 N</text>`;
+        vMarkup = `<text class="em-chamber-note" x="${CHAMBER_CX}" y="${CHAMBER_CY + 34}" text-anchor="middle"><tspan class="em-sci">v</tspan> ∥ <tspan class="em-sci">B</tspan> · <tspan class="em-sci">F</tspan> = 0</text>`;
       }
 
       let fMarkup = '';
@@ -228,80 +319,55 @@ export function mount(main, context) {
 
       const signClass = params.charge >= 0 ? 'is-pos' : 'is-neg';
       const signSummary = lorentz.isParallel
-        ? `q = ${params.charge >= 0 ? '+' : ''}${format(params.charge)} C · đi thẳng`
+        ? `q = ${params.charge >= 0 ? '+' : '−'}${format(Math.abs(params.charge))} C · đi thẳng`
         : params.charge >= 0
           ? `q = +${format(params.charge)} C · quay ngược chiều KĐH`
-          : `q = ${format(params.charge)} C · quay cùng chiều KĐH`;
+          : `q = −${format(-params.charge)} C · quay cùng chiều KĐH`;
 
-      scene.setAttribute('aria-label', 'Buồng chân không nhìn từ trên xuống: điện tích chuyển động trong từ trường đều chịu lực Lorentz');
-      scene.innerHTML = `<defs>
-          <radialGradient id="em-chamber-bg" cx="46%" cy="42%" r="60%">
-            <stop offset="0%" stop-color="var(--em-chamber-mid)"/>
-            <stop offset="100%" stop-color="var(--em-chamber-edge)"/>
-          </radialGradient>
-          <linearGradient id="em-rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="var(--em-rim-hi)"/>
-            <stop offset="50%" stop-color="var(--em-rim-mid)"/>
-            <stop offset="100%" stop-color="var(--em-rim-lo)"/>
-          </linearGradient>
-          <radialGradient id="em-chamber-shadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(10,16,16,0.34)"/>
-            <stop offset="78%" stop-color="rgba(10,16,16,0.14)"/>
-            <stop offset="100%" stop-color="rgba(10,16,16,0)"/>
-          </radialGradient>
-          <clipPath id="em-chamber-clip"><circle cx="${CHAMBER_CX}" cy="${CHAMBER_CY}" r="${CHAMBER_R - 1}"/></clipPath>
-        </defs>
-        <ellipse cx="${CHAMBER_CX}" cy="${CHAMBER_CY + 10}" rx="${CHAMBER_RIM + 14}" ry="${CHAMBER_RIM + 8}" fill="url(#em-chamber-shadow)"/>
-        <circle cx="${CHAMBER_CX}" cy="${CHAMBER_CY}" r="${CHAMBER_RIM}" fill="url(#em-rim-grad)"/>
-        ${STATIC_CHAMBER_BOLTS}
-        <circle cx="${CHAMBER_CX}" cy="${CHAMBER_CY}" r="${CHAMBER_R}" fill="url(#em-chamber-bg)" stroke="#050809" stroke-width="1.5"/>
-        <g clip-path="url(#em-chamber-clip)">
-          <line class="em-chamber-cross" x1="${CHAMBER_CX - CHAMBER_R}" y1="${CHAMBER_CY}" x2="${CHAMBER_CX + CHAMBER_R}" y2="${CHAMBER_CY}"/>
-          <line class="em-chamber-cross" x1="${CHAMBER_CX}" y1="${CHAMBER_CY - CHAMBER_R}" x2="${CHAMBER_CX}" y2="${CHAMBER_CY + CHAMBER_R}"/>
-          <g class="em-field-mark">${STATIC_FIELD_LATTICE}</g>
-          ${hasOrbit ? `<path class="em-trajectory-glow" d="${path(orbitCache.coords)}"/><path class="em-trajectory" d="${path(orbitCache.coords)}"/>${orbitChevrons}` : ''}
-          ${radiusMarkup}
-          ${rightAngleMarkup}
-          ${fMarkup}
-          ${vMarkup}
-          <circle class="em-particle ${signClass}" cx="${currentX.toFixed(1)}" cy="${currentY.toFixed(1)}" r="9.5"/>
-          <text class="em-particle-sign" x="${currentX.toFixed(1)}" y="${(currentY + 4.5).toFixed(1)}" text-anchor="middle">${params.charge >= 0 ? '+' : '−'}</text>
-        </g>
-        <g data-em-gesture="pitchAngle" aria-hidden="true" transform="translate(${vx2.toFixed(1)} ${vy2.toFixed(1)})">
-          <circle class="em-gesture-hit" r="24"/>
-          <circle class="em-grip-ring" r="9.5"/>
-          <circle class="em-grip-dot" r="2.2"/>
-        </g>
-        <text class="em-note-b" x="20" y="30">⊗ <tspan class="em-sci">B</tspan> = ${format(params.magneticField)} T (vào trang)</text>
-        <text class="em-note-sign ${signClass}" x="${VIEW_W - 20}" y="30" text-anchor="end">${signSummary}</text>
-        <text class="em-muted-text" x="20" y="${VIEW_H - 18}">Góc <tspan class="em-sci">α</tspan> = ${params.pitchAngle}°</text>
-        <text class="em-muted-text" x="${VIEW_W - 20}" y="${VIEW_H - 18}" text-anchor="end"><tspan class="em-key-v">v</tspan> tiếp tuyến · <tspan class="em-key-f">F</tspan> hướng tâm</text>`;
+      const particle = (x, y) => `<circle class="em-particle ${signClass}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5"/><text class="em-particle-sign" x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle">${params.charge >= 0 ? '+' : '−'}</text>`;
+      if (redrawTrack) {
+        setMarkup(live.track, hasOrbit ? `<path class="em-trajectory-glow" d="${path(orbitCache.coords)}"/><path class="em-trajectory" d="${path(orbitCache.coords)}"/>${orbitChevrons}` : '');
+        setMarkup(live['side-track'], `<path class="em-trajectory is-ahead" d="${path(side.points)}"/>`);
+        setMarkup(live['b-note'], `Nhìn ngang · <tspan class="em-sci">B</tspan> = ${format(params.magneticField)} T hướng xuống`);
+        live['q-note'].setAttribute('class', `em-note-sign ${signClass}`);
+        live['q-note'].textContent = signSummary;
+        setMarkup(live['path-note'], lorentz.isParallel
+          ? '<tspan class="em-sci">α</tspan> = 0°: hạt đi thẳng dọc theo <tspan class="em-sci">B</tspan>'
+          : side.pitch > 1e-9
+            ? `<tspan class="em-sci">α</tspan> = ${params.pitchAngle}°: xoắn ốc, bước <tspan class="em-sci">h</tspan> = ${format(side.pitch)} m`
+            : state.speed > 0 ? '<tspan class="em-sci">α</tspan> = 90°: quỹ đạo tròn trong một mặt phẳng' : 'Hạt đứng yên: không có lực từ');
+      }
+      setMarkup(live.now, radiusMarkup + rightAngleMarkup + fMarkup + vMarkup + particle(currentX, currentY));
+
+      const [sideX, sideY] = side.place(state);
+      const travelled = side.points.slice(0, Math.floor(state.time / model.duration * (side.points.length - 1)) + 1);
+      const along = state.speed > 0 ? state.parallelSpeed / state.speed : 0;
+      const alongTip = sideY + 16 + 40 * along;
+      setMarkup(live['side-now'], `<path class="em-trajectory" d="${path([...travelled, [sideX, sideY]])}"/>${along > 0.05 ? `${filledArrow(sideX, sideY, sideX, alongTip, 'em-velocity', 'em-velocity-head', 10, 4.5)}<text class="em-velocity-label" x="${(sideX + 17).toFixed(1)}" y="${(alongTip + 2).toFixed(1)}" text-anchor="middle"><tspan class="em-sci">v</tspan><tspan font-size="11" dy="3">∥</tspan></text>` : ''}${particle(sideX, sideY)}`);
+      grip.setAttribute('transform', `translate(${vx2.toFixed(1)} ${vy2.toFixed(1)})`);
     } else {
       const ind = computeInductionVisuals(state, params);
       const flow = ind.flowDirection;
       const theta = state.angularFrequency * state.time;
       const thetaDeg = (theta * 180 / Math.PI) % 360;
 
-      // Three large, clearly spaced instruments on the bench plane y = 362
-      const benchY = 362;
-      const meterX = 86, meterY = 278, meterScale = 1.22;
-      const coilX = 326, coilY = 204, coilScale = 1.42;
-      const magX = 616, magY = 204, magScale = 1.08;
+      const { x: coilX, y: coilY } = COIL, { x: magX, y: magY } = MAGNET;
 
       // Magnetic field lines through the coil: count and opacity grow smoothly with |Φ/Φ₀|
       const absFlux = Math.abs(ind.fluxRatio);
-      const lineCount = absFlux < 0.06 ? 0 : Math.min(7, Math.max(1, Math.round(absFlux * 7)));
+      const lineCount = absFlux < 0.06 ? 0 : Math.min(5, Math.max(1, Math.round(absFlux * 5)));
       const fluxLines = [];
       const dir = ind.bIntoPage ? -1 : 1; // -1: right→left into coil (N facing coil); +1: left→right
       for (let i = 0; i < lineCount; i++) {
         const u = lineCount === 1 ? 0 : (i / (lineCount - 1) * 2 - 1); // -1..1
         const spreadCoil = u * 44;
-        const spreadMag = u * 18;
+        const spreadMag = u * 40;
         const arch = u * 26;
         const xStart = coilX - 118, yStart = coilY + spreadCoil * 1.15;
         const xMid1 = coilX - 20, yMid1 = coilY + spreadCoil * 0.72;
         const xMid2 = coilX + 115, yMid2 = coilY + spreadCoil * 0.85;
-        const xEnd = magX - 72, yEnd = magY + spreadMag;
+        const xEnd = magX - 126, // stops where the magnet's own loops begin: field lines never cross
+          yEnd = magY + spreadMag;
         const op = (0.24 + 0.56 * absFlux * (1 - 0.35 * Math.abs(u))).toFixed(2);
         fluxLines.push(`<path class="em-flux-curve" opacity="${op}" d="M${xStart.toFixed(1)},${(yStart + arch * 0.3).toFixed(1)} C${xMid1.toFixed(1)},${yMid1.toFixed(1)} ${xMid2.toFixed(1)},${yMid2.toFixed(1)} ${xEnd.toFixed(1)},${yEnd.toFixed(1)}"/>`);
         // Small arrowhead in the open gap between magnet and coil
@@ -321,32 +387,13 @@ export function mount(main, context) {
           currentArrows.push(`<path class="em-current-head" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) scale(${curScale.toFixed(2)})" d="M0,${arrowYDir * 9}L-6,${-arrowYDir * 6}L0,${-arrowYDir * 2.5}L6,${-arrowYDir * 6}Z"/>`);
         }
         // Current direction arrow along the lower lead wire toward/from the panel meter
-        const wx = 172, wy = 342;
+        const wx = 170, wy = 364;
         currentArrows.push(`<path class="em-current-head" transform="translate(${wx},${wy})" d="M${-flow * 8},0L${flow * 5},-5L${flow * 2},0L${flow * 5},5Z"/>`);
       }
 
-      // Panel-meter live dial and red needle (centered at meterX, meterY, fitted cleanly inside the cream face)
-      const dialR = 44;
-      const pivotY = meterY + 18;
-      const swing = u => -Math.PI / 2 + u * 0.90;
-      const ticks = [];
-      for (let n = -4; n <= 4; n++) {
-        const a = swing(n / 4);
-        const rIn = dialR - (n % 2 === 0 ? 9 : 5.5);
-        ticks.push(`<line class="em-galv-tick" x1="${(meterX + rIn * Math.cos(a)).toFixed(1)}" y1="${(pivotY + rIn * Math.sin(a)).toFixed(1)}" x2="${(meterX + dialR * Math.cos(a)).toFixed(1)}" y2="${(pivotY + dialR * Math.sin(a)).toFixed(1)}"/>`);
-      }
-      const nAngle = swing(ind.currentRatio);
-      const needleX = meterX + (dialR - 3) * Math.cos(nAngle);
-      const needleY = pivotY + (dialR - 3) * Math.sin(nAngle);
-      const arcStartA = swing(-1), arcEndA = swing(1);
-      const meterOverlay = `<path class="em-galv-arc" d="M${(meterX + dialR * Math.cos(arcStartA)).toFixed(1)},${(pivotY + dialR * Math.sin(arcStartA)).toFixed(1)} A${dialR},${dialR} 0 0 1 ${(meterX + dialR * Math.cos(arcEndA)).toFixed(1)},${(pivotY + dialR * Math.sin(arcEndA)).toFixed(1)}"/>
-        ${ticks.join('')}
-        <text class="em-galv-mark" x="${(meterX - 31).toFixed(1)}" y="${(meterY - 12).toFixed(1)}" text-anchor="middle">−</text>
-        <text class="em-galv-mark" x="${meterX}" y="${(meterY - 31).toFixed(1)}" text-anchor="middle">0</text>
-        <text class="em-galv-mark" x="${(meterX + 31).toFixed(1)}" y="${(meterY - 12).toFixed(1)}" text-anchor="middle">+</text>
-        <text class="em-galv-mark" x="${meterX}" y="${(meterY + 4).toFixed(1)}" text-anchor="middle">G</text>
-        <line class="em-galv-needle" x1="${meterX}" y1="${pivotY.toFixed(1)}" x2="${needleX.toFixed(1)}" y2="${needleY.toFixed(1)}"/>
-        <circle class="em-galv-pivot" cx="${meterX}" cy="${pivotY.toFixed(1)}" r="3.8"/>`;
+      const needleAngle = -Math.PI / 2 + ind.currentRatio * 0.90;
+      live.needle.setAttribute('x2', (METER.x + 41 * Math.cos(needleAngle)).toFixed(1));
+      live.needle.setAttribute('y2', (METER.y + 18 + 41 * Math.sin(needleAngle)).toFixed(1));
 
       // Magnet rotates smoothly with phase: at theta=0, N (red, +x) faces left toward coil (rotate=180°)
       const magRot = 180 + thetaDeg;
@@ -363,58 +410,20 @@ export function mount(main, context) {
 
       const turnsKnobX = TURNS_X0 + (params.turns - 1) / 999 * TURNS_SPAN;
 
-      scene.setAttribute('aria-label', 'Nam châm quay trước cuộn dây đồng nối với điện kế kim đỏ');
-      scene.innerHTML = `<defs>
-          <radialGradient id="em-contact-shadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(10,16,16,0.36)"/>
-            <stop offset="68%" stop-color="rgba(10,16,16,0.14)"/>
-            <stop offset="100%" stop-color="rgba(10,16,16,0)"/>
-          </radialGradient>
-        </defs>
-        <rect x="0" y="${benchY - 8}" width="${VIEW_W}" height="${VIEW_H - benchY + 8}" fill="var(--em-bench-top)"/>
-        <line class="em-bench-line" x1="0" y1="${benchY - 8}" x2="${VIEW_W}" y2="${benchY - 8}"/>
-
-        <ellipse cx="${meterX}" cy="${meterY + 62}" rx="58" ry="10" fill="url(#em-contact-shadow)"/>
-        <ellipse cx="${coilX}" cy="${benchY}" rx="126" ry="13" fill="url(#em-contact-shadow)"/>
-        <ellipse cx="${magX}" cy="${benchY}" rx="34" ry="9" fill="url(#em-contact-shadow)"/>
-
-        <path class="em-wire-neg" d="M${coilX - 88} ${coilY + 108} C${coilX - 135} 348, 155 358, ${meterX + 18} ${meterY + 52}"/>
-        <path class="em-wire-pos" d="M${coilX + 42} ${coilY + 122} C${coilX - 40} 372, 130 374, ${meterX - 18} ${meterY + 52}"/>
-
-        <g class="em-flux-layer">${fluxLines.join('')}</g>
-
-        <line class="em-stand-post" x1="${magX}" y1="${benchY - 6}" x2="${magX}" y2="${magY}"/>
-        <rect class="em-stand-base" x="${magX - 22}" y="${benchY - 9}" width="44" height="9" rx="2"/>
-
-        <g transform="translate(${coilX} ${coilY})">${apparatusMarkup('induction-coil', 0, 0, { scale: coilScale })}</g>
-        <g class="em-winding-current">${currentArrows.join('')}</g>
-
-        <g transform="translate(${magX} ${magY}) rotate(${magRot.toFixed(1)})">
-          ${apparatusMarkup('magnet', 0, 0, { scale: magScale })}
-          <circle cx="0" cy="0" r="6" fill="#d9b566" stroke="#5e4a1f" stroke-width="1.2"/>
-        </g>
-        <text class="em-magnet-pole" x="${poleS[0].toFixed(1)}" y="${(poleS[1] + 5.5).toFixed(1)}" text-anchor="middle">S</text>
-        <text class="em-magnet-pole" x="${poleN[0].toFixed(1)}" y="${(poleN[1] + 5.5).toFixed(1)}" text-anchor="middle">N</text>
-
-        <g transform="translate(${meterX} ${meterY})">${apparatusMarkup('panel-meter', 0, 0, { scale: meterScale })}</g>
-        ${meterOverlay}
-
-        <text class="${trendClass}" x="24" y="30">${trendText}</text>
-        <text class="em-current-note ${flow ? 'is-live' : ''}" x="${VIEW_W - 24}" y="30" text-anchor="end">${currentText}</text>
-        <text class="em-muted-text" x="${meterX}" y="${meterY - 72}" text-anchor="middle">Điện kế</text>
-        <text x="${coilX}" y="72" text-anchor="middle">Cuộn dây · <tspan class="em-sci">N</tspan> = ${params.turns} vòng</text>
-        <text x="${magX}" y="82" text-anchor="middle">Nam châm quay</text>
-
-        <line class="em-turns-rule" x1="${TURNS_X0}" y1="${TURNS_Y}" x2="${TURNS_X0 + TURNS_SPAN}" y2="${TURNS_Y}"/>
-        <line class="em-turns-tick" x1="${TURNS_X0}" y1="${TURNS_Y - 5}" x2="${TURNS_X0}" y2="${TURNS_Y + 5}"/>
-        <line class="em-turns-tick" x1="${TURNS_X0 + TURNS_SPAN}" y1="${TURNS_Y - 5}" x2="${TURNS_X0 + TURNS_SPAN}" y2="${TURNS_Y + 5}"/>
-        <text class="em-muted-text" x="${TURNS_X0 - 12}" y="${TURNS_Y + 4}" text-anchor="end"><tspan class="em-sci">N</tspan></text>
-        <text class="em-muted-text" x="${TURNS_X0 + TURNS_SPAN + 12}" y="${TURNS_Y + 4}">${params.turns} vòng</text>
-        <g data-em-gesture="turns" aria-hidden="true" transform="translate(${turnsKnobX.toFixed(1)} ${TURNS_Y})">
-          <circle class="em-gesture-hit" r="24"/>
-          <circle class="em-grip-ring" r="9.5"/>
-          <circle class="em-grip-dot" r="2.2"/>
-        </g>`;
+      setMarkup(live.flux, fluxLines.join(''));
+      setMarkup(live.current, currentArrows.join(''));
+      live.magnet.setAttribute('transform', `translate(${magX} ${magY}) rotate(${magRot.toFixed(1)})`);
+      for (const [key, [x, y]] of [['pole-s', poleS], ['pole-n', poleN]]) {
+        live[key].setAttribute('x', x.toFixed(1));
+        live[key].setAttribute('y', (y + 5.5).toFixed(1));
+      }
+      live.trend.setAttribute('class', trendClass);
+      live.trend.textContent = trendText;
+      live['current-note'].setAttribute('class', `em-current-note ${flow ? 'is-live' : ''}`);
+      live['current-note'].textContent = currentText;
+      setMarkup(live['turns-note'], `Cuộn dây · <tspan class="em-sci">N</tspan> = ${params.turns} vòng`);
+      live['turns-value'].textContent = `${params.turns} vòng`;
+      grip.setAttribute('transform', `translate(${turnsKnobX.toFixed(1)} ${TURNS_Y})`);
     }
   }
 
