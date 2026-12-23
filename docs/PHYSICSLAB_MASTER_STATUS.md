@@ -1,6 +1,23 @@
 # PhysicsLab — Master Status (2026-12-23)
 
-**Trạng thái hiện tại: Signature Edition đã hoàn thiện (2026-12-23) và đang chạy trên production.** Đọc mục ngay dưới. Các mục sau đó là lịch sử từng đợt.
+**Trạng thái hiện tại: FEATURE COMPLETE / MAINTENANCE MODE, phiên bản 3.0.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới là lịch sử từng đợt.
+
+## Final Educational & Scientific Edition (2026-12-23)
+
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/ |
+| Commit mã trên production | `a4b0ab4` (tag local `final-20261223`), `main` tiến thẳng từ `a633bda`, không force push. Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `48d1abaa-10ea-458a-9e07-088dda206f3c`, success |
+| Kiểm tra trước khi push | `npm run check:release`: 472/472 unit test, 80 mục PASS, exit 0 |
+| Kiểm tra production | 40 route ở 1366 và 390 px (80/80); 75 kịch bản trình duyệt PASS trên URL thật; 321/321 câu nhận đáp án đúng và từ chối đáp án sai; điểm và ghi chú cũ còn nguyên; ảnh khớp từng byte; không có Service Worker |
+| Quay lui | Cloudflare Pages → Deployments → bản của `a633bda` (`d47bddcd`) → Rollback; hoặc `git revert --no-edit a633bda..main` rồi push `main`. Tag local: `rollback-before-final` |
+
+Đợt này thêm: 95 câu có đủ bốn phương án, 76 câu mới, phản hồi từng ý, nhiệm vụ gắn với mô phỏng, mô phỏng con lắc đơn, bàn lực đẩy Ác-si-mét, sáu linh kiện mạch và 11 mạch mẫu, trang phiếu bài tập. Ảnh: [`visual-revolution/evidence/final-edition/`](visual-revolution/evidence/final-edition/).
+
+Đóng góp: Claude thiết kế, viết mã, soạn câu hỏi, dựng ảnh Blender và kiểm tra. Anti Balanced soát độc lập các câu mới và tìm ra một đề hai cách hiểu, đã sửa. Anti High không tham gia: hết hạn mức (429) khi bắt đầu đợt.
+
+Còn chờ người thật: giáo viên duyệt câu hỏi (trước hết `10-forces-q1`, `11-damping-q2`, `11-lens-extension-q2`), đối chiếu SGK gốc, thử trên điện thoại, Safari, máy chiếu và trình đọc màn hình thật.
 
 ## Hoàn thiện Signature Edition (2026-12-23)
 
