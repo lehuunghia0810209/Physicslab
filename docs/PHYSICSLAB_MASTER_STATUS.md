@@ -1,6 +1,19 @@
-# PhysicsLab — Master Status (2026-12-23)
+# PhysicsLab — Master Status (2027-01-01)
 
-**Trạng thái hiện tại: FEATURE COMPLETE / MAINTENANCE MODE, phiên bản 3.0.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới là lịch sử từng đợt.
+**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.0.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+
+## PhysicsLab 4.0: PhysicsLab Field (2027-01-01)
+
+| Mục | Giá trị |
+| --- | --- |
+| URL | https://physicslab-edulab.pages.dev/#/field |
+| Commit mã trên production | `9098388` (tag local `field-4.0.0`). Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `40b184cf-55a7-44cc-9166-226edf3121d5`, success |
+| Kiểm tra trước khi push | `npm run check:release` exit 0: 518/518 unit test, `check:field` 14/14 |
+| Kiểm tra production | `check:field` 14/14, `check:browser` 75 mục PASS |
+| Quay lui | Cloudflare Pages → bản của `ecaa46b` → Rollback; hoặc `git revert --no-edit ecaa46b..main` rồi push. Tag local `rollback-before-field` |
+
+Chi tiết: [`PHYSICSLAB_FIELD_RELEASE.md`](PHYSICSLAB_FIELD_RELEASE.md). Còn chờ người thật: giáo viên duyệt 9 nhiệm vụ Field và các câu hỏi cũ; thử trên điện thoại, Safari, máy chiếu.
 
 ## Final Educational & Scientific Edition (2026-12-23)
 

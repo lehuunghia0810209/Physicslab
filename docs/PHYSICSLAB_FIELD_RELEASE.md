@@ -65,4 +65,11 @@ Ba kiểm tra cũ được sửa theo thay đổi của sản phẩm, không h�
 
 ## Trạng thái production
 
-<!-- production -->
+| Mục | Giá trị |
+| --- | --- |
+| Commit mã trên production | `9098388` (tag local `field-4.0.0`), `main` tiến thẳng từ `ecaa46b`, không force push |
+| Deployment Cloudflare Pages | `40b184cf-55a7-44cc-9166-226edf3121d5`, success; tên tệp JS trên production trùng bản build đã kiểm tra |
+| PhysicsLab Field trên URL thật | `check:field` 14/14 PASS |
+| Trang cũ trên URL thật | `check:browser` 75 mục PASS, exit 0 |
+| Quét route ở 1366 và 390 px | 81/82 PASS ở lượt quét. Trang dao động lò xo bị chụp trước khi tải xong vì ba bộ kiểm tra chạy cùng lúc; chạy riêng bốn lần đều sẵn sàng sau 126 đến 203 ms, không lỗi |
+| Dữ liệu cũ | phiên và lịch sử đã có vẫn còn sau khi làm nhiệm vụ Field; không có khoá localStorage mới |
