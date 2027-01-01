@@ -1,6 +1,19 @@
 # PhysicsLab — Master Status (2027-01-01)
 
-**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.3.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 5.0.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+
+## PhysicsLab 5.0: mỗi màn hình mở bằng một câu hỏi (2027-01-01)
+
+| Mục | Giá trị |
+| --- | --- |
+| Commit mã trên production | `af23313` (tag local `ui-5.0.0`). Sau đó chỉ có commit tài liệu và bài kiểm tra |
+| Deployment Cloudflare Pages | `dada663b-563f-4b43-a128-241dc04add9e`, success |
+| Kiểm tra trước khi push | các phần của `check:release` chạy riêng, lượt cuối đều exit 0: 563/563 unit test và build, `check:browser` 75 mục, `check:field` 19/19, `check:scene3d` 45 mục, `check:home` 27 mục, `check:online` |
+| Kiểm tra production | `check:browser` 75 mục, `check:scene3d` 45 mục, `check:field` 19/19, `check:home` 27/27 PASS. Lượt đầu `check:scene3d` hết giờ ở bốn bàn khi chạy cùng lúc với `check:browser`; chạy riêng thì đạt đủ. `check:browser` lượt đầu dừng vì bài kiểm tra nhận nhầm tệp cảnh ném xiên của trang chủ là trang mô phỏng; đã sửa bài kiểm tra |
+| Nhịp khung hình trang chủ | trung vị 8,3 đến 8,4 ms, p95 không quá 8,9 ms ở sáu bàn đang chạy, 1366 × 768 và 1920 × 1080, RTX 2050, Chrome không cửa sổ |
+| Quay lui | Cloudflare Pages → bản của `5f19ec7` → Rollback; hoặc `git revert --no-edit rollback-before-5.0..main` rồi push |
+
+Chi tiết: [`PHYSICSLAB_5_0_UI.md`](PHYSICSLAB_5_0_UI.md). Còn chờ người thật: giáo viên duyệt câu hỏi mở đầu; thử trên điện thoại, máy chiếu, Safari, GPU tích hợp.
 
 ## PhysicsLab 4.3: lượt hoàn thiện chất lượng (2027-01-01)
 

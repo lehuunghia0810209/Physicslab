@@ -88,7 +88,10 @@ async function ensureBrowserServer() {
   await mobilePage.screenshot({ path: path.join(out, 'home-mobile.png'), fullPage: true });
   ok('PhysicsLab mobile header preserves product and EduLab branding without horizontal overflow');
   await mobilePage.close();
-  assert.ok(!requests.some(u => /(?:simulations\/projectile\/(?:index|scene)\.js|assets\/projectile-.*\.js)/.test(u))); ok('Home loads without projectile implementation');
+  // The live bench on the home page needs the projectile scene, not the 41 kB simulation page. A build gives both the same file prefix, so look inside.
+  assert.ok(!requests.some(u => /simulations\/projectile\/(?:index|scene)\.js/.test(u)));
+  for (const url of new Set(requests.filter(u => /assets\/projectile-.*\.js/.test(u)))) assert.ok(!(await (await page.request.get(url)).text()).includes('preset-note'), `${url} is the simulation page`);
+  ok('Home loads without the projectile simulation page');
   assert.equal(await page.locator('[data-billing], .pricing-plans, .pricing-faq').count(), 0);
   assert.equal(await page.getByText(/Miễn phí cho mọi học sinh và giáo viên/).count(), 1);
   assert.equal(await page.locator('.classes a[href^="#/learning?grade="]').count(), 3);
