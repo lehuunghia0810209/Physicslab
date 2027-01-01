@@ -8,7 +8,7 @@ const nf = {};
 export function num(value, digits = 3) {
   if (!Number.isFinite(value)) return '—';
   const x = Number(value.toPrecision(digits)), places = x === 0 ? 0 : Math.max(0, digits - 1 - Math.floor(Math.log10(Math.abs(x))));
-  return (nf[places] ??= new Intl.NumberFormat('vi-VN', { maximumFractionDigits: Math.min(6, places) })).format(Math.abs(x) < 1e-9 ? 0 : x).replace('-', '−');
+  return (nf[places] ??= new Intl.NumberFormat('vi-VN', { maximumFractionDigits: Math.min(6, places) })).format(Math.abs(x) < 1e-9 ? 0 : x).replace(/\./g, '\u00a0').replace('-', '−');
 }
 /** Keep the last model built for the same parameters. */
 export function keep(build) { let key = null, value = null; return p => { const k = JSON.stringify(p); if (k !== key) { value = build(p); key = k; } return value; }; }

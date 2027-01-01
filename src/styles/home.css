@@ -21,7 +21,7 @@ body:not([data-theme='dark']) .hero-dark, body[data-theme='dark'] .hero-light { 
 .hero-copy { position: absolute; left: max(clamp(16px, 2.6vw, 44px), calc(50vw - 840px + 44px)); top: clamp(36px, 11%, 88px); width: min(39vw, 600px); }
 .hero-copy h1, .hero-copy h2 { font-size: clamp(28px, 3.2vw, 52px); line-height: 1.06; }
 .hero-copy p { margin-top: 18px; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); color: var(--ink); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 26px; } .hero-link { min-height: 44px; line-height: 44px; }
 .hero-formula { position: absolute; left: max(clamp(16px, 2.6vw, 44px), calc(50vw - 840px + 44px)); bottom: 26px; max-width: 34ch; padding-left: 14px; border-left: 2px solid var(--needle); }
 .hero-formula strong { display: block; font: 500 21px/1.35 var(--font-science); }
 .hero-formula span { font-size: 14px; color: var(--ink); }

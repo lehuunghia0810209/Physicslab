@@ -52,7 +52,7 @@ function pulled(kit, source, { build, body, base, unit, strip: [stripY, stripZ],
       put('v', Math.abs(m.velocity) > 1e-6 ? [x + Math.sign(m.velocity) * Math.abs(m.velocity) * kv, 0, body.top + 0.22] : null, `<var>v</var> = ${num(Math.abs(m.velocity))} m/s`, 'velocity', [Math.sign(m.velocity) * 50, 0]);
       put('m', [x, 0, body.top], `<var>m</var> = ${num(p.mass)} kg`, '', [0, Math.abs(m.velocity) > 1e-6 ? -44 : -14]);
       put('dt', s.t > dt ? [place(0), stripY, stripZ] : null, `Mỗi chốt đỏ cách nhau ${num(dt, 2)} s`, 'ghost', [90, 40]);
-      forces.note?.(put, x, m, p);
+      forces.note?.(put, x, m, s.t);
     },
     handles() {
       return [{ id: 'force', cue: true, at: [Math.abs(tip - x) < 0.05 ? x + side * hook[2] : tip, FRONT, hook[1]], axis: kit.AXIS.x, name: 'Lực kéo', reach: 34, start: push.hold, end() { push.free(); source.seek(s.t, run.duration); }, drag: q => source.set('force', (q[0] - x - side * hook[2]) / k), step: d => source.set('force', s.p.force + d) },
@@ -82,7 +82,7 @@ export const friction = (kit, source) => {
   let height = 0.62, slide = 0;
   const forces = (m) => ({ friction: m.frictionForce });
   forces.read = m => [['Lực kéo <var>F</var>', num(Math.abs(m.force)), 'N'], ['Lực ma sát', num(Math.abs(m.frictionForce)), 'N'], ['Nghỉ cực đại', num(m.staticFrictionLimit), 'N'], ['Gia tốc', num(Math.abs(m.acceleration)), 'm/s²']];
-  forces.note = (put, x, m) => put('state', [x, FRONT, -0.05], m.moving ? 'Đang trượt' : Math.abs(m.force) < 1e-9 ? 'Chưa có lực kéo' : 'Chưa trượt: ma sát nghỉ cân bằng lực kéo', 'ghost', [150, 62]);
+  forces.note = (put, x, m, t) => put('state', [x, FRONT, -0.05], m.moving ? t > 0 ? 'Đang trượt' : 'Lực kéo đã vượt ma sát nghỉ cực đại' : Math.abs(m.force) < 1e-9 ? 'Chưa có lực kéo' : 'Chưa trượt: ma sát nghỉ cân bằng lực kéo', 'ghost', [150, 62]);
   const scene = pulled(kit, source, { build: createFrictionMotion, base: plank, unit: 'block', strip: [-0.79, -0.19], hook: [1.03, 0.31, 1.0, 0.03], forces,
     body: { node: block, get top() { return height; }, set(x, p) { const n = clamp(Math.round(p.mass / 5) - 1, 0, 6); bars.forEach((b, i) => { b.visible = i < n; }); height = 0.64 + n * 0.147; slide = x; block.position.x = x; top.material = p.staticCoefficient < 0.22 ? look.glass : p.staticCoefficient < 0.62 ? look.wood : look.rough; } } });
   scene.views.near = { label: 'Mặt tiếp xúc', toward: [0.3, -1, 0.12], get target() { return [slide + 0.2, -0.3, 0.12]; }, distance: 3.6, narrow: { wide: 1.6 } };
@@ -143,7 +143,7 @@ export const collision = (kit, source) => {
       put('hit', s.m.collided ? [place(run.at(run.collisionTime).x1), 0.5, 0] : null, `Chạm nhau lúc ${num(run.collisionTime)} s`, 'ghost', [0, -96]);
     },
     handles: () => s.t > 0 && s.playing ? [] : [0, 1].map(i => ({ id: i ? 'velocity2' : 'velocity1', cue: !i, at: tip(i), axis: kit.AXIS.x, name: `Vận tốc đầu xe ${i ? 'B' : 'A'}`, start() { speed.hold(); source.seek(0, run.duration); }, end: speed.free, drag: q => source.set(i ? 'velocity2' : 'velocity1', (q[0] - (i ? xb : xa)) / kv), step: d => source.set(i ? 'velocity2' : 'velocity1', s.p[i ? 'velocity2' : 'velocity1'] + d * 0.5) })),
-    choices: [['Dính vào nhau', () => source.set('restitution', 0)], ['Đàn hồi một phần', () => source.set('restitution', 0.5)], ['Đàn hồi', () => source.set('restitution', 1)]],
+    choices: [['Dính vào nhau', () => source.set('restitution', 0)], ['Đàn hồi một phần', () => source.set('restitution', 0.5)], ['Đàn hồi', () => source.set('restitution', 1)], ['Đối đầu', () => { source.set('velocity1', 4); source.set('velocity2', -3); source.set('separation', 6); }]],
     readings() { const after = s.m.collided, pa = s.p.mass1 * s.m.v1, pb = s.p.mass2 * s.m.v2; return [['<var>p</var> xe A', num(pa), 'kg·m/s'], ['<var>p</var> xe B', num(pb), 'kg·m/s'], ['Tổng <var>p</var> trước', num(s.m.momentumBefore), 'kg·m/s'], ['Tổng <var>p</var> sau', after ? num(pa + pb) : '—', 'kg·m/s'], ['<var>W</var>đ trước', num(s.m.kineticBefore), 'J'], ['<var>W</var>đ sau', after ? num(s.m.kineticEnergy) : '—', 'J']]; }
   };
 };

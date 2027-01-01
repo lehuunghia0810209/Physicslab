@@ -7,7 +7,7 @@ export function format(value, digits = 2) {
   const normalized = rounded === 0 ? 0 : rounded;
   // Constructing Intl.NumberFormat is costly and readouts format every animation frame.
   formatters[places] ??= new Intl.NumberFormat('vi-VN', { maximumFractionDigits: places, minimumFractionDigits: places });
-  return formatters[places].format(normalized);
+  return formatters[places].format(normalized).replace(/\./g, '\u00a0');   // 124 717, as textbooks print it: a dot reads as a decimal point
 }
 const formatters = [];
 export const UNITS = Object.freeze({ length: { m: 1, cm: 0.01, km: 1000 }, time: { s: 1, min: 60, h: 3600 }, speed: { 'm/s': 1, 'km/h': 1 / 3.6 } });

@@ -2,10 +2,10 @@ import { escapeHtml, icon } from './icons.js';
 
 const destinations = [
   { id: 'home', label: 'Tổng quan', detail: 'Bảng điều khiển học tập', icon: 'home' },
-  { id: 'simulations', label: 'Thư viện mô phỏng', detail: 'Khám phá những hiện tượng Vật lý', icon: 'grid' },
+  { id: 'simulations', label: 'Thư viện mô phỏng', detail: 'Khám phá những hiện tượng Vật lí', icon: 'grid' },
   { id: 'learning', label: 'Học tập tương tác', detail: 'Bài học, câu hỏi và tiến độ', icon: 'book' },
   { id: 'lab', label: 'Phòng thí nghiệm', detail: 'Dụng cụ, phép đo và báo cáo', icon: 'lab' },
-  { id: 'tools', label: 'Công cụ Vật lý', detail: 'Máy tính, đơn vị và dữ liệu đo', icon: 'tools' },
+  { id: 'tools', label: 'Công cụ Vật lí', detail: 'Máy tính, đơn vị và dữ liệu đo', icon: 'tools' },
   { id: 'field', label: 'PhysicsLab Field', detail: 'Điện trường, từ trường và hạt tích điện trong không gian ba chiều', icon: 'magnet' },
   { id: 'explorer3d', label: 'Khám phá 3D', detail: 'Quan sát chuyển động trong không gian', icon: 'orbit' },
   { id: 'worksheet', label: 'Soạn phiếu học tập', detail: 'Chọn câu hỏi, in phiếu hoặc chiếu từng câu', icon: 'book' }
@@ -13,7 +13,7 @@ const destinations = [
 
 export function normalizeSearch(text) {
   return String(text || '').toLocaleLowerCase('vi').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    .replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/([lk])y\b/g, '$1i');   // vật lý = vật lí
 }
 
 export function searchDestinations(query, simulations) {

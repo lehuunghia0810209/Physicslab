@@ -5,7 +5,7 @@ import { escapeHtml } from '../app/icons.js';
 const rect=(x,y,w,h,cls,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${cls}"/>`;
 const path=(d,cls)=>`<path d="${d}" class="${cls}"/>`;
 const text=(x,y,label,cls='lab-figure-label')=>`<text x="${x}" y="${y}" class="${cls}">${escapeHtml(label)}</text>`;
-const fmt = v => Number(v||0).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const fmt = v => Number(v||0).toLocaleString('vi-VN',{maximumFractionDigits:2}).replace(/\./g, '\u00a0');
 const cart=(x, y, label)=>`${rect(x,y,92,52,'lab-object',10)}${path(`M${x+18} ${y+53}v8M${x+74} ${y+53}v8`,'lab-stroke')}
 <circle cx="${x+18}" cy="${y+65}" r="11" class="lab-wheel"/><circle cx="${x+74}" cy="${y+65}" r="11" class="lab-wheel"/>${text(x+17,y+33,label)}`;
 function scene(experiment,setup) {

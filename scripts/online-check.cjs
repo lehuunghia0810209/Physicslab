@@ -147,7 +147,7 @@ async function assertRetired(page) {
     }
     const tab = await context.newPage();
     await tab.goto(`${ORIGIN}#/simulation/newton`);
-    await tab.locator('#play').waitFor();
+    await tab.locator('#play, [data-s3="play"]').filter({ visible: true }).first().waitFor();   // the run button of the page or, with a 3D bench, of the bench
     assert.deepEqual(problems, []);
     console.log('PASS Newton, Tools, Learning, Lab, Projectile and 3D lazy routes load twice and in a new tab without errors or failed requests');
     await context.close();

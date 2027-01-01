@@ -79,7 +79,7 @@ export function mount(main, { progress }) {
   let lineMode = true, vectorMode = true;
   progress.visit('electric-field', 'Khám phá điện trường');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện học · Lớp 11</p><h1>Điện trường của điện tích điểm</h1><p>Kéo hai điện tích nguồn trên bàn, rồi đưa điện tích thử <var>q</var>₀ đến một điểm để xem điện trường và lực điện tại đó.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện học · Lớp 11</p><h1>Điện trường của điện tích điểm</h1><p>Kéo hai điện tích nguồn trên bàn, rồi đưa điện tích thử <var>q</var>₀ đến một điểm để xem điện trường và lực điện tại đó.</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
     <div class="field-layout"><section class="panel field-workbench"><div class="field-stage-top"><span id="field-status" role="status">Kéo điện tích nguồn hoặc điện tích thử để khảo sát</span></div>
       <svg id="field-stage" class="field-stage" viewBox="0 0 ${WORLD_W} ${WORLD_H}" role="group" aria-label="Bản đồ vector điện trường từ hai điện tích điểm; kéo điện tích thử để đo">
         <defs>

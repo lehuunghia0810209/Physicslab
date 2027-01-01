@@ -4,7 +4,7 @@
 import {createMotionProbe} from '../core/motion-probe.js';
 import '../styles/motion-probe.css';
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-const fmt=(n,digits=2)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:digits});
+const fmt=(n,digits=2)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:digits}).replace(/\./g, '\u00a0');
 const SCENARIOS={earth:{v0:20,angle:45,height:2,g:9.81},horizontal:{v0:14,angle:0,height:12,g:9.81},moon:{v0:20,angle:35,height:2,g:1.62}};
 const W=960,H=560;
 const upper={left:70,right:910,top:80,bottom:295};
@@ -21,7 +21,7 @@ export function mountMotionProbeWorkbench(root){
  <div class="motion-probe-actions"><button type="button" class="button primary" data-motion-play aria-pressed="false">▶ Phát</button><button type="button" class="button secondary" data-motion-reset>Về ban đầu</button><label class="motion-probe-scrubber">Thời gian thí nghiệm <input data-motion-timeline type="range" min="0" max="1000" step="1" value="0" aria-label="Vị trí thời gian trên toàn quỹ đạo"></label><button type="button" class="button secondary" data-motion-csv>Xuất số đo CSV</button></div>
  <div class="motion-probe-readouts" aria-live="off"><div><small>Thời gian t</small><strong data-motion-t>0,00 s</strong></div><div><small>Vị trí x; y</small><strong data-motion-pos>—</strong></div><div><small>Vận tốc vₓ; vᵧ</small><strong data-motion-velocity>—</strong></div><div><small>Cơ năng mỗi kg</small><strong data-motion-energy>—</strong></div></div>
  <p class="motion-probe-help">Vị trí và vận tốc được tính từ mô hình, không đo từ hình vẽ. Bàn phím: chọn khung hình, dùng phím mũi tên trái, phải và phím cách.</p>
- <details class="motion-probe-advanced"><summary>Đổi điều kiện đầu và giới hạn của mô hình</summary><div class="motion-probe-advanced-grid"><label>Vận tốc đầu <output data-motion-speed-output>20 m/s</output><input data-motion-speed type="range" min="2" max="40" step="1" value="20"></label><label>Góc phóng <output data-motion-angle-output>45°</output><input data-motion-angle type="range" min="0" max="90" step="1" value="45"></label></div><p>Mô hình bỏ qua lực cản không khí, có gia tốc g không đổi. Đồ thị biểu diễn x(t), y(t); vectơ tiếp tuyến thể hiện vận tốc tức thời. Cơ năng riêng E/m = v²/2 + gy được bảo toàn trong mô hình.</p></details>`;
+ <details class="motion-probe-advanced"><summary>Đổi điều kiện đầu và giới hạn của mô hình</summary><div class="motion-probe-advanced-grid"><label>Vận tốc đầu <output data-motion-speed-output>20 m/s</output><input data-motion-speed aria-label="Vận tốc đầu (m/s)" type="range" min="2" max="40" step="1" value="20"></label><label>Góc phóng <output data-motion-angle-output>45°</output><input data-motion-angle aria-label="Góc ném (độ)" type="range" min="0" max="90" step="1" value="45"></label></div><p>Mô hình bỏ qua lực cản không khí, có gia tốc g không đổi. Đồ thị biểu diễn x(t), y(t); vectơ tiếp tuyến thể hiện vận tốc tức thời. Cơ năng riêng E/m = v²/2 + gy được bảo toàn trong mô hình.</p></details>`;
  const $=selector=>root.querySelector(selector),ctx=$('[data-motion-canvas]').getContext('2d');
  if(!ctx)throw new Error('Trình duyệt không hỗ trợ Canvas 2D');
  const abort=new AbortController();let tone={};let params={...SCENARIOS.earth},probe=createMotionProbe(params),samples=probe.points(180),phase=0,drag=null,frameId=0,clock=0,disposed=false;

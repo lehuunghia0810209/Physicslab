@@ -9,11 +9,11 @@
   --wk-rail-bg: rgba(21, 28, 27, 0.06);
   --wk-halo: #edf0ef;
   --wk-post: #424d4a;
-  min-height: clamp(415px, 46vw, 485px) !important;
+  min-height: clamp(415px, 46vw, 485px);
   position: relative;
   overflow: hidden;
   touch-action: pan-y;
-  background: linear-gradient(180deg, var(--wk-wall-top) 0%, var(--wk-wall-bot) 100%) !important;
+  background: linear-gradient(180deg, var(--wk-wall-top) 0%, var(--wk-wall-bot) 100%);
   border-color: var(--line-strong);
 }
 
@@ -55,12 +55,12 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--work {
   min-height: 48px;
   transform: translate(-50%, -100%);
   padding: 0;
-  border: 0 !important;
+  border: 0;
   border-radius: var(--radius);
-  background: transparent !important;
-  box-shadow: none !important;
+  background: transparent;
+  box-shadow: none;
   color: transparent;
-  transition: none !important;
+  transition: none;
   cursor: grab;
 }
 
@@ -91,25 +91,25 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--work {
 .mechanics-scene.mechanics-scene--work .force-arrow {
   position: absolute;
   left: var(--fa-x, 220px);
-  top: var(--fa-y, 160px) !important;
-  width: 46px !important;
-  height: 46px !important;
+  top: var(--fa-y, 160px);
+  width: 46px;
+  height: 46px;
   min-width: 44px;
   min-height: 44px;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
   padding: 0;
-  border: 0 !important;
+  border: 0;
   border-radius: 50%;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: transparent !important;
-  font-size: 0 !important;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
   line-height: 0;
   cursor: ew-resize;
   z-index: 6;
-  transition: none !important;
+  transition: none;
 }
 
 .mechanics-scene.mechanics-scene--work .force-arrow::after {
@@ -184,7 +184,6 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--work {
 .wk-post-pole { stroke: var(--wk-post); stroke-width: 2; stroke-linecap: round; }
 .wk-post-base { fill: var(--wk-post); }
 .wk-post-flag { fill: var(--needle); }
-.wk-cart-guide { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
 .wk-needle-ptr { fill: var(--needle); }
 .mechanics-scene--work .wk-marker-text { font-size: 12.5px; font-weight: 500; fill: var(--muted); }
 .mechanics-scene--work .wk-marker-text.is-finish { fill: var(--ink); font-weight: 600; }
@@ -247,7 +246,7 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--work {
 }
 
 @media (max-width: 600px) {
-  .mechanics-scene.mechanics-scene--work { min-height: 390px !important; }
+  .mechanics-scene.mechanics-scene--work { min-height: 390px; }
   .mechanics-scene--work svg text { font-size: 12px; }
   .mechanics-scene--work .wk-ruler-text,
   .mechanics-scene--work .wk-ledger-eq { font-size: 11.5px; }

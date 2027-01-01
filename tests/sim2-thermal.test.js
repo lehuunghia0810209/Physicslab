@@ -10,13 +10,13 @@ test('ideal-gas display formatting avoids absurd trailing decimals on large Pa a
   const defaultPressure = createIdealGas(IDEAL_GAS_DEFAULTS).at(0).pressure; // ~124716.94 Pa
   const paText = formatGasDisplay(defaultPressure, 'pressure');
   assert.ok(!paText.includes(','), `large Pa display should not show decimal cents: got "${paText}"`);
-  assert.equal(paText, '124.717');
+  assert.equal(paText, '124\u00a0717');
 
   const kpaText = formatGasDisplay(defaultPressure / 1000, 'pressureKpa');
   assert.equal(kpaText, '124,7');
 
   const uText = formatGasDisplay(3741.508, 'energy');
-  assert.equal(uText, '3.742');
+  assert.equal(uText, '3\u00a0742');
 
   assert.equal(formatGasDisplay(300, 'temperature'), '300');
   assert.equal(formatGasDisplay(312.5, 'temperature'), '312,5');

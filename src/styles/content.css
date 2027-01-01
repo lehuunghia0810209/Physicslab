@@ -14,8 +14,6 @@
 fieldset { border: 0; margin: 0 0 18px; padding: 0; } legend { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 .quiz-option { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-s); margin-bottom: 8px; font-size: 14px; }
 .quiz-option input { flex-shrink: 0; } #quiz-result { margin-top: 16px; color: var(--primary); }
-.lab-roadmap { max-width: 900px; }
-.lab-roadmap h2 { margin-bottom: 12px; } .lab-roadmap > p { max-width: 700px; }
 .tools-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; margin-top: 28px; }
 .tools-layout .panel { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 24px 0 28px; }
 .tools-layout p { font-size: 14px; margin-bottom: 14px; }

@@ -65,7 +65,7 @@ export function mount(main, context) {
   let vectors = saved?.setup?.vectors !== 0, compare = saved?.setup?.compare === 1;
   progress.visit(id, 'Khám phá con lắc đơn');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Dao động · Lớp 11</p><h1>Con lắc đơn</h1><p>Kéo quả nặng lệch khỏi vị trí cân bằng rồi thả. Đo chu kì và so với công thức góc nhỏ.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Dao động · Lớp 11</p><h1>Con lắc đơn</h1><p>Kéo quả nặng lệch khỏi vị trí cân bằng rồi thả. Đo chu kì và so với công thức góc nhỏ.</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
   <div class="mechanics-layout physics-first-layout"><section class="mechanics-workbench"><div class="mechanics-viewport physics-first-panel">
     <div class="mechanics-viewport-top"><strong id="mechanics-time">t = 0 s</strong></div>
     <div class="pendulum-visual physics-stage"><svg id="pendulum-scene" viewBox="0 0 ${VIEW.width} ${VIEW.height}" role="group" aria-label="Con lắc đơn treo trên giá, có thước đo góc. Kéo quả nặng để chọn góc thả.">

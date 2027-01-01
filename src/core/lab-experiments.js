@@ -106,7 +106,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
     }
   }),
   Object.freeze({
-    id: 'work-energy', title: 'Công và định lý công–động năng', description: 'Thay đổi quãng đường, đo tổng công và đối chiếu độ biến thiên động năng.',
+    id: 'work-energy', title: 'Công và định lí công–động năng', description: 'Thay đổi quãng đường, đo tổng công và đối chiếu độ biến thiên động năng.',
     apparatus: ['Xe trượt', 'Lực kế', 'Thước dây 30 m', 'Máy đo công'], xKey: 'position', xLabel: 'd (m)', yKey: 'netWork', yLabel: 'W tổng (J)',
     instruments: Object.freeze({ position: 'distance-tape', netWork: 'energy-meter' }),
     axisInstruments: Object.freeze({ x: 'position', y: 'netWork' }),
@@ -130,7 +130,7 @@ export const LAB_EXPERIMENTS = Object.freeze([
     }
   }),
   Object.freeze({
-    id: 'spring-oscillation', title: 'Dao động điều hòa của lò xo', description: 'Đo gia tốc và li độ, kiểm tra a = −ω²x và xác định chu kỳ dao động.',
+    id: 'spring-oscillation', title: 'Dao động điều hòa của lò xo', description: 'Đo gia tốc và li độ, kiểm tra a = −ω²x và xác định chu kì dao động.',
     apparatus: ['Lò xo', 'Vật nặng', 'Thước đo', 'Gia tốc kế', 'Đồng hồ bấm giây'], xKey: 'position', xLabel: 'x (m)', yKey: 'acceleration', yLabel: 'a (m/s²)',
     instruments: Object.freeze({ position: 'ruler', acceleration: 'accelerometer' }),
     axisInstruments: Object.freeze({ x: 'position', y: 'acceleration' }),

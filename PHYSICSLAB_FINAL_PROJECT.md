@@ -241,13 +241,16 @@ Test PASS không có nghĩa là chuyên gia đã duyệt nội dung.
 ## 23. Quay lui
 
 - Nhanh nhất: Cloudflare Pages → Deployments → bản của `a633bda` (`d47bddcd`) → Rollback.
+- Quay về 4.2: bản của `d6f01da`, hoặc `git revert --no-edit rollback-before-4.3..main` rồi push.
 - Bằng Git: `git revert --no-edit a633bda..main` rồi push `main`. Không reset, không force push.
 - Tag trên máy: `rollback-before-final` (trước bản cuối), `final-20261223` (bản cuối).
 - Quay lui không làm mất dữ liệu học sinh: các trường mới đều không bắt buộc và bản cũ bỏ qua chúng.
 
 ## 24. Trạng thái cuối
 
-**ACTIVE DEVELOPMENT, phiên bản 4.2.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
+**ACTIVE DEVELOPMENT, phiên bản 4.3.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
+
+Lượt hoàn thiện 4.3: [tổng quan](docs/PHYSICSLAB_4_3_FINAL_QUALITY.md), [giao diện, kèm danh sách lỗi không được tạo lại](docs/PHYSICSLAB_UI_UNSLOP_AUDIT.md), [hồi quy bàn 3D](docs/PHYSICSLAB_3D_REGRESSION_REPORT.md).
 
 Bàn 3D của mô phỏng và Laboratory (4.2): [tổng quan](docs/PHYSICSLAB_4_2_IMMERSIVE_LABORATORY.md), [kiến trúc](docs/PHYSICSLAB_3D_SCENE_ARCHITECTURE.md), [kiểm chứng khoa học](docs/PHYSICSLAB_4_2_SCIENTIFIC_VALIDATION.md), [duyệt hình ảnh](docs/PHYSICSLAB_4_2_VISUAL_REVIEW.md).
 

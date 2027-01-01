@@ -18,7 +18,6 @@ body[data-role='teacher'] .teacher-top-pause { display: inline-flex; align-items
 @media (max-width: 339px) { .sim-stage-toolbar, .sim-mode-switch { gap: 12px; } }
 
 .simulation-studio-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 24px; margin: 28px 0 0; padding-top: 6px; border-top: 1px solid var(--ink); }
-.simulation-studio-caption p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); max-width: 68ch; }
 .simulation-studio-actions { display: flex; flex-wrap: wrap; gap: 4px; }
 .studio-discovery { grid-column: 1 / -1; min-width: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 0 28px; border-top: 1px solid var(--line); margin-top: 6px; }
 .studio-discovery h2 { margin: 0; font-size: 16px; font-weight: 600; }
@@ -68,7 +67,6 @@ body[data-role='teacher'] .teacher-top-pause { display: inline-flex; align-items
 .sim-studio-focus .em-graph,
 .sim-studio-focus .optics-graph {display:none!important;}
 .sim-studio-focus .simulation-workbench,.sim-studio-focus .mechanics-workbench {max-width:1200px;margin:0 auto;width:100%;}
-.sim-studio-focus .mechanics-scene {min-height:clamp(280px,42vw,520px);}
 .sim-studio-focus .gas-workbench,.sim-studio-focus .field-workbench,.sim-studio-focus .circuit-workbench {width:100%;}
 .sim-studio-focus .experiment-guide {display:none;}
 .simulation-layout,
@@ -88,7 +86,7 @@ body[data-role='teacher'] .teacher-top-pause { display: inline-flex; align-items
 .graph-card {isolation:isolate;}
 .sim-mode-explore :is(.graphs-section,.mechanics-graphs,.physics-first-graphs,.inclined-graph-section,.wave-graphs,.em-graph,.optics-graph,.gas-graph,.simulation-measurement-panel,.compare-workspace,.data-equations) {display:none!important;}
 /* Not hidden on purpose: optics ray legend, gas log-scale note, charge-sign and collision notes, parameter-reset notice. */
-.sim-hide-hints :is(.wave-gesture-hint,.physics-stage-tip,.inclined-gesture-hint,.em-gesture-hint,.optics-bottom-label,.inclined-info,.gas-scene-label,.wave-drag-label,.launch-aim-hint) {display:none!important;}
+.sim-hide-hints :is(.wave-gesture-hint, .physics-stage-tip, .inclined-gesture-hint, .em-gesture-hint, .inclined-info, .launch-aim-hint) {display:none!important;}
 
 /* Teacher only. Layer switches hide presentation, never model state. */
 .teacher-studio { display: none; margin: 28px 0 0; padding: 14px 0 0; border-top: 1px solid var(--ink); }
@@ -101,9 +99,9 @@ body[data-role=teacher] .teacher-studio { display: block; }
 .teacher-visibility legend { float: left; padding: 0; margin-right: 24px; font-size: 15px; font-weight: 600; }
 .teacher-visibility label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
 .teacher-visibility input { width: 20px; height: 20px; accent-color: var(--primary); }
-.teacher-hide-measurements :is(.measurement-strip,.mechanics-measurements,.circuit-measurements,.cwb-meter-strip,.field-readouts,.em-readouts,.wave-readouts,.gas-readouts,.optics-readouts){display:none!important;}
+.teacher-hide-measurements :is(.measurement-strip, .mechanics-measurements, .cwb-meter-strip, .field-readouts, .em-readouts, .wave-readouts, .gas-readouts, .optics-readouts){display:none!important;}
 .teacher-hide-vectors :is(.vector,.newton-vector,.force-arrow,#inclined-vector-markers,#field-arrows,.em-force,.em-vector-label){display:none!important;}
-.teacher-hide-graphs :is(.graphs-section,.mechanics-graphs,.circuit-graphs,.inclined-graph-section,.wave-graphs,.gas-graph,.em-graph,.optics-graph){display:none!important;}
-.teacher-hide-explanations :is(.experiment-guide,.studio-discovery,.assumptions,.mechanics-note,.circuit-assumptions,.cwb-challenge,.cwb-disclaimer,.field-assumption,.em-assumption,.wave-assumption,.gas-assumption,.optics-assumption,.equations-panel){display:none!important;}
+.teacher-hide-graphs :is(.graphs-section, .mechanics-graphs, .inclined-graph-section, .wave-graphs, .gas-graph, .em-graph, .optics-graph){display:none!important;}
+.teacher-hide-explanations :is(.experiment-guide, .studio-discovery, .assumptions, .mechanics-note, .cwb-challenge, .cwb-disclaimer, .field-assumption, .em-assumption, .wave-assumption, .gas-assumption, .optics-assumption, .equations-panel){display:none!important;}
 .teacher-hide-graphs :is(.graph-card,.physics-first-graphs){display:none!important;}
 .teacher-hide-explanations :is(.physics-first-feedback,#result-state,#result-threshold,.physics-first-caption){display:none!important;}

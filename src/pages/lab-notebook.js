@@ -17,6 +17,15 @@ function experimentEvidence(data, id) {
   return (data.sessions['virtual-lab']?.measurements || []).filter(row => row.experimentId === id);
 }
 
+/** The set-up in the words of the bench, never in the names the code uses. */
+function setupText(setup, id) {
+  const known = LAB_EXPERIMENTS.find(item => item.id === id)?.parameters || [];
+  return known.filter(({ key }) => setup[key] !== undefined && setup[key] !== null).map(({ key, label, unit, options }) => {
+    const value = setup[key], shown = options?.find(option => option.value === value)?.label ?? (typeof value === 'number' ? value.toLocaleString('vi-VN', { maximumFractionDigits: 4 }).replace(/\./g, '\u00a0') : value);
+    return `${label}: ${shown}${unit ? ` ${unit}` : ''}`;
+  }).join(' · ') || 'Chưa ghi thiết lập';
+}
+
 function setupSummary(data, id) {
   if (id === 'hooke-law') return data.sessions['hooke-lab']?.setup;
   if (id === 'gas-law') return data.sessions['ideal-gas']?.parameters;
@@ -62,7 +71,7 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
         table.append(tr);
       }
       $('[data-notebook-evidence-status]').textContent = evidence.rows.length
-        ? `${evidence.rows.length} số đo mô hình được chọn; không phải số đo từ thiết bị vật lý. Bảng được đưa vào JSON và bản in.`
+        ? `${evidence.rows.length} số đo mô hình được chọn; không phải số đo từ thiết bị vật lí. Bảng được đưa vào JSON và bản in.`
         : 'Chưa chọn phép đo. Chọn các hàng trong bảng đo để đưa vào báo cáo.';
       return;
     }
@@ -88,7 +97,7 @@ export function mountLabNotebook(root, { progress, experimentId = 'ohms-law', ev
       ? `${rows.length} phép đo đã lưu. Bảng bên dưới sẽ được in đầy đủ trong báo cáo.`
       : activeId === 'ohms-law' ? 'Chưa có phép đo. Bấm “Ghi phép đo” ở bàn lắp mạch; số liệu không được tự tạo từ sơ đồ.' : 'Chưa có phép đo được lưu cho thí nghiệm này.';
     $('[data-notebook-setup]').textContent = setup
-      ? Object.entries(setup).map(([key, value]) => `${key}=${value}`).join(' · ')
+      ? setupText(setup, activeId)
       : activeId === 'ohms-law' ? 'Sơ đồ mạch được lưu trong bàn lắp mạch' : 'Chưa ghi thiết lập';
   }
 

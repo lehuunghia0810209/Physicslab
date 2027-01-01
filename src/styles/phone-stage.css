@@ -3,8 +3,8 @@
 
 @media (max-width: 899px) {
   .phone-stage.is-zoomed { overflow-x: auto; overscroll-behavior-x: contain; }
-  .phone-stage.is-zoomed > * { width: max(660px, 100%) !important; max-width: none !important; height: auto !important; min-height: 0 !important; aspect-ratio: var(--ratio); touch-action: pan-x pan-y !important; }
-  .phone-stage.is-zoomed > #scene-container > svg { width: 100% !important; height: 100% !important; touch-action: pan-x pan-y !important; }
+  .phone-stage.is-zoomed > * { width: max(660px, 100%) !important; max-width: none; height: auto !important; min-height: 0 !important; aspect-ratio: var(--ratio); touch-action: pan-x pan-y !important; }
+  .phone-stage.is-zoomed > #scene-container > svg { width: 100%; height: 100% !important; touch-action: pan-x pan-y; }
   /* Labels never render under 11 screen pixels. --u is viewBox units per CSS pixel. */
   .phone-stage.is-zoomed svg text:not([font-size], .em-particle-sign, .pressure-gauge text) { font-size: calc(var(--u) * 11) !important; }
   .physics-stage-tip { right: 12px; max-width: calc(100% - 24px) !important; font-size: 11px !important; }
@@ -34,4 +34,4 @@
 }
 @media (min-width: 600px) { .bench-fit-toggle { display: none; } }
 
-body.presentation-mode svg#cwb-stage#cwb-stage text:not([font-size], .none) { font-size: calc(var(--u) * 12.5) !important; }
+body.presentation-mode svg#cwb-stage#cwb-stage text:not([font-size], .none) { font-size: calc(var(--u) * 12.5); }

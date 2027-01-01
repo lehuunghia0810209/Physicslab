@@ -8,7 +8,7 @@ import { holdTouchOnHandles } from '../core/svg-touch-target.js';
 import { CIRCUIT_SAMPLES_KEY as STORAGE } from '../core/notebook-report.js';
 const STEP = 10;
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const fmt = (n, digits = 2) => Number.isFinite(n) ? (Math.abs(n) < 0.00001 ? '0' : Number(n.toFixed(digits)).toLocaleString('vi-VN')) : '—';
+const fmt = (n, digits = 2) => Number.isFinite(n) ? (Math.abs(n) < 0.00001 ? '0' : Number(n.toFixed(digits)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')) : '—';
 const snap = n => Math.round(n / STEP) * STEP;
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 /** Wire path with rounded bends, like a stiff plug-in lead; the diagram keeps square corners. */

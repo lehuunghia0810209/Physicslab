@@ -284,12 +284,12 @@ export function mount(main, context) {
     const cx = W / 2, travel = .30 * W, perMeter = travel / span, step = niceStep(span);
     const parts = [`<line x1="${(cx - travel - 18).toFixed(1)}" x2="${(cx + travel + 18).toFixed(1)}" y1="${FLOOR + 8}" y2="${FLOOR + 8}" class="nw-ruler-base"/>`];
     const majors = Math.floor(span / step), first = -majors * step;
-    const every = rulerLabelEvery(step * perMeter, (-majors * step).toLocaleString('vi-VN').length);
+    const every = rulerLabelEvery(step * perMeter, (-majors * step).toLocaleString('vi-VN').replace(/\./g, '\u00a0').length);
     for (let i = 0; first + i * step / 2 <= span + 1e-9; i++) {
       const m = first + i * step / 2, xx = cx + m * perMeter, major = i % 2 === 0;
       parts.push(`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${FLOOR + 8}" y2="${FLOOR + (major ? 19 : 14)}"/>`);
       if (major && (i / 2 - majors) % every === 0) {
-        parts.push(`<text x="${xx.toFixed(1)}" y="${FLOOR + 37}" text-anchor="middle">${(Math.round(m * 100) / 100).toLocaleString('vi-VN')}${Math.abs(m) < 1e-9 ? ' m' : ''}</text>`);
+        parts.push(`<text x="${xx.toFixed(1)}" y="${FLOOR + 37}" text-anchor="middle">${(Math.round(m * 100) / 100).toLocaleString('vi-VN').replace(/\./g, '\u00a0')}${Math.abs(m) < 1e-9 ? ' m' : ''}</text>`);
       }
     }
     refs.ruler.innerHTML = parts.join('');
@@ -336,7 +336,7 @@ export function mount(main, context) {
     }
 
     setAttrs(refs.mass, { x: (-21 * cs).toFixed(1), y: (FLOOR - 25.5 * cs + 5).toFixed(1), 'text-anchor': 'middle' });
-    setText(refs.mass, `${params.mass.toLocaleString('vi-VN')} kg`);
+    setText(refs.mass, `${params.mass.toLocaleString('vi-VN').replace(/\./g, '\u00a0')} kg`);
 
     // Transparent hit rect matching the cart body: keeps #nw-front centered on the cart for touch & tests.
     setAttrs(refs.front, { x: (-w / 2).toFixed(1), y: (FLOOR - h).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: 3 });

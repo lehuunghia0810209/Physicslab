@@ -315,7 +315,7 @@ function measureOhms(bench, solved, meter) {
 function findFaults(solved) {
   const { bench: { components, wires }, currents, voltages, status, ohms } = solved, faults = [];
   const add = (kind, part, reason, fix) => faults.push({ kind, part: part?.id ?? null, reason, fix }), name = part => BENCH_PARTS[part.type].label.toLowerCase();
-  const vn = value => value.toLocaleString('vi-VN', { maximumSignificantDigits: 3 });
+  const vn = value => value.toLocaleString('vi-VN', { maximumSignificantDigits: 3 }).replace(/\./g, '\u00a0');
   if (status === 'short') add('short', null, 'Có đường nối không qua điện trở nào giữa hai cực của nguồn, dòng điện sẽ rất lớn.', 'Tháo dây nối tắt, hoặc mắc thêm bóng đèn hay điện trở vào đường đó.');
   if (status === 'conflict') add('conflict', null, 'Hai nguồn lí tưởng khác điện áp đang bị ép chung hai điểm nối.', 'Tháo bớt một nguồn, hoặc dùng pin có điện trở trong.');
   if (status === 'open') {

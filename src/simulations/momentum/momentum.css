@@ -11,11 +11,11 @@
   --mom-p2: #d8582b;
   --mom-halo: #eef1f0;
   --mom-ledger-halo: #eaeceb;
-  min-height: clamp(445px, 49vw, 520px) !important;
+  min-height: clamp(445px, 49vw, 520px);
   position: relative;
   overflow: hidden;
   touch-action: pan-y;
-  background: linear-gradient(180deg, var(--mom-bg-top) 0%, var(--mom-bg-bot) 100%) !important;
+  background: linear-gradient(180deg, var(--mom-bg-top) 0%, var(--mom-bg-bot) 100%);
   border-color: var(--line-strong);
 }
 
@@ -57,15 +57,15 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--collision {
   height: var(--pd, 84px);
   min-width: 46px;
   min-height: 46px;
-  transform: translate(-50%, -50%) !important;
-  border-radius: 50% !important;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   padding: 0;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   color: transparent;
   cursor: grab;
-  transition: none !important;
+  transition: none;
 }
 
 .mechanics-scene.mechanics-scene--collision .collision-block:hover {
@@ -102,12 +102,12 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--collision {
   min-height: 44px;
   padding: 0;
   transform: translate(-50%, -50%);
-  border: 0 !important;
+  border: 0;
   border-radius: 50%;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: transparent !important;
-  font-size: 0 !important;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
   display: grid;
   place-items: center;
   cursor: ew-resize;
@@ -238,7 +238,7 @@ body[data-theme='dark'] .mom-vel-halo { stroke: rgba(20, 24, 23, 0.75); }
 }
 
 @media (max-width: 600px) {
-  .mechanics-scene.mechanics-scene--collision { min-height: 430px !important; }
+  .mechanics-scene.mechanics-scene--collision { min-height: 430px; }
   .mechanics-scene--collision svg text { font-size: 12px; }
   .mechanics-scene--collision .mom-puck-mass { font-size: 12px; }
   .mechanics-scene--collision .mom-ruler-text,

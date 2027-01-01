@@ -250,7 +250,7 @@ export function mount(main, { registry }) {
     sessionStorage.removeItem('physicslab.library.category');
   } catch { /* Optional filter preference. */ }
   const readyCount = summarizeSimulations(registry.all()).available;
-  main.innerHTML = `<div class="page-heading"><div><h1>Thư viện mô phỏng</h1><p>Chọn hiện tượng để thay đổi thông số và quan sát quy luật trực tiếp.</p></div><span class="version-pill">${readyCount} mô phỏng sẵn sàng</span></div><div class="library-controls"><div class="library-toolbar"><label class="search-field">${icon('search')}<input type="search" id="search" placeholder="Tìm hiện tượng, khái niệm…" aria-label="Tìm mô phỏng"></label><label class="grade-filter">Lớp <select id="grade" aria-label="Lọc theo lớp"><option value="all">Tất cả</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label><label class="available-filter"><input id="available" type="checkbox"> Chỉ mô phỏng sẵn sàng</label><p class="library-count" role="status" id="result-count"></p></div><div class="filter-tabs" role="group" aria-label="Lọc lĩnh vực">${categories.map(c => `<button type="button" data-filter="${c.id}" class="filter-tab">${escapeHtml(c.title)}</button>`).join('')}</div></div><div class="library-groups" id="library-results"></div><p class="scope-note">${readyCount} mô phỏng tương tác thuộc Cơ học, Sóng, Điện học, Từ trường, Quang học và Nhiệt học, xây dựng trên mô hình Vật lý có nêu rõ giả định.</p>`;
+  main.innerHTML = `<div class="page-heading"><div><h1>Thư viện mô phỏng</h1><p>Chọn hiện tượng để thay đổi thông số và quan sát quy luật trực tiếp.</p></div></div><div class="library-controls"><div class="library-toolbar"><label class="search-field">${icon('search')}<input type="search" id="search" placeholder="Tìm hiện tượng, khái niệm…" aria-label="Tìm mô phỏng"></label><label class="grade-filter">Lớp <select id="grade" aria-label="Lọc theo lớp"><option value="all">Tất cả</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label><label class="available-filter"><input id="available" type="checkbox"> Chỉ mô phỏng sẵn sàng</label><p class="library-count" role="status" id="result-count"></p></div><div class="filter-tabs" role="group" aria-label="Lọc lĩnh vực">${categories.map(c => `<button type="button" data-filter="${c.id}" class="filter-tab">${escapeHtml(c.title)}</button>`).join('')}</div></div><div class="library-groups" id="library-results"></div><p class="scope-note">${readyCount} mô phỏng tương tác thuộc Cơ học, Sóng, Điện học, Từ trường, Quang học và Nhiệt học, xây dựng trên mô hình Vật lí có nêu rõ giả định.</p>`;
 
   const topicCategories = categories.filter(c => c.id !== 'all');
 
@@ -269,7 +269,7 @@ export function mount(main, { registry }) {
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
-    main.querySelector('#result-count').textContent = `${items.length} kết quả · ${items.filter(simulation => simulation.status === 'available').length} sẵn sàng`;
+    main.querySelector('#result-count').textContent = `${items.length} mô phỏng`;
 
     const results = main.querySelector('#library-results');
 

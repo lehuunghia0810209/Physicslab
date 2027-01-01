@@ -142,7 +142,7 @@ export function mount(main, context) {
   let model = createElectromagneticModel(params);
   progress.visit(id, 'Khám phá từ trường và cảm ứng điện từ');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện từ học · Lớp 11–12</p><h1>Từ trường và cảm ứng điện từ</h1><p>Xem lực từ uốn đường đi của điện tích trong buồng chân không, và nam châm quay sinh ra dòng điện trong cuộn dây.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Điện từ học · Lớp 11–12</p><h1>Từ trường và cảm ứng điện từ</h1><p>Xem lực từ uốn đường đi của điện tích trong buồng chân không, và nam châm quay sinh ra dòng điện trong cuộn dây.</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
     <div class="em-layout"><section class="panel em-workbench"><div class="em-heading"><strong id="em-mode-label"></strong></div>
       <div class="em-primary-actions" role="group" aria-label="Các tình huống điện từ"><button type="button" data-em-preset="perpendicular">v ⟂ B</button><button type="button" data-em-preset="parallel">v ∥ B</button><button type="button" data-em-preset="reverse">Đổi dấu q</button><button type="button" data-em-preset="induction">Khảo sát cảm ứng</button></div>
       <label class="em-direct-control" for="em-direct-value"><span id="em-direct-label">Góc giữa v và B</span><strong id="em-direct-reading">90°</strong><input id="em-direct-value" type="range" min="0" max="90" step="1" value="90" aria-label="Góc giữa vận tốc và từ trường"></label>
@@ -218,8 +218,8 @@ export function mount(main, context) {
 
   function renderReadouts() {
     main.querySelector('#em-readouts').innerHTML = params.mode === 'lorentz'
-      ? readout('force', 'Lực từ F', 'N') + readout('acceleration', 'Gia tốc a', 'm/s²') + readout('radius', 'Bán kính r', 'm') + readout('period', 'Chu kỳ T', 's')
-      : readout('flux', 'Từ thông Φ', 'mWb') + readout('emf', 'Suất điện động ℰ', 'V') + readout('current', 'Dòng cảm ứng I', 'A') + readout('period', 'Chu kỳ T', 's');
+      ? readout('force', 'Lực từ F', 'N') + readout('acceleration', 'Gia tốc a', 'm/s²') + readout('radius', 'Bán kính r', 'm') + readout('period', 'Chu kì T', 's')
+      : readout('flux', 'Từ thông Φ', 'mWb') + readout('emf', 'Suất điện động ℰ', 'V') + readout('current', 'Dòng cảm ứng I', 'A') + readout('period', 'Chu kì T', 's');
   }
 
   let orbitCache = null;

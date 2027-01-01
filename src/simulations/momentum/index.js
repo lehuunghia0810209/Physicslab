@@ -51,7 +51,7 @@ const config = {
   ],
   graphHeading: 'Bảo toàn động lượng và biến thiên động năng',
   explain: model => model.approaching
-    ? `Va chạm tại t = ${Number(model.collisionTime.toFixed(2)).toLocaleString('vi-VN')} s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1.`
+    ? `Va chạm tại t = ${Number(model.collisionTime.toFixed(2)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')} s. Động lượng được bảo toàn; động năng chỉ bảo toàn khi e = 1.`
     : 'Hai vật không tiến lại gần nhau với các vận tốc hiện tại nên không xảy ra va chạm trong mô phỏng.',
   assumptions: [
     'Va chạm thẳng một chiều, thời gian va chạm coi như tức thời.',
@@ -83,7 +83,7 @@ export function mount(main, context) {
   progress.visit(config.id, config.title);
 
   main.innerHTML = `
-    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
     <div class="mechanics-layout physics-first-layout">
       <section class="mechanics-workbench">
         <div class="mechanics-viewport physics-first-panel">
@@ -131,7 +131,7 @@ export function mount(main, context) {
         <div class="control-heading"><h2>Thiết lập</h2></div>
         <div class="mechanics-parameters">${config.parameters.map(parameter => `<div class="mechanics-parameter"><label for="param-${parameter.key}">${parameter.label}</label><input id="param-${parameter.key}" type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${params[parameter.key]}" aria-label="${parameter.label}"><span data-param-value="${parameter.key}"></span></div>`).join('')}</div>
         <p id="model-note" class="mechanics-note"></p>
-        <details class="assumptions"><summary>Giả định vật lý</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
+        <details class="assumptions"><summary>Giả định vật lí</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
       </aside>
     </div>
     <section class="mechanics-graphs"><div class="section-heading"><div><h2>${config.graphHeading}</h2><p>Đồ thị được đồng bộ với thời gian trên mô phỏng.</p></div></div><div class="graphs-grid">${config.graphs.map(graph => `<article class="graph-card" id="graph-${graph.key}"></article>`).join('')}</div></section>
@@ -385,13 +385,13 @@ export function mount(main, context) {
     // 6. Calibrated metre ruler engraved along the bottom of the air plate
     const ruler = computeRulerTicks(bounds, mapper, stageW);
     svgParts.push(`<line class="mom-ruler-line" x1="${(plateX + 10).toFixed(1)}" x2="${(plateX + plateW - 10).toFixed(1)}" y1="${rulerY}" y2="${rulerY}"/>`);
-    const labelChars = Math.max(2, ...ruler.ticks.map(t => t.major ? t.value.toLocaleString('vi-VN').length : 0));
+    const labelChars = Math.max(2, ...ruler.ticks.map(t => t.major ? t.value.toLocaleString('vi-VN').replace(/\./g, '\u00a0').length : 0));
     const labelEvery = rulerLabelEvery(mapper.toPx(ruler.step) - mapper.toPx(0), labelChars);
     for (const tick of ruler.ticks) {
       if (tick.x < plateX + 12 || tick.x > plateX + plateW - 12) continue;
       svgParts.push(`<line class="mom-ruler-tick${tick.major ? '' : ' minor'}" x1="${tick.x.toFixed(1)}" x2="${tick.x.toFixed(1)}" y1="${rulerY}" y2="${rulerY + (tick.major ? 6 : 3.5)}"/>`);
       if (tick.major && Math.round(tick.value / ruler.step) % labelEvery === 0) {
-        svgParts.push(`<text class="mom-ruler-text" x="${tick.x.toFixed(1)}" y="${rulerY + 17}" text-anchor="middle">${tick.value.toLocaleString('vi-VN')}</text>`);
+        svgParts.push(`<text class="mom-ruler-text" x="${tick.x.toFixed(1)}" y="${rulerY + 17}" text-anchor="middle">${tick.value.toLocaleString('vi-VN').replace(/\./g, '\u00a0')}</text>`);
       }
     }
     svgParts.push(`<text class="mom-ruler-text" x="${(plateX + plateW - 10).toFixed(1)}" y="${rulerY + 17}" text-anchor="end">m</text>`);

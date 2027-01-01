@@ -91,9 +91,9 @@ export function mount(main, context = {}) {
         <details class="lab15-advanced"><summary>Thông số và độ chia dụng cụ</summary><div class="lab15-advanced-wrap"><div id="generic-parameters" class="generic-parameters"></div><div id="generic-instruments" class="generic-instruments"></div></div></details>
       <div class="lab-results"><div class="lab-record"><div class="generic-table-heading"><h3>Bảng số đo</h3><p id="generic-table-summary">Chưa ghi phép đo.</p></div>
       <p id="generic-lab-status" role="status" aria-live="polite"></p>
-      <div class="lab-actions"><button class="button primary" id="generic-capture">Ghi phép đo</button><button class="button secondary" id="generic-export" disabled>Xuất CSV</button><button class="button secondary" id="generic-report" disabled>Tải báo cáo</button><button class="button ghost" id="generic-clear" disabled>Xóa dữ liệu</button></div>
+      <div class="lab-actions"><button class="button secondary" id="generic-capture">Ghi phép đo</button><button class="button secondary" id="generic-export" disabled>Xuất CSV</button><button class="button secondary" id="generic-report" disabled>Tải báo cáo</button><button class="button ghost" id="generic-clear" disabled>Xóa dữ liệu</button></div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số đo"><table><thead><tr><th>STT</th><th id="generic-x-heading">Đại lượng x</th><th id="generic-y-heading">Đại lượng y</th><th>Độ không đảm bảo x</th><th>Độ không đảm bảo y</th><th>Dụng cụ</th></tr></thead><tbody id="generic-table-body"></tbody></table></div></div>
-      <div class="generic-lab-graph"><h3 id="generic-graph-title">Đồ thị đo</h3><article id="generic-graph" class="graph-card"></article></div></div>
+      <div class="generic-lab-graph"><article id="generic-graph" class="graph-card"></article></div></div>
     </section><details class="lab-advanced-stations"><summary>Trạm thực hành chuyên sâu · mở rộng, không bắt buộc (lớp 11–12)</summary><div id="advanced-physics-stations"></div></details><div id="student-lab-notebook"></div>`;
 
   const advancedRequested=location.hash.startsWith('#/lab/advanced-')?location.hash.slice('#/lab/advanced-'.length):null;
@@ -208,7 +208,6 @@ export function mount(main, context = {}) {
       return `<label class="field"><span>${parameter.label} <small>(${parameter.unit})</small></span><input type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${value}" data-generic-parameter="${parameter.key}" aria-label="${parameter.label}"><strong data-generic-value="${parameter.key}">${format(value)} ${parameter.unit}</strong></label>`;
     }).join('');
     for (const input of main.querySelectorAll('[data-generic-parameter]')) input.value = genericSetup[input.dataset.genericParameter] ?? experiment.parameters.find(item => item.key === input.dataset.genericParameter).value;
-    main.querySelector('#generic-graph-title').textContent = `${experiment.yLabel} theo ${experiment.xLabel}`;
     genericGraph = new GraphRenderer(main.querySelector('#generic-graph'), {
       key: 'y', label: `${experiment.yLabel} theo ${experiment.xLabel}`,
       unit: experiment.yLabel, xKey: 'x', xLabel: experiment.xLabel, role: 'blue'

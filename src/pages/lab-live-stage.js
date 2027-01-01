@@ -20,7 +20,7 @@ import { onThemeChange, darkTheme } from './benches/theme.js';
 
 const { width: W, height: H } = BENCH_SIZE;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const fmt=v=>Number.isFinite(v)?Number(v).toLocaleString('vi-VN',{maximumFractionDigits:3}):'—';
+const fmt=v=>Number.isFinite(v)?Number(v).toLocaleString('vi-VN',{maximumFractionDigits:3}).replace(/\./g, '\u00a0'):'—';
 // run: the verb of the main button. live: the grip stays on the apparatus while it runs.
 const BENCHES={
  'newton-second-law':{draw:drawNewton,center:340,run:'Thả xe'},
@@ -56,7 +56,7 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  <div class="bench-readouts">${[0,1,2].map(i=>`<div><small data-lab15-name="${i}"></small><strong data-lab15-value="${i}">—</strong></div>`).join('')}</div>
  <ol class="bench-steps">${guide.slice(1).map(item=>`<li>${item}</li>`).join('')}</ol><p class="bench-feedback" data-lab15-probe-note role="status"></p>
  <button class="button bench-record" type="button" data-lab15-record>Ghi phép đo vào sổ</button></div>
- <details class="bench-limits"><summary>Giới hạn của mô hình và cách đọc kết quả</summary><p>${SCIENCE_NOTE[experiment.id]||'Mô hình Vật lý lí tưởng ở cấp trung học.'} Chuyển động và hình vẽ giúp quan sát hiện tượng; số đo trong sổ được tính bằng mô hình khoa học và làm tròn theo độ chia dụng cụ đã chọn.</p></details></section>`;
+ <details class="bench-limits"><summary>Giới hạn của mô hình và cách đọc kết quả</summary><p>${SCIENCE_NOTE[experiment.id]||'Mô hình Vật lí lí tưởng ở cấp trung học.'} Chuyển động và hình vẽ giúp quan sát hiện tượng; số đo trong sổ được tính bằng mô hình khoa học và làm tròn theo độ chia dụng cụ đã chọn.</p></details></section>`;
  const $=selector=>host.querySelector(selector);
  const canvas=$('[data-lab15-canvas]'),c=canvas.getContext('2d');
  const phone=phoneFrame($('.bench-scroll'),canvas,$('[data-bench-fit]'));

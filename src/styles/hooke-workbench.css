@@ -52,6 +52,7 @@ body[data-theme=dark] .hw-rule { fill: #c9cfcc; }
 .hw-weights p { color: inherit; flex: 1; min-width: 0; margin: 0 0 12px 12px; font-size: 14px; line-height: 1.45; }
 .hw-detach { cursor: pointer; margin-bottom: 4px; text-decoration: underline; text-underline-offset: 3px; }
 body[data-theme=dark] .hw-weights { background: linear-gradient(#3d2f20, #2a2117); color: #f1e6d8; }
+.s3.is-3d ~ .hw-weights.hw-weights { background: var(--surface); color: var(--ink); border-top: 1px solid var(--line); }
 .hw-drag-ghost { position: fixed; top: 0; left: 0; z-index: 10000; pointer-events: none; padding: 8px 12px; border-radius: var(--radius-s); background: var(--ink); color: var(--surface); font-weight: 600; white-space: nowrap; }
 
 .hw-settings { border-top: 1px solid var(--line); font-size: 15px; }

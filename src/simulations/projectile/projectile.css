@@ -205,6 +205,7 @@ body[data-theme='dark'] #scene-container.physics-first-projectile-stage {
 .display-options { display: flex; flex-wrap: wrap; gap: 0 14px; border-top: 1px solid var(--line); }
 .display-options label { display: flex; gap: 6px; align-items: center; min-height: 44px; font-size: 13px; color: var(--muted); }
 .share-setup-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 18px; border-top: 1px solid var(--line); }
+body:not([data-role='teacher']) .sim-mode-explore .share-setup-strip { display: none; }
 .share-setup-strip > div { flex: 1 1 240px; min-width: 0; }
 .share-setup-strip strong { font-size: 14px; }
 .share-setup-strip p { font-size: 13px; }

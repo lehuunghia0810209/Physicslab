@@ -96,8 +96,8 @@ export function mount(main, context) {
   const endPostSprite = apparatusMarkup('end-post', ROPE_X1, ROPE_Y, { scale: 0.96 });
   const standSprite = apparatusMarkup('stand', ROPE_X1 + 17.1, BENCH_Y - 2, { scale: 0.57 });
 
-  main.innerHTML = `<div class="page-heading"><div><h1>Sóng trên dây</h1><p>Kéo nguồn để tạo xung, dời đầu dò trên thước và quan sát sóng phản xạ tại đầu cố định hoặc tự do.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
-    <section class="wave-viewport panel"><div class="wave-toolbar"><span class="wave-mode-status" id="wave-scene-mode">Xung sóng · đầu cố định</span><strong id="wave-time">t = 0 s</strong></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Sóng · Lớp 11</p><h1>Sóng trên dây</h1><p>Kéo nguồn để tạo xung, dời đầu dò trên thước và quan sát sóng phản xạ tại đầu cố định hoặc tự do.</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
+    <div class="wave-layout"><section class="wave-viewport panel"><div class="wave-toolbar"><span class="wave-mode-status" id="wave-scene-mode">Xung sóng · đầu cố định</span><strong id="wave-time">t = 0 s</strong></div>
       <svg id="wave-scene" viewBox="0 0 960 360" role="group" aria-label="Dây sóng có nguồn điều khiển, đầu phản xạ và đầu dò di chuyển được">
         <defs>
           <linearGradient id="wave-wall-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--wave-wall-top)"/><stop offset="100%" style="stop-color:var(--wave-wall-bot)"/></linearGradient>
@@ -159,14 +159,14 @@ export function mount(main, context) {
       <div class="wave-playback"><button class="button primary" id="wave-launch">Phát xung</button><button class="button secondary" id="play">Chạy</button><button class="button secondary" id="reset">Đặt lại</button><label class="speed-control">Tốc độ<select id="playback-rate" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
       <div class="wave-readouts"><div><span>Biên độ thành phần A</span><strong id="wave-amplitude-value"></strong><small>m</small></div><div id="wave-frequency-cell"><span>Tần số f</span><strong id="wave-frequency-value"></strong><small>Hz</small></div><div id="wave-wavelength-cell"><span>Bước sóng λ = v/f</span><strong id="wave-wavelength-value"></strong><small>m</small></div><div id="wave-pulse-cell"><span>Độ rộng xung (nửa cực đại)</span><strong id="wave-pulse-width"></strong><small>m</small></div><div><span>Tốc độ truyền sóng</span><strong id="wave-speed"></strong><small>m/s</small></div><div><span>Li độ tại đầu dò</span><strong id="wave-displacement"></strong><small>m</small></div><div><span>Vận tốc dao động</span><strong id="wave-particle-velocity"></strong><small>m/s</small></div></div>
       <label class="timeline-label" for="scrubber">Thời gian <span id="duration-label"></span></label><input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Thời điểm trong mô phỏng"></section>
-    <aside class="panel wave-parameters"><h2>Thông số sóng</h2><label class="wave-mode" for="wave-mode"><span>Kiểu khám phá</span><select id="wave-mode" aria-label="Kiểu khám phá sóng"><option value="pulse">Xung và phản xạ</option><option value="harmonic">Nguồn rung tuần hoàn</option><option value="traveling">Sóng truyền lý tưởng</option><option value="standing">Sóng dừng</option><option value="interference">Giao thoa hai sóng</option></select></label><label class="wave-mode" id="wave-boundary-field" for="wave-boundary"><span>Điều kiện biên</span><select id="wave-boundary" aria-label="Điều kiện biên"><option value="fixed">Đầu cố định · đảo dấu</option><option value="free">Đầu tự do · không đảo dấu</option></select></label>${[
+    <aside class="panel wave-parameters"><h2>Thông số sóng</h2><label class="wave-mode" for="wave-mode"><span>Kiểu khám phá</span><select id="wave-mode" aria-label="Kiểu khám phá sóng"><option value="pulse">Xung và phản xạ</option><option value="harmonic">Nguồn rung tuần hoàn</option><option value="traveling">Sóng truyền lí tưởng</option><option value="standing">Sóng dừng</option><option value="interference">Giao thoa hai sóng</option></select></label><label class="wave-mode" id="wave-boundary-field" for="wave-boundary"><span>Điều kiện biên</span><select id="wave-boundary" aria-label="Điều kiện biên"><option value="fixed">Đầu cố định · đảo dấu</option><option value="free">Đầu tự do · không đảo dấu</option></select></label>${[
       ['amplitude', 'Biên độ', 0.1, 2, 0.1, 'm'],
       ['frequency', 'Tần số nguồn f', 0.5, 5, 0.1, 'Hz'],
       ['speed', 'Tốc độ truyền sóng v (do dây quy định)', 1, 10, 0.1, 'm/s'],
       ['phase', 'Pha ban đầu', -180, 180, 5, '°'],
       ['phaseDifference', 'Độ lệch pha hai nguồn', -180, 180, 5, '°']
     ].map(([key, label, min, max, step, unit]) => `<label class="wave-parameter" for="${sliderId(key)}"><span>${label}</span><strong data-wave-param="${key}"></strong><input id="${sliderId(key)}" type="range" min="${min}" max="${max}" step="${step}" value="${key === 'speed' ? params.frequency * params.wavelength : params[key]}" aria-label="${label}"></label>`).join('')}
-      <p id="wave-equation" class="wave-equation"></p><p id="wave-assumption" class="wave-assumption"></p></aside>
+      <p id="wave-equation" class="wave-equation"></p><p id="wave-assumption" class="wave-assumption"></p></aside></div>
     <section class="wave-graphs"><div class="section-heading"><div><h2 id="wave-graph-title">Dao động tại đầu dò</h2><p>Đồ thị theo thời gian của li độ và vận tốc phần tử dây tại vị trí đầu dò.</p></div></div><div class="graphs-grid"><article class="graph-card" id="graph-displacement"></article><article class="graph-card" id="graph-particleVelocity"></article></div></section>`;
 
   const $ = selector => main.querySelector(selector);
@@ -243,7 +243,7 @@ export function mount(main, context) {
   function renderEquation() {
     setText(equationEl, params.mode === 'pulse' ? equation() : `${equation()} · k = 2π/λ = ${format(model.waveNumber)} rad/m`);
     setText(assumptionEl, isRopeMode()
-      ? `Dây 1D lý tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần số nguồn thì λ = v/f đổi theo còn v giữ nguyên. Đầu ${params.boundary === 'fixed' ? 'cố định có li độ bằng 0 và xung phản xạ đảo dấu' : 'tự do phản xạ không đảo dấu'}. Chuyển động phần tử vuông góc với hướng truyền năng lượng.`
+      ? `Dây 1D lí tưởng, không tán sắc: tốc độ truyền sóng v chỉ do dây quy định, đổi tần số nguồn thì λ = v/f đổi theo còn v giữ nguyên. Đầu ${params.boundary === 'fixed' ? 'cố định có li độ bằng 0 và xung phản xạ đảo dấu' : 'tự do phản xạ không đảo dấu'}. Chuyển động phần tử vuông góc với hướng truyền năng lượng.`
       : params.mode === 'standing'
       ? 'Sóng dừng là chồng chất hai sóng cùng tần số, biên độ truyền ngược chiều; nút cố định và bụng dao động mạnh nhất. Trên dây dài L có hai đầu cố định, sóng dừng chỉ hình thành khi L = nλ/2 (n = 1, 2, 3…); ở đây biểu diễn dạng lí tưởng u = 2A sin kx cos ωt.'
       : params.mode === 'interference'
@@ -265,7 +265,7 @@ export function mount(main, context) {
       ? `Xung sóng · đầu ${params.boundary === 'fixed' ? 'cố định' : 'tự do'}`
       : params.mode === 'harmonic'
         ? `Nguồn tuần hoàn · đầu ${params.boundary === 'fixed' ? 'cố định' : 'tự do'}`
-        : params.mode === 'standing' ? 'Sóng dừng' : params.mode === 'interference' ? 'Giao thoa hai sóng' : 'Sóng truyền lý tưởng');
+        : params.mode === 'standing' ? 'Sóng dừng' : params.mode === 'interference' ? 'Giao thoa hai sóng' : 'Sóng truyền lí tưởng');
     setText(gestureHintEl, isRopeMode()
       ? 'Kéo nút nguồn lên hoặc xuống rồi thả để phát sóng. Kéo con trỏ trên thước để dời đầu dò.'
       : 'Kéo nút nguồn lên hoặc xuống để đổi biên độ. Kéo con trỏ trên thước để quan sát phần tử khác.');

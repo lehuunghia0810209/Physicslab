@@ -49,21 +49,20 @@ input[type=range]:is(:hover:not(:disabled), :active, :focus-visible)::-moz-range
 }
 
 .graph-card .graph-svg, .graph-svg { display:block; width:100%; height:auto; max-height:280px; color:var(--primary); overflow:visible; touch-action:pan-y; }
-.graph-svg .graph-line { fill:none !important; stroke:currentColor !important; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-.graph-svg .graph--blue .graph-line, .graph--blue .graph-line { stroke:var(--blue) !important; }
-.graph-svg .graph--purple .graph-line, .graph--purple .graph-line { stroke:var(--purple) !important; }
+.graph-svg .graph-line { fill:none !important; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.graph-svg .graph--blue .graph-line, .graph--blue .graph-line { stroke:var(--blue); }
+.graph-svg .graph--purple .graph-line, .graph--purple .graph-line { stroke:var(--purple); }
 .graph-svg .graph-comparison-line { fill:none !important; stroke:var(--amber); stroke-width:2; stroke-dasharray:7 5; }
 .graph-svg .graph-grid { fill:none; stroke:color-mix(in srgb, var(--line) 50%, transparent); stroke-width:1; }
 .graph-svg .graph-zero { fill:none; stroke:var(--line-strong); stroke-width:1; }
 .graph-svg .graph-cursor { fill:none; stroke:var(--needle); stroke-width:1; stroke-dasharray:3 4; opacity:.8; }
 .graph-svg .graph-dot { fill:var(--needle); stroke:var(--surface); stroke-width:1.5; }
 .graph-svg text { fill:var(--muted); font-family:var(--font); font-size:12px; }
-.graph-svg .graph-axis-title { font-family:var(--font-science); font-style:italic; fill:var(--ink); font-size:13px; }
 .graph-svg .graph-fit { fill:none; stroke:var(--amber); stroke-width:2.2; stroke-dasharray:6 4; }
 .graph-svg .graph-error-bar { fill:none; stroke:var(--amber); stroke-width:1.4; }
 .graph-svg .graph-measurement-point { fill:var(--needle); stroke:var(--surface); stroke-width:2; }
 .graphs-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.graph-card { min-width:0; padding:clamp(14px,1.5vw,22px); border-radius:var(--radius); background:var(--surface) !important; border:1px solid var(--line); overflow:hidden; }
+.graph-card { min-width:0; padding:clamp(14px,1.5vw,22px); border-radius:var(--radius); background:var(--surface); border:1px solid var(--line); overflow:hidden; }
 .graph-card .graph-title { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
 .graph-card .graph-title h3 { color:var(--ink); font-size:clamp(16px,1.2vw,18px); }
 .graph-card .graph-title span { color:var(--muted); font-family:var(--font-science); font-style:italic; font-size:14px; }

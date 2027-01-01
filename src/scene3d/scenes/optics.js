@@ -26,7 +26,7 @@ export const lens = (kit, source) => {
   }
   return {
     group, floor: -0.72, onScreen,
-    views: { home: { label: 'Tổng quan', toward: [-0.85, -1, 0.36], target: [0, 0, 1.0], distance: 9.9, narrow: { distance: 10.2, wide: 1.5 } }, front: { label: 'Chính diện', toward: [0, -1, 0.03], target: [0, 0, 1.0], distance: 10, narrow: { distance: 10.4, wide: 1.5 } }, screen: { label: 'Nhìn lên màn', toward: [-1, -0.62, 0.18], get target() { return [xs, 0, AXIS]; }, distance: 5.4, narrow: { wide: 1.5 } } },
+    views: { home: { label: 'Tổng quan', toward: [-0.85, -1, 0.36], target: [0, 0, 1.0], distance: 10.8, narrow: { distance: 10.2, wide: 1.5 } }, front: { label: 'Chính diện', toward: [0, -1, 0.03], target: [0, 0, 1.0], distance: 10, narrow: { distance: 10.4, wide: 1.5 } }, screen: { label: 'Nhìn lên màn', toward: [-1, -0.62, 0.18], get target() { return [xs, 0, AXIS]; }, distance: 5.4, narrow: { wide: 1.5 } } },
     theme(on) { dark = on; rays.color(kit.tone.ray); back.color(kit.tone.ray); axis.color(kit.tone.muted); glow.color.copy(kit.tone.ray); faint.color.copy(kit.tone.ray); for (const f of focus) f.material.color.copy(kit.tone.needle); sheet = ''; },
     update(now) {
       s = now; const { p } = s, { objectDistance: d, focalLength: f } = p; m = model(p).at(d); const sd = s.extra.screenDistance, real = m.imageDistance > 0, far = Number.isFinite(m.imageDistance) && m.imageDistance !== null;
@@ -46,7 +46,7 @@ export const lens = (kit, source) => {
     handles: () => [{ id: 'screen', cue: true, at: [xs, -0.4, AXIS - 0.55], axis: kit.AXIS.x, name: 'Dời màn', reach: 46, start: scale.hold, end: scale.free, drag: q => source.set('screenDistance', (q[0] - XL) / k), step: d => source.set('screenDistance', s.extra.screenDistance + d * 0.01) },
       { id: 'object', at: [X(-s.p.objectDistance), 0, AXIS + h / 2], axis: kit.AXIS.x, name: 'Dời vật', reach: 40, start: scale.hold, end: scale.free, drag: q => source.set('objectDistance', (XL - q[0]) / k), step: d => source.set('objectDistance', s.p.objectDistance - d * 0.01) },
       { id: 'focus', at: [X(s.p.focalLength), 0, AXIS], axis: kit.AXIS.x, name: 'Đổi tiêu cự', start: scale.hold, end: scale.free, drag: q => source.set('focalLength', (q[0] - XL) / k), step: d => source.set('focalLength', s.p.focalLength + d * 0.01) }],
-    choices: [['Ảnh thật', () => { source.set('focalLength', 0.1); source.set('objectDistance', 0.3); }], ['Ảnh ảo', () => { source.set('focalLength', 0.1); source.set('objectDistance', 0.05); }], ['Đưa màn vào nét', () => { if (m.imageDistance > 0) source.set('screenDistance', m.imageDistance); }]],
+    choices: [['Ảnh thật', () => { source.set('focalLength', 0.1); source.set('objectDistance', 0.3); }], ['Ảnh ảo', () => { source.set('focalLength', 0.1); source.set('objectDistance', 0.05); }], ['Vật tại F', () => { source.set('focalLength', 0.1); source.set('objectDistance', 0.1); }], ['Đưa màn vào nét', () => { if (m.imageDistance > 0) source.set('screenDistance', m.imageDistance); }]],
     readings: () => [['Vật <var>d</var>', num(s.p.objectDistance), 'm'], ['Ảnh <var>d</var>′', m.imageDistance === null || !Number.isFinite(m.imageDistance) ? 'ở vô cực' : num(m.imageDistance), m.imageDistance === null || !Number.isFinite(m.imageDistance) ? '' : 'm'], ['Màn', num(s.extra.screenDistance), 'm'], ['Số phóng đại <var>k</var>', m.magnification === null || !Number.isFinite(m.magnification) ? '—' : num(m.magnification), '']]
   };
 };

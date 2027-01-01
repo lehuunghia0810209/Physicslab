@@ -36,7 +36,7 @@ export const lessons = Object.freeze([
     observation: 'Công của lực kéo là Fd cosα. Công của ma sát âm; tổng công bằng độ biến thiên động năng khi mô hình chỉ xét công của các lực đã khai báo.',
     quizPrompt: 'Một vật ban đầu đứng yên nhận tổng công dương 50 J. Động năng của nó tăng bao nhiêu?',
     quizOptions: [['a', '25 J'], ['b', '50 J'], ['c', '100 J']],
-    predictionCorrect: 'a', correct: 'b', explanation: 'Định lý công–động năng: Wnet = ΔEk. Động năng tăng 50 J.'
+    predictionCorrect: 'a', correct: 'b', explanation: 'Định lí công–động năng: Wnet = ΔEk. Động năng tăng 50 J.'
   },
   {
     id: 'collision-discovery', title: 'Động lượng trong va chạm', grade: 10, simulation: 'momentum-collision', category: 'mechanics',
@@ -49,14 +49,14 @@ export const lessons = Object.freeze([
     predictionCorrect: 'a', correct: 'c', explanation: 'Lực va chạm là nội lực nên tổng động lượng bảo toàn; một phần động năng chuyển thành nhiệt, âm hoặc biến dạng.'
   },
   {
-    id: 'spring-oscillation-discovery', title: 'Chu kỳ dao động lò xo', grade: 11, simulation: 'spring-oscillation', category: 'waves',
+    id: 'spring-oscillation-discovery', title: 'Chu kì dao động lò xo', grade: 11, simulation: 'spring-oscillation', category: 'waves',
     steps: ['Dự đoán', 'Thử nghiệm', 'Đọc đồ thị', 'Kiểm tra hiểu biết'],
-    prompt: 'Giữ khối lượng không đổi, tăng độ cứng lò xo thì chu kỳ dao động sẽ…',
+    prompt: 'Giữ khối lượng không đổi, tăng độ cứng lò xo thì chu kì dao động sẽ…',
     predictionOptions: [['a', 'Tăng'], ['b', 'Giảm'], ['c', 'Không đổi']],
-    observation: 'Vị trí và vận tốc lệch pha một phần tư chu kỳ. Tổng động năng và thế năng đàn hồi không đổi trong mô hình không ma sát.',
-    quizPrompt: 'Khi độ cứng k tăng gấp bốn lần, khối lượng giữ nguyên, chu kỳ T thay đổi thế nào?',
+    observation: 'Vị trí và vận tốc lệch pha một phần tư chu kì. Tổng động năng và thế năng đàn hồi không đổi trong mô hình không ma sát.',
+    quizPrompt: 'Khi độ cứng k tăng gấp bốn lần, khối lượng giữ nguyên, chu kì T thay đổi thế nào?',
     quizOptions: [['a', 'Tăng gấp đôi.'], ['b', 'Không đổi.'], ['c', 'Giảm còn một nửa.']],
-    predictionCorrect: 'b', correct: 'c', explanation: 'T = 2π√(m/k), nên tăng k gấp bốn làm chu kỳ giảm còn một nửa.'
+    predictionCorrect: 'b', correct: 'c', explanation: 'T = 2π√(m/k), nên tăng k gấp bốn làm chu kì giảm còn một nửa.'
   },
   {
     id: 'wave-discovery', title: 'Tốc độ truyền sóng', grade: 11, simulation: 'wave-on-string', category: 'waves',

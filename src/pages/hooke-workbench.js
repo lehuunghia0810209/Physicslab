@@ -8,7 +8,7 @@ import { apparatusMarkup, apparatusSize } from '../engines/apparatus.js';
 import { springEquilibrium, sampleDampedSpring, HOOKE_STAGE, massCenterY, extensionFromStageY } from '../core/hooke-motion.js';
 
 const WEIGHTS = [0.1, 0.2, 0.5];
-const fmt = (n, digits = 3) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const fmt = (n, digits = 3) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace(/\./g, '\u00a0');
 const SPRING = id => SPRINGS.find(item => item.id === id) || SPRINGS[1];
 const by = (root, selector) => root.querySelector(selector);
 const defaultSettings = { springId: 'standard', mass: 0.5, gravity: 9.81, rulerId: 'ruler-0.1mm', forceGaugeId: 'force-sensor-0.01n', forceSteps: 0, rulerSteps: 0, compensated: 1 };

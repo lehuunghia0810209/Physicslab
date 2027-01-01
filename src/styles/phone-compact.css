@@ -1,7 +1,7 @@
 /* Phones: the first screen shows content, not the introduction to the content. */
 @media (max-width: 599px) {
   #main > .page-heading { margin: 0 0 12px; gap: 10px; }
-  #main > .page-heading .eyebrow, #main > .page-heading .version-pill { display: none; }
+  #main > .page-heading .eyebrow { display: none; }
   #main > .page-heading h1 { font-size: 22px; line-height: 1.25; }
   #main > .page-heading h1 + p { margin-top: 4px; font-size: 13px; line-height: 1.45; }
 
@@ -13,5 +13,5 @@
 
 /* Disclosure rows are touch targets too. */
 @media (max-width: 599px) {
-  .lab-apparatus-details > summary, .cwb-side summary, .cwb-learn summary, .cwb-shell details > summary { display: flex; align-items: center; min-height: 44px; }
+  .lab-apparatus-details > summary, .cwb-side summary { display: flex; align-items: center; min-height: 44px; }
 }

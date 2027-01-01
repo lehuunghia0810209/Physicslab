@@ -22,7 +22,7 @@
   overflow: clip;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, var(--inc-wall-top) 0%, var(--inc-wall-bot) 100%) !important;
+  background: linear-gradient(180deg, var(--inc-wall-top) 0%, var(--inc-wall-bot) 100%);
   color: var(--scene-ink);
 }
 body[data-theme='dark'] #plane-visual.inclined-visual.physics-stage {

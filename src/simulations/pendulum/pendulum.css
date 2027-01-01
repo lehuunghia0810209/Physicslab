@@ -3,7 +3,7 @@
   --scene-halo: #eef1f0; --pd-wall-top: #e8ecea; --pd-wall-bot: #f2f4f3; --pd-floor: #dfe4e2; --pd-floor-line: #bec7c3; --pd-string: #3b4442; --pd-angle: #9e6208;
   display: block; min-height: 0; margin: 12px 0; padding: 0; overflow: clip;
   border: 1px solid var(--line); border-radius: var(--radius);
-  background: linear-gradient(180deg, var(--pd-wall-top), var(--pd-wall-bot)) !important;
+  background: linear-gradient(180deg, var(--pd-wall-top), var(--pd-wall-bot));
 }
 body[data-theme='dark'] .pendulum-visual.physics-stage {
   --scene-halo: #1d2221; --pd-wall-top: #181d1c; --pd-wall-bot: #202625; --pd-floor: #151918; --pd-floor-line: #343d3a; --pd-string: #d3dad7; --pd-angle: #f0b36b;

@@ -47,8 +47,8 @@ const config = {
   ],
   graphHeading: 'Chuyển động khi có ma sát',
   explain: model => model.threshold
-    ? `Lực kéo ${model.parameters.force} N chưa vượt ngưỡng ma sát nghỉ ${Number(model.staticFrictionLimit.toFixed(2)).toLocaleString('vi-VN')} N. Ma sát cân bằng lực kéo nên vật đứng yên.`
-    : `Vật trượt; Fₘₛₜ = μₜN = ${Number(Math.abs(model.frictionForce).toFixed(2)).toLocaleString('vi-VN')} N, ngược chiều chuyển động. Giữ μₜ và N không đổi thì ma sát trượt không đổi khi tăng lực kéo. ΣF là tổng các lực, a = ΣF/m.`,
+    ? `Lực kéo ${model.parameters.force} N chưa vượt ngưỡng ma sát nghỉ ${Number(model.staticFrictionLimit.toFixed(2)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')} N. Ma sát cân bằng lực kéo nên vật đứng yên.`
+    : `Vật trượt; Fₘₛₜ = μₜN = ${Number(Math.abs(model.frictionForce).toFixed(2)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')} N, ngược chiều chuyển động. Giữ μₜ và N không đổi thì ma sát trượt không đổi khi tăng lực kéo. ΣF là tổng các lực, a = ΣF/m.`,
   assumptions: [
     'Mặt phẳng ngang, lực kéo song song mặt phẳng.',
     'Ma sát nghỉ tự điều chỉnh đến giới hạn μₙN; khi trượt dùng μₜN.',
@@ -98,7 +98,7 @@ export function mount(main, context) {
   progress.visit(config.id, config.title);
 
   main.innerHTML = `
-    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
     <div class="mechanics-layout physics-first-layout">
       <section class="mechanics-workbench">
         <div class="mechanics-viewport physics-first-panel">
@@ -140,7 +140,7 @@ export function mount(main, context) {
         <div class="control-heading"><h2>Thiết lập</h2></div>
         <div class="mechanics-parameters">${config.parameters.map(parameter => `<div class="mechanics-parameter"><label for="param-${parameter.key}">${parameter.label}</label><input id="param-${parameter.key}" type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${params[parameter.key]}" aria-label="${parameter.label}"><span data-param-value="${parameter.key}"></span></div>`).join('')}</div>
         <p id="model-note" class="mechanics-note"></p>
-        <details class="assumptions"><summary>Giả định vật lý</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
+        <details class="assumptions"><summary>Giả định vật lí</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
       </aside>
     </div>
     <section class="mechanics-graphs"><div class="section-heading"><div><h2>${config.graphHeading}</h2><p>Đồ thị được đồng bộ với thời gian trên mô phỏng.</p></div></div><div class="graphs-grid">${config.graphs.map(graph => `<article class="graph-card" id="graph-${graph.key}"></article>`).join('')}</div></section>
@@ -278,7 +278,7 @@ export function mount(main, context) {
     block.style.left = `${cx.toFixed(1)}px`;
     block.style.setProperty('--block-bottom', `${(stageH - restY).toFixed(1)}px`);
     block.style.transform = 'translateX(-50%)';
-    block.querySelector('.fr-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
+    block.querySelector('.fr-mass').textContent = `${params.mass.toLocaleString('vi-VN').replace(/\./g, '\u00a0')} kg`;
 
     // 1. Close-up surface slab (lower 45% of stage) with material-specific cheap SVG pattern texture.
     const patId = `fr-pat-${surfaceKind}`;
@@ -322,7 +322,7 @@ export function mount(main, context) {
     }));
     // Mass written directly on the block's built-in cream plaque.
     const plaqueY = restY - 28.1 * blockScale + 5;
-    apparatusParts.push(`<text class="fr-block-mass" x="${(cx - 17 * blockScale).toFixed(1)}" y="${plaqueY.toFixed(1)}" text-anchor="middle">${params.mass.toLocaleString('vi-VN')} kg</text>`);
+    apparatusParts.push(`<text class="fr-block-mass" x="${(cx - 17 * blockScale).toFixed(1)}" y="${plaqueY.toFixed(1)}" text-anchor="middle">${params.mass.toLocaleString('vi-VN').replace(/\./g, '\u00a0')} kg</text>`);
 
     // Dynamometer hooked to the block's brass ring, pulling along direction s.
     const hookX = cx + s * 67.5 * blockScale;

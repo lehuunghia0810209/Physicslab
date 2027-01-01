@@ -1,4 +1,6 @@
 /* Wave on a string — calm wide atelier rope bench (single clean layer). */
+.wave-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 340px); }
+@media (max-width: 900px) { .wave-layout { grid-template-columns: minmax(0, 1fr); } }
 .wave-viewport, .wave-parameters { min-width: 0; }
 .wave-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .wave-mode-status { font-size: 14px; font-weight: 500; color: var(--muted); }
@@ -106,7 +108,6 @@ body[data-theme='dark'] .wave-bench-rim { stroke: rgba(255, 255, 255, 0.14); }
 .wave-readouts > div[hidden], .wave-parameter[hidden], .wave-mode[hidden] { display: none; }
 .wave-viewport .timeline-label { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 13px; }
 .wave-viewport input[type=range] { width: 100%; min-height: 44px; }
-.wave-parameters { margin-top: 16px; }
 .wave-mode { display: grid; gap: 6px; font-weight: 500; margin-bottom: 10px; }
 .wave-mode select { min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-s); }
 .wave-parameter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; margin: 12px 0; }
@@ -125,5 +126,3 @@ body[data-theme='dark'] .wave-bench-rim { stroke: rgba(255, 255, 255, 0.14); }
   .wave-playback .speed-control { margin-left: 0; }
 }
 /* One frame: the long rope across the page, its parameters underneath. */
-.wave-viewport { border: 1px solid var(--line-strong); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; background: var(--surface); padding: 14px 18px 16px; margin: 0; }
-.wave-parameters { border: 1px solid var(--line-strong); border-radius: 0 0 var(--radius) var(--radius); background: var(--surface); margin: 0; }

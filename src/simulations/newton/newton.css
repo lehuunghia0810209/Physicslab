@@ -18,7 +18,7 @@
   overflow: hidden;
   isolation: isolate;
   touch-action: pan-y;
-  background: linear-gradient(180deg, var(--nw-wall-top) 0%, var(--nw-wall-bot) 100%) !important;
+  background: linear-gradient(180deg, var(--nw-wall-top) 0%, var(--nw-wall-bot) 100%);
   color: var(--scene-ink);
   border-color: var(--line);
 }
@@ -64,7 +64,7 @@ body[data-theme='dark'] #newton-stage.newton-scene.physics-stage {
 .newton-svg .nw-mu-label { font-size: 12.5px; fill: var(--scene-muted); stroke: var(--scene-bench-halo); stroke-width: 3px; }
 
 /* Cart interaction & flank mass label */
-.newton-block { cursor: ew-resize; touch-action: none; transition: none !important; outline: none; }
+.newton-block { cursor: ew-resize; touch-action: none; transition: none; outline: none; }
 .nw-hit { fill: transparent; stroke: none; }
 .nw-front { pointer-events: all; }
 .newton-svg .nw-mass { font-size: 15px; font-weight: 600; fill: #f4f2ea; stroke: none; font-variant-numeric: tabular-nums; pointer-events: none; }

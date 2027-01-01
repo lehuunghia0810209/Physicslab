@@ -104,7 +104,7 @@ const config = {
     { key: 'velocity', label: 'Vận tốc · v–t', unit: 'm/s', role: 'blue' }
   ],
   graphHeading: 'Đồ thị dao động điều hòa',
-  explain: model => `ω = √(k/m) = ${Number(model.angularFrequency.toFixed(2)).toLocaleString('vi-VN')} rad/s; chu kỳ T = ${Number(model.period.toFixed(2)).toLocaleString('vi-VN')} s. Cơ năng không đổi khi bỏ qua ma sát.`,
+  explain: model => `ω = √(k/m) = ${Number(model.angularFrequency.toFixed(2)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')} rad/s; chu kì T = ${Number(model.period.toFixed(2)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')} s. Cơ năng không đổi khi bỏ qua ma sát.`,
   assumptions: [
     'Lò xo tuân theo định luật Hooke trong miền đàn hồi.',
     'Dao động không tắt dần; bỏ qua ma sát và lực cản.',
@@ -129,13 +129,13 @@ export function mount(main, context) {
   progress.visit(config.id, config.title);
 
   main.innerHTML = `
-    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
     <div class="mechanics-layout physics-first-layout">
       <section class="mechanics-workbench">
         <div class="mechanics-viewport physics-first-panel">
           <div class="mechanics-viewport-top"><strong id="mechanics-time">t = 0 s</strong></div>
           <div class="mechanics-scene mechanics-scene--oscillation physics-stage" tabindex="0" role="group" aria-label="${config.sceneLabel}. Chạm vùng trống để tua thời gian, dùng phím trái phải hoặc thước thời gian bên dưới.">
-            <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">Chu kỳ T = 1,57 s</span><span id="stage-right-status">x = 0,50 m</span></div>
+            <div class="mechanics-stage-hud" aria-hidden="true"><span id="stage-left-status">Chu kì T = 1,57 s</span><span id="stage-right-status">x = 0,50 m</span></div>
             <svg class="scene-env-svg" id="oscillation-env-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="osc-rod-grad" x1="0" y1="0" x2="0" y2="1">
@@ -254,7 +254,7 @@ export function mount(main, context) {
         <div class="control-heading"><h2>Thiết lập</h2></div>
         <div class="mechanics-parameters">${config.parameters.map(parameter => `<div class="mechanics-parameter"><label for="param-${parameter.key}">${parameter.label}</label><input id="param-${parameter.key}" type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${params[parameter.key]}" aria-label="${parameter.label}"><span data-param-value="${parameter.key}"></span></div>`).join('')}</div>
         <p id="model-note" class="mechanics-note"></p>
-        <details class="assumptions"><summary>Giả định vật lý</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
+        <details class="assumptions"><summary>Giả định vật lí</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
       </aside>
     </div>
     <section class="mechanics-graphs"><div class="section-heading"><div><h2>${config.graphHeading}</h2><p>Đồ thị được đồng bộ với thời gian trên mô phỏng.</p></div></div><div class="graphs-grid">${config.graphs.map(graph => `<article class="graph-card" id="graph-${graph.key}"></article>`).join('')}</div></section>
@@ -760,7 +760,7 @@ export function mount(main, context) {
       const value = state[element.dataset.readout];
       setText(element, Number.isFinite(value) ? format(value) : '—');
     });
-    setText(leftStatusEl, `Chu kỳ T = ${format(model.period)} s`);
+    setText(leftStatusEl, `Chu kì T = ${format(model.period)} s`);
     setText(rightStatusEl, `x = ${format(state.position)} m`);
     const energy = computeOscillatorEnergyBars(model, state);
     energyOneEl.value = 100 * energy.keRatio;

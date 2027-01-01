@@ -28,4 +28,4 @@ export function clockRate(id,setup,base=.75){
   :id==='electromagnetic-induction'||id==='wave-interference'?1/setup.frequency:Infinity;
  return Math.min(base,period);
 }
-export const slowMotionNote=rate=>rate<.7?`Đang chạy chậm ${(1/rate).toLocaleString('vi-VN',{maximumSignificantDigits:2})} lần`:'Đang chạy';
+export const slowMotionNote=rate=>rate<.7?`Đang chạy chậm ${(1/rate).toLocaleString('vi-VN',{maximumSignificantDigits:2}).replace(/\./g, '\u00a0')} lần`:'Đang chạy';

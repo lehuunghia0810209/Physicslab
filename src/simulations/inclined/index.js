@@ -61,7 +61,7 @@ export function mount(main, context) {
   const abort = new AbortController();
   progress.visit(id, 'Khám phá mặt phẳng nghiêng');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp 10</p><h1>Mặt phẳng nghiêng</h1><p>Kéo mép bục để đổi góc dốc, đặt thùng gỗ ở vị trí muốn thả rồi quan sát phân tích trọng lực.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp 10</p><h1>Mặt phẳng nghiêng</h1><p>Kéo mép bục để đổi góc dốc, đặt thùng gỗ ở vị trí muốn thả rồi quan sát phân tích trọng lực.</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
   <div class="simulation-layout physics-first-layout"><section class="simulation-workbench"><div class="viewport-panel physics-first-panel"><div class="viewport-top"><strong id="inclined-clock">t = 0 s</strong></div>
   <div class="inclined-visual physics-stage physics-first-inclined-stage" id="plane-visual">
     <svg id="inclined-scene" viewBox="0 0 ${INCLINED_VIEW.width} ${INCLINED_VIEW.height}" role="group" aria-label="Mặt phẳng nghiêng, kéo tay nắm ở đầu dốc để thay đổi góc và dùng nút Chạy để vật trượt">
@@ -180,7 +180,7 @@ export function mount(main, context) {
 
     // Crate sprite & mass text in the arrow-free uphill-top corner.
     main.querySelector('#inclined-moving-block').setAttribute('transform', `translate(${block.x.toFixed(1)} ${block.y.toFixed(1)}) rotate(${-params.angle})`);
-    main.querySelector('#inclined-block-mass').textContent = `${params.mass.toLocaleString('vi-VN')} kg`;
+    main.querySelector('#inclined-block-mass').textContent = `${params.mass.toLocaleString('vi-VN').replace(/\./g, '\u00a0')} kg`;
 
     // Calm handles on the dock lip (angle) and crate top (release position).
     grip.setAttribute('transform', `translate(${gripPt.x.toFixed(1)} ${gripPt.y.toFixed(1)})`);

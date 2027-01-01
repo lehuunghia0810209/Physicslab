@@ -112,7 +112,7 @@ export function mount(main, context) {
   const abort = new AbortController();
   progress.visit(id, 'Khám phá ảnh qua thấu kính hội tụ');
 
-  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Quang học · Lớp 11</p><h1>Thấu kính hội tụ</h1><p>Dựng ba tia sáng đặc biệt trên bản vẽ quang học, kéo vật, tiêu điểm hoặc màn hứng để xác định vị trí và tính chất ảnh.</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+  main.innerHTML = `<div class="page-heading"><div><p class="eyebrow">Quang học · Lớp 11</p><h1>Thấu kính hội tụ</h1><p>Dựng ba tia sáng đặc biệt trên bản vẽ quang học, kéo vật, tiêu điểm hoặc màn hứng để xác định vị trí và tính chất ảnh.</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
   <div class="optics-layout optics-direct-layout"><section class="panel optics-workbench optics-direct-workbench"><div class="optics-topline"><strong id="optics-focus-state" role="status">Đang dựng ảnh</strong></div>
   <div class="optics-quick-actions"><button class="button secondary" type="button" data-optics-preset="real">Ảnh thật</button><button class="button secondary" type="button" data-optics-preset="virtual">Ảnh ảo</button><button class="button secondary" type="button" data-optics-preset="infinity">Vật tại F</button><button class="button secondary" type="button" id="optics-align">Đưa màn vào nét</button><button class="button secondary" type="button" id="optics-fit">Vừa khung</button><label class="optics-ray-toggle"><input type="checkbox" id="optics-show-rays" checked aria-label="Hiện các tia sáng"> Hiện tia sáng</label></div>
   <svg id="optics-scene" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="Bản vẽ dựng ảnh qua thấu kính hội tụ: kéo vật sáng, tiêu điểm và màn hứng; phím mũi tên để dịch chuyển" tabindex="0">
@@ -238,7 +238,7 @@ export function mount(main, context) {
       axisTicks.push(`<line x1="${x}" x2="${x}" y1="${AXIS_Y}" y2="${AXIS_Y + (major ? 6 : 3.5)}" class="optics-axis-tick"/>`);
       rulerParts.push(`<line x1="${x}" x2="${x}" y1="${RULE_Y}" y2="${RULE_Y + (major ? 8 : 4)}"/>`);
       if (major && Number(x) < 680) {
-        rulerParts.push(`<text x="${x}" y="${RULE_Y + 21}" text-anchor="middle">${(Math.round(Math.abs(i * step) * 1000) / 10).toLocaleString('vi-VN')}</text>`);
+        rulerParts.push(`<text x="${x}" y="${RULE_Y + 21}" text-anchor="middle">${(Math.round(Math.abs(i * step) * 1000) / 10).toLocaleString('vi-VN').replace(/\./g, '\u00a0')}</text>`);
       }
     }
     rulerParts.push(`<text x="702" y="${RULE_Y + 21}" text-anchor="end" class="optics-ruler-unit">cm</text>`);

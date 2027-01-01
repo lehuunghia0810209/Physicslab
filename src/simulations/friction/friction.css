@@ -23,11 +23,11 @@
   --vec-normal: #0b5c50;
   --vec-net: #8a4b0c;
   --vec-accel: #9c1463;
-  min-height: clamp(410px, 46vw, 465px) !important;
+  min-height: clamp(410px, 46vw, 465px);
   position: relative;
   overflow: hidden;
   touch-action: pan-y;
-  background: linear-gradient(180deg, var(--fr-wall-top) 0%, var(--fr-wall-bot) 58%) !important;
+  background: linear-gradient(180deg, var(--fr-wall-top) 0%, var(--fr-wall-bot) 58%);
   color: var(--scene-ink);
   border-color: var(--line);
 }
@@ -117,14 +117,14 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction[data-surface=
 .mechanics-scene--friction .motion-floor { display: none; }
 .mechanics-scene.mechanics-scene--friction .motion-block {
   position: absolute;
-  bottom: var(--block-bottom, 185px) !important;
+  bottom: var(--block-bottom, 185px);
   padding: 0;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   outline-offset: 2px;
   cursor: grab;
-  transition: none !important;
+  transition: none;
 }
 .mechanics-scene.mechanics-scene--friction .motion-block:active { cursor: grabbing; }
 .mechanics-scene.mechanics-scene--friction .motion-block:focus-visible { outline: 2.5px dashed var(--focus); }
@@ -132,16 +132,16 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction[data-surface=
 /* Calm ring handle seated on the dynamometer's pull ring (44x44 hit target) */
 .mechanics-scene.mechanics-scene--friction .force-arrow {
   position: absolute;
-  top: var(--ring-y, 190px) !important;
-  left: var(--ring-x, 520px) !important;
-  width: 44px !important;
-  height: 44px !important;
+  top: var(--ring-y, 190px);
+  left: var(--ring-x, 520px);
+  width: 44px;
+  height: 44px;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   cursor: ew-resize;
   touch-action: none;
   z-index: 5;
@@ -242,7 +242,7 @@ body[data-theme='dark'] .mechanics-scene.mechanics-scene--friction[data-surface=
 .teacher-hide-vectors .friction-svg #fr-vectors-layer { display: none; }
 
 @media (max-width: 620px) {
-  .mechanics-scene.mechanics-scene--friction { min-height: 430px !important; }
+  .mechanics-scene.mechanics-scene--friction { min-height: 430px; }
   .friction-svg .fr-block-mass { font-size: 12px; }
   .friction-svg .fr-label { font-size: 12.5px; }
   .friction-svg .fr-notch-label, .friction-svg .fr-scale-ptr-label, .friction-svg .fr-slab-caption { font-size: 11.5px; }

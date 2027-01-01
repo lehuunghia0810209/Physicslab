@@ -157,7 +157,9 @@ export class Labels {
     item.node.className = `field-label ${kind}`; item.node.hidden = false; item.at = at; item.shift = shift;
   }
   drop(prefix, keep = new Set()) { for (const [id, item] of this.items) if (id.startsWith(prefix) && !keep.has(id)) { item.node.remove(); this.items.delete(id); } }
-  render(camera, width, height) {
+  /** @param {{x:number,y:number,w:number,h:number}[]} [clear] places (by their centres) that stay free (soft: a label may start from inside); a bench passes them, and a label whose subject left the picture then goes too. */
+  render(camera, width, height, clear) {
+    if (clear) return this.arrange(camera, width, height, clear);
     const taken = [];
     for (const item of this.items.values()) {
       if (item.node.hidden) continue;
@@ -169,5 +171,28 @@ export class Labels {
       taken.push({ x, y, w, h });
       item.node.style.visibility = ''; item.node.style.transform = `translate(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px)`;
     }
+  }
+  /** Each label takes the freest place beside its subject and keeps its side while that side stays as good, so nothing hops while the bench moves. */
+  arrange(camera, width, height, clear) {
+    const taken = [...clear], hit = (x, y, w, h) => taken.reduce((sum, t) => sum + Math.max(0, (w + t.w) / 2 - Math.abs(x - t.x)) * Math.max(0, (h + t.h) / 2 - Math.abs(y - t.y)), 0);
+    for (const item of this.items.values()) {
+      if (item.node.hidden) continue;
+      const p = this.point.set(...item.at).project(camera), ax = (p.x + 1) / 2 * width, ay = (1 - p.y) / 2 * height;
+      const covered = clear.some(t => !t.soft && Math.abs(ax - t.x) < t.w / 2 && Math.abs(ay - t.y) < t.h / 2);
+      if (p.z > 1 || covered || ax < -6 || ax > width + 6 || ay < -6 || ay > height + 6) { item.node.style.visibility = 'hidden'; continue; }
+      item.size ??= [item.node.offsetWidth || 20, item.node.offsetHeight || 20];
+      const [w, h] = item.size, [dx, dy] = item.shift, side = w / 2 + 12, rise = Math.max(18, h / 2 + 8);
+      const spots = [[dx, dy], [dx, -dy || rise], [side, 0], [-side, 0], [side, -rise], [-side, -rise], [side, rise], [-side, rise], [0, -rise * 2], [0, rise * 2], [side, -rise * 2], [-side, -rise * 2], [side, rise * 2], [-side, rise * 2]];
+      let best = null;
+      spots.forEach(([sx, sy], i) => {
+        const x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, ax + sx)), y = Math.max(h / 2 + 4, Math.min(height - h / 2 - 4, ay + sy));
+        const on = hit(x, y, w, h), cost = on * 4 + (i ? 30 + i : 0) + Math.hypot(x - ax - sx, y - ay - sy) - (item.spot === i ? 40 : 0);
+        if (!best || cost < best.cost) best = { cost, on, x, y, i };
+      });
+      item.spot = best.i; if (best.on > 24) { item.node.style.visibility = 'hidden'; continue; }   // no free place: two words on one spot tell nothing
+      taken.push({ x: best.x, y: best.y, w, h });
+      item.node.style.visibility = ''; item.node.style.transform = `translate(${(best.x - w / 2).toFixed(1)}px, ${(best.y - h / 2).toFixed(1)}px)`;
+    }
+    return taken;
   }
 }

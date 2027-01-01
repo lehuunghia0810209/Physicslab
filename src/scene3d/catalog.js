@@ -18,7 +18,7 @@ const rope = E(async () => (await import('./scenes/rope.js')).rope, VESSEL, 'Ph�
 const speed = E(rope.scene, VESSEL, 'Phát sóng, đọc đồng hồ khi sóng tới đầu dò, rồi dời đầu dò và đo lại.', ['distance', 'speed', 'frequency']);
 const ripple = E(async () => (await import('./scenes/ripple.js')).ripple, VESSEL, 'Cho nguồn S₂ lệch pha và xem các vân giao thoa dịch đi.', ['phaseDifference', 'wavelength', 'frequency'], { start: true });
 const lens = E(async () => (await optics()).lens, ['scene3d/optics.glb'], 'Kéo màn để tìm ảnh rõ nét.', ['objectDistance', 'focalLength', 'objectHeight']);
-const gas = E(async () => (await import('./scenes/gas.js')).gas, VESSEL, 'Đẩy pít-tông vào và nhìn kim áp kế.', ['amount', 'initialTemperature']);
+const gas = E(async () => (await import('./scenes/gas.js')).gas, VESSEL, 'Đẩy piston vào và nhìn kim áp kế.', ['amount', 'initialTemperature']);
 const lorentz = E(async () => (await import('./scenes/electro.js')).lorentz, ['field/field-kit.glb'], 'Cho hạt bay, rồi tăng từ trường và xem vòng tròn nhỏ lại.', ['magneticField', 'speed', 'mass', 'pitchAngle'], { field: 'circle' });
 const induction = E(async () => (await import('./scenes/electro.js')).induction, ['field/field-kit.glb', 'scene3d/electro.glb'], 'Quay nam châm nhanh hơn và xem kim điện kế lệch nhiều hơn.', ['frequency', 'turns', 'magneticField'], { field: 'magnet' });
 const buoyancy = E(async () => (await import('./scenes/buoyancy.js')).buoyancy, [...VESSEL, ...MECH], 'Nhúng vật xuống sâu dần và nhìn lực kế.', ['depth', 'volume']);

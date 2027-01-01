@@ -32,7 +32,7 @@ function toolbox(room, tone) {
         for (let i = Math.ceil((from - zero) / fine - 1e-6); i * fine + zero <= to + 1e-9; i++) {
           const value = i * fine, x = px(place(value + zero)), major = Math.abs(value / step - Math.round(value / step)) < 1e-6; if (x < 4 || x > canvas.width - 4) continue;
           c.fillRect(x - (major ? 2.5 : 1.5), 0, major ? 5 : 3, h * (major ? 0.26 : 0.16));
-          if (major) { const last = value + step + zero > to + 1e-9, text = Number(value.toFixed(6)).toLocaleString('vi-VN') + (last ? ` ${unit}` : ''), w = c.measureText(text).width / 2; c.fillText(text, Math.max(w + 6, Math.min(canvas.width - w - 6, x)), h * 0.9); }
+          if (major) { const last = value + step + zero > to + 1e-9, text = Number(value.toFixed(6)).toLocaleString('vi-VN').replace(/\./g, '\u00a0') + (last ? ` ${unit}` : ''), w = c.measureText(text).width / 2; c.fillText(text, Math.max(w + 6, Math.min(canvas.width - w - 6, x)), h * 0.9); }
         }
         map.needsUpdate = true;
       } };
@@ -68,7 +68,7 @@ export async function createStage(container, entry, source, { onLost, onTier, on
   const layer = document.createElement('div'); layer.className = 'field-labels'; layer.setAttribute('aria-hidden', 'true'); container.append(layer);
   const tone = {}; for (const key of ['force', 'friction', 'velocity', 'field', 'primary', 'ink', 'muted', 'ghost', 'ray', 'needle', 'positive', 'negative', 'amber']) tone[key] = new THREE.Color();
   const labels = new Labels(layer), ring = kind => { const node = document.createElement('i'); node.className = `field-ring ${kind}`; node.hidden = true; node.innerHTML = '<b></b>'; layer.append(node); return node; }, hoverRing = ring('is-hover'), cueRing = ring('is-cue'); cueRing.firstChild.textContent = 'Kéo';
-  let scene = null, shown = null, hover = null, grab = null, active = null, touched = false, disposed = false, dark = false, quiet = false, seen = '';
+  let covered = [], scene = null, shown = null, hover = null, grab = null, active = null, touched = false, disposed = false, dark = false, quiet = false, seen = '';
   const make = await entry.scene();
   const room = await createRoom(container, { kits: entry.kits, onLost, onFrame });
   if (!container.isConnected) { room.dispose(); return null; }
@@ -96,17 +96,28 @@ export async function createStage(container, entry, source, { onLost, onTier, on
     shown = now; scene.update(now); room.shade(); return true;
   }
   room.drawing = () => scene?.face?.(camera);
-  room.drawn = () => { if (!scene || !shown) return; scene.label?.((id, at, html, kind, shift) => labels.set(id, quiet ? null : at, html, kind, shift)); rings(); labels.render(camera, container.clientWidth, container.clientHeight); };
+  room.drawn = () => { if (!scene || !shown) return; scene.label?.((id, at, html, kind, shift) => labels.set(id, quiet ? null : at, html, kind, shift)); const ring = !touched && !quiet && handles().find(h => h.cue), at = ring && screen(ring.at); rings(labels.render(camera, container.clientWidth, container.clientHeight, at ? [...covered, { x: at[0], y: at[1], w: 48, h: 48, soft: true }] : covered)); };
 
   /* ── Direct manipulation: every handle slides along a line or over a plane ── */
   const ray = new THREE.Raycaster(), pointer = new THREE.Vector2(), point = new THREE.Vector3(), v = p => new THREE.Vector3(...p);
   const screen = at => { point.set(...at).project(camera); return [(point.x + 1) / 2 * container.clientWidth, (1 - point.y) / 2 * container.clientHeight, point.z]; };
   const handles = () => scene && shown ? scene.handles() : [];
-  function rings() {
+  function rings(taken) {
     const all = handles(), hot = grab ? all.find(h => h.id === grab.id) : all.find(h => h.id === hover), cue = !touched && !quiet && all.find(h => h.cue) || null;
-    const pin = (node, h) => { node.hidden = !h; if (h) { const [x, y, z] = screen(h.at); node.hidden = z > 1; node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; } };
+    const pin = (node, h) => { node.hidden = !h; if (h) { const [x, y, z] = screen(h.at); node.hidden = z > 1 || x < 0 || y < 0 || x > container.clientWidth || y > container.clientHeight || node === cueRing && covered.some(t => Math.abs(x - t.x) < t.w / 2 && Math.abs(y - t.y) < t.h / 2); node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; } };
     pin(hoverRing, hot); pin(cueRing, cue && cue !== hot ? cue : null); hoverRing.classList.toggle('is-held', !!grab);
     if (hot && hoverRing.firstChild.innerHTML !== hot.name) hoverRing.firstChild.innerHTML = hot.name;
+    for (const [node, h] of [[hoverRing, hot], [cueRing, cue]]) if (!node.hidden && h) tag(node, screen(h.at), taken);
+  }
+  /** The word beside a ring stands where it covers the least. */
+  function tag(node, [x, y], taken) {
+    const chip = node.firstChild, w = chip.offsetWidth, h = chip.offsetHeight; let best = null;
+    for (const [cx, cy] of [[-26 - w / 2, -26], [26 + w / 2, -26], [-26 - w / 2, 26], [26 + w / 2, 26], [0, -30 - h / 2], [0, 30 + h / 2], [-32 - w / 2, 0], [32 + w / 2, 0]]) {
+      const px = x + cx, py = y + cy, off = Math.max(0, w / 2 + 2 - px, px + w / 2 + 2 - container.clientWidth, h / 2 + 2 - py, py + h / 2 + 2 - container.clientHeight) * 200;
+      const cost = off + taken.reduce((sum, t) => sum + Math.max(0, (w + t.w) / 2 - Math.abs(px - t.x)) * Math.max(0, (h + t.h) / 2 - Math.abs(py - t.y)), 0);
+      if (!best || cost < best.cost - 1) best = { cost, cx, cy };
+    }
+    chip.style.transform = `translate(${(best.cx - w / 2).toFixed(0)}px, ${(best.cy - h / 2).toFixed(0)}px)`;
   }
   function nearest(event) {
     const box = canvas.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top; let best = null, least = Infinity;
@@ -151,6 +162,12 @@ export async function createStage(container, entry, source, { onLost, onTier, on
 
   const watch = new MutationObserver(theme); watch.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
   const sized = new ResizeObserver(() => { if (seen) look(seen, true); }); sized.observe(container);
+  // The readings and the situation buttons lie over the picture: labels keep clear of them.
+  function cover() {
+    const box = container.getBoundingClientRect();
+    covered = [...container.parentElement.querySelectorAll('.s3-read, .s3-picks button')].map(n => n.getBoundingClientRect()).filter(r => r.width && r.top < box.bottom && r.bottom > box.top).map(r => ({ x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, w: r.width, h: r.height })); room.invalidate();
+  }
+  const covers = new ResizeObserver(cover); for (const node of [container, ...container.parentElement.querySelectorAll('.s3-read, .s3-picks')]) covers.observe(node);
   document.fonts?.ready.then(() => { if (!disposed) { scene.fonts?.(); shown = null; room.invalidate(); } });
   return {
     room, scene, look, zoom, touch, screen, handles, QUALITY,
@@ -159,6 +176,6 @@ export async function createStage(container, entry, source, { onLost, onTier, on
     full(on) { controls.enableZoom = on; canvas.style.touchAction = on ? 'none' : 'pan-y'; },
     quiet(on) { quiet = on; room.invalidate(); },
     refresh() { shown = null; room.invalidate(); },
-    dispose() { if (disposed) return; disposed = true; container.removeEventListener('pointerdown', down, true); container.removeEventListener('pointermove', move, true); watch.disconnect(); sized.disconnect(); scene.dispose?.(); room.dispose(); layer.remove(); }
+    dispose() { if (disposed) return; disposed = true; container.removeEventListener('pointerdown', down, true); container.removeEventListener('pointermove', move, true); watch.disconnect(); sized.disconnect(); covers.disconnect(); scene.dispose?.(); room.dispose(); layer.remove(); }
   };
 }

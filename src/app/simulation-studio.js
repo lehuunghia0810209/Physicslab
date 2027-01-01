@@ -1,5 +1,4 @@
 import { EXPLORATION_MISSIONS, applyExplorationPreset } from '../data/exploration-missions.js';
-import { guideForSimulation } from '../data/experiment-guides.js';
 import '../styles/exploration-studio.css';
 import '../styles/sim-compact.css';
 import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
@@ -26,31 +25,14 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
   event.preventDefault();const min=Number(s.min||0),max=Number(s.max||100);
   s.value=String(Math.min(max,Math.max(min,Number(s.value)+size*(max-min))));s.dispatchEvent(new Event('input',{bubbles:true}));
  },{signal:abort.signal});
- const hints={
-  'projectile-motion':'Kéo đầu vectơ hướng phóng để thay đổi góc và tốc độ; quan sát quỹ đạo ngay.',
-  'newton':'Kéo mũi tên lực. Khi chạy, so sánh hướng gia tốc và hướng lực tổng hợp.',
-  'inclined-plane':'Kéo để thay đổi độ nghiêng; theo dõi lực và vị trí của vật.',
-  'friction':'Kéo lực để tìm thời điểm vật bắt đầu trượt.',
-  'work-energy':'Kéo vật trên đường để chọn quãng đường thí nghiệm; chạy để quan sát công và động năng.',
-  'momentum-collision':'Kéo từng xe để thay vận tốc đầu, rồi quan sát trước và sau va chạm.',
-  'spring-oscillation':'Kéo vật và quan sát li độ thay đổi theo thời gian.',
-  'simple-pendulum':'Kéo quả nặng rồi thả; so chu kì đo được với công thức góc nhỏ.',
-  'wave-on-string':'Kéo dây lên xuống; quan sát nút, bụng và bước sóng.',
-  'electric-circuits':'Chọn linh kiện, kéo lên bàn và nối hai đầu tròn để tự tạo mạch điện.',
-  'electric-field':'Di chuyển điện tích và đầu dò trên mặt phẳng.',
-  'magnetic-field':'Thay đổi hướng vận tốc để quan sát lực Lorentz.',
-  lens:'Kéo vật lại gần hoặc ra xa thấu kính, quan sát ảnh.',
-  'ideal-gas':'Kéo piston để thay đổi thể tích; theo dõi va chạm của phân tử.'
- };
- const guide=guideForSimulation(id);
  const bar=document.createElement('section');
  bar.className='simulation-studio-bar';bar.setAttribute('aria-label','Điều khiển bàn mô phỏng');
- bar.innerHTML=`<div class="simulation-studio-caption"><p>${hints[id]||guide?.[0]||'Thử thay đổi một đại lượng và quan sát hiện tượng.'}</p></div><div class="simulation-studio-actions">${returnHash?`<a class="button secondary" data-return-lesson href="${returnHash}">Quay lại bài học</a>`:''}<button type="button" class="button ghost" data-studio-graphs>Xem đồ thị</button><button type="button" class="button ghost" data-studio-help>Các bước khám phá</button></div>`;
+ bar.innerHTML=`<div class="simulation-studio-actions">${returnHash?`<a class="button secondary" data-return-lesson href="${returnHash}">Quay lại bài học</a>`:''}<button type="button" class="button ghost" data-studio-graphs>Xem đồ thị</button></div>`;
  const mission=EXPLORATION_MISSIONS[id];
  if(mission){
    const missionSection=document.createElement('section');
    missionSection.className='studio-discovery';
-   missionSection.setAttribute('aria-label','Thử thách khám phá vật lý');
+   missionSection.setAttribute('aria-label','Thử thách khám phá vật lí');
    missionSection.innerHTML=`<h2>Thử một tình huống</h2><div class="studio-presets" role="group" aria-label="Tình huống thí nghiệm">${mission.presets.map(([label],i)=>`<button class="studio-preset" type="button" data-scenario="${i}" aria-pressed="false">${label}</button>`).join('')}</div><details class="studio-prediction"><summary><span>Dự đoán trước khi thử</span> <b class="studio-question">${mission.question}</b></summary><div class="studio-choices" role="group" aria-label="Chọn dự đoán">${mission.choices.map((answer,i)=>`<button type="button" data-answer="${i}">${answer}</button>`).join('')}</div><p class="studio-feedback" role="status" aria-live="polite">Hãy chọn dự đoán, rồi kiểm chứng trên mô phỏng.</p></details>${mission.labLink?'<a href="#/lab" class="studio-lab-link">Sang phòng thí nghiệm để lắp mạch tự do</a>':''}`;
    bar.append(missionSection);
    missionSection.addEventListener('click',event=>{
@@ -198,10 +180,6 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
   const target=main.querySelector('.graphs-section,.mechanics-graphs,.wave-graphs,.gas-graph,.em-graph,.optics-graph,.generic-lab-graph,.graphs-grid,.graph-card');
   if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
   else bar.querySelector('[data-studio-graphs]').textContent='Mô phỏng này chưa có đồ thị riêng';
- },{signal:abort.signal});
- bar.querySelector('[data-studio-help]').addEventListener('click',()=>{
-  const help=main.querySelector('.experiment-guide');
-  if(help){help.open=!help.open;help.scrollIntoView({behavior:'smooth',block:'start'});}
  },{signal:abort.signal});
  const stage3d=offerStage({id:`simulation/${id}`,flat:main.querySelector(id==='electric-circuits'?'.cwb-layout':'.physics-stage')||main.querySelector('.phone-stage'),source:simulationSource(main,context)});
  const escape=event=>{if(event.key==='Escape'&&main.classList.contains('sim-studio-focus'))focus(false);};

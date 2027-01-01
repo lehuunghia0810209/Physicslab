@@ -9,7 +9,7 @@ export const FONT_UI = "'Archivo', 'Segoe UI', sans-serif";
 export const FONT_SCI = "'STIX Two Text', Cambria, serif";
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const vi = (v, digits = 2) => Number.isFinite(v)
-  ? v.toLocaleString('vi-VN', { maximumFractionDigits: digits }).replace(/^-0$/, '0').replace('-', '−')
+  ? v.toLocaleString('vi-VN', { maximumFractionDigits: digits }).replace(/\./g, '\u00a0').replace(/^-0$/, '0').replace('-', '−')
   : '—';
 
 /** Atelier tokens (src/styles/tokens.css): neutral enamel wall, hairline ink, consistent vector colours. */

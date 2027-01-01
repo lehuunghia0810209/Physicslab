@@ -20,8 +20,8 @@ const guided={
 const science={
   'inclined-plane':'Máng dài 4 m, xe thả không vận tốc đầu, lực ma sát Coulomb có cùng hệ số trong mô hình. Trượt khi mg sinα > μmg cosα; khi xe đến chân dốc nó dừng tại chặn cuối. Vectơ lực vẽ theo quy ước minh họa. Sổ đo ghi gia tốc lí thuyết theo góc và độ chia dụng cụ, không giả số đo thực nghiệm ngẫu nhiên.',
   'thin-lens':'Mô hình thấu kính mỏng, gần trục; 1/f = 1/d + 1/d′. Ảnh thật có thể hứng trên màn, ảnh ảo không. Tia và độ cao biểu tượng được tăng kích thước để dễ nhìn; khoảng cách đo bằng mô hình SI. Khi d = f, ảnh ở vô cực và không thể ghi một phép đo hữu hạn.',
-  'wave-speed':'Dây 1D lý tưởng, không tán sắc: tốc độ truyền v do dây quy định, đổi tần số nguồn thì bước sóng λ = v/f đổi theo còn v giữ nguyên. Xung và sóng tuần hoàn được phát từ đầu trái; đầu phải có điều kiện phản xạ cố định hoặc tự do. Sóng không tính ma sát, âm thanh, hay lực căng dây độc lập. Sổ đo ghi d/v theo khoảng cách đầu dò và độ chia thiết bị.',
-  'wave-interference':'Hai nguồn đồng bộ cùng biên độ, tần số và bước sóng; sóng tổng là tổng li độ tức thời của từng nguồn. Số đọc tại đầu dò là tức thời theo mô hình lý tưởng. Sổ đo có quy ước đo tại thời điểm tham chiếu của thí nghiệm, không phải vị trí đầu dò trên ảnh.'
+  'wave-speed':'Dây 1D lí tưởng, không tán sắc: tốc độ truyền v do dây quy định, đổi tần số nguồn thì bước sóng λ = v/f đổi theo còn v giữ nguyên. Xung và sóng tuần hoàn được phát từ đầu trái; đầu phải có điều kiện phản xạ cố định hoặc tự do. Sóng không tính ma sát, âm thanh, hay lực căng dây độc lập. Sổ đo ghi d/v theo khoảng cách đầu dò và độ chia thiết bị.',
+  'wave-interference':'Hai nguồn đồng bộ cùng biên độ, tần số và bước sóng; sóng tổng là tổng li độ tức thời của từng nguồn. Số đọc tại đầu dò là tức thời theo mô hình lí tưởng. Sổ đo có quy ước đo tại thời điểm tham chiếu của thí nghiệm, không phải vị trí đầu dò trên ảnh.'
 };
 const isWave=id=>id.startsWith('wave-');
 function options(id){
@@ -54,7 +54,7 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  function info(text){$('[data-lab16-feedback]').textContent=text;}
  function status(text){$('[data-lab16-chip]').textContent=text;}
  function pointer(e){const b=canvas.getBoundingClientRect();return{x:(e.clientX-b.left)*960/b.width,y:(e.clientY-b.top)*540/b.height};}
- function format(num){return Number(num).toLocaleString('vi-VN',{maximumFractionDigits:3});}
+ function format(num){return Number(num).toLocaleString('vi-VN',{maximumFractionDigits:3}).replace(/\./g, '\u00a0');}
  const rewind=createRewind();
  function render(){if(disposed)return; const shownTime=rewind.shown??time;const P=benchPalette(darkTheme());c.clearRect(0,0,W,H);
    try {result=id==='inclined-plane'?drawRampBench(c,P,{setup,time:shownTime,release,vectors})

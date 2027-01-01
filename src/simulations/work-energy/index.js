@@ -121,7 +121,7 @@ const config = {
     { key: 'kineticEnergy', label: 'Động năng · Wđ–t', unit: 'J', role: 'blue' }
   ],
   graphHeading: 'Công và biến đổi năng lượng',
-  explain: model => `A hợp lực = ΔWđ = ${Number(model.at(model.duration).energyChange.toFixed(2)).toLocaleString('vi-VN')} J. Lực song song chuyển dời bằng F cos α; công ma sát âm.`,
+  explain: model => `A hợp lực = ΔWđ = ${Number(model.at(model.duration).energyChange.toFixed(2)).toLocaleString('vi-VN').replace(/\./g, '\u00a0')} J. Lực song song chuyển dời bằng F cos α; công ma sát âm.`,
   assumptions: [
     'Lực kéo hợp với chuyển dời góc α không đổi.',
     'Mặt phẳng ngang, lực kéo hướng lên góc α; N = mg − F sinα và lực ma sát trượt có độ lớn μN.',
@@ -146,7 +146,7 @@ export function mount(main, context) {
   progress.visit(config.id, config.title);
 
   main.innerHTML = `
-    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Quay lại thư viện</a></div>
+    <div class="page-heading"><div><p class="eyebrow">Cơ học · Lớp ${config.grade}</p><h1>${config.title}</h1><p>${config.subtitle}</p></div><a class="button secondary" href="#/simulations">Thư viện mô phỏng</a></div>
     <div class="mechanics-layout physics-first-layout">
       <section class="mechanics-workbench">
         <div class="mechanics-viewport physics-first-panel">
@@ -235,7 +235,7 @@ export function mount(main, context) {
         <div class="control-heading"><h2>Thiết lập</h2></div>
         <div class="mechanics-parameters">${config.parameters.map(parameter => `<div class="mechanics-parameter"><label for="param-${parameter.key}">${parameter.label}</label><input id="param-${parameter.key}" type="range" min="${parameter.min}" max="${parameter.max}" step="${parameter.step}" value="${params[parameter.key]}" aria-label="${parameter.label}"><span data-param-value="${parameter.key}"></span></div>`).join('')}</div>
         <p id="model-note" class="mechanics-note"></p>
-        <details class="assumptions"><summary>Giả định vật lý</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
+        <details class="assumptions"><summary>Giả định vật lí</summary><ul>${config.assumptions.map(text => `<li>${text}</li>`).join('')}</ul></details>
       </aside>
     </div>
     <section class="mechanics-graphs"><div class="section-heading"><div><h2>${config.graphHeading}</h2><p>Đồ thị được đồng bộ với thời gian trên mô phỏng.</p></div></div><div class="graphs-grid">${config.graphs.map(graph => `<article class="graph-card" id="graph-${graph.key}"></article>`).join('')}</div></section>
@@ -445,13 +445,13 @@ export function mount(main, context) {
 
     const rulerY = floorY + 14;
     const ruler = computeWorkRulerTicks(track, stageW);
-    const maxChars = Math.max(2, ...ruler.ticks.map(t => t.major ? t.value.toLocaleString('vi-VN').length : 0));
+    const maxChars = Math.max(2, ...ruler.ticks.map(t => t.major ? t.value.toLocaleString('vi-VN').replace(/\./g, '\u00a0').length : 0));
     const labelEvery = rulerLabelEvery(track.pxPerMeter * ruler.step, maxChars);
     for (const tick of ruler.ticks) {
       const h = tick.major ? 8 : 4.5;
       ovParts.push(`<line class="wk-ruler-tick${tick.major ? '' : ' minor'}" x1="${tick.x.toFixed(1)}" x2="${tick.x.toFixed(1)}" y1="${rulerY}" y2="${rulerY + h}"/>`);
       if (tick.major && Math.round(tick.value / ruler.step) % labelEvery === 0) {
-        ovParts.push(`<text class="wk-ruler-text" x="${tick.x.toFixed(1)}" y="${rulerY + 20}" text-anchor="middle">${tick.value.toLocaleString('vi-VN')}</text>`);
+        ovParts.push(`<text class="wk-ruler-text" x="${tick.x.toFixed(1)}" y="${rulerY + 20}" text-anchor="middle">${tick.value.toLocaleString('vi-VN').replace(/\./g, '\u00a0')}</text>`);
       }
     }
     ovParts.push(`<text class="wk-ruler-text" x="${Math.min(stageW - 10, track.endX + 22).toFixed(1)}" y="${rulerY + 20}" text-anchor="end">m</text>`);
@@ -487,7 +487,7 @@ export function mount(main, context) {
     block.style.setProperty('--wk-by', `${floorY.toFixed(1)}px`);
     block.style.setProperty('--wk-bw', `${Math.max(56, Math.round(cartW)).toFixed(0)}px`);
     block.style.setProperty('--wk-bh', `${Math.max(52, Math.round(cartH)).toFixed(0)}px`);
-    setText(blockMassEl, `${params.mass.toLocaleString('vi-VN')} kg`);
+    setText(blockMassEl, `${params.mass.toLocaleString('vi-VN').replace(/\./g, '\u00a0')} kg`);
     setText(blockSpeedEl, `v = ${format(state.velocity)} m/s`);
 
     // Travelled highlight & equal-time strobe ticks along the lane surface.

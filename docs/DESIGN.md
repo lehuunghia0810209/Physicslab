@@ -19,6 +19,9 @@ Design language since the Creative Revolution round (Dec 2026). Read this before
 7. No emoji or decorative icons. An icon stays when it replaces a word on a small button.
 8. Motion shows physics or confirms an action. No entrance animations on cards, no lift on hover.
 9. Copy is plain Vietnamese: name the thing, say what to do. No slogans.
+10. One of everything: one run row, one set of readings, one hint, one primary button per screen. A status is written only when it says something ("Đang học", never "Chưa học" on every row).
+11. Thousands are grouped with a no-break space (124 717), never a dot.
+12. Styles are fixed in the file that owns them. No polish layer, no `!important` to win over another rule.
 
 ## Apparatus kit
 
@@ -77,6 +80,7 @@ Final edition additions (Dec 2026):
 - Red is only for pointers, time studs, focal points and lines that are read.
 - Readings: top right, three significant digits, unit, no box. On a phone they stand under the picture.
 - Three views per bench; the camera moves only when asked. Each physics topic has its own apparatus, not one table for all.
+- Labels find a free place by themselves (`Labels.arrange`); a label whose subject is out of the picture goes.
 - Scales change in 1-2-5 steps and never during a drag.
 
 ## Files

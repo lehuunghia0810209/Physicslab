@@ -11,7 +11,7 @@ main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
 /* Scene before the buttons that change it. */
 :is(.gas-workbench, .em-workbench, .optics-workbench) { display: flex; flex-direction: column; min-width: 0; }
 :is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions, .optics-quick-actions) { order: 1; margin-top: 10px; }
-:is(.gas-live-legend, .gas-readouts, .em-readouts, .optics-readouts) { order: 2; }
+:is(.gas-readouts, .em-readouts, .optics-readouts) { order: 2; }
 :is(.gas-preset-actions, .gas-apparatus-actions, .em-primary-actions) { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 599px) {
@@ -27,10 +27,7 @@ main:has(.sim-stage-toolbar) > .page-heading .button { flex: none; }
 }
 
 /* The circuit bench repeated the page title; keep only the one line that says how to wire it. */
-main:has(.sim-stage-toolbar) .cwb-heading :is(.cwb-eyebrow, h2) { display: none; }
-@media (max-width: 599px) {
-  main:has(.sim-stage-toolbar) .cwb-heading .cwb-chip { display: none; }
-}
+main:has(.sim-stage-toolbar) .cwb-heading :is(h2) { display: none; }
 
 /* Keep scene and Run button together on the first phone screen. */
 @media (max-width: 599px) {
