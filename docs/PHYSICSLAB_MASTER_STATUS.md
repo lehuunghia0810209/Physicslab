@@ -1,6 +1,18 @@
 # PhysicsLab — Master Status (2027-01-01)
 
-**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.2.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.3.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+
+## PhysicsLab 4.3: lượt hoàn thiện chất lượng (2027-01-01)
+
+| Mục | Giá trị |
+| --- | --- |
+| Commit mã trên production | `92217b3` (tag local `immersive-4.3.0`). Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `7d03abb9-0c7f-42f2-b553-314e5a6ef8d0`, success |
+| Kiểm tra trước khi push | các phần của `check:release` chạy riêng, lượt cuối đều exit 0: 557/557 unit test và build, `check:browser` 75 mục, `check:field` 19/19, `check:scene3d` 44 mục, `check:online` |
+| Kiểm tra production | `check:scene3d` 44 mục, `check:field` 19/19, `check:browser` 75 mục PASS |
+| Quay lui | Cloudflare Pages → bản của `d6f01da` → Rollback; hoặc `git revert --no-edit rollback-before-4.3..main` rồi push |
+
+Chi tiết: [`PHYSICSLAB_4_3_FINAL_QUALITY.md`](PHYSICSLAB_4_3_FINAL_QUALITY.md).
 
 ## PhysicsLab 4.2: Immersive Laboratory (2027-01-01)
 
