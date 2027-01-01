@@ -2,7 +2,7 @@ import { icon } from './icons.js';
 import { summarizeSimulations } from '../data/simulation-stats.js';
 import { SimulationRegistry } from '../data/registry.js';
 export const navigation = [
-  ['home', 'Tổng quan', 'home'], ['simulations', 'Mô phỏng', 'grid'], ['learning', 'Học tập', 'book'], ['lab', 'Thí nghiệm', 'lab'], ['tools', 'Công cụ', 'tools'], ['explorer3d', 'Khám phá 3D', 'orbit']
+  ['home', 'Tổng quan', 'home'], ['simulations', 'Mô phỏng', 'grid'], ['learning', 'Học tập', 'book'], ['lab', 'Thí nghiệm', 'lab'], ['tools', 'Công cụ', 'tools'], ['field', 'Field 3D', 'magnet']
 ];
 export function shell(root) {
   const ready = summarizeSimulations(SimulationRegistry.all()).available;

@@ -1,0 +1,123 @@
+/* PhysicsLab Field. One layout for the three modes: the mode only moves and hides parts. */
+body.field-open main { max-width: none; padding: 0; min-height: 0; }
+body.field-open .page-footer { display: none; }
+.fieldlab { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 372px; grid-template-areas: 'head head' 'stage panel' 'presets panel'; height: calc(100dvh - var(--topbar-h, 69px)); min-height: 560px; background: var(--surface); }
+.fieldlab button, .fieldlab select { white-space: nowrap; }
+
+.flab-head { grid-area: head; display: flex; align-items: center; gap: 8px 28px; padding: 0 clamp(16px, 2vw, 32px); border-bottom: 1px solid var(--line); }
+.flab-head h1 { font-size: 21px; line-height: 1; letter-spacing: -.01em; font-stretch: 108%; }
+.flab-head h1 span { color: var(--primary); }
+.field-tabs { display: flex; }
+.field-tabs:last-child { margin-left: auto; }
+.field-tabs button, .field-panel-tabs button, .field-presets button { position: relative; min-height: 46px; padding: 0 14px; border: 0; background: none; font-size: 15px; font-weight: 500; color: var(--muted); }
+.fieldlab :is(.field-tabs, .field-panel-tabs, .field-presets) button:hover { color: var(--ink); }
+.fieldlab :is(.field-tabs, .field-panel-tabs, .field-presets) button[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
+.fieldlab :is(.field-tabs, .field-panel-tabs) button[aria-pressed='true']::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 9px; height: 11px; translate: -50% 0; background: var(--needle); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+
+.field-stage { grid-area: stage; position: relative; overflow: hidden; min-height: 0; background: radial-gradient(120% 90% at 46% 30%, #fbfcfb 0%, #eceeed 46%, #d3d8d6 100%); }
+body[data-theme='dark'] .field-stage { background: radial-gradient(120% 90% at 46% 30%, #333b39 0%, #1f2523 48%, #121615 100%); }
+.field-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: 0; }
+.field-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); outline: 2px solid var(--focus); outline-offset: -2px; }
+.field-stage canvas.can-grab { cursor: grab; } .field-stage canvas.is-grabbing { cursor: grabbing; }
+.field-stage.is-lost canvas { opacity: .25; } .field-stage.is-lost::after { content: 'Trình duyệt đang khôi phục hình ba chiều…'; position: absolute; inset: 0; display: grid; place-items: center; }
+.field-loading { position: absolute; inset: 0; display: grid; place-items: center; }
+.field-failed { position: absolute; inset: 0 0 62px; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; background: var(--bg); overflow: auto; }
+
+.field-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.field-label { position: absolute; left: 0; top: 0; font: 500 15px/1.15 var(--font); white-space: nowrap; color: var(--ink); -webkit-text-stroke: 5px #f3f5f4; paint-order: stroke fill; }
+body[data-theme='dark'] .field-label { -webkit-text-stroke-color: #151b19; }
+.field-label var { font-size: 1.22em; font-weight: 600; }
+.field-label.electric { color: var(--primary); } .field-label.magnetic { color: var(--pve-field); } .field-label.force { color: var(--pve-force); } .field-label.velocity { color: var(--pve-velocity); }
+.field-label.positive { color: var(--pve-positive); } .field-label.negative { color: var(--pve-negative); } .field-label.current { color: var(--amber); } .field-label.ghost { font-size: 13px; color: var(--muted); }
+.field-label.sign { font-size: 26px; font-weight: 600; }
+.field-label.reading { padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); -webkit-text-stroke: 0; font-variant-numeric: tabular-nums; }
+.field-lift { position: absolute; left: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: ns-resize; touch-action: none; font-size: 0; }
+.field-lift::before { content: '↕'; display: grid; place-items: center; width: 28px; height: 28px; margin: 8px; border: 1px solid var(--ink); border-radius: 50%; background: var(--surface); font-size: 16px; line-height: 1; }
+
+.field-views { position: absolute; right: 12px; top: 10px; display: flex; gap: 2px; }
+.field-views button { min-height: 44px; padding: 0 10px; border: 0; background: none; font-size: 14px; color: var(--muted); }
+.field-views button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.field-transport { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; background: var(--surface); border: solid var(--line); border-width: 1px 1px 0 0; border-top-right-radius: var(--radius); }
+.field-transport .primary { min-width: 104px; }
+.field-rate { display: flex; align-items: center; gap: 8px; margin-left: 6px; font-size: 14px; color: var(--muted); } .field-rate select { padding-inline: 8px; }
+.field-slow { font-size: 13px; color: var(--muted); }
+
+.field-presets { grid-area: presets; display: flex; overflow-x: auto; padding: 0 6px; border-top: 1px solid var(--line); scrollbar-width: thin; }
+.field-presets button[aria-pressed='true'] { box-shadow: inset 0 2px 0 var(--needle); }
+
+.field-panel { grid-area: panel; overflow-y: auto; padding: 0 20px 24px; border-left: 1px solid var(--line); scrollbar-width: thin; }
+.field-panel-tabs { position: sticky; top: 0; z-index: 2; display: flex; margin: 0 -20px; padding: 0 6px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.field-panel-tabs span { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.field-about { padding: 18px 0 8px; } .field-about h2 { font-size: 21px; } .field-prompt { margin-top: 6px; color: var(--ink); } .field-question { display: none; }
+.flab-controls { display: grid; gap: 4px; padding: 6px 0; }
+.flab-control { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; column-gap: 8px; }
+.flab-control label { font-size: 15px; } .flab-control label var { font-size: 19px; }
+.flab-control output { font-variant-numeric: tabular-nums; font-weight: 550; }
+.flab-control input, .flab-control select { grid-column: 1 / -1; width: 100%; } .flab-control input { margin-top: -8px; }
+.field-remove { min-width: 44px; min-height: 32px; margin: -6px -12px -6px 0; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); } .field-remove:hover { color: var(--ink); }
+.field-check { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; cursor: pointer; }
+.field-chips { display: flex; flex-wrap: wrap; margin: 2px 0 8px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); overflow: hidden; }
+.field-chips button { flex: 1 1 auto; min-width: 52px; padding: 0 8px; border: 0; border-right: 1px solid var(--line); background: none; font: 500 18px var(--font-science); }
+.field-chips button:last-child { border-right: 0; } .field-chips button:hover { background: var(--surface-alt); } .field-chips button[aria-pressed='true'] { background: var(--button-bg); color: var(--button-ink); }
+.field-chips button[data-chip='custom'] { font: 500 14px var(--font); }
+.field-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; } .field-buttons .button, .field-log .button, .field-compare .button { padding-inline: 12px; font-size: 14px; }
+.field-group { border-top: 1px solid var(--line); } .field-group summary, .field-model summary { padding: 11px 0; font-weight: 550; font-size: 15px; }
+.field-readings { margin: 8px 0 12px; border-top: 1px solid var(--ink); }
+.field-readings > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.field-readings dt { font-size: 15px; color: var(--muted); } .field-readings dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.field-readings small, .field-big small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.field-compare { display: flex; gap: 8px; margin-bottom: 8px; }
+.field-layers { margin: 0; padding: 0; border: 0; } .field-layers legend { padding: 8px 0 2px; font-size: 15px; font-weight: 600; }
+.field-graph, .field-log, .field-quality { display: none; }
+.field-model { margin-top: 12px; border-top: 1px solid var(--line); } .field-model p { margin-bottom: 10px; font-size: 14px; }
+.field-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 8px; } .field-graph-head h3 { font-size: 15px; } .field-graph-head > span { display: flex; gap: 4px; }
+.field-graph canvas { display: block; width: 100%; height: 210px; } .field-graph-note { font-size: 13px; }
+
+.fieldlab[data-mode='investigate'] { grid-template-columns: minmax(0, 1fr) 412px; }
+.fieldlab[data-mode='investigate'] :is(.field-graph, .field-log) { display: block; }
+.fieldlab[data-mode='investigate'] .field-quality { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 15px; }
+.field-log table { font-size: 14px; white-space: nowrap; } .field-log th, .field-log td { padding: 7px 8px; }
+
+/* Present: the phenomenon takes the screen; the controls that matter lie in one row below it. */
+body.field-present .topbar { display: none; }
+.fieldlab[data-mode='present'] { height: 100dvh; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: 'head' 'stage' 'presets' 'panel'; }
+.fieldlab[data-mode='present'] :is(.field-panel-tabs, .field-readings, .field-compare, .field-model, .field-prompt) { display: none; }
+.fieldlab[data-mode='present'] .field-panel { overflow: visible; padding: 8px clamp(16px, 2vw, 32px) 10px; border: 0; border-top: 1px solid var(--line); }
+.fieldlab[data-mode='present'] [data-pane='lab'] { display: grid; grid-template-columns: minmax(260px, .9fr) 2.2fr auto; gap: 4px 36px; align-items: start; }
+.fieldlab[data-mode='present'] .field-about { padding: 0; } .fieldlab[data-mode='present'] .field-about h2 { font-size: 26px; }
+.fieldlab[data-mode='present'] .field-question { display: block; font-size: 18px; color: var(--ink); }
+.fieldlab[data-mode='present'] .flab-controls { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px 28px; padding: 0; align-items: end; }
+.fieldlab[data-mode='present'] .field-layers div { display: grid; grid-template-columns: repeat(2, auto); column-gap: 20px; } .fieldlab[data-mode='present'] .field-layers legend { display: none; }
+.fieldlab[data-mode='present'] .field-label { font-size: 21px; } .fieldlab[data-mode='present'] .field-presets button { font-size: 17px; }
+.field-big { position: absolute; left: clamp(16px, 2vw, 32px); top: 14px; margin: 0; pointer-events: none; }
+.field-big > div { margin-bottom: 12px; } .field-big dt { font-size: 17px; color: var(--muted); } .field-big dd { margin: 0; font-size: clamp(28px, 2.7vw, 46px); line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; } .field-big small { font-size: 17px; } .field-big dd.wait { font-size: 20px; font-weight: 400; color: var(--muted); }
+
+/* Missions */
+.field-missions-lead { padding: 16px 0 10px; }
+.field-mission-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.field-mission-list button { display: grid; grid-template-columns: 1fr auto; width: 100%; padding: 11px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; white-space: normal; }
+.field-mission-list button:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.field-mission-list strong { font-weight: 600; } .field-mission-list small { grid-column: 1; font-size: 13px; color: var(--muted); } .field-done { grid-area: 1 / 2; font-size: 13px; color: var(--primary); }
+[data-pane='missions'] { padding-bottom: 12px; } [data-pane='missions'] h2 { outline: 0; } [data-pane='missions'] section { margin-top: 18px; }
+[data-pane='missions'] h3 { margin-bottom: 4px; font-size: 15px; color: var(--primary); } [data-pane='missions'] p, [data-pane='missions'] li { color: var(--ink); }
+[data-pane='missions'] ol:not(.field-mission-list) { margin: 4px 0 10px; padding-left: 20px; } [data-pane='missions'] details { margin-top: 18px; border-block: 1px solid var(--line); } [data-pane='missions'] details summary { padding: 11px 0; font-size: 15px; font-weight: 600; color: var(--primary); } [data-pane='missions'] details p { padding-bottom: 10px; }
+.field-back { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 550; } .field-extension { margin-top: 6px; font-size: 14px; color: var(--muted) !important; }
+.field-options { display: grid; gap: 6px; margin-top: 10px; }
+.field-options button { display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: none; text-align: left; white-space: normal; line-height: 1.35; }
+.field-options button:hover { background: var(--surface-alt); } .field-options button span { font-weight: 600; color: var(--muted); } .field-options button[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.field-options .is-right { border-color: var(--primary) !important; box-shadow: inset 4px 0 0 var(--primary) !important; } .field-options .is-wrong { border-color: var(--pve-friction) !important; box-shadow: inset 4px 0 0 var(--pve-friction) !important; }
+.field-feedback:not(:empty) { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--needle); font-size: 15px; } .field-next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 550; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1180px) and (min-width: 901px) { .fieldlab { grid-template-columns: minmax(0, 1fr) 330px; } .fieldlab[data-mode='investigate'] { grid-template-columns: minmax(0, 1fr) 370px; } .field-slow, .field-rate { display: none; } }
+@media (max-width: 900px) {
+  .fieldlab { display: flex; flex-direction: column; height: auto; min-height: 0; padding-bottom: 76px; }
+  .flab-head { flex-wrap: wrap; padding: 8px 12px 0; gap: 0 12px; } .flab-head h1 { flex: 1 0 100%; font-size: 18px; padding-bottom: 2px; }
+  .field-tabs button { padding: 0 9px; font-size: 14px; min-height: 44px; } .field-tabs:last-child { margin-left: 0; }
+  .field-stage { flex: none; height: min(62dvh, 118vw); min-height: 340px; }
+  .field-views { top: 2px; right: 4px; } .field-views button { padding: 0 7px; font-size: 13px; }
+  .field-transport { padding: 6px 8px; gap: 6px; } .field-transport .button { padding-inline: 12px; } .field-transport .primary { min-width: 92px; } .field-slow, .field-rate { display: none; }
+  .field-panel { overflow: visible; border: 0; border-top: 1px solid var(--line); padding-inline: 16px; } .field-panel-tabs { position: static; margin-inline: -16px; }
+  .field-label { font-size: 13px; }
+  .fieldlab[data-mode='present'] { min-height: 100dvh; padding-bottom: 0; } .fieldlab[data-mode='present'] [data-pane='lab'] { grid-template-columns: 1fr; } .field-big dd { font-size: 22px; } .field-big dt, .field-big small { font-size: 13px; }
+  body.field-present .mainnav { display: none; }
+}

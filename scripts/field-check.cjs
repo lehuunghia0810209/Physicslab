@@ -1,0 +1,140 @@
+// Browser checks of PhysicsLab Field: real pointer, keyboard, context loss, route changes, fallback, layouts.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const out = process.env.PHYSICSLAB_QA_OUTPUT_DIR ? path.resolve(process.env.PHYSICSLAB_QA_OUTPUT_DIR) : path.resolve('work', `field-qa-${Date.now()}`);
+fs.mkdirSync(out, { recursive: true });
+let base = process.env.PHYSICSLAB_TEST_URL, server = null;
+const errors = [];
+const near = (a, b, tolerance, text) => assert.ok(Math.abs(a - b) <= tolerance * Math.abs(b), `${text}: ${a} so với ${b}`);
+
+(async () => {
+  if (!base) { const { createServer } = await import('vite'); server = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 5189 } }); await server.listen(); base = server.resolvedUrls.local[0].replace(/\/$/, ''); }
+  const args = ['--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args }).catch(() => chromium.launch({ headless: true, args }));
+
+  async function open(route, { width = 1440, height = 900, init, quiet = false, ...rest } = {}) {
+    const context = await browser.newContext({ viewport: { width, height }, locale: 'vi-VN', hasTouch: width < 800, isMobile: width < 800, acceptDownloads: true, ...rest });
+    if (init) await context.addInitScript(init);
+    const page = await context.newPage();
+    if (!quiet) { page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/X4122|GPU stall/.test(m.text())) errors.push(`${route}: ${m.text().slice(0, 240)}`); }); page.on('pageerror', e => errors.push(`${route}: ${e.stack.slice(0, 300)}`)); }
+    await page.goto(`${base}/#/field/${route}${route.includes('?') ? '&' : '?'}debug`);
+    if (!quiet) await page.waitForSelector('.fieldlab.is-ready', { timeout: 30000 });
+    const lab = fn => page.evaluate(`(({ lab, stage }) => (${fn})({ lab, stage, state: lab.state }))(document.querySelector('.field-stage').fieldStage)`);
+    const settle = () => page.waitForTimeout(800);
+    const at = async point => { const [x, y] = await lab(`({ stage }) => stage.screen(${point})`), box = await page.locator('.field-stage canvas').boundingBox(); return [box.x + x, box.y + y]; };
+    const drag = async (from, dx, dy) => { await page.mouse.move(...from); await page.mouse.down(); for (let i = 1; i <= 6; i++) await page.mouse.move(from[0] + dx * i / 6, from[1] + dy * i / 6); await page.mouse.up(); };
+    return { page, lab, settle, at, drag, close: () => context.close() };
+  }
+
+  const checks = {
+    async 'mọi hiện tượng dựng được'() {
+      const t = await open('single'), ids = await t.page.evaluate(async () => Object.keys((await import('/src/field/presets.js')).PRESETS)).catch(() => ['single', 'dipole', 'same-sign', 'three-charges', 'magnet', 'wire', 'loop', 'solenoid', 'rest', 'parabola', 'circle', 'two-signs', 'helix', 'selector', 'neutral', 'electron-beam', 'real-coils']);
+      assert.equal(ids.length, 17);
+      for (const id of ids) {
+        await t.lab(`({ lab }) => { lab.open('${id}'); if (lab.state.chamber === 'particle') lab.launch(); }`); await t.page.waitForTimeout(350);
+        const r = await t.lab('({ stage, lab }) => ({ triangles: stage.room.renderer.info.render.triangles, bad: JSON.stringify(lab.readings()).includes("NaN"), labels: [...document.querySelectorAll(".field-label:not([hidden])")].length })');
+        assert.ok(r.triangles > 15000, `${id}: cảnh trống`); assert.ok(!r.bad, `${id}: NaN`); assert.ok(r.labels > 0, `${id}: không có nhãn`);
+        assert.equal(await t.page.evaluate(() => location.hash.split('?')[0]), `#/field/${id}`);
+      }
+      await t.close();
+    },
+    async 'kéo đầu dò, điện tích, nền và cuộn chuột'() {
+      const t = await open('dipole'); await t.settle();
+      const probe = await t.lab('({ state }) => state.probes.electric'), E = await t.lab('({ lab }) => lab.readings().size');
+      await t.drag(await t.at(JSON.stringify(probe)), 70, -50);
+      const moved = await t.lab('({ state }) => state.probes.electric'), E2 = await t.lab('({ lab }) => lab.readings().size');
+      assert.ok(moved[0] > probe[0] + 0.01 && moved[2] > probe[2] + 0.005, `đầu dò không đi theo chuột: ${probe} → ${moved}`); assert.equal(moved[1], probe[1], 'kéo phải nằm trong mặt đo'); assert.notEqual(E, E2);
+      const [x, y] = await t.at(JSON.stringify(moved)), from = await t.at(JSON.stringify(probe)); assert.ok(Math.hypot(x - from[0] - 70, y - from[1] + 50) < 4, 'đầu dò phải nằm dưới con trỏ');
+      const charge = await t.lab('({ state }) => state.charges[0].p'); await t.drag(await t.at(JSON.stringify(charge)), -50, 20);
+      assert.ok((await t.lab('({ state }) => state.charges[0].p'))[0] < charge[0] - 0.005, 'điện tích không di chuyển');
+      const camera = '({ stage }) => stage.room.camera.position.toArray()', before = await t.lab(camera), state = JSON.stringify(await t.lab('({ state }) => [state.charges, state.probes]')), box = await t.page.locator('.field-stage canvas').boundingBox();
+      await t.drag([box.x + 60, box.y + 260], 120, 30); await t.settle(); const turned = await t.lab(camera); assert.ok(Math.hypot(...turned.map((v, i) => v - before[i])) > 1, 'kéo nền phải xoay camera');
+      assert.equal(JSON.stringify(await t.lab('({ state }) => [state.charges, state.probes]')), state, 'xoay camera không được đổi thí nghiệm');
+      await t.page.mouse.move(box.x + 300, box.y + 300); await t.page.mouse.wheel(0, -400); await t.settle(); assert.ok(Math.hypot(...await t.lab(camera)) < Math.hypot(...turned), 'cuộn chuột phải phóng to');
+      for (const view of ['top', 'front', 'home']) { await t.page.click(`[data-view=${view}]`); await t.page.waitForTimeout(900); const p = await t.lab(camera); if (view === 'top') assert.ok(p[2] > 9); if (view === 'front') assert.ok(Math.abs(p[2]) < 4 && p[1] < -9); if (view === 'home') assert.ok(Math.hypot(...p.map((v, i) => v - before[i])) < 0.1); }
+      await t.close();
+    },
+    async 'bàn phím và nút chỉnh độ sâu'() {
+      const t = await open('magnet'); await t.settle(); const read = () => t.lab('({ state }) => [...state.probes.magnetic]'), a = await read();
+      await t.page.focus('.field-stage canvas'); await t.page.keyboard.press('ArrowRight'); await t.page.keyboard.press('ArrowUp'); await t.page.keyboard.press('PageUp');
+      const b = await read(); b.forEach((x, i) => near(x - a[i], 0.01, 0.01, `trục ${i}`));
+      const lift = await t.page.locator('.field-lift').boundingBox(); assert.ok(lift, 'vật đang chọn phải có nút độ sâu'); await t.drag([lift.x + lift.width / 2, lift.y + lift.height / 2], 0, -60); assert.ok((await read())[1] > b[1] + 0.02, 'nút độ sâu không có tác dụng');
+      await t.close();
+    },
+    async 'phóng, dừng, từng bước, bán kính đo khớp công thức'() {
+      const t = await open('circle'); await t.settle(); const read = () => t.lab('({ lab }) => { const r = lab.readings(); return { t: r.t, K: r.K, radius: r.orbit?.radius, period: r.orbit?.period, formula: r.prediction }; }');
+      await t.page.click('[data-do=step]'); const one = await read(); assert.ok(one.t > 0); await t.page.waitForTimeout(300); assert.equal((await read()).t, one.t, 'từng bước phải đứng yên');
+      await t.page.click('[data-do=play]'); await t.page.waitForTimeout(6200); await t.page.click('[data-do=play]'); const r = await read();
+      near(r.radius, 1.67262e-27 * 2e5 / (1.60218e-19 * 0.055), 0.003, 'bán kính'); near(r.period, 2 * Math.PI * 1.67262e-27 / (1.60218e-19 * 0.055), 0.003, 'chu kì'); near(r.K, one.K, 1e-9, 'động năng');
+      await t.page.waitForTimeout(300); assert.equal((await read()).t, r.t, 'dừng phải đứng yên');
+      await t.page.click('[data-do=rewind]'); assert.equal((await read()).t, 0); await t.page.keyboard.press('Tab');
+      // A frame is drawn only when something changed.
+      await t.page.waitForTimeout(1500); const frames = '({ stage }) => stage.room.stats.frames', n = await t.lab(frames); await t.page.waitForTimeout(700); assert.ok(await t.lab(frames) - n < 3, 'cảnh đứng yên vẫn vẽ liên tục');
+      await t.close();
+    },
+    async 'kéo mũi tên B, mũi tên v₀ và bộ phóng'() {
+      const t = await open('circle'); await t.settle(); const handle = async id => t.at(JSON.stringify(await t.lab(`({ stage }) => stage.handles().find(h => h.id === '${id}').at`))), beam = () => t.lab('({ state }) => ({ ...state.beam })');
+      const a = await beam(); await t.drag(await handle('v0'), 30, 60); const b = await beam(); assert.ok(a.az !== b.az || a.el !== b.el, 'v₀ không quay'); assert.equal(a.speed, b.speed);
+      await t.drag(await handle('B'), 90, 0); const c = await beam(); assert.ok(c.baz !== b.baz, 'B không quay'); assert.equal(c.B, b.B);
+      await t.drag(await handle('launcher'), 20, 20); const d = await beam(); assert.notDeepEqual(d.r0, c.r0, 'bộ phóng không di chuyển');
+      await t.close();
+    },
+    async 'đổi dấu điện tích giữ lại đường trước để so sánh'() {
+      const t = await open('circle'); await t.page.click('[data-do=play]'); await t.page.waitForTimeout(2200); await t.page.getByRole('button', { name: 'H−' }).or(t.page.getByRole('button', { name: 'H⁻' })).first().click();
+      const r = await t.lab('({ lab, state }) => ({ kept: state.kept?.samples.length, q: lab.flight.setup.q, t: lab.readings().t })'); assert.ok(r.kept > 60, 'không giữ đường trước'); assert.ok(r.q < 0); assert.ok(r.t < 1e-7, 'hạt phải được phóng lại từ đầu'); await t.close();
+    },
+    async 'ba chế độ dùng chung một trạng thái'() {
+      const t = await open('helix'); await t.lab("({ lab }) => lab.change('beam', { B: 0.08 })");
+      await t.page.click('.flab-head [data-mode=investigate]'); assert.ok(await t.page.locator('.field-graph canvas').isVisible()); await t.page.click('[data-do=play]'); await t.page.waitForTimeout(900);
+      await t.page.click('[data-do=record]'); await t.page.click('[data-do=record]'); assert.equal(await t.page.locator('.field-log tbody tr').count(), 2);
+      const [file] = await Promise.all([t.page.waitForEvent('download'), t.page.click('[data-do=csv]')]), csv = fs.readFileSync(await file.path(), 'utf8'); assert.equal(csv.split('\r\n').length, 3); assert.match(csv, /80,0 mT/);
+      await t.page.click('.flab-head [data-mode=present]'); await t.settle(); assert.ok(await t.page.locator('.field-big').isVisible()); assert.equal(await t.lab('({ state }) => state.beam.B'), 0.08); assert.ok(await t.page.evaluate(() => !!document.fullscreenElement));
+      await t.page.screenshot({ path: path.join(out, 'field-present.png') });
+      await t.page.keyboard.press('n'); assert.equal(await t.lab('({ state }) => state.preset'), 'selector'); await t.page.evaluate(() => document.exitFullscreen()); await t.settle(); assert.equal(await t.lab('({ state }) => state.mode'), 'discover');
+      await t.page.click('[data-chamber=electric]'); await t.page.click('[data-chamber=particle]'); assert.equal(await t.lab('({ state }) => state.preset'), 'selector'); await t.close();
+    },
+    async 'nhiệm vụ: dự đoán, trả lời sai, trả lời đúng, lưu kết quả'() {
+      const t = await open('single?mission=e-direction'); const ask = name => t.page.locator(`[data-question=${name}] button`);
+      await ask('predict').nth(0).click(); assert.match(await t.page.locator('[data-feedback=predict]').textContent(), /kiểm chứng/);
+      await ask('check').nth(0).click(); assert.match(await t.page.locator('[data-feedback=check]').textContent(), /Chưa đúng/); await ask('check').nth(1).click(); assert.match(await t.page.locator('[data-feedback=check]').textContent(), /Đúng/);
+      assert.match(await t.page.locator('[data-count]').textContent(), /1\/9/); await t.page.reload(); await t.page.waitForSelector('.fieldlab.is-ready'); assert.match(await t.page.locator('[data-count]').textContent(), /1\/9/);
+      await t.page.click('.field-next a'); await t.page.waitForFunction(() => location.hash.startsWith('#/learning/11-field') && !document.querySelector('.fieldlab')); await t.close();
+    },
+    async 'mất và khôi phục ngữ cảnh WebGL'() {
+      const t = await open('dipole'); await t.settle(); const calls = '({ stage }) => stage.room.renderer.info.render.calls', before = await t.lab(calls);
+      await t.lab('({ stage }) => { window.lost = stage.room.renderer.getContext().getExtension("WEBGL_lose_context"); window.lost.loseContext(); }'); await t.page.waitForSelector('.field-stage.is-lost');
+      await t.lab("({ lab, state }) => { state.probes.electric = [0.05, 0, 0.05]; lab.change('probe'); }"); await t.page.evaluate(() => window.lost.restoreContext()); await t.page.waitForFunction(() => !document.querySelector('.field-stage.is-lost')); await t.settle();
+      assert.ok(Math.abs(await t.lab(calls) - before) <= 2, 'cảnh không được vẽ lại đủ'); await t.page.screenshot({ path: path.join(out, 'field-restored.png') });
+      const lost = errors.findIndex(e => /Context Lost|CONTEXT_LOST/i.test(e)); if (lost >= 0) errors.splice(lost, 1); await t.close();
+    },
+    async 'vào ra trang mười lần không rò rỉ'() {
+      const t = await open('circle'), cdp = await t.page.context().newCDPSession(t.page), heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); return { mb: m.JSHeapUsedSize / 1e6, nodes: m.Nodes, listeners: m.JSEventListeners }; };
+      await cdp.send('Performance.enable'); const round = async () => { await t.page.evaluate(() => { location.hash = '#/tools'; }); await t.page.waitForFunction(() => !document.querySelector('.fieldlab')); await t.page.evaluate(() => { location.hash = '#/field/circle?debug'; }); await t.page.waitForSelector('.fieldlab.is-ready'); };
+      await round(); await round(); const a = await heap(); for (let i = 0; i < 8; i++) await round(); const b = await heap();
+      assert.equal(await t.page.locator('canvas').count(), 2); assert.ok(b.mb - a.mb < 8, `bộ nhớ tăng ${(b.mb - a.mb).toFixed(1)} MB`); assert.ok(b.listeners - a.listeners < 60, `listener tăng ${b.listeners - a.listeners}`);
+      console.log(`INFO JS heap ${a.mb.toFixed(1)} → ${b.mb.toFixed(1)} MB, listener ${a.listeners} → ${b.listeners} sau 8 lượt`); await t.close();
+    },
+    async 'máy không có WebGL vẫn đo được'() {
+      const t = await open('circle', { quiet: true, init: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/.test(type) ? null : get.call(this, type, ...rest); }; } });
+      await t.page.waitForSelector('.field-failed', { timeout: 20000 }); await t.page.click('[data-do=play]'); await t.page.waitForTimeout(4200); assert.match(await t.page.locator('.field-readings').textContent(), /3,80 cm/); await t.close();
+    },
+    async 'năm cỡ màn hình không tràn ngang'() {
+      await Promise.all([[320, 640], [390, 844], [768, 1024], [1440, 900], [1920, 1080]].map(async ([width, height]) => {
+        const t = await open(width < 500 ? 'circle' : 'dipole', { width, height });
+        for (const mode of ['discover', 'investigate', 'present']) {
+          await t.lab(`({ lab }) => { const b = document.querySelector('.flab-head [data-mode=${mode}]'); b.click(); }`); await t.page.waitForTimeout(500);
+          const r = await t.page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, stage: document.querySelector('.field-stage').getBoundingClientRect().height / innerHeight, small: [...document.querySelectorAll('.fieldlab button, .fieldlab select')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 32 && !b.closest('.field-labels')).map(b => `${b.textContent.trim().slice(0, 20)} ${Math.round(b.getBoundingClientRect().height)}`) }));
+          assert.ok(r.over <= 0, `${width} ${mode}: tràn ${r.over}px`); assert.ok(r.stage > 0.3, `${width} ${mode}: cảnh chỉ cao ${r.stage}`); assert.deepEqual(r.small, [], `${width} ${mode}: nút quá nhỏ`);
+        }
+        await t.page.screenshot({ path: path.join(out, `field-${width}.png`) }); await t.close();
+      }));
+    }
+  };
+  let failed = 0; const names = Object.keys(checks).filter(n => !process.argv[2] || n.includes(process.argv[2]));
+  // Three pages at a time: more of them would fight over the GPU and spoil the timing checks.
+  const queue = [...names]; await Promise.all([0, 1, 2].map(async () => { for (let name; (name = queue.shift());) { try { await checks[name](); console.log('PASS ' + name); } catch (error) { failed++; console.log(`FAIL ${name}\n  ${error.message.split('\n').slice(0, 4).join('\n  ').slice(0, 420)}`); } } }));
+  if (errors.length) { failed++; console.log('FAIL lỗi console\n  ' + [...new Set(errors)].slice(0, 6).join('\n  ')); } else console.log('PASS không có lỗi console');
+  await browser.close(); await server?.close(); console.log(`${names.length + 1 - failed}/${names.length + 1} PASS, ảnh: ${out}`); process.exit(failed ? 1 : 0);
+})();

@@ -24,7 +24,7 @@ function promoteSimulationStage(main,id){
 const pages = {
   home: () => import('../pages/home.js'), simulations: () => import('../pages/library.js'),
   learning: () => import('../pages/learning.js'), lab: () => import('../pages/lab.js'), tools: () => import('../pages/tools.js'),
-  explorer3d: () => import('../pages/explorer3d.js'), worksheet: () => import('../pages/worksheet.js')
+  explorer3d: () => import('../pages/explorer3d.js'), field: () => import('../pages/field.js'), worksheet: () => import('../pages/worksheet.js')
 };
 export function createRouter(main, context) {
   let dispose = () => {}; let sequence = 0; let current = null;
@@ -37,7 +37,7 @@ export function createRouter(main, context) {
     const returnHash = route === 'simulation' && current?.route === 'learning' && /^[\w-]+$/.test(current.id || '') ? `#/learning/${current.id}` : null;
     current = { route, id };
     const badge = route === 'simulation' ? context.registry.get(id)?.title || 'Mô phỏng' : null;
-    updateNavigation(route === 'worksheet' ? 'tools' : route, badge);
+    updateNavigation(route === 'worksheet' || route === 'explorer3d' ? 'tools' : route, badge);
     main.innerHTML = '<div class="loading" role="status">Đang chuẩn bị không gian khám phá…</div>';
     try {
       let module;

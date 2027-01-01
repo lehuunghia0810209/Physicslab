@@ -28,7 +28,7 @@ def material(name, color, metallic=0.0, roughness=0.5, coat=0.0, alpha=1.0):
 
 
 M = {
-    'enamel': material('enamel', (.43, .48, .47), .25, .42, .5),
+    'enamel': material('enamel', (.60, .65, .64), .2, .40, .5),
     'enamel_dark': material('enamel_dark', (.17, .20, .20), .2, .5, .25),
     'aluminium': material('aluminium', (.80, .82, .82), 1, .33),
     'steel': material('steel', (.62, .64, .65), 1, .22),
@@ -255,11 +255,11 @@ for s in (1, -1):   # fork: the tilt axis is y
     obj('fork_arm', bm, 'enamel', turn, (0, y, 0), uv=True)
     lathe('fork_knob', [(0, .17), (.07, .17), (.09, .15)] + [(.09 + (.007 if i % 2 else 0), .14 - i * .012) for i in range(7)] + [(.09, .05), (.05, .035), (.05, 0), (0, 0)], 'bakelite', turn, (0, y + s * .03, 0), 'y', 28).rotation_euler = (-s * math.pi / 2, 0, 0)
 tilt = empty('coil_tilt', turn)
-former = [(1.50, -.13), (1.74, -.13), (1.74, -.10), (1.535, -.10), (1.535, .10), (1.74, .10), (1.74, .13), (1.50, .13)]
+former = [(1.50, -.13), (1.625, -.13), (1.625, -.105), (1.535, -.105), (1.535, .105), (1.625, .105), (1.625, .13), (1.50, .13)]
 winding = [(1.54, -.095)]
 for i in range(9):
     z = -.085 + i * .02125
-    winding += [(1.655 + .0106 * math.cos(a), z + .0106 * math.sin(a)) for a in (-1.2, -.6, 0, .6, 1.2)]
+    winding += [(1.69 - .045 * abs(i - 4) / 4 + .0106 * math.cos(a), z + .0106 * math.sin(a)) for a in (-1.2, -.6, 0, .6, 1.2)]
 winding += [(1.54, .095)]
 shared = {}
 for s in (1, -1):
@@ -274,7 +274,7 @@ for s in (1, -1):
     for y in (-.03, .03):
         lathe('coil_terminal', [(0, .1), (.018, .1), (.022, .09), (.022, .02), (.03, .015), (.03, 0), (0, 0)], 'brass', tilt, (1.87, y, s * .8), 'x', 14)
 for a in (45, 135, 225, 315):   # spacer bars between the two formers
-    x, y = 1.70 * math.cos(math.radians(a)), 1.70 * math.sin(math.radians(a))
+    x, y = 1.575 * math.cos(math.radians(a)), 1.575 * math.sin(math.radians(a))
     rod('spacer', .028, -.68, .68, 'aluminium', tilt, (x, y, 0), steps=16)
 for s in (1, -1):   # trunnions carry the pair on the fork
     box('trunnion_bar', (.12, .05, 1.36), 'aluminium', tilt, (0, s * 1.775, 0), .01)
