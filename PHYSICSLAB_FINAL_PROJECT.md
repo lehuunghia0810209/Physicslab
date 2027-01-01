@@ -27,6 +27,7 @@ Digital Science Atelier, bản Signature Edition: nền phẳng, thước chia t
 | `src/core/` | Mô hình vật lí, bộ chấm điểm, lưu trữ, sao lưu |
 | `src/data/` | Danh mục mô phỏng, chương trình, bài học, câu hỏi, mạch mẫu |
 | `src/engines/` | Đồng hồ thời gian, đồ thị, vectơ, dụng cụ |
+| `src/core/field/`, `src/field/` | PhysicsLab Field: mô hình vật lí; trạng thái, cảnh 3D và điều khiển |
 | `src/pages/` | Các trang: học tập, thí nghiệm, lắp mạch, phiếu bài tập, công cụ, 3D |
 | `src/simulations/` | Giao diện từng mô phỏng |
 | `src/styles/` | CSS theo trang |
@@ -36,7 +37,7 @@ Digital Science Atelier, bản Signature Edition: nền phẳng, thước chia t
 
 ## 6. Công nghệ
 
-JavaScript thuần (ES modules), Vite, CSS, Canvas và SVG. Node.js từ 22.12. Kiểm tra trình duyệt bằng Playwright. Ảnh dụng cụ render bằng Blender Cycles từ `scripts/blender/render-kit.py`. Gói `three` có trong `package.json` nhưng mã chưa dùng.
+JavaScript thuần (ES modules), Vite, CSS, Canvas và SVG. Node.js từ 22.12. Kiểm tra trình duyệt bằng Playwright. Ảnh dụng cụ render bằng Blender Cycles từ `scripts/blender/render-kit.py`. Gói `three` chỉ dùng cho PhysicsLab Field và chỉ nạp khi mở trang đó.
 
 ## 7. Cấu trúc Learning
 
@@ -245,7 +246,9 @@ Test PASS không có nghĩa là chuyên gia đã duyệt nội dung.
 
 ## 24. Trạng thái cuối
 
-**FEATURE COMPLETE / MAINTENANCE MODE**, phiên bản 3.0.0 (2026-12-23). Từ đây chỉ sửa lỗi, sửa nội dung theo góp ý của giáo viên và cập nhật gói phụ thuộc.
+**ACTIVE DEVELOPMENT, phiên bản 4.0.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
+
+PhysicsLab Field: [kiến trúc](docs/PHYSICSLAB_FIELD_ARCHITECTURE.md), [kiểm chứng khoa học](docs/PHYSICSLAB_FIELD_SCIENTIFIC_VALIDATION.md), [duyệt hình ảnh](docs/PHYSICSLAB_FIELD_VISUAL_REVIEW.md), [phát hành](docs/PHYSICSLAB_FIELD_RELEASE.md).
 
 Commit, mã deployment và kết quả kiểm tra production ghi ở đầu [`docs/PHYSICSLAB_MASTER_STATUS.md`](docs/PHYSICSLAB_MASTER_STATUS.md).
 

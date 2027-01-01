@@ -120,10 +120,12 @@ body.field-present .topbar { display: none; }
   .flab-head { flex-wrap: wrap; padding: 8px 12px 0; gap: 0 12px; } .flab-head h1 { flex: 1 0 100%; font-size: 18px; padding-bottom: 2px; }
   .field-tabs button { padding: 0 9px; font-size: 14px; min-height: 44px; } .field-tabs:last-child { margin-left: 0; }
   .field-stage { flex: none; height: min(62dvh, 118vw); min-height: 340px; }
+  .field-presets { flex: none; } .field-presets.is-tour { flex-wrap: wrap; } .field-presets.is-tour p { flex: 1 0 100%; }
   .field-views { top: 2px; right: 4px; } .field-views button { padding: 0 7px; font-size: 13px; }
   .field-transport { padding: 6px 8px; gap: 6px; } .field-transport .button { padding-inline: 12px; } .field-transport .primary { min-width: 92px; } .field-slow, .field-rate { display: none; }
   .field-panel { overflow: visible; border: 0; border-top: 1px solid var(--line); padding-inline: 16px; } .field-panel-tabs { position: static; margin-inline: -16px; }
   .field-label { font-size: 13px; }
-  .fieldlab[data-mode='present'] { min-height: 100dvh; padding-bottom: 0; } .fieldlab[data-mode='present'] [data-pane='lab'] { grid-template-columns: 1fr; } .field-big dd { font-size: 22px; } .field-big dt, .field-big small { font-size: 13px; }
+  .fieldlab[data-mode='present'] { min-height: 100dvh; padding-bottom: 0; } .fieldlab[data-mode='present'] [data-pane='lab'] { grid-template-columns: 1fr; } .field-big { display: flex; gap: 22px; top: 8px; } .field-big[hidden] { display: none; } .field-big > div:nth-child(n+4), .field-big small { display: none; } .field-big dd { font-size: 18px; } .field-big dd.wait { font-size: 14px; } .field-big dt { font-size: 13px; }
+  .fieldlab[data-mode='present'] .field-views { display: none; } .fieldlab[data-mode='present'] .field-label { font-size: 15px; }
   body.field-present .mainnav { display: none; }
 }

@@ -32,13 +32,13 @@ Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscri
 | `tests/` | Node tests cho model, data contract, storage, routing/SW retirement và regressions |
 | `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `kit/` dụng cụ render bằng Blender (xem `docs/DESIGN.md`), `fonts/` Archivo và STIX Two, `sim-cards/` và `lab-cards/` |
 
-Runtime dependencies trong manifest hiện gồm `three`; source hiện không import package này. 3D Explorer đang dùng Canvas 2D, vì vậy không được mô tả là Three.js/WebGL. Cần chủ dự án xác nhận trước khi gỡ hoặc áp dụng.
+Runtime dependency duy nhất là `three`, chỉ được `src/field/stage/**` import và chỉ nạp khi mở `#/field`. 3D Explorer vẫn dùng Canvas 2D, không được mô tả là Three.js/WebGL.
 
 ## 3. Application lifecycle và navigation
 
 `index.html` nạp `src/main.js`. Main import global CSS, tạo shell, Progress store, context dùng chung và hash router; sau đó công bố API giới hạn qua `window.PhysicsLabApp`.
 
-`src/app/router.js` hỗ trợ `#/home`, `#/simulations`, `#/simulation/<id>`, `#/learning`, `#/lab`, `#/tools` và `#/explorer3d`.
+`src/app/router.js` hỗ trợ `#/home`, `#/simulations`, `#/simulation/<id>`, `#/learning`, `#/lab`, `#/tools`, `#/explorer3d` và `#/field/<hiện tượng>` (tham số `mode`, `mission`, `tour`, `debug`). Thanh điều hướng có Field; Khám phá 3D mở từ Công cụ và ô tìm kiếm.
 
 Các page và mô phỏng đều dùng dynamic `import()`. Mỗi module export `mount(main, context)` và có thể trả cleanup function. Router gọi cleanup trước khi render route mới, chống race bằng sequence token, rồi gắn Experiment Guide/Teacher Studio cho route mô phỏng. Lỗi stale hashed chunk có UI phục hồi; cơ chế này không xóa dữ liệu trình duyệt.
 
@@ -105,6 +105,10 @@ Một lesson chỉ được quảng bá khi đạt content contract và mapping 
 ## 7. 3D Explorer
 
 `src/pages/explorer3d.js` render hai cảnh Projectile và Lorentz/Helix bằng Canvas 2D camera-fit. `src/core/projectile.js`, `helix.js`, `helix-viewport.js`, `scene-geometry.js` và `src/engines/timeline.js` cung cấp state, phép chiếu, picking/ruler và thời gian model. Đây không phải scene graph WebGL; chỉ chuyển sang Three.js khi lợi ích học tập/interaction rõ ràng và đã có kế hoạch disposal, fallback, mobile và regression test.
+
+### PhysicsLab Field
+
+Luồng một chiều: `src/core/field` (mô hình) → `src/field/state.js` (trạng thái dùng chung cho ba chế độ) → `src/field/stage` (Three.js) và `src/field/controls.js`, `plot.js`, `missions.js`, `tour.js` (giao diện). Mô hình không biết về Three.js; giao diện không tự tính vật lí. Nhiệm vụ đã xong lưu ở `progress` phiên `field`, không thêm khoá localStorage mới. Chi tiết: [`PHYSICSLAB_FIELD_ARCHITECTURE.md`](PHYSICSLAB_FIELD_ARCHITECTURE.md).
 
 ## 8. Persistence, backup và recovery
 

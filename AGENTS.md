@@ -2,7 +2,7 @@
 
 PhysicsLab là sản phẩm độc lập trong hệ sinh thái EduLab: website miễn phí bằng tiếng Việt cho học sinh THPT, gồm mô phỏng, Learning, Virtual Laboratory, Teacher Studio, 3D Explorer và lưu dữ liệu cục bộ. Từ 2.5 website chỉ chạy online (không PWA/offline). Không gộp repository này với EduLab Home hoặc sản phẩm môn học khác.
 
-Trạng thái, quy tắc sửa nội dung và quay lui: [`PHYSICSLAB_FINAL_PROJECT.md`](PHYSICSLAB_FINAL_PROJECT.md). Dự án ở chế độ bảo trì: không thêm tính năng lớn khi chủ dự án chưa yêu cầu.
+Trạng thái, quy tắc sửa nội dung và quay lui: [`PHYSICSLAB_FINAL_PROJECT.md`](PHYSICSLAB_FINAL_PROJECT.md). Từ 2027-01-01 chủ dự án mở lại phát triển cho bản 4.0 với PhysicsLab Field; ngoài phạm vi Field vẫn không thêm tính năng lớn khi chưa được yêu cầu.
 
 Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI_PROJECT_CONTEXT.md). Các báo cáo release/QA cũ trong `docs/` là hồ sơ lịch sử, không tự động mô tả trạng thái hiện tại.
 
@@ -27,6 +27,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 
 - Vanilla JavaScript ES modules, Vite, CSS; Node.js `>=22.12.0`.
 - `index.html` → `src/main.js` → `src/app/router.js`.
+- `src/pages/field.js` là PhysicsLab Field (`#/field/<hiện tượng>`), phòng thí nghiệm điện từ 3D; đây là nơi duy nhất dùng `three`. Kiến trúc: `docs/PHYSICSLAB_FIELD_ARCHITECTURE.md`.
 - `src/data/registry.js` là registry 14 mô phỏng và các dynamic imports.
 - `src/data/learning/lesson-content.js` là catalog 49 bài hoàn chỉnh.
 - `src/core/lab-experiments.js` là catalog 16 thí nghiệm.
@@ -52,6 +53,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 | Mô phỏng | `src/core/<model>.js`, `src/simulations/**` | engines, registry, model/unit/browser tests |
 | Learning | `src/data/learning/**`, `src/pages/learning.js` | question engine, learning store/session, progress tests |
 | Laboratory | `src/core/lab-*.js`, `src/pages/lab*.js` | experiment store/session, notebook, backup tests |
+| PhysicsLab Field | `src/core/field/**` (vật lí, không import three), `src/field/**` (trạng thái, cảnh, điều khiển), `src/data/field-missions.js` | `tests/field-*.test.js`, `npm run check:field`, `docs/PHYSICSLAB_FIELD_SCIENTIFIC_VALIDATION.md` |
 | 3D Explorer | `src/pages/explorer3d.js`, `src/core/helix*.js`, `projectile.js` | timeline, viewport, lifecycle/browser tests |
 | Dữ liệu/backup | `src/core/*store.js`, `progress.js`, `unified-backup.js` | compatibility, quota, corruption, multi-tab tests |
 | SW retirement | `public/sw.js`, `src/app/retire-service-worker.js` | `tests/service-worker-retirement.test.js`, `npm run check:online` |
@@ -62,6 +64,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 - `npm run check:core`: syntax/import/export và unit tests.
 - `npm run check`: core + production build.
 - `npm run check:browser`: Playwright QA cho luồng thực, responsive, console và lifecycle.
+- `npm run check:field`: Playwright QA cho PhysicsLab Field (kéo, phóng hạt, mất ngữ cảnh WebGL, bộ nhớ, không có WebGL, năm cỡ màn hình).
 - `npm run check:online`: production build + migrate client SW cũ, reload/lazy-route/new-tab QA.
 - `npm run check:release`: toàn bộ release gate ở trên.
 

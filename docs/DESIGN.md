@@ -54,6 +54,17 @@ Final edition additions (Dec 2026):
 - Answer feedback sits in the row it refers to. Colour is always paired with a mark (✓, ×) and words.
 - Printed worksheets are black on white; answers start on their own page.
 
+## PhysicsLab Field (3D)
+
+- One enamel bench carries all three rooms; instruments come from `scripts/blender/build-field-kit.py`. Do not add a second material language.
+- Axes on screen are the physics axes, z up, 1 scene unit = 10 cm.
+- Meaning of colour is fixed: green E, violet B, orange force, blue velocity, red and blue for the sign of charge. Every colour has a letter or sign beside it.
+- Field lines stand still. Nothing travels along them. Arrow length follows the square root of the strength, and the page says so.
+- The camera moves only when the user asks. Drawing stops when nothing changes.
+- Labels carry an outline in the background colour and step aside from each other. The reading beside the probe is the only boxed label.
+- The phenomenon is never covered: numbers in Present sit in the empty corner, controls below the stage.
+- A hidden stretch of a track shows faintly through the instrument in front of it.
+
 ## Files
 
 `fonts.css` → `tokens.css` → `base.css` (elements, controls, instrument slider) → `shell.css` (header, phone tabs, search) → `stage.css` (parts shared by all simulations). Pages own their own file.

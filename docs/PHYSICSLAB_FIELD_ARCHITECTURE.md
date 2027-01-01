@@ -64,3 +64,41 @@ Hằng số: `K_E`, `EPS0`, `MU0`, `E_CHARGE`, `U_MASS`, `E_MASS`.
 - Nguồn lí tưởng: điện tích điểm, dây mảnh, nam châm nhiễm từ đều, trường đều trong toàn buồng hạt.
 - Một hạt trong buồng. Không có trọng lực, va chạm với khí, bức xạ hay điện tích không gian. Trọng lực nhỏ hơn lực từ khoảng 10¹¹ lần ở thông số mặc định.
 - Không phải bộ giải phương trình Maxwell tổng quát.
+
+## Trạng thái, cảnh và giao diện (bản 4.0.0)
+
+| File | Việc |
+| --- | --- |
+| `src/field/presets.js` | 17 hiện tượng: trạng thái đầu, lời dẫn, câu hỏi cho lớp; `SHORT` là tên ngắn trên thanh chọn |
+| `src/field/state.js` | `createLab()`: một trạng thái cho cả ba chế độ. `change(part, patch)` sửa, `subscribe(fn)` báo phần vừa đổi, `readings()` trả số đo |
+| `src/field/stage/room.js` | Renderer, ánh sáng, tải GLB, mức chất lượng, camera, vòng vẽ, mất và khôi phục ngữ cảnh, giải phóng |
+| `src/field/stage/marks.js` | Đường, mũi tên, mặt cắt, nhãn. Bộ đệm cấp một lần rồi ghi lại |
+| `src/field/stage/chambers.js` | Ba buồng: chuyển trạng thái thành vị trí, hướng và màu |
+| `src/field/stage/index.js` | Kéo thả, bàn phím, đồng hồ kim, góc nhìn |
+| `src/field/controls.js`, `plot.js`, `missions.js`, `tour.js` | Thanh trượt, đồ thị, nhiệm vụ, chuỗi dẫn chín bước |
+| `src/pages/field.js` | Ghép trang, chế độ, bảng số liệu, CSV, phương án khi không có WebGL |
+
+### Địa chỉ
+
+`#/field/<hiện tượng>` mở thẳng một hiện tượng. Thêm `?mode=investigate` hoặc `?mode=present` để vào chế độ tương ứng, `?mission=<id>` để mở nhiệm vụ, `?mode=present&tour` để bắt đầu chuỗi chín bước, `?debug` để `.field-stage.fieldStage` cho phép kiểm tra tự động.
+
+### Mức chất lượng
+
+| Mức | Tỉ lệ điểm ảnh tối đa | Bóng đổ | Mặt cắt |
+| --- | --- | --- | --- |
+| Cao | 2 | 2048 | 200 điểm |
+| Vừa | 1,5 | 1024 | 140 |
+| Nhẹ | 1 | không | 100 |
+| Rất nhẹ | 0,5 | không | 70, chỉ tự động dùng khi máy không có GPU |
+
+Máy bắt đầu ở mức Cao và tự hạ khi các khung hình trễ quá 24 ms cộng dồn hơn 1,3 giây. Người dùng chọn tay được ở chế độ Khảo sát. Cảnh chỉ vẽ khi có thay đổi.
+
+### Vòng đời
+
+Rời trang thì `dispose()` chạy đồng bộ, khi canvas còn trong trang, vì OrbitControls tìm lại listener qua gốc DOM của canvas. Bảng phản xạ `dfgLUT` mà Three.js giữ ở cấp module phải được giải phóng trước renderer; nếu không, mỗi lần vào trang giữ lại một renderer. `npm run check:field` canh cả hai điều này.
+
+### Thêm một hiện tượng
+
+1. Thêm mục vào `PRESETS` và `SHORT`.
+2. Nếu là loại nguồn mới, thêm mô hình vào `src/core/field/sources.js` kèm phép thử so với nghiệm độc lập, rồi mới dựng hình trong `chambers.js`.
+3. Chạy `node --test tests/field-*.test.js` và `npm run check:field`.
