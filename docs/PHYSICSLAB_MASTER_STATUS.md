@@ -1,6 +1,19 @@
 # PhysicsLab — Master Status (2027-01-01)
 
-**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.1.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.2.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+
+## PhysicsLab 4.2: Immersive Laboratory (2027-01-01)
+
+| Mục | Giá trị |
+| --- | --- |
+| Commit mã trên production | `352c964` (tag local `immersive-4.2.0`). Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `4dfa65eb-68b2-48cc-b3c4-a51ebd39e8ed`, success |
+| Kiểm tra trước khi push | các phần của `check:release` chạy riêng, đều exit 0: 557/557 unit test và build, `check:browser` 75 mục, `check:field` 19/19, `check:scene3d` 41 mục, `check:online` |
+| Kiểm tra production | `check:scene3d` 41 mục, `check:browser` 75 mục, `check:field` 19/19 PASS. `check:field` lần đầu 17/19 khi chạy cùng lúc với hai bộ kia trên một máy; chạy riêng thì đạt đủ |
+| Hiệu năng | RTX 2050, 1920 × 1080, mức Cao, toàn cảnh đang chạy: 111 đến 120 FPS ở chín cảnh, đo bằng Chrome không cửa sổ |
+| Quay lui | Cloudflare Pages → bản của `b727771` → Rollback; hoặc `git revert --no-edit rollback-before-immersive..main` rồi push |
+
+27 trong 30 trải nghiệm có bàn 3D; bản vẽ 2D giữ nguyên. Chi tiết: [`PHYSICSLAB_4_2_IMMERSIVE_LABORATORY.md`](PHYSICSLAB_4_2_IMMERSIVE_LABORATORY.md). Còn chờ người thật: giáo viên duyệt câu "Thử trước" và góc nhìn; thử trên điện thoại, máy chiếu, Safari, GPU tích hợp.
 
 ## PhysicsLab 4.1: Field Elite (2027-01-01)
 
