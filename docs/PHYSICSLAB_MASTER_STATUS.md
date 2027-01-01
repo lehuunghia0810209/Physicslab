@@ -1,6 +1,18 @@
 # PhysicsLab — Master Status (2027-01-01)
 
-**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.0.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+**Trạng thái hiện tại: ACTIVE DEVELOPMENT, phiên bản 4.1.0, đang chạy trên production.** Tài liệu tổng: [`PHYSICSLAB_FINAL_PROJECT.md`](../PHYSICSLAB_FINAL_PROJECT.md). Các mục phía dưới, trừ mục đầu tiên, là hồ sơ các đợt trước.
+
+## PhysicsLab 4.1: Field Elite (2027-01-01)
+
+| Mục | Giá trị |
+| --- | --- |
+| Commit mã trên production | `9492912` (tag local `field-4.1.0`). Sau đó chỉ có commit tài liệu |
+| Deployment Cloudflare Pages | `680e99a5-f0a4-4b0c-a60f-1cb63df57980`, success |
+| Kiểm tra trước khi push | `npm run check:release` exit 0: 547/547 unit test, `check:browser` 75 mục, `check:field` 19/19, `check:online` |
+| Kiểm tra production | `check:field` 19/19, `check:browser` 75 mục PASS |
+| Quay lui | Cloudflare Pages → bản của `9e3a74b` → Rollback; hoặc `git revert --no-edit rollback-before-elite..main` rồi push |
+
+Chi tiết: [`PHYSICSLAB_FIELD_ELITE.md`](PHYSICSLAB_FIELD_ELITE.md). Chuẩn bị ngày thi: [`PHYSICSLAB_FIELD_CONTEST_GUIDE.md`](PHYSICSLAB_FIELD_CONTEST_GUIDE.md). Còn chờ người thật: giáo viên duyệt 9 nhiệm vụ, lời dẫn và ghi chú trình bày; thử trên máy chiếu, điện thoại, Safari, GPU tích hợp.
 
 ## PhysicsLab 4.0: PhysicsLab Field (2027-01-01)
 

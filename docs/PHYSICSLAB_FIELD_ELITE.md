@@ -147,7 +147,17 @@ Hai lỗi tìm thấy khi kiểm tra:
 
 ## 10. Production và quay lui
 
-Chưa phát hành.
+| Mục | Giá trị |
+| --- | --- |
+| Commit mã trên production | `9492912` (tag local `field-4.1.0`). Sau đó chỉ có commit tài liệu |
+| Các lần đẩy | `9e3a74b` → `d6308b1` → `9492912`, tiến thẳng, không force push |
+| Deployment Cloudflare Pages | `680e99a5-f0a4-4b0c-a60f-1cb63df57980`, success; tên tệp JS trùng bản build đã kiểm tra |
+| PhysicsLab Field trên URL thật | `check:field` 19/19 PASS |
+| Trang cũ trên URL thật | `check:browser` 75 mục PASS |
+| Dữ liệu người dùng | sổ Field còn sau khi tải lại; kho Learning và Experiments không đổi khi dùng Field; tiến độ cũ còn nguyên |
+| Kết nối ngoài | không có yêu cầu nào tới máy chủ khác, không có service worker |
+
+Lần đẩy đầu `d6308b1` hỏng hai mục khi kiểm tra trên URL thật (18/19 và phép kéo thấu kính), đã sửa ở `9492912`; xem mục 9.
 
 Quay lui:
 
