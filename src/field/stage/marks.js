@@ -10,16 +10,23 @@ const Z = new THREE.Vector3(0, 0, 1), v1 = new THREE.Vector3(), q1 = new THREE.Q
 
 /** Screen-width lines shaded across their width so they read as round wires. One draw call. */
 export class Strokes {
-  constructor(capacity, { width = 2, opacity = 1, through = 0 } = {}) {
+  constructor(capacity, { width = 2, opacity = 1, through = 0, fade = null } = {}) {
     this.capacity = capacity; this.count = 0;
     this.array = new Float32Array(capacity * 6);
     const geometry = new LineSegmentsGeometry();
     this.buffer = new THREE.InstancedInterleavedBuffer(this.array, 6, 1).setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('instanceStart', new THREE.InterleavedBufferAttribute(this.buffer, 3, 0));
     geometry.setAttribute('instanceEnd', new THREE.InterleavedBufferAttribute(this.buffer, 3, 3));
-    this.material = new LineMaterial({ linewidth: width, transparent: opacity < 1, opacity });
+    this.material = new LineMaterial({ linewidth: width, transparent: opacity < 1 || !!fade, opacity });
     this.material.fog = true; this.material.toneMapped = false;
-    this.material.onBeforeCompile = shader => { shader.fragmentShader = shader.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= mix( .72, 1.14, sqrt( max( 0., 1. - vUv.x * vUv.x ) ) );\n#include <tonemapping_fragment>'); };
+    this.material.onBeforeCompile = shader => {
+      if (fade) {                                    // a line that goes on outside the chamber thins out instead of being cut off
+        shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vAt;\nvoid main() {\n vAt = position.y < 0.5 ? instanceStart : instanceEnd;');
+        shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'varying vec3 vAt;\nvoid main() {').replace('#include <tonemapping_fragment>', `vec3 rim = abs(vAt) / vec3(${fade.map(x => x.toFixed(3)).join()});\ngl_FragColor.a *= 1. - smoothstep(.84, 1., max(rim.x, max(rim.y, rim.z)));\n#include <tonemapping_fragment>`);
+      }
+      shader.fragmentShader = shader.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= mix( .72, 1.14, sqrt( max( 0., 1. - vUv.x * vUv.x ) ) );\n#include <tonemapping_fragment>');
+    };
+    this.material.customProgramCacheKey = () => `stroke${fade || ''}`;
     this.mesh = new LineSegments2(geometry, this.material);
     this.mesh.frustumCulled = false; this.mesh.visible = false;
     if (through) {                                   // the same line once more, faint, where an instrument stands in front of it

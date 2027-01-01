@@ -70,19 +70,19 @@ export function createLab(first = 'circle') {
   const state = {
     mode: 'discover', chamber: 'particle', preset: null, charges: [], source: null, beam: null, selected: null,
     probes: { electric: [0.09, 0, 0.04], magnetic: [0.1, 0, 0.05] }, testSign: 1, slices: { electric: { plane: 'xz', offset: 0 }, magnetic: { plane: 'xz', offset: 0 } },
-    layers: { lines: true, arrows: false, vectors: true, slice: false, parts: false, labels: true, track: true, forces: true }, density: 1,
-    playing: false, rate: 1, kept: null, pinned: false, view: null
+    layers: { lines: true, arrows: false, vectors: true, slice: false, parts: false, labels: true, track: true, forces: true, measure: null }, density: 1,
+    playing: false, rate: 1, kept: null, pinned: false, view: null, marked: { electric: null, magnetic: null, particle: null }
   };
   const last = { electric: 'dipole', magnetic: 'magnet', particle: 'circle' };
   let ids = 0;
-  const lab = { state, flight: null, open, chamber, change, tick, launch, pause, step, rewind, keep, forget, readings, subscribe };
+  const lab = { state, flight: null, open, chamber, change, tick, launch, pause, step, rewind, keep, forget, mark, recall, measuring, readings, subscribe };
   function emit(what) { for (const fn of listeners) fn(what); }
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
-  function open(id) {
+  function open(id, view) {
     const preset = PRESETS[id];
     if (!preset) return false;
-    state.preset = last[preset.chamber] = id; state.chamber = preset.chamber; state.selected = null; state.playing = false; state.view = preset.view || 'home';
+    state.preset = last[preset.chamber] = id; state.chamber = preset.chamber; state.selected = null; state.playing = false; state.view = view || preset.view || 'home'; state.marked[preset.chamber] = null;
     if (preset.charges) state.charges = preset.charges.map(c => ({ ...copy(c), id: `q${++ids}` }));
     if (preset.source) state.source = copy(preset.source);
     if (preset.probe) { state.probes[preset.chamber] = [...preset.probe]; state.slices[preset.chamber] = { ...preset.slice }; }
@@ -122,6 +122,22 @@ export function createLab(first = 'circle') {
   function step() { state.playing = false; lab.flown = copy(state.beam); if (lab.flight.ended) lab.flight.reset(); lab.flight.advance(rangeOf(state.beam).slow / 5); emit('run'); }
   function keep() { if (lab.flight.samples.length < 2) return; state.kept = { samples: lab.flight.samples.slice(), setup: lab.flight.setup, beam: copy(state.beam) }; state.pinned = true; emit('run'); }
   function forget() { state.kept = null; state.pinned = false; emit('run'); }
+  /** Hold `run` as run A of this chamber, with what the scene and the graph need to draw it again. null lets it go. */
+  function mark(run) {
+    const where = state.chamber;
+    state.marked[where] = run && { run, source: copy(state.source), charges: copy(state.charges), probe: [...(state.probes[where] || [])], testSign: state.testSign, beam: copy(state.beam) };
+    if (where === 'particle') { if (!run) return forget(); state.kept = { samples: lab.flight.samples.slice(), setup: lab.flight.setup, beam: copy(state.beam) }; state.pinned = true; }
+    emit('marked');
+  }
+  /** Put every setting back to run A, so that one of them can be changed alone. */
+  function recall() {
+    const where = state.chamber, a = state.marked[where]; if (!a) return;
+    state.playing = false;
+    if (where === 'particle') { state.beam = copy(a.beam); lab.flight = createFlight(flightSetup(state.beam)); return emit('beam'); }
+    state.probes[where] = [...a.probe]; if (where === 'electric') { state.charges = copy(a.charges); state.testSign = a.testSign; } else state.source = copy(a.source);
+    emit(where === 'electric' ? 'charges' : 'source');
+  }
+  function measuring() { return state.layers.measure ?? state.mode === 'investigate'; }
   function tick(seconds) {
     if (!state.playing || state.chamber !== 'particle') return false;
     lab.flight.advance(seconds * rangeOf(state.beam).slow * state.rate);

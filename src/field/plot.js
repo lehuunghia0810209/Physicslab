@@ -25,9 +25,10 @@ export function seriesOf(lab, key) {
   }
   const p = state.probes[state.chamber], electric = state.chamber === 'electric', points = [];
   const unit = electric ? 1 : { wire: 1e6, magnet: 1e3, loop: 1e3, solenoid: 1e6 }[state.source.type];
-  const at = x => { const q = [x, p[1], p[2]]; if (electric) { if (key === 'potential') return electricPotential(state.charges, q); const e = electricField(state.charges, q); return e && length(e); } const b = magneticField(state.source, q); return b && length(b) * unit; };
-  for (let i = 0; i <= 200; i++) { const x = -0.2 + i * 0.002; points.push([x * 100, at(x)]); }
-  return { points, x: 'x (cm)', y: electric ? key === 'potential' ? 'V (V)' : 'E (V/m)' : `B (${unit === 1e6 ? 'µT' : 'mT'})`, mark: [p[0] * 100, at(p[0])] };
+  const at = (x, { charges, source } = state, [, y, z] = p) => { const q = [x, y, z]; if (electric) { if (key === 'potential') return electricPotential(charges, q); const e = electricField(charges, q); return e && length(e); } const b = magneticField(source, q); return b && length(b) * unit; };
+  const a = state.marked[state.chamber], ghost = a && (electric || a.source.type === state.source.type) ? [] : null;
+  for (let i = 0; i <= 200; i++) { const x = -0.2 + i * 0.002; points.push([x * 100, at(x)]); ghost?.push([x * 100, at(x, a, a.probe)]); }
+  return { points, ghost, markA: ghost && [a.probe[0] * 100, at(a.probe[0], a, a.probe)], x: 'x (cm)', y: electric ? key === 'potential' ? 'V (V)' : 'E (V/m)' : `B (${unit === 1e6 ? 'µT' : 'mT'})`, mark: [p[0] * 100, at(p[0])] };
 }
 export function drawPlot(canvas, data) {
   const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(2, devicePixelRatio); if (!w) return;
@@ -48,7 +49,8 @@ export function drawPlot(canvas, data) {
   const line = (points, stroke, width, dash) => { c.beginPath(); let pen = false; for (const [x, y] of points) { if (y === null) { pen = false; continue; } const a = X(x), b = Math.max(-1e4, Math.min(1e4, Y(y))); pen ? c.lineTo(a, b) : c.moveTo(a, b); pen = true; } c.strokeStyle = stroke; c.lineWidth = width; c.setLineDash(dash); c.stroke(); c.setLineDash([]); };
   if (data.ghost) line(data.ghost, color('--line-strong'), 1.8, [5, 4]);
   line(data.points, color('--primary'), 2.2, []);
-  const mark = data.mark || data.points.at(-1);
-  if (mark[1] !== null) { c.beginPath(); c.arc(X(mark[0]), Y(mark[1]), 4.5, 0, 7); c.fillStyle = color('--needle'); c.fill(); }
+  const mark = data.mark || data.points.at(-1), dot = ([x, y], fill, ring) => { if (y === null) return; c.beginPath(); c.arc(X(x), Y(y), 4.5, 0, 7); c.fillStyle = fill; c.fill(); if (ring) { c.strokeStyle = ring; c.lineWidth = 1.6; c.stroke(); } };
+  if (data.markA) dot(data.markA, color('--surface'), color('--muted'));
+  dot(mark, color('--needle'));
   c.restore();
 }

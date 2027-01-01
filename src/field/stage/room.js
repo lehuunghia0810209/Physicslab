@@ -2,10 +2,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createContact, SOLID } from './contact.js';
 
 export const QUALITY = {
-  high: { label: 'Cao', ratio: 2, shadow: 2048, slice: 200 },
-  medium: { label: 'Vừa', ratio: 1.5, shadow: 1024, slice: 140 },
+  high: { label: 'Cao', ratio: 2, shadow: 2048, slice: 200, contact: true },
+  medium: { label: 'Vừa', ratio: 1.5, shadow: 1024, slice: 140, contact: true },
   low: { label: 'Nhẹ', ratio: 1, shadow: 0, slice: 100 },
   coarse: { label: 'Rất nhẹ', ratio: 0.5, shadow: 0, slice: 70 }      // reached only by itself, when a machine draws without a GPU
 };
@@ -15,12 +16,13 @@ const VIEWS = { home: [0.36, -1, 0.3], front: [0.08, -1, 0.16], top: [0, -0.12, 
 function studio() {
   const scene = new THREE.Scene(), box = new THREE.BoxGeometry();
   const panel = (size, at, power) => { const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color().setScalar(power) })); m.scale.set(...size); m.position.set(...at); scene.add(m); };
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.42, 0.44, 0.45), side: THREE.BackSide })));
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.30, 0.315, 0.32), side: THREE.BackSide })));
   panel([14, 8, 0.2], [-3, -3, 13], 9);
   panel([0.2, 9, 7], [-14, -4, 4], 5);
   panel([0.2, 3, 9], [14, 2, 4], 7);
   panel([10, 0.2, 2], [2, -15, 6], 3);
-  panel([30, 30, 0.2], [0, 0, -9], 0.5);
+  panel([5, 0.2, 5], [-9, 13, 6], 6);
+  panel([30, 30, 0.2], [0, 0, -9], 0.35);
   return scene;
 }
 /** Hammertone enamel: smooth random dimples as a tiling normal map. */
@@ -48,7 +50,7 @@ const glassMaterial = () => new THREE.ShaderMaterial({
   vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelMatrix * vec4(position,1.); vN = normalize(mat3(modelMatrix)*normal); vV = cameraPosition - p.xyz; gl_Position = projectionMatrix*viewMatrix*p; }',
   fragmentShader: `uniform vec3 tint; uniform float strength; varying vec3 vN; varying vec3 vV;
     void main(){ vec3 n = normalize(vN), v = normalize(vV), r = reflect(-v,n); float rim = pow(1.-abs(dot(n,v)),3.2);
-      float soft = smoothstep(.90,.965,dot(r,normalize(vec3(-.45,-.5,.75)))) * .5 + smoothstep(.975,.99,dot(r,normalize(vec3(.9,-.1,.35)))) * .28;
+      float soft = smoothstep(.90,.965,dot(r,normalize(vec3(-.45,-.5,.75)))) * .2 + smoothstep(.975,.99,dot(r,normalize(vec3(.9,-.1,.35)))) * .12;
       gl_FragColor = vec4(mix(tint, vec3(1.), min(1., soft*2.)), (.035 + .46*rim + soft) * strength); #include <colorspace_fragment>
     }`.replace('#include', '\n#include')
 });
@@ -67,8 +69,9 @@ export async function createRoom(container, { onFrame, onLost }) {
   const key = new THREE.DirectionalLight(0xffffff, 1.7);
   key.position.set(-4, -5.5, 9); key.castShadow = true; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.012; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5, near: 1, far: 22 });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.2 }));
-  floor.receiveShadow = true;
+  const contact = createContact(renderer);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), contact.apply(new THREE.ShadowMaterial({ opacity: 0.2 })));
+  floor.receiveShadow = true; floor.layers.enable(SOLID);
   scene.add(key, key.target, floor);
   let environment = null;
   function light() {
@@ -85,19 +88,23 @@ export async function createRoom(container, { onFrame, onLost }) {
   kit.traverse(node => {
     if (!node.isMesh) return;
     const { name } = node.material;
-    materials[name] ??= node.material;
+    materials[name] ??= name === 'glass' ? glass : contact.apply(node.material);
+    if (name !== 'glass' && name !== 'sheet') node.layers.enable(SOLID);
     node.material = name === 'glass' ? glass : materials[name];
     node.castShadow = name !== 'glass' && name !== 'sheet'; node.receiveShadow = name !== 'glass' && name !== 'sheet';
   });
   for (const name of ['enamel', 'enamel_dark']) { materials[name].normalMap = grain; materials[name].normalScale.set(0.22, 0.22); }
   materials.sheet.depthWrite = false; materials.sheet.side = THREE.DoubleSide;
   materials.glass = glass;
+  const pane = glassMaterial(); pane.uniforms.strength.value = 0.2;      // over a dial the reflection must not hide the scale
+  kit.getObjectByName('meter_glass').material = pane;
   const part = name => { const node = kit.getObjectByName(name), copy = node.clone(true); copy.position.set(0, 0, 0); return copy; };
 
   let tier = 'high', dirty = true, frame = 0, before = 0, glide = null, visible = true, lost = false, slow = 0, settled = false, auto = true, gone = false;
-  const room = { THREE, canvas, renderer, scene, camera, controls, materials, part, invalidate, shade, look, setQuality, setTheme, setFloor, dispose, stats: { frames: 0, ms: 0, worst: 0 }, get tier() { return tier; }, set auto(value) { auto = value; } };
+  const room = { THREE, canvas, renderer, scene, camera, controls, materials, part, contact, draw, drawing: null, drawn: null, invalidate, shade, look, setQuality, setTheme, setFloor, dispose, stats: { frames: 0, ms: 0, worst: 0 }, get tier() { return tier; }, set auto(value) { auto = value; } };
   function invalidate() { dirty = true; }
   function shade() { renderer.shadowMap.needsUpdate = true; dirty = true; }
+  function draw() { room.drawing?.(); contact.render(scene, camera); renderer.render(scene, camera); room.drawn?.(); }
   function setFloor(z) { floor.position.z = z; shade(); }
   function setQuality(id) {
     tier = id; const q = QUALITY[id];
@@ -114,6 +121,7 @@ export async function createRoom(container, { onFrame, onLost }) {
     const { clientWidth: w, clientHeight: h } = container;
     if (!w || !h) return;
     renderer.setPixelRatio(Math.min(devicePixelRatio, QUALITY[tier].ratio)); renderer.setSize(w, h, false);
+    contact.resize(w, h, renderer.getPixelRatio(), !!QUALITY[tier].contact);
     camera.aspect = w / h; camera.updateProjectionMatrix(); invalidate();
   }
   /** Glide to a named view or to the direction of a vector. */
@@ -148,7 +156,7 @@ export async function createRoom(container, { onFrame, onLost }) {
     if (moving) dirty = true;
     if (!dirty) { slow = 0; settled = false; return; }
     dirty = false;
-    renderer.render(scene, camera);
+    draw();
     room.stats.frames++; room.stats.ms = room.stats.ms * 0.95 + ms * 0.05;
     // Step down a tier only after more than a second of frames that are really late while something moves.
     if (settled && auto && ms > 24 && ms < 2000) slow += Math.min(ms, 400); else slow = Math.max(0, slow - ms / 2);
@@ -166,7 +174,7 @@ export async function createRoom(container, { onFrame, onLost }) {
     // three keeps one reflection table per module and hangs a listener of every renderer on it; without this each visit would stay in memory.
     scene.traverse(o => { for (const m of [o.material].flat()) if (m) renderer.properties.get(m).uniforms?.dfgLUT?.value?.dispose(); });
     for (const root of [scene, kit]) root.traverse(o => { o.geometry?.dispose(); o.dispose?.(); for (const m of [o.material].flat()) { if (!m) continue; for (const value of Object.values(m)) if (value?.isTexture) value.dispose(); m.dispose(); } });
-    grain.dispose(); environment?.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
+    contact.dispose(); grain.dispose(); environment?.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
   }
   return room;
 }

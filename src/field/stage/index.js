@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { createRoom, QUALITY } from './room.js';
 import { electricChamber, magneticChamber, particleChamber } from './chambers.js';
-import { Labels, PLANES, toScene, UNIT } from './marks.js';
-import { angles, direction, LIMITS } from '../state.js';
+import { Labels, Strokes, PLANES, toScene, UNIT } from './marks.js';
+import { angles, LIMITS } from '../state.js';
+import { cm } from '../read.js';
 
 const SERIES = [1, 2, 5, 10, 20, 50, 100, 200, 500];
 const METER = { E: [[1e3, 'kV/m'], [1, 'V/m']], B: [[1, 'T'], [1e-3, 'mT'], [1e-6, 'µT']], K: [[1.602176634e-16, 'keV'], [1.602176634e-19, 'eV']] };
@@ -34,26 +35,28 @@ function dial() {
   return { map, most, draw(name, top, unit) {
     const key = name + top + unit; if (key === shown) return; shown = key;
     c.fillStyle = '#f3f1e9'; c.fillRect(0, 0, 1216, 592); c.strokeStyle = c.fillStyle = '#16201e'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.lineWidth = 7; c.beginPath(); for (let i = 0; i <= 60; i++) c.lineTo(...at(0.5, (i / 30 - 1) * most)); c.stroke();
-    for (let i = 0; i <= 50; i++) { const a = (i / 25 - 1) * most, major = i % 10 === 0, r = major ? 0.565 : i % 5 === 0 ? 0.54 : 0.525; c.lineWidth = major ? 9 : 4; c.beginPath(); c.moveTo(...at(0.5, a)); c.lineTo(...at(r, a)); c.stroke(); if (major) { c.font = '700 62px Archivo, sans-serif'; c.fillText(String(+(top * i / 50).toFixed(2)).replace('.', ','), ...at(0.428, a)); } }
-    c.font = 'italic 700 104px "STIX Two Text", serif'; c.fillText(name, px(0), py(-0.04)); c.font = '600 58px Archivo, sans-serif'; c.fillText(unit, px(0.54), py(-0.27));
+    c.lineWidth = 9; c.beginPath(); for (let i = 0; i <= 60; i++) c.lineTo(...at(0.5, (i / 30 - 1) * most)); c.stroke();
+    for (let i = 0; i <= 50; i++) { const a = (i / 25 - 1) * most, major = i % 10 === 0, r = major ? 0.565 : i % 5 === 0 ? 0.54 : 0.525; c.lineWidth = major ? 13 : 7; c.beginPath(); c.moveTo(...at(0.5, a)); c.lineTo(...at(r, a)); c.stroke(); if (major) { c.font = `700 ${top >= 100 ? 60 : 82}px Archivo, sans-serif`; c.fillText(String(+(top * i / 50).toFixed(2)).replace('.', ','), ...at(0.415, a)); } }
+    c.font = 'italic 700 124px "STIX Two Text", serif'; c.fillText(name, px(-0.56), py(-0.25)); c.font = '700 78px Archivo, sans-serif'; c.fillText(unit, px(0.52), py(-0.26));
     map.needsUpdate = true;
   } };
 }
 
-export async function createStage(container, lab, { onLost, onTier, onSelect } = {}) {
+const NAMES = { probe: 'Đầu dò', launcher: 'Ống phóng', v0: '<var>v</var>₀: kéo để đổi hướng', B: '<var>B</var>: kéo để đổi hướng', E: '<var>E</var>: kéo để đổi hướng' };
+export async function createStage(container, lab, { onLost, onTier, onSelect, onView } = {}) {
   const layer = document.createElement('div'); layer.className = 'field-labels'; layer.setAttribute('aria-hidden', 'true'); container.append(layer);
   const lift = document.createElement('button'); lift.type = 'button'; lift.className = 'field-lift'; lift.tabIndex = -1; lift.textContent = '⤢'; lift.hidden = true; container.append(lift);
   const tone = {}; for (const key of ['electric', 'magnetic', 'force', 'velocity', 'positive', 'negative', 'part', 'muted', 'ink', 'ghost', 'current']) tone[key] = new THREE.Color();
-  const labels = new Labels(layer);
-  let view = null, reading = -1, shownAngle = 0, disposed = false;
+  const labels = new Labels(layer), ring = (kind, text = '') => { const node = document.createElement('i'); node.className = `field-ring ${kind}`; node.hidden = true; node.innerHTML = `<b>${text}</b>`; layer.append(node); return node; }, hoverRing = ring('is-hover'), cueRing = ring('is-cue', 'Kéo');
+  let view = null, grab = null, hover = null, reading = -1, shownAngle = 0, disposed = false;
   const room = await createRoom(container, { onLost, onFrame });
   if (container.isConnected === false) { room.dispose(); return null; }
   room.sliceSize = () => QUALITY[room.tier].slice; room.onTier = tier => { lab.change('layers', {}); onTier?.(tier); };
   const { scene, canvas, camera, controls } = room;
   const base = room.part('base'), posts = room.part('posts'), grid = deckGrid(), meter = room.part('meter'), face = dial(), needle = meter.getObjectByName('meter_needle');
-  meter.getObjectByName('meter_face').material = new THREE.MeshStandardMaterial({ map: face.map, roughness: 0.55 });
-  scene.add(base, posts, grid, meter);
+  meter.getObjectByName('meter_face').material = room.contact.apply(new THREE.MeshStandardMaterial({ map: face.map, roughness: 0.55 }));
+  const rule = new Strokes(3, { width: 2, through: 0.55 });
+  scene.add(base, posts, grid, meter, rule.mesh);
   const chambers = { electric: electricChamber(room, lab, tone), magnetic: magneticChamber(room, lab, tone), particle: particleChamber(room, lab, tone) };
   for (const c of Object.values(chambers)) { c.group.visible = false; scene.add(c.group); }
 
@@ -63,25 +66,27 @@ export async function createStage(container, lab, { onLost, onTier, onSelect } =
     for (const [key, value] of Object.entries(pick)) tone[key].set(value);
     room.setTheme(dark);
     for (const c of Object.values(chambers)) c.theme();
+    rule.color(tone.ink);
   }
   function enter(instant) {
     for (const [id, c] of Object.entries(chambers)) c.group.visible = id === lab.state.chamber;
     view = chambers[lab.state.chamber]; labels.drop('');
     base.position.z = posts.position.z = view.deck; grid.position.z = view.deck + 0.004; posts.visible = view.posts; grid.visible = view.grid;
-    meter.position.set(3.72, -1.75, view.deck - 0.58); meter.rotation.z = -0.3;
+    meter.position.set(3.74, -1.5, view.deck - 0.58); meter.rotation.z = -0.26;
     room.setFloor(view.deck - 0.62); reading = -1;
     look(lab.state.view || 'home', instant);
   }
   function look(name, instant = false) {
-    const { beam, chamber, mode } = lab.state, particle = chamber === 'particle', narrow = camera.aspect < 0.95, near = mode === 'present' ? 0.82 : narrow ? 0.85 : 1;
-    meter.visible = !narrow;                            // on a phone the number beside the probe is enough and the bench gets the room
-    const d = name === 'field' && particle ? direction(beam.baz, beam.bel).map((x, i) => x + (i === 2 ? 0.05 : 0)) : name;   // look against B
-    room.look(d, { target: near < 1 ? [narrow ? 0 : 0.2, 0, particle ? -0.35 : -0.25] : [particle ? 0.55 : 0.5, 0, particle ? -0.62 : -0.42], distance: (particle ? 13.2 : 12) * near, instant });
+    const { chamber, mode } = lab.state, particle = chamber === 'particle', narrow = camera.aspect < 0.95, near = mode === 'present' ? 0.9 : narrow ? 0.92 : 1, spot = view.focus(name);
+    meter.visible = !narrow; for (const lead of view.leads || []) lead.visible = !narrow;                            // on a phone the number beside the probe is enough and the bench gets the room
+    if (spot) room.look(spot.toward, { ...spot, instant });
+    else room.look(name, { target: near < 1 ? [narrow ? 0 : 0.2, 0, particle ? -0.35 : -0.25] : [particle ? 0.72 : 0.66, 0, particle ? -0.5 : -0.3], distance: (particle ? 12.2 : 11) * near, instant });
+    onView?.(name);
   }
   function sync(what) {
     if (disposed) return;
     if (what === 'open') enter(false);
-    if (what === 'mode') look('home');
+    if (what === 'mode') look(lab.state.view || 'home');
     if (what === 'mode' || what === 'selected') return room.invalidate();
     view.sync(what === 'open' ? 'all' : what);
     if (what !== 'run') room.shade();
@@ -99,21 +104,35 @@ export async function createStage(container, lab, { onLost, onTier, onSelect } =
     needle.rotation.z = -(shownAngle * 2 - 1) * face.most;
     return moving || Math.abs(gap) > 0.001;
   }
-  const draw = room.renderer.render.bind(room.renderer);
-  room.renderer.render = (s, c) => { draw(s, c); if (s === scene && view) { view.label(labels); labels.render(camera, container.clientWidth, container.clientHeight); pinLift(); } };
+  /** Dimension line between two points of the bench, with a short bar at each end. */
+  function measure() {
+    const r = lab.measuring() && view.ruler(), far = r && Math.hypot(...r.to.map((x, i) => x - r.from[i]));
+    if (!r || far < 0.004) { rule.done(0); labels.set('rule', null); return; }
+    const d = new THREE.Vector3(...r.to).sub(new THREE.Vector3(...r.from)).normalize(), side = camera.getWorldDirection(new THREE.Vector3()).cross(d).normalize().multiplyScalar(0.0045).toArray();
+    rule.write(0, r.from, r.to); [r.from, r.to].forEach((p, i) => rule.write(i + 1, p.map((x, k) => x - side[k]), p.map((x, k) => x + side[k]))); rule.done(3);
+    labels.set('rule', toScene(r.from.map((x, i) => (x + r.to[i]) / 2)), r.text || `${cm(far)} cm`, 'rule', [0, -14]);
+  }
+  /** One ring on what the pointer can take or holds, one on what to take first. Both mark places; neither is part of the apparatus. */
+  function rings() {
+    const all = view.handles(), held = grab && all.find(h => h.id === grab.id), hot = held || all.find(h => h.id === hover), cue = !grab && lab.cue && all.find(h => lab.cue === 'charge' ? h.id !== 'probe' && !h.pivot : h.id === lab.cue);
+    const pin = (node, h) => { node.hidden = !h; if (h) { const [x, y, z] = screen(h.at); node.hidden = z > 1; node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; } };
+    pin(hoverRing, hot); pin(cueRing, cue && cue !== hot ? cue : null); hoverRing.classList.toggle('is-held', !!held);
+    if (hot) { const text = held && !held.pivot ? `${'xyz'.split('').map((axis, i) => `${axis} ${cm(hot.at[i])}`).join('&ensp;')} cm` : NAMES[hot.id] || 'Điện tích'; if (hoverRing.firstChild.innerHTML !== text) hoverRing.firstChild.innerHTML = text; }
+  }
+  room.drawing = () => { if (view) { view.face?.(camera); measure(); } };
+  room.drawn = () => { if (view) { view.label(labels); rings(); labels.render(camera, container.clientWidth, container.clientHeight); pinLift(); } };
 
   /* ── Direct manipulation ── */
   const ray = new THREE.Raycaster(), pointer = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3(), point = new THREE.Vector3();
   const aimRay = event => { const r = canvas.getBoundingClientRect(); pointer.set((event.clientX - r.left) / r.width * 2 - 1, 1 - (event.clientY - r.top) / r.height * 2); ray.setFromCamera(pointer, camera); };
   const screen = at => { point.set(...toScene(at)).project(camera); return [(point.x + 1) / 2 * container.clientWidth, (1 - point.y) / 2 * container.clientHeight, point.z]; };
   function nearest(event) {
-    const r = canvas.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top, reach = event.pointerType === 'touch' ? 34 : 20;
+    const r = canvas.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top, reach = event.pointerType === 'touch' ? 38 : 26;
     let best = null, least = reach;
     for (const h of view.handles()) { const [sx, sy, z] = screen(h.at), d = Math.hypot(sx - x, sy - y); if (z < 1 && d < least) { least = d; best = h; } }
     return best;
   }
   function limited(p) { const limit = LIMITS[lab.state.chamber]; if (limit) { p = p.map((x, i) => Math.max(-limit[i], Math.min(limit[i], x))); p[2] = Math.max(p[2], -0.118); } return p.map(x => Math.round(x * 1000) / 1000); }
-  let grab = null;
   function down(event) {
     if (event.button) return;
     const h = nearest(event);
@@ -129,10 +148,10 @@ export async function createStage(container, lab, { onLost, onTier, onSelect } =
       const n = [0, 0, 0]; n[axis] = 1; plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(...n), new THREE.Vector3(...toScene(h.at)));
       ray.ray.intersectPlane(plane, hit); grab = { ...h, offset: new THREE.Vector3(...toScene(h.at)).sub(hit) };
     }
-    canvas.classList.add('is-grabbing');
+    canvas.classList.add('is-grabbing'); room.invalidate();
   }
   function move(event) {
-    if (!grab) { canvas.classList.toggle('can-grab', !event.buttons && !!nearest(event)); return; }
+    if (!grab) { const near = !event.buttons && nearest(event), id = near ? near.id : null; canvas.classList.toggle('can-grab', !!near); if (id !== hover) { hover = id; room.invalidate(); } return; }
     event.stopImmediatePropagation(); aimRay(event);
     if (grab.pivot) {
       // The tip slides over a sphere about its foot; outside the outline it follows the edge.
@@ -142,7 +161,10 @@ export async function createStage(container, lab, { onLost, onTier, onSelect } =
       view.turnTo(grab.id, a);
     } else if (ray.ray.intersectPlane(plane, hit)) view.move(grab.id, limited(hit.add(grab.offset).toArray().map(x => x / UNIT)));
   }
-  function up() { grab = null; canvas.classList.remove('is-grabbing'); }
+  function up(event) { if (grab && event?.pointerType === 'touch') hover = null; grab = null; canvas.classList.remove('is-grabbing'); room.invalidate(); }
+  canvas.addEventListener('pointerleave', () => { if (!grab && hover) { hover = null; canvas.classList.remove('can-grab'); room.invalidate(); } });
+  canvas.addEventListener('lostpointercapture', up);
+  controls.addEventListener('start', () => onView?.(null));
   canvas.tabIndex = 0;
   const parent = container;                            // capture phase: a hit on an object never reaches the camera controls
   parent.addEventListener('pointerdown', e => e.target === canvas && down(e), true); parent.addEventListener('pointermove', e => e.target === canvas && move(e), true);
@@ -173,7 +195,7 @@ export async function createStage(container, lab, { onLost, onTier, onSelect } =
   try { theme(); enter(true); sync('all'); } catch (error) { disposed = true; stop(); watch.disconnect(); room.dispose(); throw error; }   // never leave a half-built room drawing
   document.fonts?.ready.then(() => { if (!disposed) { grid.material.map.dispose(); const fresh = deckGrid(); grid.material.map = fresh.material.map; room.invalidate(); } });
   return {
-    room, look, screen, handles: () => view.handles(),
+    room, look, screen, handles: () => view.handles(), invalidate: room.invalidate,
     dispose() { disposed = true; stop(); watch.disconnect(); room.dispose(); layer.remove(); lift.remove(); }
   };
 }

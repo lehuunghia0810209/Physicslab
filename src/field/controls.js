@@ -55,9 +55,9 @@ export function controlsFor(lab) {
 }
 
 export const LAYERS = {
-  electric: [['lines', 'Đường sức'], ['slice', 'Điện thế trên mặt cắt'], ['arrows', 'Vectơ E trên mặt cắt'], ['parts', 'Vectơ thành phần'], ['forces', 'Lực lên q₀']],
-  magnetic: [['lines', 'Đường sức'], ['vectors', 'Kim nam châm'], ['slice', 'Độ lớn B trên mặt cắt']],
-  particle: [['lines', 'Đường sức'], ['vectors', 'Vận tốc'], ['forces', 'Lực'], ['track', 'Quỹ đạo']]
+  electric: [['lines', 'Đường sức'], ['slice', 'Điện thế trên mặt cắt'], ['arrows', 'Vectơ E trên mặt cắt'], ['parts', 'Vectơ thành phần'], ['forces', 'Lực lên q₀'], ['measure', 'Thước đo']],
+  magnetic: [['lines', 'Đường sức'], ['vectors', 'Kim nam châm'], ['slice', 'Độ lớn B trên mặt cắt'], ['measure', 'Thước đo']],
+  particle: [['lines', 'Đường sức'], ['vectors', 'Vận tốc'], ['forces', 'Lực'], ['track', 'Quỹ đạo'], ['measure', 'Thước đo bán kính']]
 };
 
 /** Renders the list once per structure; while a slider moves only numbers change, so focus and the pointer are kept. */

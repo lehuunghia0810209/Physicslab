@@ -28,16 +28,18 @@ def material(name, color, metallic=0.0, roughness=0.5, coat=0.0, alpha=1.0):
 
 
 M = {
-    'enamel': material('enamel', (.60, .65, .64), .2, .40, .5),
-    'enamel_dark': material('enamel_dark', (.17, .20, .20), .2, .5, .25),
-    'aluminium': material('aluminium', (.80, .82, .82), 1, .33),
-    'steel': material('steel', (.62, .64, .65), 1, .22),
-    'brass': material('brass', (.83, .65, .33), 1, .28),
-    'copper': material('copper', (.80, .43, .26), 1, .30),
-    'bakelite': material('bakelite', (.085, .07, .065), 0, .28, .7),
+    'enamel': material('enamel', (.43, .50, .485), .15, .36, .6),
+    'enamel_dark': material('enamel_dark', (.13, .16, .16), .15, .46, .3),
+    'phenolic': material('phenolic', (.155, .10, .08), 0, .30, .6),
+    'aluminium': material('aluminium', (.80, .82, .82), 1, .34),
+    'steel': material('steel', (.66, .68, .69), 1, .20),
+    'brass': material('brass', (.80, .62, .32), 1, .26),
+    'copper': material('copper', (.79, .40, .23), 1, .27),
+    'bakelite': material('bakelite', (.075, .07, .07), 0, .26, .8),
     'rubber': material('rubber', (.06, .065, .065), 0, .85),
-    'north': material('north', (.74, .17, .12), 0, .34, .6),
-    'south': material('south', (.13, .30, .56), 0, .34, .6),
+    'ceramic': material('ceramic', (.90, .88, .83), 0, .22, .7),
+    'north': material('north', (.72, .14, .10), 0, .30, .7),
+    'south': material('south', (.11, .27, .54), 0, .30, .7),
     'engraving': material('engraving', (.95, .94, .90), 0, .6),
     'dial': material('dial', (.95, .94, .90), 0, .7),
     'needle': material('needle', (.84, .22, .10), 0, .4),
@@ -174,39 +176,64 @@ for sx in (1, -1):
         screw(base, (sx * 2.5, sy * 2.5, -.03), .05)
 plate = box('nameplate', (1.72, .02, .2), 'brass', base, (-1.5, -2.655, -.225), .008)
 text('nameplate_text', 'PHYSICSLAB FIELD', .125, 'bakelite', base, (-1.5, -2.667, -.225), (math.pi / 2, 0, 0), .003)
+for i, x in enumerate((1.25, 1.6, 1.95)):   # polarity marks under the binding posts, earth on the right
+    if i < 2:
+        text('mark', '+\u2212'[i], .13, 'engraving', base, (x, -2.653, -.105), (math.pi / 2, 0, 0), .002)
+    else:
+        box('mark', (.008, .004, .04), 'engraving', base, (x, -2.653, -.088), 0)
+        for k in range(3):
+            box('mark', (.10 - k * .032, .004, .008), 'engraving', base, (x, -2.653, -.11 - k * .018), 0)
 for i, x in enumerate((1.25, 1.6, 1.95)):   # binding posts
     lathe('terminal', [(0, .2), (.05, .2), (.075, .17), (.075, .07), (.05, .05), (.09, .03), (.09, 0), (0, 0)], ('north', 'south', 'brass')[i], base, (x, -2.64, -.225), 'y', 20).rotation_euler = (math.pi / 2, 0, 0)
 
-# ── Corner posts of the open chamber. Height 3.3 above the deck. ──
+# ── Rear height gauge. Marks give the height z in centimetres from the centre of the chamber, 15 cm above the deck. ──
 posts = empty('posts')
 for sx in (1, -1):
-    for sy in (1, -1):
-        at = (sx * 2.2, sy * 2.2, 0)
-        lathe('post_foot', [(0, .07), (.055, .07), (.10, .045), (.12, .02), (.12, 0), (0, 0)], 'bakelite', posts, at, steps=24)
-        rod('post', .034, .05, 3.3, 'aluminium', posts, at, steps=16)
-        lathe('post_cap', [(0, 3.37), (.03, 3.365), (.05, 3.34), (.05, 3.29), (0, 3.29)], 'brass', posts, at, steps=18)
+    at = (sx * 2.2, 2.2, 0)
+    slab('post_foot', .42, .24, .07, .05, .014, 'enamel_dark', posts, (at[0], at[1], .07))
+    for dx in (-.15, .15):
+        screw(posts, (at[0] + dx, at[1], .07), .03, 'steel')
+    box('post', (.15, .05, 3.24), 'aluminium', posts, (at[0], at[1], 1.66), .008)
+    for i in range(1, 32):
+        size = .10 if i % 5 == 0 else .055
+        box('post_mark', (size, .004, .009 if i % 5 == 0 else .005), 'bakelite', posts, (at[0] + sx * (.075 - size / 2), at[1] - .0255, i * .1), 0)
+        if i % 5 == 0:
+            text('post_number', str(i - 15).replace('-', '\u2212'), .1, 'bakelite', posts, (at[0] - sx * .16, at[1] - .02, i * .1), (math.pi / 2, 0, 0), .003)
+    lathe('post_boss', [(0, .06), (.05, .06), (.065, .045), (.065, -.045), (.05, -.06), (0, -.06)], 'bakelite', posts, (at[0], at[1] - .03, 3.2), 'y', 20)
+rod('post_bar', .028, -2.34, 2.34, 'steel', posts, (0, 2.2, 3.2), 'x', 18)
 
-# ── Support of a charged ball or a probe: origin at the deck. The app stretches `stem` (unit height). ──
-support = empty('support')
-lathe('support_foot', [(0, .05), (.05, .05), (.09, .038), (.15, .03), (.16, .018), (.16, 0), (0, 0)], 'bakelite', support, steps=32)
-lathe('support_ring', [(.10, .036), (.125, .04), (.15, .032)], 'brass', support, steps=32)
-rod('stem', .016, 0, 1, 'steel', support, steps=14, edge=.0)
-collar = [(0, .11), (.03, .11), (.045, .095)] + [(.045 + (.008 if i % 2 else 0), .09 - i * .01) for i in range(8)] + [(.045, .01), (.03, 0), (0, 0)]
-lathe('collar', collar, 'brass', support, steps=24)
+# ── Supports: origin at the deck, the app stretches `stem` (unit height) and slides `collar`. ──
+# The probe stands on steel; a charged ball needs an insulating stem, so its support is ebonite with a ceramic insulator.
+for name, metal in (('support', 'steel'), ('support_charge', 'bakelite')):
+    support = empty(name)
+    lathe('support_foot', [(0, .075), (.05, .075), (.06, .06), (.12, .05), (.165, .032), (.17, .02), (.17, 0), (0, 0)], 'enamel_dark', support, steps=36)
+    lathe('support_ring', [(.05, .072), (.05, .10), (.035, .112), (0, .112)], 'brass', support, steps=24)
+    rod('stem', .0165 if metal == 'steel' else .021, 0, 1, metal, support, steps=16, edge=.0)
+    if metal == 'steel':
+        clamp = lathe('collar', [(0, .05), (.036, .05), (.044, .04), (.044, -.04), (.036, -.05), (0, -.05)], 'bakelite', support, steps=20)
+        lathe('collar_knob', [(0, .12), (.022, .12), (.028, .11), (.028, .085), (.012, .08), (.012, .03), (0, .03)], 'brass', clamp, axis='x', steps=16)
 
-# ── Charged balls: radius .12. ──
+# ── Charged balls: radius .12, on a ribbed ceramic insulator. ──
 for name, mat in (('ball_positive', 'north'), ('ball_negative', 'south')):
     node = empty(name)
-    lathe(name + '_shell', [(0, .12)] + [(.12 * math.sin(a), .12 * math.cos(a)) for a in [math.pi * i / 24 for i in range(1, 24)]] + [(0, -.12)], mat, node, steps=40, smooth=60)
-    lathe(name + '_neck', [(.03, -.10), (.045, -.118), (.045, -.16), (.02, -.17), (0, -.17)], 'brass', node, steps=20)
+    lathe(name + '_shell', [(0, .12)] + [(.12 * math.sin(a), .12 * math.cos(a)) for a in [math.pi * i / 28 for i in range(1, 28)]] + [(0, -.12)], mat, node, steps=44, smooth=60)
+    lathe(name + '_neck', [(.03, -.105), (.045, -.118), (.045, -.145), (.02, -.15)], 'brass', node, steps=24)
+    ribs = [(.028, -.145)]
+    for i in range(4):
+        z = -.158 - i * .034
+        ribs += [(.030, z), (.052, z - .008), (.052, z - .016), (.030, z - .024)]
+    lathe(name + '_insulator', ribs + [(.03, -.30), (0, -.30)], 'ceramic', node, steps=28, smooth=50)
 
-# ── Probe: a small sensing bead inside two rings, origin at the sensing point. ──
+# ── Probe: the red bead is the sensing point and the origin; ceramic tip, brass ferrule, grip. ──
 probe = empty('probe')
-lathe('probe_bead', [(0, .034)] + [(.034 * math.sin(math.pi * i / 12), .034 * math.cos(math.pi * i / 12)) for i in range(1, 12)] + [(0, -.034)], 'needle', probe, steps=20, smooth=60)
-ring = [(.15 + .009 * math.cos(TAU * i / 8), .009 * math.sin(TAU * i / 8)) for i in range(8)]
-lathe('probe_ring_a', ring, 'aluminium', probe, axis='x', steps=40, closed=True, smooth=60)
-lathe('probe_ring_b', ring, 'aluminium', probe, axis='y', steps=40, closed=True, smooth=60)
-lathe('probe_neck', [(.012, -.03), (.012, -.15), (.04, -.155), (.055, -.19), (.055, -.30), (.03, -.33), (0, -.33)], 'bakelite', probe, steps=20)
+lathe('probe_bead', [(0, .036)] + [(.036 * math.sin(math.pi * i / 12), .036 * math.cos(math.pi * i / 12)) for i in range(1, 12)] + [(0, -.036)], 'needle', probe, steps=24, smooth=60)
+lathe('probe_tip', [(.014, -.03), (.016, -.05), (.019, -.14), (0, -.14)], 'ceramic', probe, steps=20)
+lathe('probe_ferrule', [(.019, -.125), (.032, -.133), (.032, -.155), (.042, -.165), (.042, -.18), (0, -.18)], 'brass', probe, steps=24)
+grip = [(.047, -.175)]
+for i in range(4):
+    z = -.19 - i * .024
+    grip += [(.052, z), (.052, z - .013), (.045, z - .016), (.045, z - .021)]
+lathe('probe_grip', grip + [(.050, -.29), (.042, -.315), (.022, -.33), (0, -.33)], 'bakelite', probe, steps=24)
 
 # ── Bar magnet 12 × 3 × 3 cm along x on a cradle. Origin at the centre of the magnet. ──
 magnet = empty('magnet')
@@ -226,15 +253,25 @@ lathe('wire_bush', [(.02, .09), (.05, .09), (.06, .075), (.06, .05), (.13, .035)
 lathe('wire_cap', [(0, 3.42), (.05, 3.41), (.065, 3.39), (.065, 3.27), (.05, 3.25), (0, 3.25)], 'bakelite', wire, steps=24)
 rod('wire_rod', .02, 0, 3.3, 'copper', wire, steps=18, edge=0)
 
-# ── Coil stand for the loop and the solenoid (the winding itself follows the sliders). Origin at the centre. ──
+# ── Coil stand for the loop and the solenoid (the winding itself follows the sliders). Unit height, clamp drawn apart. ──
 coil_stand = empty('coil_stand')
 rod('coil_stand_arm', .03, 0, 1, 'aluminium', coil_stand, steps=16)
+clamp = empty('coil_clamp')   # origin where the wire is held; terminals face away from the coil (+y)
+box('coil_clamp_block', (.24, .13, .13), 'bakelite', clamp, (0, .035, 0), .018)
+for x in (-.065, .065):
+    lathe('coil_clamp_terminal', [(0, .12), (.024, .12), (.03, .108), (.03, .035), (.038, .028), (.038, 0), (0, 0)], 'brass', clamp, (x, .10, 0), 'y', 16)
+foot = empty('coil_foot')
+slab('coil_foot_plate', .5, .34, .06, .07, .014, 'enamel_dark', foot, (0, 0, .06))
+lathe('coil_foot_boss', [(0, .15), (.045, .15), (.055, .14), (.055, .075), (.075, .058), (0, .058)], 'brass', foot, steps=24)
 
 # ── Helmholtz pair, radius 1.6, spacing 1.6, axis along z of `coil_tilt`. ──
 pair = empty('coil_pair')
 turn = empty('coil_turntable', pair)
 lathe('turntable', [(.42, .06), (1.98, .06), (2.02, .045), (2.02, 0), (.42, 0)], 'enamel', turn, (0, 0, -2.1), steps=72)
 lathe('turntable_scale', [(1.80, .0625), (1.96, .0625)], 'aluminium', turn, (0, 0, -2.1), steps=72)
+for k in range(12):   # azimuth of the coil axis in degrees
+    a = TAU * k / 12
+    text('turntable_number', str(k * 30), .095, 'bakelite', turn, (1.71 * math.cos(a), 1.71 * math.sin(a), -2.1 + .061), (0, 0, a + math.pi / 2), .002)
 bm = bmesh.new()
 for i in range(72):
     a, major = TAU * i / 72, i % 6 == 0
@@ -252,7 +289,7 @@ for s in (1, -1):   # fork: the tilt axis is y
         k = (i + 1) % len(outline)
         bm.faces.new((front[i], back[i], back[k], front[k]))
     bmesh.ops.bevel(bm, geom=[e for e in bm.edges if abs(e.verts[0].co.y - e.verts[1].co.y) < 1e-6], offset=.008, segments=2, affect='EDGES')
-    obj('fork_arm', bm, 'enamel', turn, (0, y, 0), uv=True)
+    obj('fork_arm', bm, 'aluminium', turn, (0, y, 0))
     lathe('fork_knob', [(0, .17), (.07, .17), (.09, .15)] + [(.09 + (.007 if i % 2 else 0), .14 - i * .012) for i in range(7)] + [(.09, .05), (.05, .035), (.05, 0), (0, 0)], 'bakelite', turn, (0, y + s * .03, 0), 'y', 28).rotation_euler = (-s * math.pi / 2, 0, 0)
 tilt = empty('coil_tilt', turn)
 former = [(1.50, -.13), (1.625, -.13), (1.625, -.105), (1.535, -.105), (1.535, .105), (1.625, .105), (1.625, .13), (1.50, .13)]
@@ -263,7 +300,7 @@ for i in range(9):
 winding += [(1.54, .095)]
 shared = {}
 for s in (1, -1):
-    for name, profile, mat in (('former', former, 'enamel'), ('winding', winding, 'copper')):
+    for name, profile, mat in (('former', former, 'phenolic'), ('winding', winding, 'copper')):
         if name in shared:
             node = bpy.data.objects.new('coil_' + name, shared[name]); bpy.context.collection.objects.link(node)
             node.parent, node.location = tilt, (0, 0, s * .8)
@@ -284,7 +321,9 @@ for s in (1, -1):   # trunnions carry the pair on the fork
 bulb = empty('bulb')
 lathe('bulb_glass', [(1.2 * math.sin(math.pi * i / 48), -1.2 * math.cos(math.pi * i / 48)) for i in range(0, 49)], 'glass', bulb, steps=80, smooth=60)
 lathe('bulb_collar', [(.16, -1.16), (.24, -1.17), (.26, -1.20), (.26, -1.27), (.16, -1.31), (.10, -1.31), (.10, -1.17)], 'brass', bulb, steps=40, closed=True)
-rod('bulb_pillar', .07, -2.1, -1.27, 'enamel_dark', bulb, steps=24)
+lathe('bulb_socket', [(.15, -1.30), (.20, -1.32), (.20, -1.50), (.16, -1.54), (.09, -1.56), (0, -1.56)], 'bakelite', bulb, steps=36)
+rod('bulb_pillar', .065, -2.1, -1.54, 'aluminium', bulb, steps=24)
+lathe('bulb_foot', [(.07, -1.98), (.11, -2.0), (.24, -2.06), (.26, -2.08), (.26, -2.1), (0, -2.1)], 'enamel_dark', bulb, steps=40)
 
 # ── Electrode discs: normal along z of `plates`. The sheet is see-through so the track stays visible. ──
 plates = empty('plates')
@@ -302,8 +341,13 @@ for i in range(6):
     z = -.17 - i * .03
     body += [(.085, z), (.085, z - .016), (.07, z - .019), (.07, z - .027)]
 body += [(.085, -.36), (.085, -.50), (.065, -.53), (0, -.53)]
-lathe('launcher_body', body, 'enamel', gun, axis='x', steps=36)
+lathe('launcher_body', body, 'phenolic', gun, axis='x', steps=36)
 lathe('launcher_cap', [(0, -.525), (.04, -.525), (.04, -.58), (.028, -.60), (0, -.60)], 'bakelite', gun, axis='x', steps=24)
+
+stem = empty('launcher_stem', gun, (-.58, 0, 0))   # unit length along -x: the app stretches it to the glass
+rod('launcher_rod', .018, -1, 0, 'steel', stem, axis='x', steps=14, edge=0)
+seal = empty('launcher_seal', gun)
+lathe('launcher_seal_disc', [(0, .02), (.05, .02), (.065, .008), (.065, -.02), (.04, -.035), (0, -.035)], 'brass', seal, axis='x', steps=24)
 
 # ── Moving-coil meter: dial face on the sloping front, needle pivot is the origin of `meter_needle`. ──
 meter = empty('meter')
@@ -316,22 +360,38 @@ for i in range(5):
     k = (i + 1) % 5
     bm.faces.new((left[i], left[k], right[k], right[i]))
 bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.05, segments=4, profile=.5, affect='EDGES')
-obj('meter_case', bm, 'bakelite', meter)
+obj('meter_case', bm, 'enamel', meter, uv=True)
 slope = math.atan2(.70, .77)
 panel = empty('meter_panel', meter, (0, -.165, .77))
 panel.rotation_euler = (slope, 0, 0)
-slab('meter_bezel', 1.66, .88, .04, .07, .015, 'aluminium', panel, (0, 0, .032))
+slab('meter_plate', 1.74, .94, .05, .09, .014, 'bakelite', panel, (0, 0, .03))
 bm = bmesh.new()
 layer = bm.loops.layers.uv.new()
-face = bm.faces.new([bm.verts.new(p) for p in ((-.76, -.37, .034), (.76, -.37, .034), (.76, .37, .034), (-.76, .37, .034))])
+face = bm.faces.new([bm.verts.new(p) for p in ((-.76, -.37, .036), (.76, -.37, .036), (.76, .37, .036), (-.76, .37, .036))])
 for loop, uv in zip(face.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
     loop[layer].uv = uv
 obj('meter_face', bm, 'dial', panel)
-needle = empty('meter_needle', panel, (0, -.27, .05))
-box('meter_pointer', (.012, .55, .006), 'needle', needle, (0, .265, 0), 0)
-lathe('meter_hub', [(0, .03), (.045, .03), (.055, .015), (.055, -.01), (0, -.01)], 'bakelite', needle, steps=24)
-for x in (-.6, .6):
-    lathe('meter_foot', [(0, 0), (.09, 0), (.09, -.04), (0, -.04)], 'rubber', meter, (x, 0, .0), steps=20)
+for y in (-.40, .40):
+    box('meter_bezel', (1.66, .07, .08), 'bakelite', panel, (0, y, .06), .016)
+for x in (-.795, .795):
+    box('meter_bezel', (.07, .87, .08), 'bakelite', panel, (x, 0, .06), .016)
+for x in (-.795, .795):
+    for y in (-.40, .40):
+        screw(panel, (x, y, .099), .022, 'steel')
+bm = bmesh.new()
+bm.faces.new([bm.verts.new(p) for p in ((-.765, -.37, .088), (.765, -.37, .088), (.765, .37, .088), (-.765, .37, .088))])
+obj('meter_glass', bm, 'glass', panel)
+needle = empty('meter_needle', panel, (0, -.27, .058))
+box('meter_pointer', (.011, .55, .004), 'needle', needle, (0, .265, 0), 0)
+box('meter_tail', (.022, .07, .004), 'needle', needle, (0, -.04, 0), 0)
+lathe('meter_hub', [(0, .018), (.04, .018), (.05, .008), (.05, -.014), (0, -.014)], 'bakelite', needle, steps=28)
+for x, mat in ((-.6, 'north'), (-.34, 'bakelite')):   # input terminals on the top
+    lathe('meter_terminal', [(0, .17), (.045, .17), (.06, .155), (.06, .06), (.04, .045), (.07, .028), (.07, 0), (0, 0)], mat, meter, (x, .385, 1.12), steps=24)
+lathe('meter_zero', [(0, .03), (.05, .03), (.058, .02), (.058, 0), (0, 0)], 'brass', meter, (.5, .385, 1.12), steps=24)
+box('meter_zero_slot', (.08, .01, .006), 'bakelite', meter, (.5, .385, 1.151), 0, rot=(0, 0, .6))
+for x in (-.75, .75):
+    for y in (-.4, .4):
+        lathe('meter_foot', [(0, 0), (.07, 0), (.07, -.04), (0, -.04)], 'rubber', meter, (x, y, 0), steps=20)
 
 bpy.context.view_layer.update()
 # Hidden-line economy: join static siblings that share a parent and a material, so each instrument is a few draw calls.
@@ -354,13 +414,10 @@ print('FIELD KIT', len([o for o in bpy.data.objects if o.type == 'MESH']), 'mesh
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=False, export_apply=True, export_cameras=False, export_lights=False, export_animations=False, export_extras=False)
 
 if PREVIEW:
-    offsets = {'base': (0, 0, 0), 'posts': (0, 0, 0), 'coil_pair': (0, 0, 2.1), 'bulb': (0, 0, 2.1), 'plates': (0, 0, 2.1), 'launcher': (-.9, 0, 2.1), 'meter': (4.0, -1.6, -.6), 'magnet': (4, 1.2, 0), 'wire': (5.6, 1.2, -.6), 'support': (6.4, 0, 0), 'ball_positive': (6.4, 0, 1.2), 'probe': (7.2, 0, 1.2), 'ball_negative': (7.2, -1, .6), 'coil_stand': (9, 0, 0)}
+    offsets = {'base': (0, 0, 0), 'posts': (0, 0, 0), 'coil_pair': (0, 0, 2.1), 'bulb': (0, 0, 2.1), 'plates': (0, 0, 2.1), 'launcher': (-.9, 0, 2.1), 'meter': (4.0, -1.6, -.6), 'magnet': (4, 1.2, 0), 'wire': (5.6, 1.2, -.6), 'support': (7.2, 0, 0), 'support_charge': (6.4, 0, 0), 'coil_clamp': (8, 0, 1), 'coil_foot': (8, 0, 0), 'ball_positive': (6.4, 0, 1.2), 'probe': (7.2, 0, 1.2), 'ball_negative': (7.2, -1, .6), 'coil_stand': (9, 0, 0)}
     for name, loc in offsets.items():
         bpy.data.objects[name].location = loc
-    bpy.data.objects['posts'].hide_render = True
-    for child in bpy.data.objects['posts'].children:
-        child.hide_render = True
-    floor = bmesh.new(); bmesh.ops.create_grid(floor, x_segments=1, y_segments=1, size=40)
+        floor = bmesh.new(); bmesh.ops.create_grid(floor, x_segments=1, y_segments=1, size=40)
     M['floor'] = material('floor', (.86, .87, .86), 0, .8)
     obj('floor', floor, 'floor', None, (0, 0, -.62))
     world = bpy.data.worlds.new('w'); bpy.context.scene.world = world; world.use_nodes = True

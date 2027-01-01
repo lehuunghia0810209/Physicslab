@@ -49,6 +49,11 @@ body[data-theme='dark'] .field-label { -webkit-text-stroke-color: #151b19; }
 .field-panel-tabs { position: sticky; top: 0; z-index: 2; display: flex; margin: 0 -20px; padding: 0 6px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .field-panel-tabs span { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .field-about { padding: 18px 0 8px; } .field-about h2 { font-size: 21px; } .field-prompt { margin-top: 6px; color: var(--ink); } .field-question { display: none; }
+.fieldlab[data-mode='discover'] .field-prompt { display: none; } .fieldlab:not([data-mode='discover']) .field-guide { display: none; }
+.field-guide { margin-top: 8px; } .guide-ask { font-size: 17px; line-height: 1.4; color: var(--ink); }
+.guide-options { display: grid; grid-template-columns: 1fr 1fr; margin: 10px 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); overflow: hidden; }
+.guide-options button { min-height: 44px; padding: 6px 10px; border: 0; background: none; font-size: 15px; white-space: normal; line-height: 1.25; } .guide-options button + button { border-left: 1px solid var(--line); } .guide-options button:hover { background: var(--surface-alt); } .guide-options button[aria-pressed='true'] { background: var(--button-bg); color: var(--button-ink); }
+.guide-act, .guide-see { color: var(--ink); } .guide-act strong, .guide-see strong { margin-right: 6px; color: var(--primary); } .guide-see { margin-top: 8px; } .guide-why summary { min-height: 40px; padding: 8px 0; font-weight: 550; color: var(--primary); } .guide-why p { color: var(--ink); }
 .flab-controls { display: grid; gap: 4px; padding: 6px 0; }
 .flab-control { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; column-gap: 8px; }
 .flab-control label { font-size: 15px; } .flab-control label var { font-size: 19px; }
@@ -60,38 +65,48 @@ body[data-theme='dark'] .field-label { -webkit-text-stroke-color: #151b19; }
 .field-chips button { flex: 1 1 auto; min-width: 52px; padding: 0 8px; border: 0; border-right: 1px solid var(--line); background: none; font: 500 18px var(--font-science); }
 .field-chips button:last-child { border-right: 0; } .field-chips button:hover { background: var(--surface-alt); } .field-chips button[aria-pressed='true'] { background: var(--button-bg); color: var(--button-ink); }
 .field-chips button[data-chip='custom'] { font: 500 14px var(--font); }
-.field-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; } .field-buttons .button, .field-log .button, .field-compare .button { padding-inline: 12px; font-size: 14px; }
+.field-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; } .field-buttons .button, .field-records .button, .field-measure .button { padding-inline: 12px; font-size: 14px; }
 .field-group { border-top: 1px solid var(--line); } .field-group summary, .field-model summary { padding: 11px 0; font-weight: 550; font-size: 15px; }
 .field-readings { margin: 8px 0 12px; border-top: 1px solid var(--ink); }
 .field-readings > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .field-readings dt { font-size: 15px; color: var(--muted); } .field-readings dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .field-readings small, .field-big small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-.field-compare { display: flex; gap: 8px; margin-bottom: 8px; }
-.field-layers { margin: 0; padding: 0; border: 0; } .field-layers legend { padding: 8px 0 2px; font-size: 15px; font-weight: 600; }
-.field-graph, .field-log, .field-quality { display: none; }
-.field-model { margin-top: 12px; border-top: 1px solid var(--line); } .field-model p { margin-bottom: 10px; font-size: 14px; }
+.field-layers { margin-top: 12px; border-top: 1px solid var(--line); } .field-layers summary { padding: 11px 0; font-size: 15px; font-weight: 550; }
+.field-graph, .field-records, .field-quality { display: none; }
+.field-model { border-top: 1px solid var(--line); } .field-model p { margin-bottom: 10px; font-size: 14px; }
 .field-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 8px; } .field-graph-head h3 { font-size: 15px; } .field-graph-head > span { display: flex; gap: 4px; }
 .field-graph canvas { display: block; width: 100%; height: 210px; } .field-graph-note { font-size: 13px; }
 
 .fieldlab[data-mode='investigate'] { grid-template-columns: minmax(0, 1fr) 412px; }
-.fieldlab[data-mode='investigate'] :is(.field-graph, .field-log) { display: block; }
+.fieldlab[data-mode='investigate'] :is(.field-graph, .field-records) { display: block; }
 .fieldlab[data-mode='investigate'] .field-quality { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 15px; }
-.field-log table { font-size: 14px; white-space: nowrap; } .field-log th, .field-log td { padding: 7px 8px; }
+.field-panel table { width: 100%; margin: 8px 0; font-size: 14px; font-variant-numeric: tabular-nums; } .field-panel :is(th, td) { padding: 6px 4px; text-align: right; white-space: nowrap; } .field-panel :is(th, td):first-child { text-align: left; white-space: normal; } .field-panel tbody th { font-weight: 400; color: var(--muted); } .field-panel td { font-weight: 550; } .field-panel td:last-child { color: var(--muted); }
+.field-ab { margin-top: 6px; border-top: 1px solid var(--ink); } .field-log { border-top: 1px solid var(--line); }
+.field-changed { margin: 0; } .field-changed > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; } .field-changed dt { color: var(--muted); } .field-changed dd { margin: 0; text-align: right; } .field-ab details summary { padding: 6px 0; font-size: 14px; color: var(--muted); } .field-ab details p { font-size: 14px; }
+.field-verdict { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--primary); } .field-verdict.is-warning { border-color: var(--amber); } .field-verdict p, .field-measure [data-measured] p { color: var(--ink); } .field-law { margin-top: 4px; font-weight: 550; }
+.field-log-state { font-size: 14px; } .field-log ol { margin: 0; padding: 0; list-style: none; } .field-log li { padding: 10px 0; border-bottom: 1px solid var(--line); } .field-log li p { font-size: 14px; color: var(--ink); } .field-log li p:first-child { display: flex; align-items: center; gap: 8px; } .field-log time { margin-left: auto; color: var(--muted); font-size: 13px; }
+.field-log input { width: 100%; min-height: 40px; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-s); background: none; font: inherit; font-size: 14px; color: var(--ink); }
+.field-measure ol li { margin-bottom: 8px; } .field-measure li .button { display: flex; align-items: center; margin-top: 4px; }
 
 /* Present: the phenomenon takes the screen; the controls that matter lie in one row below it. */
 body.field-present .topbar { display: none; }
 .fieldlab[data-mode='present'] { height: 100dvh; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: 'head' 'stage' 'presets' 'panel'; }
-.fieldlab[data-mode='present'] :is(.field-panel-tabs, .field-readings, .field-compare, .field-model, .field-prompt) { display: none; }
+.fieldlab[data-mode='present'] :is(.field-panel-tabs, .field-readings, .field-model, .field-prompt) { display: none; }
 .fieldlab[data-mode='present'] .field-panel { overflow: visible; padding: 8px clamp(16px, 2vw, 32px) 10px; border: 0; border-top: 1px solid var(--line); }
 .fieldlab[data-mode='present'] [data-pane='lab'] { display: grid; grid-template-columns: minmax(260px, .9fr) 2.2fr auto; gap: 4px 36px; align-items: start; }
-.fieldlab[data-mode='present'] .field-about { padding: 0; } .fieldlab[data-mode='present'] .field-about h2 { font-size: 26px; }
+.fieldlab[data-mode='present'] .field-about { padding: 0; } .fieldlab[data-mode='present'] .field-about h2 { font-size: 26px; } .fieldlab[data-mode='present'] .field-chips { flex-wrap: nowrap; } .fieldlab[data-mode='present'] .field-chips button { min-width: 40px; padding: 0 4px; }
 .fieldlab[data-mode='present'] .field-question { display: block; font-size: 18px; color: var(--ink); }
 .fieldlab[data-mode='present'] .flab-controls { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px 28px; padding: 0; align-items: end; }
-.fieldlab[data-mode='present'] .field-layers div { display: grid; grid-template-columns: repeat(2, auto); column-gap: 20px; } .fieldlab[data-mode='present'] .field-layers legend { display: none; }
+.fieldlab[data-mode='present'] .field-layers div { display: grid; grid-template-columns: repeat(2, auto); column-gap: 20px; } .fieldlab[data-mode='present'] .field-layers { margin: 0; border: 0; } .fieldlab[data-mode='present'] .field-layers summary { display: none; }
 .fieldlab[data-mode='present'] .field-label { font-size: 21px; } .fieldlab[data-mode='present'] .field-presets button { font-size: 17px; }
 .field-big { position: absolute; left: clamp(16px, 2vw, 32px); top: 14px; margin: 0; pointer-events: none; }
-.field-big > div { margin-bottom: 12px; } .field-big dt { font-size: 17px; color: var(--muted); } .field-big dd { margin: 0; font-size: clamp(28px, 2.7vw, 46px); line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; } .field-big small { font-size: 17px; } .field-big dd.wait { font-size: 20px; font-weight: 400; color: var(--muted); }
+.field-big dl { margin: 0; } .field-big dl > div { margin-bottom: 12px; } .field-big dt { font-size: 17px; color: var(--muted); } .field-big dd { margin: 0; font-size: clamp(28px, 2.7vw, 46px); line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; } .field-big small { font-size: 17px; } .field-big dd.wait { font-size: 20px; font-weight: 400; color: var(--muted); }
 
+.field-big table { font-size: clamp(17px, 1.45vw, 26px); font-variant-numeric: tabular-nums; } .field-big :is(th, td) { padding: 4px 14px 4px 0; text-align: left; white-space: nowrap; } .field-big thead th { font-size: 16px; font-weight: 500; color: var(--muted); } .field-big tbody th { font-weight: 400; color: var(--muted); } .field-big td { font-weight: 600; }
+.field-notes { display: grid; gap: 4px 36px; } .field-notes h2 { font-size: 22px; } .field-notes dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 28px; margin: 6px 0 0; } .field-notes dt { font-size: 14px; font-weight: 600; color: var(--primary); } .field-notes dd { margin: 0; font-size: 16px; }
+.fieldlab.has-tour .field-question { display: none !important; }
+.field-views button[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
+.tour-steps { display: flex; margin: 0 14px 0 0; padding: 0; list-style: none; } .field-presets .tour-steps button { min-width: 34px; min-height: 44px; padding: 0 4px; font-size: 16px; font-variant-numeric: tabular-nums; } .tour-steps button[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 3px 0 var(--needle); }
 .field-tour-start { margin-left: auto; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
 .field-presets.is-tour { align-items: center; gap: 4px; padding-inline: clamp(16px, 2vw, 32px) 12px; } .field-presets.is-tour p { flex: 1; margin: 0; padding-block: 8px; white-space: normal; font-size: 16px; line-height: 1.35; color: var(--ink); } .field-presets.is-tour strong { margin-right: 10px; }
 .fieldlab[data-mode='present'] .field-presets.is-tour p { font-size: 21px; } .field-presets button:disabled { opacity: .4; }
@@ -120,12 +135,21 @@ body.field-present .topbar { display: none; }
   .flab-head { flex-wrap: wrap; padding: 8px 12px 0; gap: 0 12px; } .flab-head h1 { flex: 1 0 100%; font-size: 18px; padding-bottom: 2px; }
   .field-tabs button { padding: 0 9px; font-size: 14px; min-height: 44px; } .field-tabs:last-child { margin-left: 0; }
   .field-stage { flex: none; height: min(62dvh, 118vw); min-height: 340px; }
-  .field-presets { flex: none; } .field-presets.is-tour { flex-wrap: wrap; } .field-presets.is-tour p { flex: 1 0 100%; }
+  .field-presets { flex: none; } .field-presets.is-tour { flex-wrap: wrap; } .field-presets.is-tour p { flex: 1 0 100%; } .tour-steps { margin: 0; }
   .field-views { top: 2px; right: 4px; } .field-views button { padding: 0 7px; font-size: 13px; }
   .field-transport { padding: 6px 8px; gap: 6px; } .field-transport .button { padding-inline: 12px; } .field-transport .primary { min-width: 92px; } .field-slow, .field-rate { display: none; }
   .field-panel { overflow: visible; border: 0; border-top: 1px solid var(--line); padding-inline: 16px; } .field-panel-tabs { position: static; margin-inline: -16px; }
   .field-label { font-size: 13px; }
-  .fieldlab[data-mode='present'] { min-height: 100dvh; padding-bottom: 0; } .fieldlab[data-mode='present'] [data-pane='lab'] { grid-template-columns: 1fr; } .field-big { display: flex; gap: 22px; top: 8px; } .field-big[hidden] { display: none; } .field-big > div:nth-child(n+4), .field-big small { display: none; } .field-big dd { font-size: 18px; } .field-big dd.wait { font-size: 14px; } .field-big dt { font-size: 13px; }
+  .fieldlab[data-mode='present'] { min-height: 100dvh; padding-bottom: 0; } .fieldlab[data-mode='present'] [data-pane='lab'] { grid-template-columns: 1fr; } .field-big { display: flex; gap: 22px; top: 8px; } .field-big[hidden] { display: none; } .field-big dl { display: flex; gap: 22px; } .field-big dl > div:nth-child(n+4), .field-big small { display: none; } .field-big dd { font-size: 18px; } .field-big dd.wait { font-size: 14px; } .field-big dt { font-size: 13px; }
   .fieldlab[data-mode='present'] .field-views { display: none; } .fieldlab[data-mode='present'] .field-label { font-size: 15px; }
   body.field-present .mainnav { display: none; }
 }
+
+/* Handles: a ring marks what can be taken, a second one what to take first. Both lie over the scene and never catch the pointer. */
+.field-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; font-style: normal; }
+.field-ring::before { content: ''; position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border: 2px solid var(--ink); border-radius: 50%; opacity: .7; }
+.field-ring.is-held::before { left: -15px; top: -15px; width: 30px; height: 30px; opacity: 1; }
+.field-ring.is-cue::before { left: -24px; top: -24px; width: 48px; height: 48px; border: 2px dashed var(--ink); opacity: 1; }
+.field-ring b { position: absolute; left: 26px; top: -44px; padding: 3px 8px; border-radius: var(--radius-s); background: var(--ink); color: var(--surface); font: 500 14px/1.3 var(--font); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.field-ring { z-index: 1; } .field-ring.is-cue b { left: auto; right: 26px; top: -40px; }
+.field-label.rule { font-weight: 600; font-variant-numeric: tabular-nums; }

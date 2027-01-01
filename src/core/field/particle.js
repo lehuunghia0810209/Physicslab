@@ -90,14 +90,14 @@ export function measureOrbit(samples, B) {
   const size = length(B || [0, 0, 0]);
   if (!size || samples.length < 3) return null;
   const axis = B.map(x => x / size), across = a => { const k = dot(a, axis); return a.map((x, i) => x - k * axis[i]); };
-  let turned = 0, radius = null, period = null, before = across(samples[0].v);
+  let turned = 0, radius = null, period = null, centre = null, before = across(samples[0].v);
   if (length(before) < 1e-6 * length(samples[0].v) || !length(before)) return null;
   for (let i = 1; i < samples.length; i++) {
     const now = across(samples[i].v), angle = Math.abs(Math.atan2(dot(cross(before, now), axis), dot(before, now)));
     const reach = target => { const f = (target - turned) / angle, a = samples[i - 1], b = samples[i]; return { t: a.t + f * (b.t - a.t), r: a.r.map((x, k) => x + f * (b.r[k] - x)) }; };
-    if (radius === null && turned + angle >= Math.PI) radius = length(across(reach(Math.PI).r.map((x, k) => x - samples[0].r[k]))) / 2;
+    if (radius === null && turned + angle >= Math.PI) { const half = across(reach(Math.PI).r.map((x, k) => x - samples[0].r[k])); radius = length(half) / 2; centre = samples[0].r.map((x, k) => x + half[k] / 2); }
     if (turned + angle >= 2 * Math.PI) { period = reach(2 * Math.PI).t; break; }
     turned += angle; before = now;
   }
-  return radius === null ? null : { radius, period };
+  return radius === null ? null : { radius, period, centre };
 }
