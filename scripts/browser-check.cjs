@@ -930,8 +930,8 @@ async function ensureBrowserServer() {
   assert.equal(Number(await page.locator('#optics-focalLength').inputValue()), 0.15);
   // Thin lens: 1/dᵢ = 1/f − 1/dₒ with dₒ = 0.30 m, f = 0.15 m → dᵢ = 0.30 m.
   assert.equal(await page.locator('#optics-di').textContent(), '0,30');
-  // boundingBox() can return the knob where the last painted frame had it, before the five key presses; ask the page for its layout now.
-  const focusBox = await page.locator('[data-focus-handle] .optics-focus-knob').evaluate(knob => { const { x, y, width, height } = knob.getBoundingClientRect(); return { x, y, width, height }; });
+  // Reduced motion leaves a .01 ms transition on every element (base.css), which holds the knob at its old place until a later frame: let it finish.
+  const focusBox = await page.locator('[data-focus-handle] .optics-focus-knob').evaluate(async knob => { await Promise.all(document.getAnimations().map(a => a.finished)); const { x, y, width, height } = knob.getBoundingClientRect(); return { x, y, width, height }; });
   await page.mouse.move(focusBox.x + focusBox.width / 2, focusBox.y + focusBox.height / 2); await page.mouse.down();
   await page.mouse.move(focusBox.x + focusBox.width / 2 - 30, focusBox.y + focusBox.height / 2, { steps: 4 }); await page.mouse.up();
   const draggedFocal = Number(await page.locator('#optics-focalLength').inputValue());

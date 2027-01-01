@@ -105,7 +105,7 @@ export function mount(main, context) {
     if (mode === state.mode) return;
     if (mode !== 'present' && tour >= 0) { tour = -1; notes.close(); state.layers.measure = null; tab('lab'); }
     lab.change('mode', mode); document.body.classList.toggle('field-present', mode === 'present');
-    if (mode === 'present') { tab('lab'); if (fullscreen) root.requestFullscreen?.().catch(() => { /* an embedded page may refuse; the layout still changes */ }); }
+    if (mode === 'present') { tab('lab'); if (fullscreen && navigator.userActivation?.isActive !== false) root.requestFullscreen?.().catch(() => { /* an embedded page may refuse; the layout still changes */ }); }
     else if (document.fullscreenElement) document.exitFullscreen();
   }
   function tab(id) { if (id !== 'notes') $('[data-do="notes"]')?.setAttribute('aria-pressed', 'false'); root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === id))); root.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== id; }); if (id !== 'notes') { discover.update('tab', inDiscover()); stage?.invalidate(); } if (id === 'lab') numbers(); }

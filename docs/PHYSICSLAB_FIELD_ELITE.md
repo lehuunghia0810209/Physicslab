@@ -140,7 +140,10 @@ Máy đo: i5-12450HX, RTX 2050, Chrome, 1920 × 1080, mức Cao, chế độ Tr�
 | `check:online` | PASS |
 | Nội dung cũ | còn đủ 49 bài, 321 câu hỏi, 98 ví dụ, 14 mô phỏng, 16 thí nghiệm |
 
-Trong lúc kiểm tra, `check:browser` có lượt hỏng ở phép kéo tiêu điểm thấu kính. Nguyên nhân đã xác định: lệnh đo toạ độ của Playwright có lúc trả vị trí của khung hình trước, nên chuột nhấn vào chỗ tay nắm đã rời đi. Ứng dụng đúng, mã thấu kính không đổi từ bản 4.0. Bộ kiểm tra nay đọc bố cục hiện tại; điều kiện đạt giữ nguyên. Cùng một phép thử lặp 9 lượt: 6 lượt đạt trước khi sửa, 9 lượt đạt sau khi sửa.
+Hai lỗi tìm thấy khi kiểm tra:
+
+- `check:browser` có lượt hỏng ở phép kéo tiêu điểm thấu kính. Ở chế độ giảm chuyển động, `base.css` đặt thời gian chuyển tiếp 0,01 ms cho mọi phần tử, nên vị trí hiển thị của tay nắm chậm một khung hình so với mô hình. Bộ kiểm tra đọc toạ độ quá sớm và nhấn chuột vào chỗ cũ. Lần sửa đầu tiên của bản 4.1 chẩn đoán chưa đủ: cách đó vẫn sai 21/60 lần đo. Cách hiện tại chờ chuyển tiếp kết thúc, sai 0/60. Mã thấu kính và điều kiện đạt không đổi.
+- Mở thẳng địa chỉ trình diễn thì trang xin toàn màn hình khi người dùng chưa bấm gì, trình duyệt từ chối và ghi lỗi vào console. Nay trang chỉ xin khi có thao tác. Khi mở bằng địa chỉ, nhấn `F11`.
 
 ## 10. Production và quay lui
 
