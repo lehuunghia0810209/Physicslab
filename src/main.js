@@ -89,10 +89,10 @@ function downloadJson(content, filename) {
 }
 async function exportProgressBackup() {
   window.dispatchEvent(new Event('physicslab:before-backup'));
-  const [{ getLearningStore }, { getExperimentStore }, { createUnifiedBackup }] = await Promise.all([
-    import('./core/learning-session.js'), import('./core/experiment-session.js'), import('./core/unified-backup.js')
+  const [{ getLearningStore }, { getExperimentStore }, { createUnifiedBackup }, { createNotebook }] = await Promise.all([
+    import('./core/learning-session.js'), import('./core/experiment-session.js'), import('./core/unified-backup.js'), import('./field/notebook.js')
   ]);
-  const content = createUnifiedBackup(progress, getLearningStore(), getExperimentStore());
+  const content = createUnifiedBackup(progress, getLearningStore(), getExperimentStore(), createNotebook(browserStorage()));
   downloadJson(content, `physicslab-full-backup-${new Date().toISOString().slice(0, 10)}.json`);
   return true;
 }
@@ -110,7 +110,7 @@ async function importProgressFile(file) {
   const backup = parsePhysicsLabBackup(serialized); // Full validation BEFORE confirmation or mutation.
   const scope = backup.kind === 'legacy'
     ? 'chỉ tiến độ legacy (Learning 3.0 và Experiment Studio được giữ nguyên)'
-    : 'tiến độ, Learning 3.0 và Experiment Studio';
+    : `tiến độ, Learning 3.0${'physicslab.field.v1' in backup.stores ? ', Experiment Studio và sổ thí nghiệm Field' : ' và Experiment Studio'}`;
   if (window.confirm(`Bạn muốn khôi phục ${scope}? Dữ liệu hiện tại sẽ được thay thế. PhysicsLab sẽ tải bản cứu hộ dữ liệu gốc trước khi ghi.`)) {
     const storage = browserStorage();
     if (!storage) throw new Error('Không có quyền truy cập dữ liệu trình duyệt để khôi phục.');

@@ -1,12 +1,13 @@
 import { validateProgressSnapshot } from './progress.js';
 import { validateLearningBackup, LEARNING_KEY } from './learning-store.js';
 import { validateExperimentBackup, EXPERIMENT_KEY } from './experiment-store.js';
+import { validateNotebook, FIELD_KEY } from '../field/notebook.js';
 
 export const UNIFIED_BACKUP_VERSION = 2;
 export const UNIFIED_BACKUP_FORMAT = 'physicslab-unified-backup';
 export const BACKUP_MAX_BYTES = 5_000_000;
 export const PROGRESS_KEY = 'physicslab.progress.v1';
-const keys = [PROGRESS_KEY, LEARNING_KEY, EXPERIMENT_KEY];
+const keys = [PROGRESS_KEY, LEARNING_KEY, EXPERIMENT_KEY, FIELD_KEY];
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const encodedBytes = text => new TextEncoder().encode(text).length;
 
@@ -30,7 +31,9 @@ export function parsePhysicsLabBackup(input) {
       stores: {
         [PROGRESS_KEY]: validateSnapshot(parsed.stores.progress),
         [LEARNING_KEY]: validateLearningBackup(parsed.stores.learning),
-        [EXPERIMENT_KEY]: validateExperimentBackup(parsed.stores.experiments)
+        [EXPERIMENT_KEY]: validateExperimentBackup(parsed.stores.experiments),
+        // Optional: backups made before 4.1 have no Field notebook, and restoring one leaves the current notebook alone.
+        ...(parsed.stores.field === undefined ? {} : { [FIELD_KEY]: validateNotebook(parsed.stores.field) })
       }
     };
   }
@@ -42,11 +45,11 @@ export function parsePhysicsLabBackup(input) {
 }
 
 /** Export from the active in-memory stores as well as the Progress instance. */
-export function createUnifiedBackup(progress, learningStore, experimentStore) {
+export function createUnifiedBackup(progress, learningStore, experimentStore, notebook) {
   if (!progress || !learningStore || !experimentStore) throw new Error('Thiếu kho dữ liệu để sao lưu.');
   // Unknown/corrupted source is not silently replaced with empty data in a "complete" backup.
-  for (const [name, store] of [['Progress', progress], ['Learning', learningStore], ['Experiment Studio', experimentStore]]) {
-    if (store.isDamaged?.()) {
+  for (const [name, store] of [['Progress', progress], ['Learning', learningStore], ['Experiment Studio', experimentStore], ['Field', notebook]]) {
+    if (store?.isDamaged?.()) {
       throw new Error(`Kho ${name} có dữ liệu không đọc được hoặc khác phiên bản. Hãy tải bản cứu hộ nguyên gốc trước khi sửa chữa.`);
     }
   }
@@ -56,7 +59,8 @@ export function createUnifiedBackup(progress, learningStore, experimentStore) {
     stores: {
       progress: progress.get(),
       learning: learningStore.get(),
-      experiments: experimentStore.get()
+      experiments: experimentStore.get(),
+      ...(notebook ? { field: notebook.get() } : {})
     }
   };
   const json = JSON.stringify(backup, null, 2);
@@ -74,7 +78,7 @@ export function createRawRescue(storage) {
     exportedAt: new Date().toISOString(), stores }, null, 2);
 }
 
-/** Best-effort transactional restore across three localStorage keys.
+/** Best-effort transactional restore across the localStorage keys in the backup.
  * Prevalidates ALL stores, snapshots originals, and rolls back successful writes on failure.
  * Browser localStorage does not offer ACID multi-key transactions; never claim stronger guarantees.
  */

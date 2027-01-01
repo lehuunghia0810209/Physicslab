@@ -93,10 +93,10 @@ body.field-present .topbar { display: none; }
 .fieldlab[data-mode='present'] { height: 100dvh; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: 'head' 'stage' 'presets' 'panel'; }
 .fieldlab[data-mode='present'] :is(.field-panel-tabs, .field-readings, .field-model, .field-prompt) { display: none; }
 .fieldlab[data-mode='present'] .field-panel { overflow: visible; padding: 8px clamp(16px, 2vw, 32px) 10px; border: 0; border-top: 1px solid var(--line); }
-.fieldlab[data-mode='present'] [data-pane='lab'] { display: grid; grid-template-columns: minmax(260px, .9fr) 2.2fr auto; gap: 4px 36px; align-items: start; }
+.fieldlab[data-mode='present'] [data-pane='lab'] { display: grid; grid-template-columns: minmax(230px, .5fr) 2.6fr auto; gap: 4px 30px; align-items: start; }
 .fieldlab[data-mode='present'] .field-about { padding: 0; } .fieldlab[data-mode='present'] .field-about h2 { font-size: 26px; } .fieldlab[data-mode='present'] .field-chips { flex-wrap: nowrap; } .fieldlab[data-mode='present'] .field-chips button { min-width: 40px; padding: 0 4px; }
 .fieldlab[data-mode='present'] .field-question { display: block; font-size: 18px; color: var(--ink); }
-.fieldlab[data-mode='present'] .flab-controls { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px 28px; padding: 0; align-items: end; }
+.fieldlab[data-mode='present'] .flab-controls { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2px 26px; padding: 0; align-items: end; } @media (min-width: 1200px) { .fieldlab[data-mode='present'] .field-buttons:has(:nth-child(3)) { grid-column: span 2; flex-wrap: nowrap; } .fieldlab[data-mode='present'] .field-buttons .button { white-space: nowrap; } }
 .fieldlab[data-mode='present'] .field-layers div { display: grid; grid-template-columns: repeat(2, auto); column-gap: 20px; } .fieldlab[data-mode='present'] .field-layers { margin: 0; border: 0; } .fieldlab[data-mode='present'] .field-layers summary { display: none; }
 .fieldlab[data-mode='present'] .field-label { font-size: 21px; } .fieldlab[data-mode='present'] .field-presets button { font-size: 17px; }
 .field-big { position: absolute; left: clamp(16px, 2vw, 32px); top: 14px; margin: 0; pointer-events: none; }
@@ -136,7 +136,7 @@ body.field-present .topbar { display: none; }
   .field-tabs button { padding: 0 9px; font-size: 14px; min-height: 44px; } .field-tabs:last-child { margin-left: 0; }
   .field-stage { flex: none; height: min(62dvh, 118vw); min-height: 340px; }
   .field-presets { flex: none; } .field-presets.is-tour { flex-wrap: wrap; } .field-presets.is-tour p { flex: 1 0 100%; } .tour-steps { margin: 0; }
-  .field-views { top: 2px; right: 4px; } .field-views button { padding: 0 7px; font-size: 13px; }
+  .field-views { top: 2px; left: 4px; right: 4px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; } .field-views button { flex: none; padding: 0 3px; font-size: 13px; }
   .field-transport { padding: 6px 8px; gap: 6px; } .field-transport .button { padding-inline: 12px; } .field-transport .primary { min-width: 92px; } .field-slow, .field-rate { display: none; }
   .field-panel { overflow: visible; border: 0; border-top: 1px solid var(--line); padding-inline: 16px; } .field-panel-tabs { position: static; margin-inline: -16px; }
   .field-label { font-size: 13px; }

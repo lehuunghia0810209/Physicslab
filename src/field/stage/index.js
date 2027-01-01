@@ -77,9 +77,13 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
     look(lab.state.view || 'home', instant);
   }
   function look(name, instant = false) {
-    const { chamber, mode } = lab.state, particle = chamber === 'particle', narrow = camera.aspect < 0.95, near = mode === 'present' ? 0.9 : narrow ? 0.92 : 1, spot = view.focus(name);
+    const { chamber, mode } = lab.state, particle = chamber === 'particle', narrow = camera.aspect < 0.95, near = mode === 'present' ? particle ? 0.9 : 0.86 : narrow ? 0.92 : 1, spot = view.focus(name);
     meter.visible = !narrow; for (const lead of view.leads || []) lead.visible = !narrow;                            // on a phone the number beside the probe is enough and the bench gets the room
-    if (spot) room.look(spot.toward, { ...spot, instant });
+    if (spot) {
+      // projected, the readings stand at the left: a head-on view keeps the chamber clear of them
+      const [x, y] = spot.toward, clear = mode === 'present' && particle && !narrow ? 0.36 / (Math.hypot(x, y) || 1) : 0;
+      room.look(spot.toward, { ...spot, target: [spot.target[0] + y * clear, spot.target[1] - x * clear, spot.target[2]], instant });
+    }
     else room.look(name, { target: near < 1 ? [narrow ? 0 : 0.2, 0, particle ? -0.35 : -0.25] : [particle ? 0.72 : 0.66, 0, particle ? -0.5 : -0.3], distance: (particle ? 12.2 : 11) * near, instant });
     onView?.(name);
   }

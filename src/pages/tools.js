@@ -56,7 +56,7 @@ export function mount(main) {
   main.querySelector('#tools-export-progress').addEventListener('click', async () => {
     try {
       await window.PhysicsLabApp?.exportProgressBackup?.();
-      backupStatus.textContent = 'Đã tạo bản sao gồm Progress, Learning 3.0 và Experiment Studio.';
+      backupStatus.textContent = 'Đã tạo bản sao gồm Progress, Learning 3.0, Experiment Studio và sổ thí nghiệm Field.';
     } catch (error) { backupStatus.textContent = `Không thể sao lưu: ${error.message}`; }
   });
   main.querySelector('#tools-import-progress').addEventListener('click', () => {

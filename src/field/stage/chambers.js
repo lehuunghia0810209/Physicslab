@@ -179,7 +179,7 @@ export function magneticChamber(room, lab, tone) {
     normal: () => lab.state.slices.magnetic.plane,
     label(labels) {
       const r = lab.readings(), s = lab.state.source, at = toScene(r.p);
-      labels.set('probe', at, r.B ? `<var>B</var> = ${read('B', r.size)}` : 'quá gần dây dẫn', 'reading', s.type === 'solenoid' ? [s.R * 1300 + 34, 0] : [0, 30]);
+      labels.set('probe', at, r.B ? `<var>B</var> = ${read('B', r.size)}` : 'quá gần dây dẫn', 'reading', s.type === 'solenoid' || s.type === 'loop' ? [s.R * 1300 + 34, 0] : [0, 30]);
       labels.set('B', r.size ? at.map((x, i) => x + r.B[i] / r.size * (root(r.size, B_REFERENCE[s.type]) + 0.1)) : null, '<var>B</var>', 'magnetic', [0, 0]);
       const a = lab.state.marked.magnetic; labels.set('A', a ? toScene(a.probe) : null, a ? `A: ${read('B', a.run.results.B)}` : '', 'ghost', [0, 20]);
       const place = { wire: [0, 0, 0.9], loop: [0, -s.R * UNIT, 0], solenoid: [s.R * UNIT, 0, s.L * UNIT / 2] }[s.type];
@@ -273,7 +273,7 @@ export function particleChamber(room, lab, tone) {
     /** Radius from the centre found on the recorded track to the point opposite the particle, clear of the force arrow; null until half a turn has been flown. */
     ruler() { const { orbit, r } = lab.readings(); if (!orbit) return null; const along = r.reduce((s, x, i) => s + (x - orbit.centre[i]) * dir.b[i], 0); return { from: orbit.centre.map((x, i) => x + along * dir.b[i]), to: r.map((x, i) => 2 * (orbit.centre[i] + along * dir.b[i]) - x), text: `<var>r</var> = ${cm(orbit.radius, 2)} cm` }; },
     focus(name) {
-      if (name === 'field') return { toward: dir.b.map((x, i) => x + (i === 2 ? 0.05 : 0)), target: [0, 0, 0], distance: 8.4 };
+      if (name === 'field') return { toward: dir.b.map((x, i) => x + (i === 2 ? 0.05 : 0)), target: [0, 0, 0], distance: 7.3 };
       if (name === 'side') { const across = cross(dir.b, Math.abs(dir.b[2]) > 0.9 ? [0, 1, 0] : [0, 0, -1]); return { toward: across.map((x, i) => x * (across[1] > 0.1 ? -1 : 1) + (i === 2 ? 0.12 : 0)), target: [0, 0, 0], distance: 9.6 }; }
       return name === 'front' ? { toward: [0.08, -1, 0.16], target: [0, 0, -0.15], distance: 10 } : null;
     },
@@ -297,11 +297,11 @@ export function particleChamber(room, lab, tone) {
       labels.set('F', layers.forces && size > 1e-19 ? tip(F.total, root(size, 1.5e-15) + 0.1) : null, '<var>F</var>', 'force', [0, 0]);
       labels.set('Fe', layers.forces && both ? tip(F.electric, root(length(F.electric), 1.5e-15) + 0.1) : null, '<var>F</var>đ', 'electric', [16, 0]);
       labels.set('Fb', layers.forces && both ? tip(F.magnetic, root(length(F.magnetic), 1.5e-15) + 0.1) : null, '<var>F</var>t', 'magnetic', [16, 0]);
-      labels.set('B', !beam.B ? null : endOn ? toScene(cross(dir.b, [0, 0, 1]).map((x, i) => x * 0.095 - (i === 2 ? 0.095 : 0))) : toScene(dir.b.map(x => x * 0.128)).map((x, i) => x + dir.b[i] * (0.42 + 0.55 * beam.B / rangeOf(beam).B)), `<var>B</var> = ${read('B', beam.B)}`, 'magnetic', [0, -24]);
+      labels.set('B', !beam.B ? null : endOn ? toScene(cross(dir.b, [0, 0, 1]).map((x, i) => x * 0.095 - (i === 2 ? 0.095 : 0))) : toScene(dir.b.map(x => x * 0.128)).map((x, i) => x + dir.b[i] * (0.42 + 0.55 * beam.B / rangeOf(beam).B)), `<var>B</var> = ${read('B', beam.B)}`, 'magnetic', [0, 26]);
       labels.set('E', beam.E ? toScene(dir.e.map(x => x * -0.128)).map((x, i) => x - dir.e[i] * 0.2) : null, `<var>E</var> = ${read('E', beam.E)}`, 'electric', [62, 0]);
-      labels.set('plus', beam.E ? toScene(dir.e.map(x => -x * PLATE_HALF)) : null, '+', 'positive sign', [-70, 0]);
-      labels.set('minus', beam.E ? toScene(dir.e.map(x => x * PLATE_HALF)) : null, '−', 'negative sign', [-70, 0]);
-      const old = kept && layers.track ? kept.samples[Math.floor(Math.min(kept.samples.length - 1, kept.samples.length * 0.3))] : null;
+      labels.set('plus', beam.E ? toScene(dir.e.map(x => -x * PLATE_HALF)) : null, '+', 'positive sign', [70, 0]);
+      labels.set('minus', beam.E ? toScene(dir.e.map(x => x * PLATE_HALF)) : null, '−', 'negative sign', [70, 0]);
+      const old = kept && layers.track ? kept.samples.reduce((low, s) => s.r[2] < low.r[2] ? s : low) : null;          // under the old track, not across it
       labels.set('kept', old ? toScene(old.r) : null, old ? `${lab.state.marked.particle ? 'A' : 'lần trước'}: ${keptName(kept, beam)}` : '', 'ghost', [0, 14]);
     },
     meter() { return { value: lab.readings().K, name: 'Wđ', kind: 'K' }; }

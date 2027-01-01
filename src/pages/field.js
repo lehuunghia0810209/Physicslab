@@ -1,3 +1,4 @@
+import { browserStorage } from '../core/progress.js';
 import './field.css';
 import { createLab, SPECIES } from '../field/state.js';
 import { PRESETS, CHAMBERS, SHORT, presetsOf } from '../field/presets.js';
@@ -49,7 +50,7 @@ export function mount(main, context) {
   const $ = s => main.querySelector(s), root = $('.fieldlab'), box = $('.field-stage'), announce = text => { $('[data-announce]').textContent = text; };
   let stage = null, closed = false, plotKey = {}, lastText = 0, quality = 'auto', shown = '', tour = -1, keep = false;
   const updateControls = mountControls($('.flab-controls'), lab), missions = mountMissions($('[data-pane="missions"]'), lab, context.progress);
-  const discover = mountDiscover($('.field-guide'), lab), updateRecords = mountRecords($('.field-records'), lab, createNotebook(localStorage), announce), notes = createNotes(by => { if (TOUR[tour + by]) guide(tour + by); });
+  const discover = mountDiscover($('.field-guide'), lab), updateRecords = mountRecords($('.field-records'), lab, createNotebook(browserStorage()), announce), notes = createNotes(by => { if (TOUR[tour + by]) guide(tour + by); });
 
   /* ── Panel ── */
   function structure() {
@@ -181,5 +182,5 @@ export function mount(main, context) {
 const MODEL = {
   electric: '<p>Điện tích điểm đứng yên trong chân không. Mỗi điện tích gây ra E = k|q|/r², điện trường tổng hợp là tổng vectơ; V = Σ kq/r với mốc V = 0 ở vô cực. Trong phạm vi 12 mm quanh tâm một điện tích, mô hình không cho giá trị vì E tăng không giới hạn.</p><p>Số đường sức vẽ ra tỉ lệ với |q|. Đường sức và màu điện thế là cách biểu diễn, không phải vật thật. Độ dài vectơ tỉ lệ với căn bậc hai của E để vùng yếu vẫn nhìn được. Hai đường đẳng thế liền nhau cách nhau 100 V.</p>',
   magnetic: '<p>Dây thẳng dài vô hạn: B = μ₀I/(2πr). Vòng dây và ống dây: nghiệm chính xác của dòng điện tròn mảnh, cộng theo số vòng. Nam châm: khối nhiễm từ đều; đường sức bên trong nam châm không vẽ.</p><p>Đầu dò không đo được trong phạm vi 2 mm quanh dây. Hình dạng đường sức không đổi khi chỉ thay đổi độ lớn dòng điện; độ lớn B thì tỉ lệ với I. Độ dài vectơ tỉ lệ với căn bậc hai của B.</p>',
-  particle: '<p>Một hạt, cơ học cổ điển, không tính trọng lực và va chạm. Máy tính giải F = q(E + v × B) từng bước nhỏ bằng phương pháp Boris; quỹ đạo không vẽ sẵn. Ở 1,2·10⁷ m/s, bỏ qua thuyết tương đối gây sai khác động năng khoảng 0,1 %.</p><p>Trường được coi là đều trong cả buồng, trừ khi bật "Trường thật của cuộn dây". Đổi thông số thì hạt được phóng lại từ đầu, vì mô hình không tính hiện tượng cảm ứng khi trường biến thiên. Hạt được phóng to để nhìn thấy; các chấm trên quỹ đạo cách nhau những khoảng thời gian bằng nhau.</p>'
+  particle: '<p>Một hạt, cơ học cổ điển, không tính trọng lực và va chạm. Máy tính giải F = q(E + v × B) từng bước nhỏ bằng phương pháp Boris; quỹ đạo không vẽ sẵn. Ở 1,2·10⁷ m/s, bỏ qua thuyết tương đối gây sai khác động năng khoảng 0,1 %.</p><p>Trường được coi là đều trong cả buồng, trừ khi bật "Trường thật của cuộn dây". Đổi thông số thì hạt được phóng lại từ đầu, vì mô hình không tính hiện tượng cảm ứng khi trường biến thiên. Lực từ lên hạt mang điện là phần mở rộng, ngoài SGK Vật lí 12 Kết nối tri thức. Hạt được phóng to để nhìn thấy; các chấm trên quỹ đạo cách nhau những khoảng thời gian bằng nhau.</p>'
 };

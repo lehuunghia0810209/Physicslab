@@ -7,6 +7,9 @@ import {
   createUnifiedBackup, createRawRescue, parsePhysicsLabBackup,
   restorePhysicsLabBackup, PROGRESS_KEY, BACKUP_MAX_BYTES
 } from '../src/core/unified-backup.js';
+import { createNotebook, FIELD_KEY } from '../src/field/notebook.js';
+import { snapshot } from '../src/field/compare.js';
+import { createLab } from '../src/field/state.js';
 
 const memory = () => {
   const values = new Map();
@@ -117,6 +120,24 @@ test('AUD-004: failed multi-key restore rolls back keys that were written', () =
   assert.throws(()=>restorePhysicsLabBackup(target,backup),/hoàn nguyên/);
   assert.deepEqual([...target.values.entries()],before);
   assert.equal(createProgress(target).get().lessons['lesson-original'],1);
+});
+
+test('Field notebook travels in the unified backup; older backups leave it alone; bad data is refused', () => {
+  const source=memory(),p=createProgress(source),l=createLearningStore(source),e=createExperimentStore(source),book=createNotebook(source),lab=createLab();
+  lab.open('circle');book.add(snapshot(lab,5));
+  const backup=createUnifiedBackup(p,l,e,book),target=memory();
+  restorePhysicsLabBackup(target,backup);
+  assert.deepEqual(createNotebook(target).get(),book.get());
+  const older=createUnifiedBackup(p,l,e),kept=target.getItem(FIELD_KEY);
+  assert.equal('field' in JSON.parse(older).stores,false);
+  restorePhysicsLabBackup(target,older);
+  assert.equal(target.getItem(FIELD_KEY),kept);
+  const bad=JSON.parse(backup);bad.stores.field.notes[0].at='x';
+  assert.throws(()=>restorePhysicsLabBackup(target,JSON.stringify(bad)),/Field/);
+  assert.equal(target.getItem(FIELD_KEY),kept);
+  source.setItem(FIELD_KEY,'{broken');
+  assert.throws(()=>createUnifiedBackup(p,l,e,createNotebook(source)),/Field/);
+  assert.equal(JSON.parse(createRawRescue(source)).stores[FIELD_KEY],'{broken');
 });
 
 test('raw rescue includes unchanged original bytes for all stores, including invalid JSON', () => {
