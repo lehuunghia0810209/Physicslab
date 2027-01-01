@@ -105,6 +105,10 @@ export function mount(main, context) {
   const play = main.querySelector('#play');
   const timeline = new Timeline(animation.duration, frame, () => { if (animation.at(animation.duration).distance > 0) progress.complete(id); persist(); });
 
+  function release(value) {
+    const next = clampSceneValue(Math.round(value * 10) / 10, 0, 9.5); if (next === releasePosition) return;
+    releasePosition = next; animation = createInclineRelease(model, releasePosition); graph.setModel(animation); timeline.reset(animation.duration); frame(0); persist();
+  }
   function persist() { progress.session(id, { parameters: { ...params }, time: timeline.state.get().time, setup: { releasePosition } }); }
 
   function redrawRamp(time) {
@@ -397,8 +401,8 @@ export function mount(main, context) {
       const downX = -Math.cos(theta), downY = Math.sin(theta);
       const pixelTravel = (pt.x - drag.start.x) * downX + (pt.y - drag.start.y) * downY;
       const rampLen = rampLengthForAngle(drag.angle);
-      const next = clampSceneValue(Math.round((drag.releasePosition + pixelTravel * TRACK_LENGTH / rampLen) * 10) / 10, 0, 9.5);
-      if (next !== releasePosition) { releasePosition = next; animation = createInclineRelease(model, releasePosition); graph.setModel(animation); timeline.reset(animation.duration); frame(0); persist(); }
+      release(drag.releasePosition + pixelTravel * TRACK_LENGTH / rampLen);
+
     }
   }, { signal: abort.signal });
   const endDrag = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; try { stage.releasePointerCapture(e.pointerId); } catch {/* capture lost */ } };
@@ -417,6 +421,6 @@ export function mount(main, context) {
   main.querySelector('#playback-rate').addEventListener('change', event => timeline.rate(Number(event.target.value)), { signal: abort.signal });
   const unsubscribe = timeline.state.subscribe(() => { play.textContent = timeline.state.get().playing ? 'Đang chạy' : 'Chạy'; });
   syncParameters(); graph.setModel(animation); timeline.seek(saved?.time ?? 0); frame(timeline.state.get().time);
-  context.activeSimulation = () => ({ id, parameters: { ...params }, state: timeline.state.get(), measurements: animation.at(timeline.state.get().time) });
+  context.activeSimulation = () => ({ id, parameters: { ...params }, state: timeline.state.get(), measurements: animation.at(timeline.state.get().time), scene: { length: TRACK_LENGTH, release: releasePosition, set: { release } } });
   return () => { persist(); unsubscribe(); abort.abort(); timeline.destroy(); context.activeSimulation = null; };
 }

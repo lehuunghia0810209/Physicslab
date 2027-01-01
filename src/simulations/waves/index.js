@@ -816,7 +816,7 @@ export function mount(main, context) {
   timeline.reset(model.duration);
   timeline.seek(savedTime);
   frame(savedTime);
-  context.activeSimulation = () => ({ id, parameters: { ...params }, state: timeline.state.get(), measurements: model.at(timeline.state.get().time), graphs: ['displacement', 'particleVelocity'] });
+  context.activeSimulation = () => ({ id, parameters: { ...params }, state: timeline.state.get(), measurements: model.at(timeline.state.get().time), graphs: ['displacement', 'particleVelocity'], scene: { set: { probe: value => updateModel({ ...params, probePosition: Math.round(value * 20) / 20 }, { keepTime: true, immediate: true }) } } });
   persist();
   return () => {
     cancelSettle();

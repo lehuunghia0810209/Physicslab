@@ -71,7 +71,7 @@ Hằng số: `K_E`, `EPS0`, `MU0`, `E_CHARGE`, `U_MASS`, `E_MASS`.
 | --- | --- |
 | `src/field/presets.js` | 17 hiện tượng: trạng thái đầu, lời dẫn, câu hỏi cho lớp; `SHORT` là tên ngắn trên thanh chọn |
 | `src/field/state.js` | `createLab()`: một trạng thái cho cả ba chế độ. `change(part, patch)` sửa, `subscribe(fn)` báo phần vừa đổi, `readings()` trả số đo |
-| `src/field/stage/room.js` | Renderer, ánh sáng, tải GLB, mức chất lượng, camera, vòng vẽ, mất và khôi phục ngữ cảnh, giải phóng |
+| `src/field/stage/room.js` | Dùng chung với `src/scene3d` từ 4.2. Renderer, ánh sáng, tải GLB, mức chất lượng, camera, vòng vẽ, mất và khôi phục ngữ cảnh, giải phóng |
 | `src/field/stage/contact.js` | Bóng tiếp xúc: vẽ trước chiều sâu của dụng cụ (layer `SOLID`), lấy 12 mẫu, làm mờ theo chiều sâu; vật liệu đọc kết quả qua `gl_FragCoord` |
 | `src/field/stage/marks.js` | Đường, mũi tên, mặt cắt, nhãn. Bộ đệm cấp một lần rồi ghi lại |
 | `src/field/stage/chambers.js` | Ba buồng: chuyển trạng thái thành vị trí, hướng và màu |

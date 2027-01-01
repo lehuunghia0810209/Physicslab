@@ -433,6 +433,6 @@ export function mount(main, context) {
   graph.setModel(model);
   render();
   resizeHitTargets();
-  context.activeSimulation = () => ({ id, parameters: { ...params }, state: { time: params.objectDistance, playing: false, rate: 1 }, measurements: model.at(params.objectDistance), graphs: ['imageDistance'] });
+  context.activeSimulation = () => ({ id, parameters: { ...params }, state: { time: params.objectDistance, playing: false, rate: 1 }, measurements: model.at(params.objectDistance), graphs: ['imageDistance'], scene: { screenDistance, set: { screenDistance: value => { screenDistance = quantize(value, .02, 2); render(); persist(); } } } });
   return () => { hitObserver?.disconnect(); abort.abort(); scene.destroy(); if (context.visualScene === scene) context.visualScene = null; context.activeSimulation = null; };
 }

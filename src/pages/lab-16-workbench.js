@@ -134,5 +134,8 @@ export function mountLab16Workbench(host,{experiment,setup:initialSetup,onParame
  // On narrow touch screens, reveal the apparatus instead of an empty edge of the 960px scene.
  requestAnimationFrame(()=>{if(!disposed)phone.center(id==='wave-interference'||id==='wave-speed'?250:id==='thin-lens'?495:420);});
  const offApparatus=onApparatusLoaded(render);
- return {pause,update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;rewind.stop();pause();offTheme();offApparatus();events.abort();host.replaceChildren();}};
+ const scene={timed:id!=='thin-lens',read:()=>({p:setup,t:rewind.shown??time,m:null,playing,rate:clockRate(id,setup,1)*($('[data-lab16-slow]').getAttribute('aria-pressed')==='true'?.5:1),extra:{release,screenDistance,probe,mode:waveMode,boundary}}),
+  set(key,value){if(key==='release'){pause();time=0;release=clamp(value,0,3.9);render();}else if(key==='screenDistance'){screenDistance=clamp(value,.02,5);render();}else if(key==='mode'||key==='boundary'){const s=$(key==='mode'?'[data-lab16-wave-mode]':'[data-lab16-boundary]');s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}));}else{if(playing)pause();setParam(key,value);if(key==='distance'){probe=Number(setup.distance);render();}}},
+  play,rewind:restart,seek(t){pause();time=clamp(t,0,maxTime());render();}};
+ return {pause,scene,flat:$('.bench-scroll'),update(next){setup={...next};if(id==='wave-speed')probe=Number(setup.distance);render();},destroy(){disposed=true;rewind.stop();pause();offTheme();offApparatus();events.abort();host.replaceChildren();}};
 }

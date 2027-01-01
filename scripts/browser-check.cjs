@@ -32,6 +32,8 @@ async function ensureBrowserServer() {
   let browser;
   try { browser = await chromium.launch({ headless: true }); }
   catch { browser = await chromium.launch({ channel: 'msedge', headless: true }); }
+  // These checks measure the precise drawings; the 3D benches over them have their own suite, scene3d-check.cjs.
+  const plain = browser.newContext.bind(browser); browser.newContext = async options => { const context = await plain(options); await context.addInitScript(() => { try { localStorage.setItem('physicslab.stage-view', 'flat'); } catch {} }); return context; };
   const { SimulationRegistry } = await import('../src/data/registry.js');
   const { LAB_EXPERIMENTS } = await import('../src/core/lab-experiments.js');
   const { lessons: discoveryLessons } = await import('../src/data/curriculum.js');

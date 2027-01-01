@@ -6,6 +6,8 @@ import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
 import { VisualScene } from '../engines/visual-engine.js';
 import { installPresentationFit } from './presentation-fit.js';
 import { installPhoneStage, installPhoneTransport } from './phone-stage.js';
+import { offerStage } from '../scene3d/index.js';
+import { simulationSource } from '../scene3d/sources.js';
 const FIELD_SCENE={'electric-field':'dipole','magnetic-field':'circle'};   // the same phenomenon in PhysicsLab Field
 
 /** Classroom-first controls: a reversible visual-focus mode shared by every simulation.
@@ -201,7 +203,8 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
   const help=main.querySelector('.experiment-guide');
   if(help){help.open=!help.open;help.scrollIntoView({behavior:'smooth',block:'start'});}
  },{signal:abort.signal});
+ const stage3d=offerStage({id:`simulation/${id}`,flat:main.querySelector(id==='electric-circuits'?'.cwb-layout':'.physics-stage')||main.querySelector('.phone-stage'),source:simulationSource(main,context)});
  const escape=event=>{if(event.key==='Escape'&&main.classList.contains('sim-studio-focus'))focus(false);};
  document.addEventListener('keydown',escape,{signal:abort.signal});
- return ()=>{focus(false);main.classList.remove('sim-mode-explore','sim-hide-hints');toolbar.remove();main.querySelector('[data-sim-step]')?.remove();['measurements','vectors','graphs','explanations'].forEach(layer=>main.classList.remove(`teacher-hide-${layer}`));abort.abort();if(legacyScene){legacyScene.destroy();if(context.visualScene===legacyScene)context.visualScene=null;}};
+ return ()=>{stage3d.dispose();focus(false);main.classList.remove('sim-mode-explore','sim-hide-hints');toolbar.remove();main.querySelector('[data-sim-step]')?.remove();['measurements','vectors','graphs','explanations'].forEach(layer=>main.classList.remove(`teacher-hide-${layer}`));abort.abort();if(legacyScene){legacyScene.destroy();if(context.visualScene===legacyScene)context.visualScene=null;}};
 }

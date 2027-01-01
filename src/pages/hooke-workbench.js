@@ -1,4 +1,5 @@
 import '../styles/hooke-workbench.css';
+import { offerStage } from '../scene3d/index.js';
 import { SPRINGS, toCsv } from '../core/hooke.js';
 import { EQUIPMENT_CATALOG, getEquipment, sanitizeHookeMeasurements } from '../core/equipment.js';
 import { calibrateReading, hookeStiffnessUncertainty } from '../core/lab-calibration.js';
@@ -317,5 +318,17 @@ export function mountHookeWorkbench(root, { progress } = {}) {
   // Narrow screens scroll the 650 px bench: open it on the spring and ruler (x ≈ 400–560 of 800), which step 3 asks to read.
   requestAnimationFrame(()=>{const scene=root.querySelector('.hw-scene');if(!abort.signal.aborted&&scene&&scene.scrollWidth>scene.clientWidth)scene.scrollLeft=Math.max(0,560*scene.scrollWidth/800-scene.clientWidth+16);});
   rafId=requestAnimationFrame(tick);
-  return ()=>{abort.abort();cancelAnimationFrame(rafId);clearGhost();persist();};
+  const press = selector => () => by(root, selector).click();
+  const stage3d = offerStage({ id: 'lab/hooke-law', flat: by(root, '.hw-scene'), source: {
+    timed: true, control: () => null, play: press('#hw-play'), rewind: press('#hw-equilibrate'), seek() {},
+    read: () => ({ p: { mass: state.mass, gravity: state.gravity, stiffness: stiffness() }, t: state.elapsed, m: null, playing: state.playing && !!state.motion, rate: 1, extra: { extension: state.extension } }),
+    set(key, value) {
+      if (!state.mass) return;
+      if (key === 'extension') { state.dragging = true; stopMotion(); state.extension = value; }
+      else { state.dragging = false; startMotion(state.extension); setText('#equipment-status', 'Bạn đã thả quả cân. Chờ lò xo đứng yên trước khi đo.'); }
+      renderScene();
+    },
+    choices: [['Thêm 100 g', press('[data-add-mass="0.1"]')], ['Tháo hết', press('#hw-detach')], ['Đổi lò xo', () => { const list = by(root, '#spring-select'); list.selectedIndex = (list.selectedIndex + 1) % list.options.length; list.dispatchEvent(new Event('change', { bubbles: true })); }]]
+  } });
+  return ()=>{stage3d.dispose();abort.abort();cancelAnimationFrame(rafId);clearGhost();persist();};
 }

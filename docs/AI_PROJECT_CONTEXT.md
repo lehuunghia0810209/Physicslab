@@ -32,7 +32,7 @@ Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscri
 | `tests/` | Node tests cho model, data contract, storage, routing/SW retirement và regressions |
 | `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `kit/` dụng cụ render bằng Blender (xem `docs/DESIGN.md`), `fonts/` Archivo và STIX Two, `sim-cards/` và `lab-cards/` |
 
-Runtime dependency duy nhất là `three`, chỉ được `src/field/stage/**` import và chỉ nạp khi mở `#/field`. 3D Explorer vẫn dùng Canvas 2D, không được mô tả là Three.js/WebGL.
+Runtime dependency duy nhất là `three`, chỉ được `src/field/stage/**` và `src/scene3d/{stage.js,scenes/**}` import, chỉ nạp khi mở `#/field` hoặc khi một bàn 3D thật sự hiện. Kiến trúc bàn 3D: `docs/PHYSICSLAB_3D_SCENE_ARCHITECTURE.md`. 3D Explorer vẫn dùng Canvas 2D, không được mô tả là Three.js/WebGL.
 
 ## 3. Application lifecycle và navigation
 

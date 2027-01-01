@@ -247,7 +247,9 @@ Test PASS không có nghĩa là chuyên gia đã duyệt nội dung.
 
 ## 24. Trạng thái cuối
 
-**ACTIVE DEVELOPMENT, phiên bản 4.1.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
+**ACTIVE DEVELOPMENT, phiên bản 4.2.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
+
+Bàn 3D của mô phỏng và Laboratory (4.2): [tổng quan](docs/PHYSICSLAB_4_2_IMMERSIVE_LABORATORY.md), [kiến trúc](docs/PHYSICSLAB_3D_SCENE_ARCHITECTURE.md), [kiểm chứng khoa học](docs/PHYSICSLAB_4_2_SCIENTIFIC_VALIDATION.md), [duyệt hình ảnh](docs/PHYSICSLAB_4_2_VISUAL_REVIEW.md).
 
 PhysicsLab Field: [kiến trúc](docs/PHYSICSLAB_FIELD_ARCHITECTURE.md), [kiểm chứng khoa học](docs/PHYSICSLAB_FIELD_SCIENTIFIC_VALIDATION.md), [duyệt hình ảnh](docs/PHYSICSLAB_FIELD_VISUAL_REVIEW.md), [phát hành 4.0](docs/PHYSICSLAB_FIELD_RELEASE.md), [bản 4.1 Field Elite](docs/PHYSICSLAB_FIELD_ELITE.md), [chuẩn bị ngày thi](docs/PHYSICSLAB_FIELD_CONTEST_GUIDE.md).
 

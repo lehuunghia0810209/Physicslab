@@ -608,7 +608,7 @@ export function mount(main, context) {
   timeline.reset(model.duration);
   timeline.seek(savedTime);
   frame(timeline.state.get().time);
-  context.activeSimulation = () => ({ id: 'newton', parameters: { ...params }, state: timeline.state.get(), measurements: model.at(timeline.state.get().time), graphs: ['position', 'velocity'] });
+  context.activeSimulation = () => ({ id: 'newton', parameters: { ...params }, state: timeline.state.get(), measurements: model.at(timeline.state.get().time), graphs: ['position', 'velocity'], scene: { model: () => model } });
   return () => {
     vecSmoother.cancel();
     persist(); abort.abort(); unsubscribe(); timeline.destroy(); scene.destroy();

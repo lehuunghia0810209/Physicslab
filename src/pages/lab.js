@@ -10,6 +10,8 @@ import { labPreviewMarkup } from './lab-scenes.js';
 import { mountLabLiveStage } from './lab-live-stage.js';
 import { mountLab16Workbench } from './lab-16-workbench.js';
 import { LAB16_IDS } from '../core/lab-16-physics.js';
+import { offerStage } from '../scene3d/index.js';
+import { benchSource, simulationSource } from '../scene3d/sources.js';
 import { installLabDiscovery } from './lab-discovery.js';
 import '../styles/lab-library.css';
 import { mountCircuitWorkbench } from './circuit-workbench.js';
@@ -77,7 +79,7 @@ export function mount(main, context = {}) {
   genericSetup = genericSetups[activeExperimentId];
   genericInstruments = genericInstrumentSets[activeExperimentId];
   let genericGraph;
-  let liveStage = null;
+  let liveStage = null, stage3d = null;
   let genericAbort = new AbortController();
 
   main.innerHTML = `<div class="page-heading lab-page-heading"><div><h1>Khám phá và thực hành</h1></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div></div></div>
@@ -185,7 +187,7 @@ export function mount(main, context = {}) {
   function renderGenericExperiment() {
     const experiment = selectedExperiment();
     const apparatus = main.querySelector('#generic-apparatus');
-    liveStage?.destroy();
+    stage3d?.dispose(); stage3d = null; liveStage?.destroy();
     main.querySelector('#generic-lab-title').textContent = experiment.title;
     main.querySelector('#generic-lab-lead').textContent = experiment.description;
     apparatus.innerHTML = `<div id="lab15-scene-host"></div><details class="lab-apparatus-details"><summary>Dụng cụ trên bàn</summary><ul>${experiment.apparatus.map(item => `<li>${item}</li>`).join('')}</ul></details>`;
@@ -199,6 +201,7 @@ export function mount(main, context = {}) {
       },
       onCapture: () => main.querySelector('#generic-capture').click()
     });
+    stage3d = offerStage({ id: `lab/${experiment.id}`, flat: liveStage.flat, source: benchSource(liveStage.scene, main) });
     main.querySelector('#generic-parameters').innerHTML = experiment.parameters.map(parameter => {
       const value = genericSetup[parameter.key] ?? parameter.value;
       if (parameter.type === 'select') return `<label class="field"><span>${parameter.label}</span><select data-generic-parameter="${parameter.key}">${parameter.options.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}</select></label>`;
@@ -227,6 +230,16 @@ export function mount(main, context = {}) {
   const gasCard = main.querySelector('#lab-open-gas');
   const gasWorkspace = main.querySelector('#gas-workspace');
   let disposeGas = () => {};
+  function mountCircuit() {
+    const stop = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; notebook.refresh(); }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } });
+    const first = offerStage({ id: 'lab/ohms-law', flat: circuitWorkspace.querySelector('.cwb-layout') });
+    disposeCircuit = () => { first.dispose(); stop(); };
+  }
+  function mountGas() {
+    const stop = mountGasWorkbench(gasWorkspace, context); mountedGas = true; showWorkspace('gas'); installPhoneStage(gasWorkspace, genericAbort.signal);
+    const bench = offerStage({ id: 'lab/gas-law', flat: gasWorkspace.querySelector('.phone-stage') || gasWorkspace.querySelector('.physics-stage'), source: simulationSource(gasWorkspace, context) });
+    disposeGas = () => { bench.dispose(); stop(); };
+  }
   let mountedGas = false;
   function showWorkspace(mode) {
     const isHooke = mode === 'hooke';
@@ -248,13 +261,13 @@ export function mount(main, context = {}) {
 
   }
   circuitCard.addEventListener('click', () => {
-    if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; notebook.refresh(); }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
+    if (!mountedCircuit) { mountCircuit(); mountedCircuit = true; }
     showWorkspace('circuit');
     circuitWorkspace.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, { signal: genericAbort.signal });
   hookeCard.addEventListener('click',()=>{if(!mountedHooke){disposeHooke=mountHookeWorkbench(hookeWorkspace,{progress});mountedHooke=true;}showWorkspace('hooke');hookeWorkspace.scrollIntoView({block:'start',behavior:'smooth'});},{signal:genericAbort.signal});
   gasCard.addEventListener('click',()=>{
-    if(!mountedGas){disposeGas=mountGasWorkbench(gasWorkspace,context);mountedGas=true;showWorkspace('gas');installPhoneStage(gasWorkspace,genericAbort.signal);}
+    if(!mountedGas){mountGas();}
     showWorkspace('gas');gasWorkspace.scrollIntoView({block:'start',behavior:'smooth'});
   },{signal:genericAbort.signal});
   main.querySelectorAll('[data-open-lab]').forEach(button=>button.addEventListener('click',()=>{
@@ -444,14 +457,13 @@ export function mount(main, context = {}) {
   }, { signal: genericAbort.signal });
   renderGenericExperiment();
   persistGenericLab();
-  if (!mountedCircuit) { disposeCircuit = mountCircuitWorkbench(circuitWorkspace, { progress, onSamples: samples => { circuitSamples = samples; notebook.refresh(); }, onState: state => { circuitEvidence = state; if (!main.querySelector('[data-guide-for="circuit"]').hidden) renderDedicatedGuide('circuit'); } }); mountedCircuit = true; }
+  if (!mountedCircuit) { mountCircuit(); mountedCircuit = true; }
   if (advancedRequested) {
     showWorkspace('advanced');
     main.querySelector('.lab-advanced-stations').open=true;
     requestAnimationFrame(()=>main.querySelector('#advanced-physics-stations')?.scrollIntoView({block:'start'}));
   } else if (location.hash.startsWith('#/lab/gas')) {
-    disposeGas=mountGasWorkbench(gasWorkspace,context);mountedGas=true;
-    showWorkspace('gas');installPhoneStage(gasWorkspace,genericAbort.signal);
+    mountGas();
   } else if (location.hash.startsWith('#/lab/hooke')) {
     disposeHooke = mountHookeWorkbench(hookeWorkspace, { progress }); mountedHooke = true;
     showWorkspace('hooke');
@@ -471,7 +483,7 @@ export function mount(main, context = {}) {
   return () => {
     genericAbort.abort();
     disposeAdvanced();
-    liveStage?.destroy();
+    stage3d?.dispose(); liveStage?.destroy();
     disposeCircuit();
     disposeHooke();
     if (mountedGas) disposeGas();

@@ -1,0 +1,34 @@
+/** Gas closed in a glass cylinder by a piston. Volume, pressure and temperature come from the ideal-gas model; the balls only illustrate it. */
+import { createIdealGas } from '../../core/ideal-gas.js';
+import { num, keep, clamp } from '../read.js';
+import { steady, paper, ceilNice } from './common.js';
+
+const LEFT = -3.4, LONG = 5.1, BACK = 1.75;
+const fold = (x, size) => { const span = 2 * size, u = ((x % span) + span) % span; return u > size ? span - u : u; };
+export const gas = (kit, source) => {
+  const { THREE } = kit, group = new THREE.Group(), cylinder = kit.part('gas_cylinder'), piston = kit.part('piston'), gauge = kit.part('pressure_gauge'), hand = gauge.getObjectByName('dial_hand'), heater = kit.part('heater'), { map, c } = kit.canvasMap(512, 512), sheet = paper(kit, 6.2, 2.5), curve = kit.lines(140, { width: 3 }), axes = kit.lines(8, { width: 1.6 }), dot = kit.scatter(new THREE.SphereGeometry(0.5, 20, 14), 1, new THREE.MeshStandardMaterial({ roughness: 0.4 })), balls = kit.scatter(new THREE.SphereGeometry(0.5, 16, 12), 120, new THREE.MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.6 })), model = keep(createIdealGas), wide = steady(LONG, 0.16);
+  map.flipY = false; const plate = new THREE.MeshStandardMaterial({ color: '#33383a', roughness: 0.5, metalness: 0.5 }); heater.traverse(o => { if (o.material === kit.materials.iron) o.material = plate; }); gauge.getObjectByName('dial_face').material = new THREE.MeshStandardMaterial({ map, roughness: 0.6 });
+  cylinder.position.x = LEFT; gauge.position.set(LEFT - 0.12, -0.03, 2.4); heater.position.set(LEFT + 2.6, 0, -1.24); sheet.position.set(LEFT + 2.5, BACK, 2.55); group.add(cylinder, piston, gauge, heater, sheet, curve.mesh, axes.mesh, dot.mesh, balls.mesh);
+  const seeds = Array.from({ length: 120 }, (_, i) => { const r = n => { const x = Math.sin((i + 1) * n) * 43758.5453; return x - Math.floor(x); }, z = 2 * r(17.3) - 1, a = 2 * Math.PI * r(51.7), q = Math.sqrt(1 - z * z); return { at: [r(127.1), r(311.7), r(74.7)], dir: [q * Math.cos(a), q * Math.sin(a), z], pace: 0.75 + 0.5 * r(9.1) }; });
+  let s, run, k, x, top = 0, dial = '', height = 1;
+  const P0 = 1.42, up = p => P0 + p / top * 2.1;
+  return {
+    group, floor: -1.66, views: { home: { label: 'Tổng quan', toward: [-0.22, -1, 0.26], target: [0.1, 0, 1.05], distance: 10.6, narrow: { distance: 10.4, wide: 1.45 } }, front: { label: 'Chính diện', toward: [0, -1, 0.04], target: [0, 0, 1.05], distance: 10.4, narrow: { distance: 10.4, wide: 1.45 } }, near: { label: 'Áp kế', toward: [-0.1, -1, 0.1], target: [LEFT + 0.6, 0, 1.9], distance: 4.8, narrow: { wide: 1.45 } } },
+    theme(dark) { sheet.theme(dark); curve.color(kit.tone.primary); axes.color(kit.tone.ink); dot.mesh.material.color.copy(kit.tone.needle); dial = ''; },
+    update(now) {
+      s = now; const { p } = s; run = model(p); s.m ??= run.at(s.t); k = wide.for(Math.max(p.initialVolume, run.at(run.duration).volume)); x = LEFT + s.m.volume * k; piston.position.x = x;
+      const ends = [run.at(0), run.at(run.duration)]; const most = Math.max(ends[0].pressure, ends[1].pressure) / 1000; if (!top || most > top || most < top * 0.18) top = ceilNice(most * 1.1);
+      if (dial !== `${top}`) { dial = `${top}`; c.fillStyle = '#f6f4ec'; c.fillRect(0, 0, 512, 512); c.strokeStyle = c.fillStyle = '#16201e'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let i = 0; i <= 50; i++) { const a = (-225 + i * 5.4) * Math.PI / 180, big = i % 10 === 0; c.lineWidth = big ? 8 : 4; c.beginPath(); c.moveTo(256 + 226 * Math.cos(a), 256 + 226 * Math.sin(a)); c.lineTo(256 + (big ? 188 : 206) * Math.cos(a), 256 + (big ? 188 : 206) * Math.sin(a)); c.stroke(); if (big) { c.font = '600 42px Archivo, sans-serif'; c.fillText(num(top * i / 50), 256 + 146 * Math.cos(a), 256 + 146 * Math.sin(a)); } } c.font = '600 46px Archivo, sans-serif'; c.fillText('kPa', 256, 420); map.needsUpdate = true; }
+      hand.rotation.y = (-135 + 270 * Math.min(1.04, s.m.pressure / 1000 / top)) * Math.PI / 180;
+      const warm = clamp((s.m.temperature - 300) / 500, 0, 1); plate.emissive.set('#ff4a12').multiplyScalar(warm * 0.9); balls.mesh.material.color.copy(kit.tone.velocity).lerp(kit.tone.needle, clamp((s.m.temperature - 200) / 500, 0, 1));
+      // Straight flights between the walls of the box that just fits the cylinder; speed follows √T.
+      const count = clamp(Math.round(26 * p.amount), 6, 120), pace = 1.5 * Math.sqrt(s.m.temperature / 300), side = 1.26, length = Math.max(0.05, x - LEFT - 0.16); balls.begin(); for (let i = 0; i < count; i++) { const b = seeds[i], go = b.pace * pace * s.t; balls.add([LEFT + 0.08 + fold(b.at[0] * 5 + b.dir[0] * go, length), fold(b.at[1] * side + b.dir[1] * go, side) - side / 2, fold(b.at[2] * side + b.dir[2] * go, side) - side / 2], [0, 0, 1], 0.12); } balls.end();
+      // The graph shares its volume axis with the cylinder: the point stands right above the piston.
+      const pts = Array.from({ length: 81 }, (_, i) => { const q = run.at(run.duration * i / 80); return [LEFT + q.volume * k, BACK - 0.03, up(q.pressure / 1000)]; }); curve.set([pts]); axes.set([[[LEFT, BACK - 0.02, P0], [LEFT + 5.5, BACK - 0.02, P0]], [[LEFT, BACK - 0.02, P0], [LEFT, BACK - 0.02, P0 + 2.3]], [[x, BACK - 0.02, P0], [x, BACK - 0.02, up(s.m.pressure / 1000)]]]); dot.begin(); dot.add([x, BACK - 0.05, up(s.m.pressure / 1000)], [0, 0, 1], 0.17); dot.end(); height = up(s.m.pressure / 1000);
+    },
+    label(put) { put('p', [x, BACK, height], `${num(s.m.pressure / 1000)} kPa`, '', [44, -14]); put('py', [LEFT, BACK, P0 + 2.3], '<var>p</var>', '', [-10, -4]); put('px', [LEFT + 5.5, BACK, P0], '<var>V</var>', '', [10, 0]); put('V', [(LEFT + x) / 2, -1, -0.95], `<var>V</var> = ${num(s.m.volume * 1000)} L`, 'electric', [0, 10]); put('T', [LEFT + 2.6, -0.4, -1.3], `<var>T</var> = ${num(s.m.temperature)} K`, 'force', [0, 20]); put('note', [LEFT + 5.4, -1, -1.4], 'Các hạt chỉ minh họa', 'ghost', [-10, 22]); },
+    handles: () => s.p.process === 'isochoric' ? [] : [{ id: 'piston', cue: true, at: [x + 3.2, -0.3, 0], axis: kit.AXIS.x, name: 'Đẩy hoặc kéo pít-tông', reach: 48, start: wide.hold, end: wide.free, drag: q => { source.set('finalVolume', clamp((q[0] - 3.2 - LEFT) / k, 0.001, LONG / k)); source.seek(1, 1); }, step: d => { source.set('finalVolume', clamp(s.m.volume + d * 0.001, 0.001, 0.4)); source.seek(1, 1); } }],
+    choices: [['Đẳng nhiệt', () => source.set('process', 'isothermal')], ['Đẳng áp', () => source.set('process', 'isobaric')], ['Đẳng tích', () => source.set('process', 'isochoric')]],
+    readings: () => [['Áp suất <var>p</var>', num(s.m.pressure / 1000), 'kPa'], ['Thể tích <var>V</var>', num(s.m.volume * 1000), 'L'], ['Nhiệt độ <var>T</var>', num(s.m.temperature), 'K'], ['<var>pV</var>/<var>T</var>', num(s.m.pressure * s.m.volume / s.m.temperature), 'J/K']]
+  };
+};

@@ -1,4 +1,5 @@
 import { browserStorage } from '../core/progress.js';
+import '../styles/stage-marks.css';
 import './field.css';
 import { createLab, SPECIES } from '../field/state.js';
 import { PRESETS, CHAMBERS, SHORT, presetsOf } from '../field/presets.js';

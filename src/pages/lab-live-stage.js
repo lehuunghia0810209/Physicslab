@@ -125,5 +125,7 @@ export function mountLabLiveStage(host,{experiment,setup,onParameterChange,onCap
  canvas.addEventListener('keydown',e=>{if(!handleInfo||!['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))return;e.preventDefault();if(e.key===' '||e.key==='Enter'){playing?pause():start();return;}const p=handleInfo.parameter;const direction=e.key==='ArrowRight'?1:-1;onParameterChange(p.key,Number(clamp(Number(setup[p.key])+p.step*direction,p.min,p.max).toFixed(6)));time=0;draw();},{signal:abort.signal});
  // Reduced motion: all motion remains opt-in via explicit Play, not automatic.
  const offTheme=onThemeChange(draw),offApparatus=onApparatusLoaded(draw);draw();
- return { pause, update(nextSetup){setup=nextSetup;draw();},destroy(){active=false;rewind.stop();pause();offTheme();offApparatus();abort.abort();host.replaceChildren();} };
+ const scene={read:()=>({p:setup,t:rewind.shown??time,m:null,playing,rate:clockRate(experiment.id,setup),extra:{}}),set(key,value){const p=experiment.parameters.find(item=>item.key===key);if(!p)return;const next=p.type==='select'?value:Number(clamp(p.min+Math.round((value-p.min)/p.step)*p.step,p.min,p.max).toFixed(6));if(next===setup[key])return;pause();time=0;onParameterChange(key,next);draw();},
+  play:()=>playing?pause():start(),rewind:()=>$('[data-lab15-reset]').click(),seek(t){pause();rewind.stop();time=clamp(t,0,sceneDuration());draw();}};
+ return { pause, scene, flat:$('.bench-scroll'), update(nextSetup){setup=nextSetup;draw();},destroy(){active=false;rewind.stop();pause();offTheme();offApparatus();abort.abort();host.replaceChildren();} };
 }

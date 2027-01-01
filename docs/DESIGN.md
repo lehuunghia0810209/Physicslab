@@ -69,6 +69,16 @@ Final edition additions (Dec 2026):
 - Run A is always grey: grey track, grey arrow, dashed curve.
 - A hidden stretch of a track shows faintly through the instrument in front of it.
 
+## 3D benches (simulations and Laboratory)
+
+- The bench is the centre of the page; the precise 2D drawing stays one button away ("Sơ đồ").
+- One sentence says what to try first. It fades after the first action and never changes size.
+- Apparatus has material and contact shadow. Arrows, rays and lines are marks: flat colour, fixed meaning (orange force, blue velocity, violet field or weight, green path and emf).
+- Red is only for pointers, time studs, focal points and lines that are read.
+- Readings: top right, three significant digits, unit, no box. On a phone they stand under the picture.
+- Three views per bench; the camera moves only when asked. Each physics topic has its own apparatus, not one table for all.
+- Scales change in 1-2-5 steps and never during a drag.
+
 ## Files
 
 `fonts.css` → `tokens.css` → `base.css` (elements, controls, instrument slider) → `shell.css` (header, phone tabs, search) → `stage.css` (parts shared by all simulations). Pages own their own file.

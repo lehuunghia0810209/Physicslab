@@ -1,4 +1,4 @@
-// Renderer, light, camera and frame loop. Knows nothing about physics. Scene axes are the physics axes: z is up, 1 unit = 0.1 m.
+// Renderer, light, camera and frame loop, shared by PhysicsLab Field and the 3D benches (src/scene3d). Knows nothing about physics. Scene axes are the physics axes: z is up, 1 unit = 0.1 m.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -55,7 +55,7 @@ const glassMaterial = () => new THREE.ShaderMaterial({
     }`.replace('#include', '\n#include')
 });
 
-export async function createRoom(container, { onFrame, onLost }) {
+export async function createRoom(container, { onFrame, onLost, kits = ['field/field-kit.glb'] }) {
   const canvas = document.createElement('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1;
@@ -83,21 +83,23 @@ export async function createRoom(container, { onFrame, onLost }) {
   light();
 
   const grain = hammertone(), materials = {};
-  const kit = (await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}field/field-kit.glb`)).scene;
+  const loader = new GLTFLoader(), kit = new THREE.Group();
+  try { for (const file of await Promise.all(kits.map(path => loader.loadAsync(import.meta.env.BASE_URL + path)))) kit.add(file.scene); }
+  catch (error) { controls.dispose(); contact.dispose(); grain.dispose(); environment.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); throw error; }
   const glass = glassMaterial();
   kit.traverse(node => {
     if (!node.isMesh) return;
-    const { name } = node.material;
+    const { name } = node.material, clear = name === 'glass' || name === 'sheet' || name === 'lens';
     materials[name] ??= name === 'glass' ? glass : contact.apply(node.material);
-    if (name !== 'glass' && name !== 'sheet') node.layers.enable(SOLID);
+    if (!clear) node.layers.enable(SOLID);
     node.material = name === 'glass' ? glass : materials[name];
-    node.castShadow = name !== 'glass' && name !== 'sheet'; node.receiveShadow = name !== 'glass' && name !== 'sheet';
+    node.castShadow = node.receiveShadow = !clear;
   });
-  for (const name of ['enamel', 'enamel_dark']) { materials[name].normalMap = grain; materials[name].normalScale.set(0.22, 0.22); }
-  materials.sheet.depthWrite = false; materials.sheet.side = THREE.DoubleSide;
+  for (const name of ['enamel', 'enamel_dark', 'paint']) if (materials[name]) { materials[name].normalMap = grain; materials[name].normalScale.set(0.22, 0.22); }
+  if (materials.sheet) { materials.sheet.depthWrite = false; materials.sheet.side = THREE.DoubleSide; }
   materials.glass = glass;
   const pane = glassMaterial(); pane.uniforms.strength.value = 0.2;      // over a dial the reflection must not hide the scale
-  kit.getObjectByName('meter_glass').material = pane;
+  const cover = kit.getObjectByName('meter_glass'); if (cover) cover.material = pane;
   const part = name => { const node = kit.getObjectByName(name), copy = node.clone(true); copy.position.set(0, 0, 0); return copy; };
 
   let tier = 'high', dirty = true, frame = 0, before = 0, glide = null, visible = true, lost = false, slow = 0, settled = false, auto = true, gone = false;

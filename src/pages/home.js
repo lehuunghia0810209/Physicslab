@@ -29,7 +29,7 @@ export function mount(main, { progress, registry }) {
     </section>
     <section class="home-hero">${heroScene()}
       <div class="hero-copy"><h2>Phòng thí nghiệm Vật lí THPT trên trình duyệt</h2><p>Kéo, thả, đo và ghi số liệu như trên bàn thực hành, rồi đối chiếu với công thức trong bài. Miễn phí cho mọi học sinh và giáo viên.</p>
-        <div class="hero-actions"><a class="button primary" href="#/lab">Vào phòng thí nghiệm</a></div></div>
+        <div class="hero-actions"><a class="button primary" href="#/lab">Vào phòng thí nghiệm</a><a class="button secondary" href="#/lab/wave-interference">Xem giao thoa trên bể nước</a></div></div>
       <div class="hero-formula"><strong><var>T</var> = 2π√(<var>m</var>/<var>k</var>) = ${HERO_PERIOD.toFixed(2).replace('.', ',')} s</strong><span>Kéo quả nặng xuống rồi thả. Kéo mạnh hay nhẹ, chu kì vẫn vậy.</span></div>
     </section>
     <section class="home-fields"><div class="section-heading"><h2>${simulations.available} mô phỏng theo sáu mạch kiến thức</h2><a href="#/simulations">Xem tất cả ${icon('arrow')}</a></div>

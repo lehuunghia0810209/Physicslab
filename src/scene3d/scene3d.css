@@ -1,0 +1,58 @@
+/* The stage above every experiment. Flat chrome, hairlines; the bench itself is the only thing with depth. */
+@import '../styles/stage-marks.css';
+.s3 { position: relative; margin: 0 0 10px; }
+.s3-bar { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 8px; }
+.s3-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-s); overflow: hidden; background: var(--surface); flex: none; }
+.s3-switch button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.s3-switch button + button { border-left: 1px solid var(--line-strong); }
+.s3 .s3-switch button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.s3-first { flex: 1 1 260px; margin: 0; font: 400 16px/1.4 var(--font); color: var(--ink); }
+/* After the first action the hint only fades: a change of its size would move the page under the finger. */
+.s3-first strong { font-weight: 600; } .s3-first.is-done { color: var(--muted); }
+.s3-field { flex: none; color: var(--primary); font: 500 15px/44px var(--font); }
+.s3-stage { position: relative; border: 1px solid var(--stage-border, var(--line)); border-radius: var(--radius); overflow: hidden; background: radial-gradient(120% 90% at 46% 30%, #fbfcfb 0%, #eceeed 46%, #d3d8d6 100%); }
+.s3-stage[hidden] { display: none; }
+body[data-theme='dark'] .s3-stage { background: radial-gradient(120% 90% at 46% 30%, #333b39 0%, #1f2523 48%, #121615 100%); }
+.s3-canvas { position: relative; height: clamp(360px, 62vh, 620px); }
+.s3 .s3-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; outline: 0; }
+.s3-canvas canvas:focus-visible:not(.by-pointer) { box-shadow: inset 0 0 0 2px var(--focus); outline: 2px solid var(--focus); outline-offset: -2px; }
+.s3-canvas canvas.can-grab { cursor: grab; } .s3-canvas canvas.is-grabbing { cursor: grabbing; }
+.s3-canvas:not([data-note=''])::after { content: attr(data-note); position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 400 16px/1.4 var(--font); }
+.s3-read { position: absolute; right: 14px; top: 12px; display: grid; gap: 2px; margin: 0; pointer-events: none; text-align: right; color: var(--ink); text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg); }
+.s3-read div { display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; } .s3-read dt { font: 400 14px/1.3 var(--font); color: var(--muted); }
+.s3-read dd { margin: 0; min-width: 5.2em; font: 600 19px/1.3 var(--font); font-variant-numeric: tabular-nums; } .s3-read dd span { font-size: 14px; font-weight: 400; }
+.s3-read var, .s3-label var { font-family: var(--font-science); font-size: 1.14em; }
+.s3-picks { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 52%; }
+.s3-picks button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: 500 14px/1 var(--font); cursor: pointer; } .s3-picks button:hover { border-color: var(--ink); } .s3-picks button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.field-label.friction { color: var(--pve-friction); } .field-label.ray { color: var(--pve-ray); }
+.is-quiet .s3-read { visibility: hidden; }
+.s3-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; padding: 4px 8px; border-top: 1px solid var(--line); background: var(--surface); }
+.s3-foot > div { display: flex; align-items: center; gap: 2px; }
+.s3-foot button, .s3-foot select { min-height: 44px; min-width: 44px; padding: 0 11px; border: 0; border-radius: var(--radius-s); background: none; color: var(--ink); font: 500 15px/1 var(--font); cursor: pointer; white-space: nowrap; }
+.s3-foot button:hover { background: var(--surface-alt); }
+.s3-foot [data-s3='play'] { min-width: 104px; margin-right: 4px; background: var(--button-bg); color: var(--button-ink); font-weight: 600; } .s3-foot [data-s3='play']:hover { background: var(--button-hover); }
+.s3 .s3-views button[aria-pressed='true'], .s3 .s3-tools button[aria-pressed='true'], .s3 .s3-run button[aria-pressed='true'] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+.s3:not(.is-full) .s3-tools select { display: none; }
+.s3-time { min-width: 7.5em; padding: 0 8px; font: 500 15px/1 var(--font); font-variant-numeric: tabular-nums; }
+.s3-knobs { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--surface); } .s3-knobs[hidden] { display: none; }
+.s3-knobs label { flex: 1 1 210px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; font: 500 16px/1.3 var(--font); } .s3-knobs input { grid-column: 1 / -1; width: 100%; min-height: 32px; accent-color: var(--primary); } .s3-knobs output { grid-area: 1 / 2; font-variant-numeric: tabular-nums; font-weight: 600; }
+/* The precise drawing keeps its width while the bench is shown, so it is ready the moment it is asked for. */
+:has(> .s3-flat) { position: relative; } .s3-flat { position: absolute !important; left: 0; right: 0; top: 0; max-height: 100%; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; z-index: -1; }
+.s3.is-full { position: fixed; inset: 0; z-index: 1200; margin: 0; display: flex; flex-direction: column; background: var(--bg); } body.s3-open { overflow: hidden; }
+.s3.is-full .s3-bar { display: none; } .s3.is-full .s3-stage { flex: 1; display: flex; flex-direction: column; border: 0; border-radius: 0; } .s3.is-full .s3-canvas { flex: 1; height: auto; min-height: 0; }
+.s3.is-full .s3-read { right: 24px; top: 18px; } .s3.is-full .s3-read dd { font-size: 30px; } .s3.is-full .s3-read dt, .s3.is-full .s3-read dd span { font-size: 19px; } .s3.is-full .field-label { font-size: 20px; } .s3.is-full .s3-knobs label { font-size: 18px; }
+@media (max-width: 700px) {
+  .s3-canvas { height: min(92vw, 50vh); min-height: 300px; } .s3-bar { gap: 4px 12px; } .s3-switch { width: 100%; } .s3-switch button { flex: 1; } .s3-first { font-size: 15px; }
+  /* A phone keeps the picture clear: the situations and the readings stand under it. */
+  .s3:not(.is-full) .s3-stage { display: flex; flex-direction: column; } .s3-canvas { order: 0; } .s3-foot { order: 1; } .s3:not(.is-full) .s3-read { order: 2; } .s3-picks { order: 3; }
+  .s3:not(.is-full) .s3-read { position: static; grid-template-columns: 1fr 1fr; gap: 2px 18px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface); text-shadow: none; } .s3:not(.is-full) .s3-read div { justify-content: space-between; }
+  .s3-read dt { font-size: 13px; text-align: left; } .s3-read dd { font-size: 16px; min-width: 0; white-space: nowrap; } .s3-read dd span { font-size: 13px; } .s3 .field-label { font-size: 13px; }
+  .s3:not(.is-full) .s3-picks { position: static; max-width: none; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface); } .s3-picks:empty { display: none; } .s3-picks button { min-height: 44px; }
+  .s3-foot { padding: 4px; gap: 2px; } .s3-foot button, .s3-foot select { padding: 0 9px; font-size: 14px; } .s3-tools select { max-width: 92px; } .s3-foot [data-s3='play'] { min-width: 88px; }
+  .s3:not(.is-full) .s3-foot { justify-content: flex-start; } .s3-views button, .s3-tools button { font-size: 13px; padding: 0 7px; }
+  .s3.is-full .s3-read dd { font-size: 19px; } .s3.is-full .s3-read dt, .s3.is-full .s3-read dd span { font-size: 13px; } .s3.is-full .s3-knobs { max-height: 24vh; overflow: auto; padding: 4px 12px; } .s3.is-full .field-label { font-size: 14px; }
+}
+:has(> .s3.is-3d) > :is(.phone-stage-toggle, .bench-fit-toggle, .bench-status) { display: none; }
+/* On a narrow bench the two zoom buttons give way: pinching still zooms, and they return in the full stage. */
+.s3-stage { container-type: inline-size; }
+@container (max-width: 760px) { .s3:not(.is-full) .s3-tools [data-s3='closer'], .s3:not(.is-full) .s3-tools [data-s3='farther'] { display: none; } .s3-foot button { padding: 0 8px; } .s3-time { min-width: 5.4em; } }

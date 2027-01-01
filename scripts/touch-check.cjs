@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 
 module.exports = async function checkTouch(browser, base) {
   const context = await browser.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true, locale: 'vi-VN', reducedMotion: 'reduce' });
+  await context.addInitScript(() => { try { localStorage.setItem('physicslab.stage-view', 'flat'); } catch {} });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

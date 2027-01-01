@@ -27,7 +27,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 
 - Vanilla JavaScript ES modules, Vite, CSS; Node.js `>=22.12.0`.
 - `index.html` → `src/main.js` → `src/app/router.js`.
-- `src/pages/field.js` là PhysicsLab Field (`#/field/<hiện tượng>`), phòng thí nghiệm điện từ 3D; đây là nơi duy nhất dùng `three`. Kiến trúc: `docs/PHYSICSLAB_FIELD_ARCHITECTURE.md`.
+- `src/pages/field.js` là PhysicsLab Field (`#/field/<hiện tượng>`), phòng thí nghiệm điện từ 3D. `three` chỉ được dùng ở đây và trong `src/scene3d` (bàn 3D của mô phỏng và Laboratory, `docs/PHYSICSLAB_3D_SCENE_ARCHITECTURE.md`). Kiến trúc: `docs/PHYSICSLAB_FIELD_ARCHITECTURE.md`.
 - `src/data/registry.js` là registry 14 mô phỏng và các dynamic imports.
 - `src/data/learning/lesson-content.js` là catalog 49 bài hoàn chỉnh.
 - `src/core/lab-experiments.js` là catalog 16 thí nghiệm.
@@ -65,6 +65,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 - `npm run check`: core + production build.
 - `npm run check:browser`: Playwright QA cho luồng thực, responsive, console và lifecycle.
 - `npm run check:field`: Playwright QA cho PhysicsLab Field (kéo, phóng hạt, mất ngữ cảnh WebGL, bộ nhớ, không có WebGL, năm cỡ màn hình).
+- `npm run check:scene3d`: Playwright QA cho 27 bàn 3D (kéo, bàn phím, oracle, toàn cảnh, không WebGL, bộ nhớ, bốn cỡ màn hình).
 - `npm run check:online`: production build + migrate client SW cũ, reload/lazy-route/new-tab QA.
 - `npm run check:release`: toàn bộ release gate ở trên.
 
@@ -72,7 +73,7 @@ Chọn targeted tests trong lúc phát triển, rồi chạy regression tương 
 
 ## Dữ liệu và online-only
 
-Các khóa tương thích hiện tại là `physicslab.progress.v1`, `physicslab.learning.v1`, `physicslab.experiments.v1` và `physicslab.field.v1` (sổ thí nghiệm Field, tùy chọn trong backup); tùy chọn UI `physicslab.simulation-mode` và `physicslab.lab-mode` chỉ là preference. Backup hợp nhất phải validate toàn bộ trước khi ghi và rollback best-effort khi lỗi. Không đổi semantics của dữ liệu lỗi/khác phiên bản: dữ liệu gốc phải còn cứu hộ được.
+Các khóa tương thích hiện tại là `physicslab.progress.v1`, `physicslab.learning.v1`, `physicslab.experiments.v1` và `physicslab.field.v1` (sổ thí nghiệm Field, tùy chọn trong backup); tùy chọn UI `physicslab.simulation-mode`, `physicslab.lab-mode` và `physicslab.stage-view` chỉ là preference. Backup hợp nhất phải validate toàn bộ trước khi ghi và rollback best-effort khi lỗi. Không đổi semantics của dữ liệu lỗi/khác phiên bản: dữ liệu gốc phải còn cứu hộ được.
 
 Push lên `main` tự động deploy production qua Cloudflare Pages; dùng nhánh khác để có preview (`docs/AI_PROJECT_CONTEXT.md` mục 10).
 
