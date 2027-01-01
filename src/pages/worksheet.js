@@ -4,6 +4,7 @@ import { questionFigure } from '../app/question-figure.js';
 import { COMPLETE_LESSONS } from '../data/learning/lesson-content.js';
 import { QUESTION_BANK } from '../data/learning/question-bank.js';
 import { tasksForLesson } from '../data/learning/lesson-tasks.js';
+import { PRESETS } from '../field/presets.js';
 import { TEACHER_REVIEW_PENDING } from '../data/learning/review-status.js';
 import { buildRevisionTest } from '../core/revision-engine.js';
 import { SimulationRegistry } from '../data/registry.js';
@@ -26,6 +27,7 @@ const body = q => q.type === 'single' ? `<ol class="sheet-options">${q.options.m
     : `<p class="sheet-line">Trả lời: <span></span>${q.unit ? ` ${html(q.unit)}` : ''}</p>`;
 const place = task => task.type === 'simulation'
   ? { href: `#/simulation/${task.id}`, kind: 'Mô phỏng', name: SimulationRegistry.get(task.id)?.title }
+  : task.type === 'field' ? { href: `#/field/${task.id}`, kind: 'Field 3D', name: PRESETS[task.id].title }
   : { href: `#/lab/${task.id}`, kind: 'Thí nghiệm', name: LAB_EXPERIMENTS.find(item => item.id === task.id)?.title };
 
 /** Printable worksheet and one-question-at-a-time projection. Nothing is sent or stored. */

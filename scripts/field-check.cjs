@@ -30,7 +30,7 @@ const near = (a, b, tolerance, text) => assert.ok(Math.abs(a - b) <= tolerance *
 
   const checks = {
     async 'mọi hiện tượng dựng được'() {
-      const t = await open('single'), ids = await t.page.evaluate(async () => Object.keys((await import('/src/field/presets.js')).PRESETS)).catch(() => ['single', 'dipole', 'same-sign', 'three-charges', 'magnet', 'wire', 'loop', 'solenoid', 'rest', 'parabola', 'circle', 'two-signs', 'helix', 'selector', 'neutral', 'electron-beam', 'real-coils']);
+      const t = await open('single'), ids = Object.keys((await import('../src/field/presets.js')).PRESETS);
       assert.equal(ids.length, 17);
       for (const id of ids) {
         await t.lab(`({ lab }) => { lab.open('${id}'); if (lab.state.chamber === 'particle') lab.launch(); }`); await t.page.waitForTimeout(350);
@@ -102,6 +102,11 @@ const near = (a, b, tolerance, text) => assert.ok(Math.abs(a - b) <= tolerance *
       assert.match(await t.page.locator('[data-count]').textContent(), /1\/9/); await t.page.reload(); await t.page.waitForSelector('.fieldlab.is-ready'); assert.match(await t.page.locator('[data-count]').textContent(), /1\/9/);
       await t.page.click('.field-next a'); await t.page.waitForFunction(() => location.hash.startsWith('#/learning/11-field') && !document.querySelector('.fieldlab')); await t.close();
     },
+    async 'dẫn 9 bước lặp lại được'() {
+      const t = await open('circle?mode=present'); const run = async () => { const seen = []; await t.page.click('.field-tour-start'); for (let i = 0; i < 9; i++) { await t.page.waitForTimeout(250); seen.push(await t.lab('({ state, lab }) => [state.preset, state.mode, state.playing, state.layers.slice, state.beam && state.chamber === "particle" ? lab.flight.setup.q > 0 : 0].join()')); if (i < 8) await t.page.click('.is-tour button:nth-of-type(2)'); } return seen; };
+      const first = await run(); assert.equal(new Set(first.map(x => x.split(',')[0])).size, 4); assert.ok(await t.page.locator('[data-question=predict]').isVisible(), 'bước 9 phải mở nhiệm vụ');
+      await t.page.click('.is-tour button:last-of-type'); await t.page.click('.flab-head [data-mode=present]'); await t.page.waitForTimeout(300); assert.deepEqual(await run(), first); await t.close();
+    },
     async 'mất và khôi phục ngữ cảnh WebGL'() {
       const t = await open('dipole'); await t.settle(); const calls = '({ stage }) => stage.room.renderer.info.render.calls', before = await t.lab(calls);
       await t.lab('({ stage }) => { window.lost = stage.room.renderer.getContext().getExtension("WEBGL_lose_context"); window.lost.loseContext(); }'); await t.page.waitForSelector('.field-stage.is-lost');
@@ -111,9 +116,10 @@ const near = (a, b, tolerance, text) => assert.ok(Math.abs(a - b) <= tolerance *
     },
     async 'vào ra trang mười lần không rò rỉ'() {
       const t = await open('circle'), cdp = await t.page.context().newCDPSession(t.page), heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); return { mb: m.JSHeapUsedSize / 1e6, nodes: m.Nodes, listeners: m.JSEventListeners }; };
-      await cdp.send('Performance.enable'); const round = async () => { await t.page.evaluate(() => { location.hash = '#/tools'; }); await t.page.waitForFunction(() => !document.querySelector('.fieldlab')); await t.page.evaluate(() => { location.hash = '#/field/circle?debug'; }); await t.page.waitForSelector('.fieldlab.is-ready'); };
+      await cdp.send('Performance.enable'); const round = async () => { await t.page.evaluate(() => { location.hash = '#/tools'; }); await t.page.waitForFunction(() => !document.querySelector('.fieldlab')); await t.page.evaluate(() => { location.hash = '#/field/circle?debug'; }); await t.page.waitForFunction(() => !!document.querySelector('.fieldlab.is-ready'));   // a selector wait would itself hold the old page in memory
+        };
       await round(); await round(); const a = await heap(); for (let i = 0; i < 8; i++) await round(); const b = await heap();
-      assert.equal(await t.page.locator('canvas').count(), 2); assert.ok(b.mb - a.mb < 8, `bộ nhớ tăng ${(b.mb - a.mb).toFixed(1)} MB`); assert.ok(b.listeners - a.listeners < 60, `listener tăng ${b.listeners - a.listeners}`);
+      assert.equal(await t.page.locator('canvas').count(), 2); assert.ok(b.mb - a.mb < 4, `bộ nhớ tăng ${(b.mb - a.mb).toFixed(1)} MB`); assert.ok(b.listeners - a.listeners < 10, `listener tăng ${b.listeners - a.listeners}`);
       console.log(`INFO JS heap ${a.mb.toFixed(1)} → ${b.mb.toFixed(1)} MB, listener ${a.listeners} → ${b.listeners} sau 8 lượt`); await t.close();
     },
     async 'máy không có WebGL vẫn đo được'() {
@@ -132,7 +138,7 @@ const near = (a, b, tolerance, text) => assert.ok(Math.abs(a - b) <= tolerance *
       }));
     }
   };
-  let failed = 0; const names = Object.keys(checks).filter(n => !process.argv[2] || n.includes(process.argv[2]));
+  let failed = 0; const only = process.argv[2]?.normalize('NFC'), names = Object.keys(checks).filter((n, i) => !only || n.includes(only) || String(i + 1) === only);
   // Three pages at a time: more of them would fight over the GPU and spoil the timing checks.
   const queue = [...names]; await Promise.all([0, 1, 2].map(async () => { for (let name; (name = queue.shift());) { try { await checks[name](); console.log('PASS ' + name); } catch (error) { failed++; console.log(`FAIL ${name}\n  ${error.message.split('\n').slice(0, 4).join('\n  ').slice(0, 420)}`); } } }));
   if (errors.length) { failed++; console.log('FAIL lỗi console\n  ' + [...new Set(errors)].slice(0, 6).join('\n  ')); } else console.log('PASS không có lỗi console');

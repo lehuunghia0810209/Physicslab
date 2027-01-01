@@ -1,6 +1,6 @@
 {
   "name": "physicslab",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,9 +9,10 @@
     "preview": "vite preview --host 127.0.0.1",
     "check": "node scripts/check.mjs && node --test tests/*.test.js && vite build",
     "check:browser": "node scripts/browser-check.cjs",
+    "check:field": "node scripts/field-check.cjs",
     "check:online": "vite build && node scripts/online-check.cjs",
     "check:core": "node scripts/check.mjs && node --test tests/*.test.js",
-    "check:release": "npm run check && npm run check:browser && npm run check:online"
+    "check:release": "npm run check && npm run check:browser && npm run check:field && npm run check:online"
   },
   "devDependencies": {
     "playwright": "^1.64.0",

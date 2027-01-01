@@ -2,6 +2,7 @@
 // To add a link, add a line; tests/lesson-tasks.test.js checks that ids exist and that every experiment link has a task.
 const sim=(id,task,look)=>({type:'simulation',id,task,look});
 const lab=(id,task,look)=>({type:'lab',id,task,look});
+const field=(id,task,look)=>({type:'field',id,task,look});
 
 export const LESSON_TASKS=Object.freeze({
  '10-measure':[lab('hooke-law','Đo độ dãn của lò xo với cùng một lực ba lần rồi lấy trung bình.','Các lần đo lệch nhau bao nhiêu so với độ chia của thước?')],
@@ -24,8 +25,8 @@ export const LESSON_TASKS=Object.freeze({
  '11-wavelength':[sim('wave-on-string','Giữ bước sóng, tăng tần số gấp đôi.','Tốc độ truyền v = λf thay đổi thế nào?'),lab('wave-speed','Đo thời gian sóng truyền với ba quãng đường.','Độ dốc x–t có phụ thuộc tần số nguồn không?')],
  '11-standing':[sim('wave-on-string','Chọn chế độ sóng dừng rồi giảm dần bước sóng.','Số bụng thay đổi thế nào? Hai nút liên tiếp cách nhau bao nhiêu bước sóng?'),lab('wave-interference','Đặt độ lệch pha 180° rồi so sánh với 0°.','Khi nào hai sóng triệt tiêu nhau?')],
  '11-interf':[sim('wave-on-string','Chọn chế độ giao thoa và đổi độ lệch pha.','Độ lệch pha nào cho biên độ lớn nhất?'),lab('wave-interference','Đo li độ tổng hợp với năm độ lệch pha.','Giá trị nào làm li độ bằng 0?')],
- '11-field':[sim('electric-field','Kéo đầu dò ra xa điện tích gấp đôi khoảng cách ban đầu.','Độ lớn điện trường còn bao nhiêu phần?')],
- '11-potential':[sim('electric-field','Đặt hai điện tích trái dấu, tìm điểm có điện thế bằng 0.','Ở điểm đó điện trường có bằng 0 không?')],
+ '11-field':[sim('electric-field','Kéo đầu dò ra xa điện tích gấp đôi khoảng cách ban đầu.','Độ lớn điện trường còn bao nhiêu phần?'),field('same-sign','Đưa đầu dò vào chính giữa hai điện tích cùng dấu, rồi đổi dấu một điện tích.','Trường hợp nào điện trường tại trung điểm bằng 0?')],
+ '11-potential':[sim('electric-field','Đặt hai điện tích trái dấu, tìm điểm có điện thế bằng 0.','Ở điểm đó điện trường có bằng 0 không?'),field('rest','Thả hạt H⁺ từ nghỉ, đọc công của lực điện và động năng.','Hai số đó có bằng nhau ở mọi thời điểm không?')],
  '11-current':[sim('electric-circuits','Lắp mạch có biến trở rồi đo U và I.','U tăng gấp đôi thì I thay đổi thế nào?'),lab('ohms-law','Đo I với năm giá trị U, giữ nguyên điện trở.','Đồ thị I–U có phải đường thẳng qua gốc không?')],
  '11-electric-power':[sim('electric-circuits','Lắp một bóng đèn, tăng dần điện áp nguồn.','Độ sáng tăng nhanh hơn hay chậm hơn điện áp?'),lab('ohms-law','Đọc công suất ở hai điện áp gấp đôi nhau.','Công suất tăng gấp mấy lần?')],
  '11-source':[lab('ohms-law','Mở mạch mẫu “Đo điện trở trong”, đọc vôn kế khi khoá mở và khi khoá đóng.','Vì sao số chỉ giảm khi có dòng điện?')],
@@ -34,7 +35,7 @@ export const LESSON_TASKS=Object.freeze({
  '12-thermal':[sim('ideal-gas','Chọn quá trình đẳng áp rồi cho khí nóng lên.','Phần nhiệt nào biến thành công, phần nào làm tăng nội năng?'),lab('gas-law','Giữ nhiệt độ, thay đổi thể tích.','Nội năng của khí lí tưởng có thay đổi không?')],
  '12-isothermal':[sim('ideal-gas','Chọn quá trình đẳng nhiệt và nén khí còn một nửa thể tích.','Áp suất tăng gấp mấy lần?'),lab('gas-law','Đo áp suất với năm thể tích khác nhau.','Tích pV thay đổi bao nhiêu phần trăm?')],
  '12-isochoric':[sim('ideal-gas','Chọn quá trình đẳng tích, tăng nhiệt độ từ 300 K lên 600 K.','Áp suất tăng gấp mấy lần?'),lab('gas-law','Giữ thể tích, đo áp suất ở ba nhiệt độ.','Tỉ số p/T có không đổi không?')],
- '12-magnet':[sim('magnetic-field','Tăng tốc độ hạt gấp đôi, giữ nguyên từ trường.','Bán kính quỹ đạo và chu kì thay đổi thế nào?'),lab('lorentz-force','Đo lực từ với năm giá trị cảm ứng từ.','Lực có tỉ lệ thuận với B không?')],
+ '12-magnet':[field('wire','Đưa đầu dò ra xa dây dẫn gấp đôi khoảng cách ban đầu.','Cảm ứng từ còn bao nhiêu phần?'),sim('magnetic-field','Tăng tốc độ hạt gấp đôi, giữ nguyên từ trường.','Bán kính quỹ đạo và chu kì thay đổi thế nào?'),lab('lorentz-force','Đo lực từ với năm giá trị cảm ứng từ.','Lực có tỉ lệ thuận với B không?')],
  '12-induction':[sim('magnetic-field','Chọn chế độ cảm ứng, tăng tần số từ thông.','Suất điện động cực đại thay đổi thế nào?'),lab('electromagnetic-induction','Đo suất điện động với năm tần số.','Khi từ thông cực đại, suất điện động bằng bao nhiêu?')],
  'newton-discovery':[sim('newton','Giữ lực kéo, tăng khối lượng gấp đôi, ma sát bằng 0.','Gia tốc còn bao nhiêu phần?'),lab('newton-second-law','Đo gia tốc với năm lực kéo.','Độ dốc của đồ thị a–ΣF cho biết đại lượng nào?')],
  'wave-discovery':[sim('wave-on-string','Quan sát một điểm đánh dấu trên dây khi sóng đi qua.','Điểm đó đi theo sóng hay chỉ dao động lên xuống?'),lab('wave-speed','Đổi tần số nguồn, đo lại tốc độ truyền.','Tốc độ truyền có thay đổi không?')],

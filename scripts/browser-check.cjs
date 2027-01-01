@@ -376,7 +376,7 @@ async function ensureBrowserServer() {
   await page.locator('#measurement-values').fill('1; invalid');
   assert.ok((await page.locator('#measurement-analysis').textContent()).includes('Cần ít nhất hai số đo hữu hạn'));
   ok('SI unit conversion and repeated-measurement uncertainty analysis handle valid and invalid inputs');
-  await page.locator('[data-nav="explorer3d"]').click(); await page.locator('#explorer3d-canvas').waitFor();
+  await page.evaluate(() => window.PhysicsLabApp.navigate('explorer3d')); await page.locator('#explorer3d-canvas').waitFor();
   const countHelixPixels = () => page.locator('#explorer3d-canvas').evaluate(canvas => {
     const ctx = canvas.getContext('2d');
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;

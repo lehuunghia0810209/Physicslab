@@ -92,6 +92,12 @@ body.field-present .topbar { display: none; }
 .field-big { position: absolute; left: clamp(16px, 2vw, 32px); top: 14px; margin: 0; pointer-events: none; }
 .field-big > div { margin-bottom: 12px; } .field-big dt { font-size: 17px; color: var(--muted); } .field-big dd { margin: 0; font-size: clamp(28px, 2.7vw, 46px); line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; } .field-big small { font-size: 17px; } .field-big dd.wait { font-size: 20px; font-weight: 400; color: var(--muted); }
 
+.field-tour-start { margin-left: auto; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.field-presets.is-tour { align-items: center; gap: 4px; padding-inline: clamp(16px, 2vw, 32px) 12px; } .field-presets.is-tour p { flex: 1; margin: 0; padding-block: 8px; white-space: normal; font-size: 16px; line-height: 1.35; color: var(--ink); } .field-presets.is-tour strong { margin-right: 10px; }
+.fieldlab[data-mode='present'] .field-presets.is-tour p { font-size: 21px; } .field-presets button:disabled { opacity: .4; }
+
+.fieldlab :is(.field-presets, .field-tabs, .field-panel-tabs) button:focus-visible { outline-offset: -4px; }
+
 /* Missions */
 .field-missions-lead { padding: 16px 0 10px; }
 .field-mission-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }

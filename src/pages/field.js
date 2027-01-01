@@ -4,6 +4,7 @@ import { PRESETS, CHAMBERS, SHORT, presetsOf } from '../field/presets.js';
 import { mountControls, readingRows, LAYERS } from '../field/controls.js';
 import { mountMissions, doneMissions } from '../field/missions.js';
 import { SERIES, seriesOf, drawPlot } from '../field/plot.js';
+import { TOUR, setStep } from '../field/tour.js';
 import { FIELD_MISSIONS } from '../data/field-missions.js';
 import { read, number, cm } from '../field/read.js';
 
@@ -44,7 +45,7 @@ export function mount(main, context) {
     </aside>
     <p class="sr-only" role="status" data-announce></p></section>`;
   const $ = s => main.querySelector(s), root = $('.fieldlab'), box = $('.field-stage'), log = { electric: [], magnetic: [], particle: [] };
-  let stage = null, closed = false, plotKey = {}, lastText = 0, quality = 'auto', recorded = '', shown = '';
+  let stage = null, closed = false, plotKey = {}, lastText = 0, quality = 'auto', recorded = '', shown = '', tour = -1;
   const updateControls = mountControls($('.flab-controls'), lab), missions = mountMissions($('[data-pane="missions"]'), lab, context.progress);
 
   /* ── Panel ── */
@@ -52,7 +53,9 @@ export function mount(main, context) {
     const p = PRESETS[state.preset], present = state.mode === 'present';
     root.dataset.mode = state.mode; root.dataset.chamber = state.chamber;
     for (const [key, value] of [['chamber', state.chamber], ['mode', state.mode]]) root.querySelectorAll(`.flab-head [data-${key}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[key] === value)));
-    $('.field-presets').innerHTML = presetsOf(state.chamber).map(([id, x]) => `<button type="button" data-preset="${id}" aria-pressed="${id === state.preset}" title="${x.title}">${SHORT[id]}</button>`).join('');
+    $('.field-presets').classList.toggle('is-tour', tour >= 0);
+    $('.field-presets').innerHTML = tour >= 0 ? `<p role="status"><strong>${tour + 1}/${TOUR.length}</strong> ${TOUR[tour].text}</p><button type="button" data-tour="${tour - 1}" ${tour ? '' : 'disabled'}>Trước</button><button type="button" data-tour="${tour + 1}" ${tour < TOUR.length - 1 ? '' : 'disabled'}>Tiếp</button><button type="button" data-tour="-1">Thoát</button>`
+      : presetsOf(state.chamber).map(([id, x]) => `<button type="button" data-preset="${id}" aria-pressed="${id === state.preset}" title="${x.title}">${SHORT[id]}</button>`).join('') + (present ? '<button type="button" class="field-tour-start" data-tour="0">Dẫn 9 bước</button>' : '');
     $('.field-about h2').textContent = p.title; $('.field-prompt').textContent = p.prompt; $('.field-question').textContent = `Câu hỏi cho lớp: ${p.question}`;
     $('.field-layers div').innerHTML = LAYERS[state.chamber].map(([id, text]) => `<label class="field-check"><input type="checkbox" data-layer="${id}" ${state.layers[id] ? 'checked' : ''}>${text}</label>`).join('');
     $('.field-transport').hidden = $('.field-compare').hidden = state.chamber !== 'particle'; $('[data-view="field"]').hidden = state.chamber !== 'particle';
@@ -99,6 +102,13 @@ export function mount(main, context) {
     else if (document.fullscreenElement) document.exitFullscreen();
   }
   function tab(id) { root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === id))); root.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== id; }); if (id === 'lab') numbers(); }
+  function guide(index) {
+    tour = index; if (index < 0) return structure();
+    const step = setStep(lab, index), mode = step.mode || 'present';
+    if (state.mode !== mode) setMode(mode); else structure();
+    tab(step.mission ? 'missions' : 'lab'); if (step.mission) missions.show(step.mission);
+    $(`[data-tour="${index + 1 < TOUR.length ? index + 1 : index - 1}"]`).focus({ preventScroll: true });
+  }
   const actions = {
     play: () => state.playing ? lab.pause() : lab.launch(), step: lab.step, rewind: lab.rewind, keep: lab.keep, forget: lab.forget,
     record() { const r = lab.readings(), rows = log[state.chamber]; if (rows.length < 40) rows.push(TABLE[state.chamber].map(([, get]) => get(r, state))); drawLog(); },
@@ -109,7 +119,7 @@ export function mount(main, context) {
   };
   root.addEventListener('click', event => {
     const b = event.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.chamber) lab.chamber(d.chamber); else if (d.mode) setMode(d.mode); else if (d.preset) lab.open(d.preset); else if (d.view) stage?.look(d.view); else if (d.tab) tab(d.tab); else if (d.do) actions[d.do]();
+    if (d.tour) guide(Number(d.tour)); else if (d.chamber) lab.chamber(d.chamber); else if (d.mode) setMode(d.mode); else if (d.preset) lab.open(d.preset); else if (d.view) stage?.look(d.view); else if (d.tab) tab(d.tab); else if (d.do) actions[d.do]();
     if (d.option || d.mission) $('[data-count]').textContent = `${doneMissions(context.progress).length}/${FIELD_MISSIONS.length}`;
   }, on);
   root.addEventListener('change', event => {
@@ -123,7 +133,7 @@ export function mount(main, context) {
     if (event.target.closest?.('input, select, textarea') || (event.key === ' ' && event.target.closest?.('button, a, summary')) || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === ' ' && state.chamber === 'particle') { event.preventDefault(); actions.play(); }
     if (event.key === 'r' && state.chamber === 'particle') lab.rewind();
-    if (state.mode === 'present' && (event.key === 'n' || event.key === 'p')) { const ids = Object.keys(PRESETS), i = ids.indexOf(state.preset); lab.open(ids[(i + (event.key === 'n' ? 1 : -1) + ids.length) % ids.length]); }
+    if (state.mode === 'present' && (event.key === 'n' || event.key === 'p')) { const by = event.key === 'n' ? 1 : -1; if (tour >= 0) { if (TOUR[tour + by]) guide(tour + by); return; } const ids = Object.keys(PRESETS), i = ids.indexOf(state.preset); lab.open(ids[(i + by + ids.length) % ids.length]); }
     if (event.key === 'Escape' && state.mode === 'present') setMode('discover');
   }, on);
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && state.mode === 'present') setMode('discover'); }, on);
@@ -137,6 +147,7 @@ export function mount(main, context) {
   context.activeSimulation = () => ({ id: 'field', preset: state.preset, chamber: state.chamber, mode: state.mode, readings: lab.readings() });
   if (FIELD_MISSIONS.some(m => m.id === query.get('mission'))) { tab('missions'); missions.show(query.get('mission')); }
   if (query.get('mode') in MODES) setMode(query.get('mode'), false);
+  if (query.has('tour')) guide(0);
 
   function failed(text) {
     box.querySelector('.field-loading').hidden = true;

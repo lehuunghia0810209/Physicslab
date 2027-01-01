@@ -6,6 +6,8 @@ import { SIMULATION_STAGE_SELECTORS } from '../core/simulation-stage-layout.js';
 import { VisualScene } from '../engines/visual-engine.js';
 import { installPresentationFit } from './presentation-fit.js';
 import { installPhoneStage, installPhoneTransport } from './phone-stage.js';
+const FIELD_SCENE={'electric-field':'dipole','magnetic-field':'circle'};   // the same phenomenon in PhysicsLab Field
+
 /** Classroom-first controls: a reversible visual-focus mode shared by every simulation.
  * Never changes simulation model state, saved sessions, DOM control IDs or graph data.
  */
@@ -110,7 +112,7 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  }
  const teacher=document.createElement('section');
  teacher.className='teacher-studio';teacher.setAttribute('aria-label','Teacher Studio');
- teacher.innerHTML=`<div class="teacher-studio-heading"><div><h2>Điều phối tiết học</h2><p>Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.</p></div><div class="teacher-studio-actions"><button type="button" class="button secondary" data-teacher-save>Lưu cấu hình</button><button type="button" class="button secondary" data-teacher-restore>Khôi phục</button><button type="button" class="button primary" data-teacher-pause>Dừng để phân tích</button></div></div><fieldset class="teacher-visibility"><legend>Lớp hiển thị</legend>${[['measurements','Số đo'],['vectors','Vectơ'],['graphs','Đồ thị'],['explanations','Giải thích']].map(([key,label])=>`<label><input type="checkbox" data-teacher-layer="${key}" checked> ${label}</label>`).join('')}</fieldset><p class="teacher-studio-status" data-teacher-status role="status" aria-live="polite">Cấu hình được lưu riêng trên trình duyệt này.</p>`;
+ teacher.innerHTML=`<div class="teacher-studio-heading"><div><h2>Điều phối tiết học</h2><p>Lưu cấu hình hiện tại, dừng tại điểm cần phân tích và chọn lớp thông tin học sinh nhìn thấy.</p></div><div class="teacher-studio-actions"><button type="button" class="button secondary" data-teacher-save>Lưu cấu hình</button><button type="button" class="button secondary" data-teacher-restore>Khôi phục</button><button type="button" class="button primary" data-teacher-pause>Dừng để phân tích</button>${FIELD_SCENE[id]?`<a class="button secondary" href="#/field/${FIELD_SCENE[id]}?mode=present">Trình chiếu bằng Field 3D</a>`:''}</div></div><fieldset class="teacher-visibility"><legend>Lớp hiển thị</legend>${[['measurements','Số đo'],['vectors','Vectơ'],['graphs','Đồ thị'],['explanations','Giải thích']].map(([key,label])=>`<label><input type="checkbox" data-teacher-layer="${key}" checked> ${label}</label>`).join('')}</fieldset><p class="teacher-studio-status" data-teacher-status role="status" aria-live="polite">Cấu hình được lưu riêng trên trình duyệt này.</p>`;
  bar.insertAdjacentElement('afterend',teacher);
  const teacherStatus=teacher.querySelector('[data-teacher-status]');
  const setupId=`teacher-${id}`;

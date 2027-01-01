@@ -19,10 +19,13 @@ export const RANGES = {
   light: { speed: 1.2e7, speedStep: 1e5, B: 0.003, Bstep: 0.00002, E: 5000, Estep: 50, slow: 7e-9 }
 };
 export const rangeOf = beam => RANGES[SPECIES[beam.species].light ? 'light' : 'ion'];
-export const BULB = 0.12, PLATE_HALF = 0.08, COIL_RADIUS = 0.16;
+export const BULB = 0.12;
+export const PLATE_HALF = 0.08;
+export const COIL_RADIUS = 0.16;
 export const LIMITS = { electric: [0.2, 0.2, 0.15], magnetic: [0.2, 0.2, 0.15] };
 export const inChamber = p => Math.abs(p[0]) <= 0.2 && Math.abs(p[1]) <= 0.2 && Math.abs(p[2]) <= 0.15;
-export const MAX_CHARGES = 6, TEST_CHARGE = 1e-9;
+export const MAX_CHARGES = 6;
+export const TEST_CHARGE = 1e-9;
 
 const rad = Math.PI / 180;
 export const direction = (az, el) => [Math.cos(el * rad) * Math.cos(az * rad), Math.cos(el * rad) * Math.sin(az * rad), Math.sin(el * rad)];

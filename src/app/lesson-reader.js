@@ -12,7 +12,7 @@ export function mountLessonReader(root, { content, questions, progress, store })
   }
 
   const tasks = tasksForLesson(content.id);
-  const taskLink = ({ type, id, task, look }) => `<a class="lesson-media-link" href="#/${type === 'lab' ? 'lab' : 'simulation'}/${escapeHtml(id)}">${cardPicture(`/${type === 'lab' ? 'lab' : 'sim'}-cards/${escapeHtml(id)}`)}<span class="lesson-media-copy"><strong>${type === 'lab' ? 'Thí nghiệm' : 'Mô phỏng'}: ${escapeHtml(task)}</strong><small>Trả lời: ${escapeHtml(look)}</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`;
+  const taskLink = ({ type, id, task, look }) => `<a class="lesson-media-link" href="#/${type}/${escapeHtml(id)}">${cardPicture(`/${type === 'simulation' ? 'sim' : type}-cards/${escapeHtml(id)}`)}<span class="lesson-media-copy"><strong>${{ lab: 'Thí nghiệm', field: 'Field 3D', simulation: 'Mô phỏng' }[type]}: ${escapeHtml(task)}</strong><small>Trả lời: ${escapeHtml(look)}</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`;
   const mediaLinks = [
     ...tasks.map(taskLink),
     content.experiment.stationUrl

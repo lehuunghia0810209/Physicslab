@@ -6,7 +6,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 export const QUALITY = {
   high: { label: 'Cao', ratio: 2, shadow: 2048, slice: 200 },
   medium: { label: 'Vừa', ratio: 1.5, shadow: 1024, slice: 140 },
-  low: { label: 'Nhẹ', ratio: 1, shadow: 0, slice: 100 }
+  low: { label: 'Nhẹ', ratio: 1, shadow: 0, slice: 100 },
+  coarse: { label: 'Rất nhẹ', ratio: 0.5, shadow: 0, slice: 70 }      // reached only by itself, when a machine draws without a GPU
 };
 const VIEWS = { home: [0.36, -1, 0.3], front: [0.08, -1, 0.16], top: [0, -0.12, 1], side: [1, -0.1, 0.2] };
 
@@ -149,10 +150,10 @@ export async function createRoom(container, { onFrame, onLost }) {
     dirty = false;
     renderer.render(scene, camera);
     room.stats.frames++; room.stats.ms = room.stats.ms * 0.95 + ms * 0.05;
-    // Step down a tier only after a second and a half of frames that are really late while something moves.
-    if (settled && auto && ms > 24 && ms < 250) slow++; else if (slow > 0) slow -= 0.5;
+    // Step down a tier only after more than a second of frames that are really late while something moves.
+    if (settled && auto && ms > 24 && ms < 2000) slow += Math.min(ms, 400); else slow = Math.max(0, slow - ms / 2);
     settled = true;
-    if (slow > 50 && tier !== 'low') { slow = 0; setQuality(tier === 'high' ? 'medium' : 'low'); room.onTier?.(tier); }
+    if (slow > 1300 && tier !== 'coarse') { slow = 0; const all = Object.keys(QUALITY); setQuality(all[all.indexOf(tier) + 1]); room.onTier?.(tier); }
   }
   const sizes = new ResizeObserver(resize), sight = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; dirty = true; });
   sizes.observe(container); sight.observe(container);

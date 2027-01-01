@@ -9,6 +9,7 @@ async function files(dir) {
   return result.flat();
 }
 const paths = [...await files(resolve(root, 'src')), ...await files(resolve(root, 'scripts')), ...await files(resolve(root, 'tests')), resolve(root, 'vite.config.js')];
+const declared = Object.keys(JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8')).dependencies || {});
 let count = 0; let imports = 0;
 for (const file of paths.filter(p => /\.[cm]?js$/.test(p))) {
   const check = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
@@ -18,7 +19,7 @@ for (const file of paths.filter(p => /\.[cm]?js$/.test(p))) {
     if (spec.startsWith('.')) {
       try { await access(resolve(dirname(file), spec)); } catch { throw new Error(`Missing import ${spec} in ${relative(root, file)}`); }
       imports++;
-    } else if (!spec.startsWith('node:') && spec !== 'vite') throw new Error(`Undeclared dependency ${spec}`);
+    } else if (!spec.startsWith('node:') && spec !== 'vite' && !declared.some(name => spec === name || spec.startsWith(`${name}/`))) throw new Error(`Undeclared dependency ${spec}`);
   }
   count++;
 }
