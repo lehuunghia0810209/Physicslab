@@ -23,8 +23,4 @@ const shapes = {
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>'
 };
 export function icon(name, className = '') { return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name] || shapes.orbit}</svg>`; }
-/** Library picture in both themes. The hidden one is lazy, so only the visible theme is downloaded. */
-export function cardPicture(src, className = '') {
-  return ['light', 'dark'].map(theme => `<img class="card-picture on-${theme} ${className}" src="${src}${theme === 'dark' ? '-dark' : ''}.webp" width="640" height="360" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">`).join('');
-}
 export function escapeHtml(text) { return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }

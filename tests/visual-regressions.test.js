@@ -10,7 +10,7 @@ test('The shared graph renderer explicitly disables path filling (prevents black
   assert.match(file('../src/styles/simulation-experience.css'), /\.graph-svg \.graph-line \{ fill:none !important/);
 });
 test('Hero equation wraps as HTML instead of SVG text at a fixed width', () => {
-  const home = file('../src/pages/home.js');
+  const home = file('../src/pages/home-bench.js');
   assert.match(home, /class="hero-formula"/);
   assert.doesNotMatch(home, /<g transform="translate\(266 192\)">/);
 });

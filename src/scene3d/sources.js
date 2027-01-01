@@ -12,7 +12,8 @@ export function turn(input, value) {
   const low = input.min === '' ? -Infinity : Number(input.min), high = input.max === '' ? Infinity : Number(input.max), step = Number(input.step) || 0;
   let x = Math.max(low, Math.min(high, value));
   if (step) x = Math.min(high, Number(((Number.isFinite(low) ? low : 0) + Math.round((x - (Number.isFinite(low) ? low : 0)) / step) * step).toFixed(6)));
-  if (Number(input.value) === x) return false;
+  if (typeof value === 'string') x = value;   // a select with named options (pulse, free end) has no number to round
+  if (input.value === String(x) || Number(input.value) === x) return false;
   input.value = String(x);
   input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
   return true;

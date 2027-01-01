@@ -1,4 +1,4 @@
-/* Simulation library: instrument catalogue with engraved filter tabs and sticky field column. */
+/* Simulation library: a wall of questions on coloured paper. Tiles: base.css. */
 .library-controls {
   margin-bottom: 28px;
 }
@@ -64,16 +64,6 @@
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink);
-}
-
-.available-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 13px;
-  color: var(--muted);
-  cursor: pointer;
 }
 
 .library-count {
@@ -142,250 +132,56 @@
   clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
 }
 
-/* Six field sections: sticky field column at the left, large pictures at the right. */
-#library-results.library-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+/* The colour of a field is the paper its instruments stand on. */
+.filter-tab i {
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .18);
 }
 
-.library-topic-group {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 20px 32px;
-  align-items: start;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  min-width: 0;
-}
-
-.library-topic-group:first-child {
-  padding-top: 8px;
-  border-top: 0;
-}
-
-.library-topic-header {
-  position: sticky;
-  top: 84px;
-  min-width: 0;
-}
-
-.library-topic-header h2 {
-  margin: 0;
-  font-size: clamp(18px, 1.5vw, 22px);
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-.library-topic-meta {
-  margin: 6px 0 0;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-.simulation-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 20px;
-  min-width: 0;
-}
-
-/* First simulation in a section with 3+ items is twice as wide. */
-.simulation-card.featured {
-  grid-column: span 2;
-}
-
-#library-results .simulation-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  color: inherit;
-  text-decoration: none;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
-
-#library-results .simulation-card:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-  border-radius: var(--radius-s);
-}
-
-#library-results .simulation-card .simulation-art {
-  --art-stroke: var(--primary);
-  --art-accent: var(--pve-velocity);
-  --art-accent-fill: color-mix(in srgb, var(--pve-velocity) 22%, var(--surface));
-  --art-fill-start: color-mix(in srgb, var(--primary) 30%, var(--surface));
-  --art-fill-end: color-mix(in srgb, var(--primary) 12%, var(--surface));
-  --art-grid: color-mix(in srgb, var(--pve-grid) 38%, transparent);
-  --art-guide: color-mix(in srgb, var(--pve-apparatus) 56%, transparent);
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-alt);
-  display: grid;
-  place-items: center;
-  transition: border-color var(--motion-fast) var(--ease-standard);
-}
-
-#library-results .simulation-card.ready:hover .simulation-art {
-  border-color: var(--ink);
-}
-
-#library-results .simulation-card:is(.selected, [aria-current="page"]) .simulation-art {
-  border-color: var(--ink);
-}
-
-#library-results .simulation-card:is(.selected, [aria-current="page"])::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -1px;
-  z-index: 3;
-  width: 9px;
-  height: 11px;
-  translate: -50% 0;
-  background: var(--needle);
-  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
-  pointer-events: none;
-}
-
-.simulation-illustration {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.simulation-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.simulation-illustration .art-main,
-.simulation-illustration .art-vector,
-.simulation-illustration .art-velocity,
-.simulation-illustration .art-friction,
-.simulation-illustration .art-ground,
-.simulation-illustration .art-ground-detail,
-.simulation-illustration .art-guides,
-.simulation-illustration .art-dash,
-.simulation-illustration .art-orbit,
-.simulation-illustration .art-accent-line {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-
-.simulation-illustration .art-main { stroke: var(--art-stroke); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.simulation-illustration .art-vector { stroke: var(--pve-force); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.simulation-illustration .art-velocity { stroke: var(--pve-velocity); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-.simulation-illustration .art-friction { stroke: var(--pve-friction); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-.simulation-illustration .art-accent-line { stroke: var(--pve-ray); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-.simulation-illustration .art-ground { stroke: var(--pve-apparatus); stroke-width: 2.6; stroke-linecap: round; }
-.simulation-illustration .art-ground-detail { stroke: color-mix(in srgb, var(--pve-apparatus) 58%, transparent); stroke-width: 1.8; stroke-linecap: round; }
-.simulation-illustration .art-guides { stroke: var(--art-guide); stroke-width: 1.8; stroke-dasharray: 5 5; stroke-linecap: round; }
-.simulation-illustration .art-dash { stroke: color-mix(in srgb, var(--art-stroke) 62%, transparent); stroke-width: 2.4; stroke-dasharray: 6 6; stroke-linecap: round; }
-.simulation-illustration .art-orbit { stroke: color-mix(in srgb, var(--art-stroke) 45%, transparent); stroke-width: 2.2; }
-.simulation-illustration .art-accent { fill: var(--art-accent); stroke: var(--surface); stroke-width: 2; }
-.simulation-illustration .art-node { fill: var(--surface); stroke: var(--pve-force); stroke-width: 2.6; }
-.simulation-illustration .art-main-fill,
-.simulation-illustration .art-accent-fill { stroke: var(--art-stroke); stroke-width: 2.2; stroke-linejoin: round; }
-.simulation-illustration .art-field-box { fill: color-mix(in srgb, var(--art-stroke) 10%, var(--surface)); stroke: color-mix(in srgb, var(--art-stroke) 48%, var(--line)); stroke-width: 2; }
-.simulation-illustration .art-charge-pos { fill: var(--pve-positive); stroke: var(--surface); stroke-width: 2; }
-.simulation-illustration .art-charge-neg { fill: var(--pve-negative); stroke: var(--surface); stroke-width: 2; }
-.simulation-illustration .art-charge-text { fill: var(--button-ink); font-size: 20px; font-weight: 600; font-family: var(--font); }
-.simulation-illustration .art-charge-text.small { font-size: 14px; }
-.simulation-illustration .art-label,
-.simulation-illustration .art-symbol { fill: var(--ink); font-size: 15px; font-weight: 600; font-family: var(--font); }
-.simulation-illustration .art-label.faint { fill: var(--muted); font-size: 13px; font-weight: 500; }
-
-#library-results .simulation-card .art-waves { --art-stroke: var(--blue); --art-accent: var(--blue); }
-#library-results .simulation-card .art-electricity { --art-stroke: var(--amber); --art-accent: var(--pve-force); }
-#library-results .simulation-card .art-magnetism { --art-stroke: var(--purple); --art-accent: var(--pve-field); }
-#library-results .simulation-card .art-optics { --art-stroke: var(--pve-ray); --art-accent: var(--pve-ray); }
-#library-results .simulation-card .art-thermal { --art-stroke: var(--pve-measurement); --art-accent: var(--pve-ray); }
-
-.status-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.simulation-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.simulation-meta {
-  display: flex;
+.library-heading {
   align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 0;
 }
 
-.simulation-body h3 {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.3;
-  color: var(--ink);
+.tile-words {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 0;
 }
 
-#library-results .simulation-card.ready:hover h3 {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+.tile-words strong {
+  padding: 0;
 }
 
-.simulation-grade {
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-stretch: 92%;
-  font-variant-numeric: tabular-nums;
+.tile-name {
   color: var(--muted);
-  white-space: nowrap;
-}
-
-.simulation-summary {
-  margin: 0;
   font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.simulation-concepts {
-  color: var(--muted);
-  opacity: .82;
+.tile:not(.wide, .full) .cutout[src*='electric-circuits'] {
+  object-position: 94% 50%;   /* the lamp, not the bare wires */
 }
 
-.planned-label {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--muted);
+.tiles .empty-state {
+  grid-column: 1 / -1;
+}
+
+/* One result: the question stands beside its instrument. */
+.tile.full {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+}
+
+.tile.full .cutout {
+  flex: 0 0 62%;
+  width: 62%;
+  aspect-ratio: 16 / 9;
+}
+
+.tile.full strong {
+  font-size: clamp(22px, 3vw, 46px);
 }
 
 .scope-note {
@@ -393,27 +189,6 @@
   padding-top: 16px;
   border-top: 1px solid var(--line);
   max-width: 72ch;
-}
-
-@media (max-width: 960px) {
-  .library-topic-group {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 20px 0;
-  }
-
-  .library-topic-header {
-    position: static;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .library-topic-meta {
-    margin: 0;
-  }
 }
 
 /* Phone (390px): 2-column pictures, 44px touch targets, no horizontal page overflow. */
@@ -440,32 +215,21 @@
     font-size: 13px;
   }
 
-  .simulation-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 10px;
+  .tile-words {
+    padding: 12px 12px 0;
   }
 
-  .simulation-card.featured {
-    grid-column: auto;
-  }
-
-  .simulation-meta {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .simulation-body h3 {
-    font-size: 14px;
-    line-height: 1.25;
-  }
-
-  .simulation-summary {
+  .tile-name {
     font-size: 13px;
-    line-height: 1.35;
-    -webkit-line-clamp: 1;
   }
 
-  .simulation-concepts {
-    display: none;
+  .tile.full {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tile.full .cutout {
+    width: 100%;
+    flex: none;
   }
 }

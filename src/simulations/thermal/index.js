@@ -328,7 +328,7 @@ export function mount(main, context) {
     el('#gas-pv-point').setAttribute('cy', pvY);
 
     const A = state.work === 0 ? 0 : -state.work;
-    el('#gas-equation').textContent = `pV = nRT · p = ${formatGasDisplay(state.pressure, 'pressure')} Pa · A = ${formatGasDisplay(A, 'energy')} J · Q = ${formatGasDisplay(state.heat, 'energy')} J · ΔU = A + Q = ${formatGasDisplay(state.changeInInternalEnergy, 'energy')} J`;
+    el('#gas-equation').textContent = `pV = nRT\np = ${formatGasDisplay(state.pressure, 'pressure')} Pa\nA = ${formatGasDisplay(A, 'energy')} J\nQ = ${formatGasDisplay(state.heat, 'energy')} J\nΔU = A + Q = ${formatGasDisplay(state.changeInInternalEnergy, 'energy')} J`;
     graph.update(time);
   }
 

@@ -1,6 +1,6 @@
 {
   "name": "physicslab",
-  "version": "4.3.0",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,9 +11,10 @@
     "check:browser": "node scripts/browser-check.cjs",
     "check:field": "node scripts/field-check.cjs",
     "check:scene3d": "node scripts/scene3d-check.cjs",
+    "check:home": "node scripts/home-check.cjs",
     "check:online": "vite build && node scripts/online-check.cjs",
     "check:core": "node scripts/check.mjs && node --test tests/*.test.js",
-    "check:release": "npm run check && npm run check:browser && npm run check:field && npm run check:scene3d && npm run check:online"
+    "check:release": "npm run check && npm run check:browser && npm run check:field && npm run check:scene3d && npm run check:home && npm run check:online"
   },
   "devDependencies": {
     "playwright": "^1.64.0",

@@ -13,10 +13,10 @@
 .lab-title select { min-height: 44px; max-width: 260px; }
 
 /* Three steps on one engraved rule; the pointer stands at the current step. */
-.lab-guide { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 28px; margin: 0 0 16px; border-top: 1px solid var(--line-strong); }
+.lab-guide { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 28px; margin: 0 0 8px; border-top: 1px solid var(--line-strong); }
 .generic-lab > .lab-guide { margin: 0; }
 .lab-guide ol { display: flex; margin: 0; padding: 0; list-style: none; }
-.lab-guide li { position: relative; display: flex; align-items: center; gap: 8px; padding: 13px 26px 9px 0; color: var(--muted); }
+.lab-guide li { position: relative; display: flex; align-items: center; gap: 8px; padding: 11px 26px 5px 0; color: var(--muted); }
 .lab-guide li::before { content: ''; position: absolute; left: 0; top: 0; height: 6px; border-left: 1px solid var(--line-strong); }
 .lab-guide li span { font: 500 15px/1 var(--font-science); }
 .lab-guide li strong { font-size: 15px; font-weight: 500; white-space: nowrap; }
@@ -24,12 +24,12 @@
 .lab-guide li[data-step-state=current] { color: var(--ink); }
 .lab-guide li[data-step-state=current] strong { font-weight: 600; }
 .lab-guide li[data-step-state=current]::before { left: -4px; top: -1px; width: 9px; height: 11px; border: 0; background: var(--needle); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.lab-guide-hint { margin: 0; padding: 12px 0 8px; font-size: 15px; line-height: 1.45; }
+.lab-guide-hint { margin: 0; padding: 10px 0 5px; font-size: 15px; line-height: 1.45; }
 
 /* Bench: one frame, two parts */
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 336px); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; min-width: 0; }
 .bench :is(button, summary, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.bench-stage { position: relative; min-width: 0; background: var(--bench-room); display: grid; align-content: center; scroll-margin-block: 84px 110px; }
+.bench-stage { position: relative; min-width: 0; background: var(--bench-room); display: grid; align-content: center; scroll-margin-block: 20px 110px; }
 :root { --bench-room: #dfe3e2; }
 body[data-theme='dark'] { --bench-room: #171c1b; }
 .bench-scroll { min-width: 0; }
@@ -125,6 +125,7 @@ body[data-theme='dark'] { --bench-room: #171c1b; }
   .lab-guide { grid-template-columns: minmax(0, 1fr); }
   .lab-guide li { flex: 1; padding-right: 8px; }
   .lab-guide-hint { padding-top: 0; }
+  .lab-guide:has(li:first-child[data-step-state=current]) .lab-guide-hint { display: none; } /* the bench says what to try first, right below */
 }
 @media (max-width: 599px) {
   .generic-lab { gap: 12px; }

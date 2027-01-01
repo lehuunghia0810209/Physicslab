@@ -26,7 +26,7 @@ export const lens = (kit, source) => {
   }
   return {
     group, floor: -0.72, onScreen,
-    views: { home: { label: 'Tổng quan', toward: [-0.85, -1, 0.36], target: [0, 0, 1.0], distance: 10.8, narrow: { distance: 10.2, wide: 1.5 } }, front: { label: 'Chính diện', toward: [0, -1, 0.03], target: [0, 0, 1.0], distance: 10, narrow: { distance: 10.4, wide: 1.5 } }, screen: { label: 'Nhìn lên màn', toward: [-1, -0.62, 0.18], get target() { return [xs, 0, AXIS]; }, distance: 5.4, narrow: { wide: 1.5 } } },
+    views: { home: { label: 'Tổng quan', toward: [-0.85, -1, 0.36], target: [0, 0, 0.82], distance: 11.9, narrow: { distance: 10.2, wide: 1.5 } }, front: { label: 'Chính diện', toward: [0, -1, 0.03], target: [0, 0, 1.0], distance: 10, narrow: { distance: 10.4, wide: 1.5 } }, screen: { label: 'Nhìn lên màn', toward: [-1, -0.62, 0.18], get target() { return [xs, 0, AXIS]; }, distance: 5.4, narrow: { wide: 1.5 } } },
     theme(on) { dark = on; rays.color(kit.tone.ray); back.color(kit.tone.ray); axis.color(kit.tone.muted); glow.color.copy(kit.tone.ray); faint.color.copy(kit.tone.ray); for (const f of focus) f.material.color.copy(kit.tone.needle); sheet = ''; },
     update(now) {
       s = now; const { p } = s, { objectDistance: d, focalLength: f } = p; m = model(p).at(d); const sd = s.extra.screenDistance, real = m.imageDistance > 0, far = Number.isFinite(m.imageDistance) && m.imageDistance !== null;

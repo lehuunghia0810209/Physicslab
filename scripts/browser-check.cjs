@@ -59,7 +59,7 @@ async function ensureBrowserServer() {
   page.on('console', m => { if (m.type() === 'error') report.consoleErrors.push(m.text()); });
   page.on('requestfailed', r => report.requestsFailed.push(r.url()));
   const requests = []; page.on('request', r => requests.push(r.url()));
-  await page.goto(base); await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
+  await page.goto(base); await page.getByRole('heading', { name: /Ném ở góc nào/ }).waitFor();
   const brand = await page.evaluate(() => ({
     label: document.querySelector('.brand')?.textContent?.trim(),
     logoLoaded: Boolean(document.querySelector('.brand img')?.naturalWidth),
@@ -76,7 +76,7 @@ async function ensureBrowserServer() {
   const mobilePage = await context.newPage();
   await mobilePage.setViewportSize({ width: 320, height: 844 });
   await mobilePage.goto(base);
-  await mobilePage.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
+  await mobilePage.getByRole('heading', { name: /Ném ở góc nào/ }).waitFor();
   const mobileBrand = await mobilePage.evaluate(() => ({
     label: document.querySelector('.brand')?.textContent?.trim(),
     logoLoaded: Boolean(document.querySelector('.brand img')?.naturalWidth),
@@ -91,7 +91,7 @@ async function ensureBrowserServer() {
   assert.ok(!requests.some(u => /(?:simulations\/projectile\/(?:index|scene)\.js|assets\/projectile-.*\.js)/.test(u))); ok('Home loads without projectile implementation');
   assert.equal(await page.locator('[data-billing], .pricing-plans, .pricing-faq').count(), 0);
   assert.equal(await page.getByText(/Miễn phí cho mọi học sinh và giáo viên/).count(), 1);
-  assert.ok(await page.getByRole('link', { name: 'Học theo bài' }).count());
+  assert.equal(await page.locator('.classes a[href^="#/learning?grade="]').count(), 3);
   ok('Home has free access for students and teachers, with no pricing or billing UI');
   await page.screenshot({ path: path.join(out, 'home-desktop.png'), fullPage: true });
   await page.locator('#quick-search-toggle').click();
@@ -110,13 +110,13 @@ async function ensureBrowserServer() {
   assert.equal(await page.locator('#role-toggle').textContent(), 'HS');
   ok('Teacher mode offers presentation and exits on Escape without changing learning data');
 
-  await page.locator('[data-nav="simulations"]').click(); await page.getByRole('heading', { name: 'Thư viện mô phỏng' }).waitFor();
+  await page.locator('[data-nav="simulations"]').click(); await page.getByRole('heading', { name: 'Bạn muốn thử câu hỏi nào?' }).waitFor();
   await page.locator('#search').fill('nem xien'); assert.equal(await page.locator('.simulation-card').count(), 1); ok('Vietnamese accent-insensitive library search');
   await page.locator('[data-filter="waves"]').click(); assert.equal(await page.locator('.simulation-card').count(), 0);
   await page.getByRole('button', { name: 'Xóa bộ lọc' }).click(); assert.equal(await page.locator('.simulation-card').count(), totalCount);
-  await page.locator('#available').check(); assert.equal(await page.locator('.simulation-card').count(), availableCount); ok('Library category / availability / empty / reset filters');
+  assert.equal(await page.locator('.simulation-card.ready').count(), availableCount); ok('Library category / empty / reset filters');
   assert.equal(await page.locator('.simulation-card.ready .simulation-illustration').count(), availableCount);
-  ok('Every available simulation has its own SVG illustration');
+  ok('Every available simulation has its own instrument picture');
   await page.locator('.simulation-card.ready').first().click(); await page.locator('#play').waitFor();
   assert.ok(requests.some(u => /(?:simulations\/projectile\/index\.js|assets\/projectile-.*\.js)/.test(u))); ok('Projectile lazy loads on navigation');
   await page.screenshot({ path: path.join(out, 'simulation-desktop.png'), fullPage: true });
@@ -810,7 +810,7 @@ async function ensureBrowserServer() {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => window.PhysicsLabApp.navigate('explorer3d')); await page.locator('#explorer3d-canvas').waitFor(); await page.screenshot({ path: path.join(out, 'explorer3d-2-1-mobile.png'), fullPage: true });
   await page.evaluate(() => window.PhysicsLabApp.navigate('simulation/wave-on-string')); await page.locator('#wave-scene').waitFor(); await page.screenshot({ path: path.join(out, 'wave-remake-mobile.png'), fullPage: true });
-  await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor(); await page.screenshot({ path: path.join(out, 'home-mobile.png'), fullPage: true });
+  await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Ném ở góc nào/ }).waitFor(); await page.screenshot({ path: path.join(out, 'home-mobile.png'), fullPage: true });
   await page.evaluate(() => window.PhysicsLabApp.openSimulation('projectile-motion')); await page.locator('#play').waitFor(); await page.screenshot({ path: path.join(out, 'simulation-mobile.png'), fullPage: true });
   for (const setup of [{ v0: 0, angle: 0, height: 0, g: 9.81 }, { v0: 60, angle: 90, height: 30, g: .1 }]) {
     for (const [key, value] of Object.entries(setup)) { await page.locator(`#number-${key}`).fill(String(value)); await page.locator(`#number-${key}`).dispatchEvent('change'); }
@@ -818,20 +818,24 @@ async function ensureBrowserServer() {
     assert.ok(!(await page.locator('#main').innerHTML()).match(/NaN|Infinity/));
   }
   ok('Degenerate and extreme scene/graph parameter setups remain finite');
+  // Counted on the tools page: the home page runs a live bench of its own.
   for (const route of ['projectile-motion','newton','wave-on-string','magnetic-field','ideal-gas']) {
     await page.evaluate(id => window.PhysicsLabApp.openSimulation(id), route); await page.locator('#play').waitFor();
     const before = await page.evaluate(() => window.__physicslabRafStats());
     await page.locator('#play').click(); await page.waitForTimeout(140);
     const during = await page.evaluate(() => window.__physicslabRafStats());
     assert.ok(during.active > 0 && during.fired > before.fired, `${route} animation did not produce frames`);
-    await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor(); await page.waitForTimeout(40);
+    await page.evaluate(() => window.PhysicsLabApp.navigate('tools')); await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(40);
     assert.equal((await page.evaluate(() => window.__physicslabRafStats())).active, 0, `${route} leaked an animation frame`);
   }
   await page.evaluate(() => window.PhysicsLabApp.navigate('explorer3d')); await page.locator('#explorer3d-play').waitFor();
   const before3d = await page.evaluate(() => window.__physicslabRafStats().fired); await page.locator('#explorer3d-play').click(); await page.waitForTimeout(140);
   assert.ok((await page.evaluate(() => window.__physicslabRafStats().fired)) > before3d);
-  await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor(); await page.waitForTimeout(40);
+  await page.evaluate(() => window.PhysicsLabApp.navigate('tools')); await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(40);
   assert.equal((await page.evaluate(() => window.__physicslabRafStats())).active, 0);
+    await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.locator('.hero canvas').first().waitFor(); await page.waitForFunction(() => window.__physicslabRafStats().active > 0);
+  await page.evaluate(() => window.PhysicsLabApp.navigate('tools')); await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(40);
+  assert.equal((await page.evaluate(() => window.__physicslabRafStats())).active, 0, 'The home bench leaked an animation frame');
   ok('Animated simulation and 3D routes produce frames and release every animation loop on navigation');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.evaluate(() => localStorage.removeItem('physicslab.simulation-mode'));
@@ -921,7 +925,7 @@ async function ensureBrowserServer() {
   await page.locator('#lesson-simulation-link').click(); await page.locator('[data-return-lesson]').waitFor();
   assert.equal(await page.locator('[data-return-lesson]').getAttribute('href'), '#/learning/explore-projectile-discovery');
   await page.locator('[data-return-lesson]').click(); await page.locator('#lesson-simulation-link').waitFor();
-  await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Phòng thí nghiệm Vật lí/ }).waitFor();
+  await page.evaluate(() => window.PhysicsLabApp.navigate('home')); await page.getByRole('heading', { name: /Ném ở góc nào/ }).waitFor();
   await page.evaluate(() => window.PhysicsLabApp.openSimulation('newton')); await page.locator('.sim-mode-switch').waitFor();
   assert.equal(await page.locator('[data-return-lesson]').count(), 0, 'Return link must only appear after arriving from a lesson');
   ok('Lesson opens its simulation and the simulation links back to the same lesson');
@@ -1003,13 +1007,17 @@ async function ensureBrowserServer() {
     await phone.getByRole('button', { name: /Xem toàn cảnh/ }).click();
     assert.ok(await phone.evaluate(() => document.querySelector('#optics-scene').getBoundingClientRect().width <= innerWidth), 'the whole scene fits');
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    // As a first visitor sees it: the 3D bench, not the diagram the rest of this suite measures.
+    await context.addInitScript(() => localStorage.removeItem('physicslab.stage-view'));
     for (const id of ['friction', 'hooke-law']) {
-      await phone.goto(`${base}/#/lab/${id}`); await phone.reload(); await phone.waitForTimeout(700);
-      const top = await phone.evaluate(() => document.querySelector('#hooke-workspace:not([hidden]),#lab-generic-workspace:not([hidden]) #generic-apparatus').getBoundingClientRect().top);
-      assert.ok(top >= 0 && top < 200, `${id}: the bench is on the first screen (${Math.round(top)})`);
+      await phone.goto(`${base}/#/lab/${id}`); await phone.reload(); await phone.locator('.s3-canvas canvas').filter({ visible: true }).first().waitFor(); await phone.waitForTimeout(400);
+      // The question, the whole scene and Run fit between the top bar and the bottom navigation.
+      const at = await phone.evaluate(() => { const box = selector => [...document.querySelectorAll(selector)].find(node => node.getClientRects().length).getBoundingClientRect(); return { bar: box('.topbar').bottom, question: box('#lab-ask-question').top, scene: box('.s3-canvas').top, run: box('.s3 [data-s3="play"]').bottom, nav: box('.mainnav').top }; });
+      assert.ok(at.question >= at.bar && at.scene < at.run && at.run <= at.nav, `${id}: question, scene and Run are on the first screen ${JSON.stringify(at)}`);
     }
+    await context.addInitScript(() => localStorage.setItem('physicslab.stage-view', 'flat'));
     // Run/Pause sit right under the scene, and the middle of the Newton block (under its arrows) can be grabbed.
-    await phone.goto(`${base}/#/simulation/newton`); await phone.locator('#newton-stage').waitFor(); await phone.waitForTimeout(300);
+    await phone.goto(`${base}/#/simulation/newton`); await phone.reload(); await phone.locator('#newton-stage').waitFor(); await phone.waitForTimeout(300);
     assert.ok(await phone.evaluate(() => document.querySelector('#newton-stage').nextElementSibling?.matches('.playback-row')), 'phone: transport follows the scene');
     assert.ok(await phone.evaluate(() => { const block = document.querySelector('#newton-block'); block.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = document.querySelector('#nw-front').getBoundingClientRect(); return block.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'phone: the block centre is draggable');
     // Run is above the bottom navigation on arrival, even on a short screen.

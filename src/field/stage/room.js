@@ -103,7 +103,7 @@ export async function createRoom(container, { onFrame, onLost, kits = ['field/fi
   const part = name => { const node = kit.getObjectByName(name), copy = node.clone(true); copy.position.set(0, 0, 0); return copy; };
 
   let tier = 'high', dirty = true, frame = 0, before = 0, glide = null, visible = true, lost = false, slow = 0, settled = false, auto = true, gone = false;
-  const room = { THREE, canvas, renderer, scene, camera, controls, materials, part, contact, draw, drawing: null, drawn: null, invalidate, shade, look, setQuality, setTheme, setFloor, dispose, stats: { frames: 0, ms: 0, worst: 0 }, get tier() { return tier; }, set auto(value) { auto = value; } };
+  const room = { THREE, canvas, renderer, scene, camera, controls, materials, part, contact, draw, drawing: null, drawn: null, invalidate, shade, look, stand, setQuality, setTheme, setFloor, dispose, stats: { frames: 0, ms: 0, worst: 0 }, get tier() { return tier; }, set auto(value) { auto = value; } };
   function invalidate() { dirty = true; }
   function shade() { renderer.shadowMap.needsUpdate = true; dirty = true; }
   function draw() { room.drawing?.(); contact.render(scene, camera); renderer.render(scene, camera); room.drawn?.(); }
@@ -125,6 +125,11 @@ export async function createRoom(container, { onFrame, onLost, kits = ['field/fi
     renderer.setPixelRatio(Math.min(devicePixelRatio, QUALITY[tier].ratio)); renderer.setSize(w, h, false);
     contact.resize(w, h, renderer.getPixelRatio(), !!QUALITY[tier].contact);
     camera.aspect = w / h; camera.updateProjectionMatrix(); invalidate();
+  }
+  /** Words stand on the same stage: move the middle of the picture `right` and `up` by a share of its size. */
+  function stand(place) {
+    const { clientWidth: w, clientHeight: h } = container;
+    if (place) camera.setViewOffset(w, h, -place.right * w, place.up * h, w, h); else if (camera.view) camera.clearViewOffset();
   }
   /** Glide to a named view or to the direction of a vector. */
   function look(view, { target = [0, 0, 0], distance = 11, instant = false } = {}) {

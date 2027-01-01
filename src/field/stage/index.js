@@ -43,11 +43,12 @@ function dial() {
 }
 
 const NAMES = { probe: 'Đầu dò', launcher: 'Ống phóng', v0: '<var>v</var>₀: kéo để đổi hướng', B: '<var>B</var>: kéo để đổi hướng', E: '<var>E</var>: kéo để đổi hướng' };
-export async function createStage(container, lab, { onLost, onTier, onSelect, onView } = {}) {
+export async function createStage(container, lab, { onLost, onTier, onSelect, onView, aside, view: own, only } = {}) {
   const layer = document.createElement('div'); layer.className = 'field-labels'; layer.setAttribute('aria-hidden', 'true'); container.append(layer);
   const lift = document.createElement('button'); lift.type = 'button'; lift.className = 'field-lift'; lift.tabIndex = -1; lift.textContent = '⤢'; lift.hidden = true; container.append(lift);
   const tone = {}; for (const key of ['electric', 'magnetic', 'force', 'velocity', 'positive', 'negative', 'part', 'muted', 'ink', 'ghost', 'current']) tone[key] = new THREE.Color();
   const labels = new Labels(layer), ring = (kind, text = '') => { const node = document.createElement('i'); node.className = `field-ring ${kind}`; node.hidden = true; node.innerHTML = `<b>${text}</b>`; layer.append(node); return node; }, hoverRing = ring('is-hover'), cueRing = ring('is-cue', 'Kéo');
+  const shownLabels = { set: (id, at, ...rest) => { if (!only || only.test(id)) labels.set(id, at, ...rest); }, drop: (...x) => labels.drop(...x) };
   let view = null, grab = null, hover = null, reading = -1, shownAngle = 0, disposed = false;
   const room = await createRoom(container, { onLost, onFrame });
   if (container.isConnected === false) { room.dispose(); return null; }
@@ -61,7 +62,7 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
   for (const c of Object.values(chambers)) { c.group.visible = false; scene.add(c.group); }
 
   function theme() {
-    const css = getComputedStyle(document.body), get = name => css.getPropertyValue(name).trim(), dark = document.body.dataset.theme === 'dark';
+    const css = getComputedStyle(container), get = name => css.getPropertyValue(name).trim(), dark = document.body.dataset.theme === 'dark' || container.closest('[data-light]')?.dataset.light === 'dark';
     const pick = { electric: get('--primary'), magnetic: get('--pve-field'), force: get('--pve-force'), velocity: get('--pve-velocity'), positive: dark ? '#e8604f' : get('--pve-positive'), negative: dark ? '#5f9bf0' : get('--pve-negative'), part: dark ? '#9db8b2' : '#6f8f88', muted: dark ? '#8d9a96' : '#7b8784', ink: get('--ink'), ghost: dark ? '#9aa6a2' : '#7d8886', current: dark ? '#ffd36e' : '#b77d05' };
     for (const [key, value] of Object.entries(pick)) tone[key].set(value);
     room.setTheme(dark);
@@ -79,7 +80,9 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
   function look(name, instant = false) {
     const { chamber, mode } = lab.state, particle = chamber === 'particle', narrow = camera.aspect < 0.95, near = mode === 'present' ? particle ? 0.9 : 0.86 : narrow ? 0.92 : 1, spot = view.focus(name);
     meter.visible = !narrow; for (const lead of view.leads || []) lead.visible = !narrow;                            // on a phone the number beside the probe is enough and the bench gets the room
-    if (spot) {
+    const beside = aside?.(); room.stand(beside);
+    if (own && name === 'home') { const { toward, target, distance } = beside ? own : { ...own, ...own.narrow }; room.look(toward, { target, distance: distance * Math.max(1, beside ? 2.1 / (camera.aspect * beside.room) : 1), instant }); }
+    else if (spot) {
       // projected, the readings stand at the left: a head-on view keeps the chamber clear of them
       const [x, y] = spot.toward, clear = mode === 'present' && particle && !narrow ? 0.36 / (Math.hypot(x, y) || 1) : 0;
       room.look(spot.toward, { ...spot, target: [spot.target[0] + y * clear, spot.target[1] - x * clear, spot.target[2]], instant });
@@ -124,7 +127,7 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
     if (hot) { const text = held && !held.pivot ? `${'xyz'.split('').map((axis, i) => `${axis} ${cm(hot.at[i])}`).join('&ensp;')} cm` : NAMES[hot.id] || 'Điện tích'; if (hoverRing.firstChild.innerHTML !== text) hoverRing.firstChild.innerHTML = text; }
   }
   room.drawing = () => { if (view) { view.face?.(camera); measure(); } };
-  room.drawn = () => { if (view) { view.label(labels); rings(); labels.render(camera, container.clientWidth, container.clientHeight); pinLift(); } };
+  room.drawn = () => { if (view) { view.label(shownLabels); rings(); labels.render(camera, container.clientWidth, container.clientHeight); pinLift(); } };
 
   /* ── Direct manipulation ── */
   const ray = new THREE.Raycaster(), pointer = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3(), point = new THREE.Vector3();
@@ -196,12 +199,13 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
     const p = [...h.at]; p[step[0]] += step[1] * (event.shiftKey ? 0.002 : 0.01); view.move(h.id, limited(p));
   });
 
+  const sized = aside && new ResizeObserver(() => look(lab.state.view || 'home', true)); sized?.observe(container);
   const stop = lab.subscribe(sync), watch = new MutationObserver(() => { theme(); sync('layers'); });
   watch.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
   try { theme(); enter(true); sync('all'); } catch (error) { disposed = true; stop(); watch.disconnect(); room.dispose(); throw error; }   // never leave a half-built room drawing
   document.fonts?.ready.then(() => { if (!disposed) { grid.material.map.dispose(); const fresh = deckGrid(); grid.material.map = fresh.material.map; room.invalidate(); } });
   return {
     room, look, screen, handles: () => view.handles(), invalidate: room.invalidate,
-    dispose() { disposed = true; stop(); watch.disconnect(); room.dispose(); layer.remove(); lift.remove(); }
+    dispose() { disposed = true; stop(); sized?.disconnect(); watch.disconnect(); room.dispose(); layer.remove(); lift.remove(); }
   };
 }

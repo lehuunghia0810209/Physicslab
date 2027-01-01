@@ -30,7 +30,7 @@ Không có backend, tài khoản, đồng bộ cloud, thanh toán hoặc subscri
 | `src/styles/` | Tokens, shell/layout và CSS theo feature |
 | `scripts/` | Static checks, browser QA và online/SW-retirement QA |
 | `tests/` | Node tests cho model, data contract, storage, routing/SW retirement và regressions |
-| `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `kit/` dụng cụ render bằng Blender (xem `docs/DESIGN.md`), `fonts/` Archivo và STIX Two, `sim-cards/` và `lab-cards/` |
+| `public/` | Favicon, `sw.js` tự gỡ đăng ký (retire offline worker cũ), `kit/` dụng cụ render bằng Blender (xem `docs/DESIGN.md`), `fonts/` Archivo và STIX Two, `cutouts/` ảnh dụng cụ nền trong |
 
 Runtime dependency duy nhất là `three`, chỉ được `src/field/stage/**` và `src/scene3d/{stage.js,scenes/**}` import, chỉ nạp khi mở `#/field` hoặc khi một bàn 3D thật sự hiện. Kiến trúc bàn 3D: `docs/PHYSICSLAB_3D_SCENE_ARCHITECTURE.md`. 3D Explorer vẫn dùng Canvas 2D, không được mô tả là Three.js/WebGL.
 
@@ -98,7 +98,7 @@ Một lesson chỉ được quảng bá khi đạt content contract và mapping 
 
 ## 6. Laboratory và Experiment Studio
 
-`LAB_EXPERIMENTS` chứa 16 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại. Hình của 12 bàn canvas nằm ở `src/pages/benches/` (mỗi hiện tượng một cảnh). Ảnh thẻ chụp từ cảnh thật: `public/lab-cards/`, `public/sim-cards/`.
+`LAB_EXPERIMENTS` chứa 16 thí nghiệm. `src/pages/lab.js` điều phối discovery, workbench chuyên dụng và workbench chung. Mạch DC, Hooke và khí lý tưởng có luồng chuyên sâu; các module `lab-16-*`, `lab-live-stage.js`, `lab-scenes.js` và model adapters phục vụ các bàn còn lại. Hình của 12 bàn canvas nằm ở `src/pages/benches/` (mỗi hiện tượng một cảnh). Ảnh thẻ chụp từ cảnh thật: `public/cutouts/`.
 
 `experiment-store.js` lưu tối đa 30 runs, 100 rows/run và 1 MB; dữ liệu được validate trước khi commit/import. `experiment-session.js` cung cấp store dùng trong phiên. Notebook chỉ dùng bằng chứng đo thật của đúng experiment; không trộn rows khác loại hoặc tự sinh số đo.
 
@@ -141,7 +141,7 @@ Không xóa localStorage, IndexedDB hoặc cache của ứng dụng khác. Tab c
 - Cảnh trên màn hình nhỏ và máy chiếu: `src/app/phone-stage.js` + `styles/phone-stage.css` (dưới 900 px: cảnh SVG rộng 660 px trong khung vuốt ngang, chữ tối thiểu 11 px, nút toàn cảnh; bàn canvas Lab vuốt ngang dưới 600 px) và `src/app/presentation-fit.js` + `styles/presentation.css` (trình chiếu). Dụng cụ: `public/kit/`, dựng bằng `scripts/blender/render-kit.py`, dùng qua `src/engines/apparatus.js`.
 - Studio chèn `.sim-stage-toolbar` (Khám phá/Phân tích) ngay trước cảnh và nút `⏭ Bước` cạnh `#play` khi mô phỏng có `#scrubber` 0–1000; Bước tạm dừng rồi tua 1% qua scrubber (cùng đường với kéo thanh thời gian).
 - Hệ thiết kế: đọc [`DESIGN.md`](DESIGN.md) trước khi sửa giao diện. CSS nạp theo thứ tự `fonts` → `tokens` → `base` → `shell` → `stage` → `graph-experience` → `simulation-experience` → `visual-engine` → `presentation` → `phone-stage` → `phone-compact` (`src/main.js`); mỗi trang và mỗi mô phỏng tự nạp CSS của mình *sau* đó. Không thêm lớp ghi đè mới: sửa file đang sở hữu quy tắc. Các lớp cũ (`depth-2-5`, `polish*`, `phet-experience`, `remake-*`, `sim-scenes-*`, `lab-1-5/1-6`, `dashboard`) đã xóa.
-- Ảnh thư viện: `public/sim-cards/` và `public/lab-cards/` chụp từ cảnh thật, mỗi mục có bản sáng `<id>.webp` và bản tối `<id>-dark.webp`; `cardPicture()` trong `src/app/icons.js` chỉ tải bản của theme đang dùng. Đổi cảnh thì phải chụp lại.
+- Ảnh dụng cụ: `public/cutouts/<loại>-<id>.webp` nền trong, dùng chung cho sáng và tối; bản `-then` là cùng bàn sau khi đổi một điều kiện (`src/app/second-look.js`). `cutout()` trong `src/data/phenomena.js` là nơi duy nhất tạo thẻ ảnh. Đổi cảnh thì chụp lại bằng `scripts/cutouts.cjs` và `scripts/cutouts.py`.
 - Toolbar còn có nút "Nhãn gợi ý" (`physicslab.simulation-mode`/`physicslab.simulation-hints` là preference UI): chỉ ẩn chữ hướng dẫn kéo thả, không ẩn số đo, đơn vị, chú giải khoa học hay cảnh báo.
 - Cảm ứng trên cảnh SVG: Chromium bỏ qua `touch-action` trên phần tử con của SVG, nên cảnh để `pan-y` (cuộn trang được) và `holdTouchOnHandles()` (`src/core/svg-touch-target.js`) chặn `touchstart` chỉ khi chạm vào tay nắm. Mọi phép kéo dùng `getScreenCTM().inverse()` và giữ offset lúc chạm (không nhảy giá trị). Kiểm chứng bằng `scripts/touch-check.cjs` (CDP touch events, 360 px) trong `check:browser`.
 - Đo hiệu năng: `node scripts/perf-audit.cjs [dist] [label]` (không thuộc release gate) đo rAF fps, tỉ lệ bận luồng chính, long tasks ở 1×/4× CPU throttle và heap sau 180/360 lần chuyển trang.

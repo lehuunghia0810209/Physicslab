@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: var(--topbar-h, 0px); -webkit-text-size-adjust: 100%; }
 html, body { min-height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font); font-optical-sizing: auto; }
 a { color: inherit; text-decoration: none; }
@@ -91,4 +91,31 @@ details > summary { cursor: pointer; }
   .loading::before { animation: none; }
 }
 
-body:not([data-theme="dark"]) .card-picture.on-dark, body[data-theme="dark"] .card-picture.on-light { display: none; }
+
+/* A phenomenon on its sheet of paper: the instrument, and the question it answers. Home and library. */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; overflow: hidden; }
+.tile.wide { grid-column: span 2; }
+.tile:not(.wide) .cutout { flex: 1; min-height: 0; aspect-ratio: 4 / 3; }   /* beside a wide picture the instrument comes closer */
+.tile .cutout { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale var(--motion-slow) var(--ease-standard); }
+.tile strong { padding: 18px 20px 0; font-size: clamp(17px, 1.4vw, 22px); font-weight: 600; line-height: 1.22; font-stretch: 104%; text-wrap: balance; }
+.tile.wide strong { font-size: clamp(19px, 2vw, 32px); }
+.tile:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* The same bench after one change: src/app/second-look.js. */
+.second-look { position: absolute; opacity: 0; pointer-events: none; } .second-look img.cutout { width: 100%; height: 100%; aspect-ratio: auto; }
+.second-look b { position: absolute; right: 20px; bottom: 14px; padding: 3px 10px; background: var(--ink); color: var(--paper, var(--bg)); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.lab-discovery-card .second-look b { inset: 8px 8px auto auto; padding: 1px 7px; font-size: 13px; white-space: nowrap; }
+.second-look, img[data-then] { transition: opacity var(--motion-normal) var(--ease-standard); }
+.has-look:is(:hover, :focus-visible) .second-look { opacity: 1; } .has-look:is(:hover, :focus-visible) img[data-then] { opacity: 0; }
+.tile:focus-visible { outline-offset: -5px; }
+@media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tiles { gap: 10px; } .tile strong { padding: 12px 12px 0; font-size: 16px; } }
+
+/* The sheet of paper above a bench: the question it answers, and how to work there. Simulations and laboratory. */
+.ask { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 40px; margin: 0 calc(50% - 50vw) 12px; padding: 14px max(clamp(16px, 2.6vw, 44px), calc(50vw - 900px + 44px)) 12px; }
+#main > .ask:not(#lab-ask) { margin-top: -28px; } .ask > div:first-child { min-width: 0; flex: 1 1 420px; } .ask-question { margin: 0; font-size: clamp(24px, 2.35vw, 42px); line-height: 1.1; font-weight: 600; font-stretch: 110%; letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
+.ask p:not(.ask-question) { margin-top: 6px; max-width: 78ch; color: var(--ink); }
+.ask-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 28px; } .ask-tools .field { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); font-size: 14px; white-space: nowrap; }
+.ask :is(select, .button.secondary) { background: transparent; border-color: var(--line-strong); color: var(--ink); } .ask option { background: var(--paper); } .ask select { min-height: 44px; max-width: 250px; } .ask .sim-mode-switch button[aria-pressed=true]::after { background: var(--needle); }
+@media (max-width: 860px) { #main > .ask:not(#lab-ask) { margin-top: -16px; } .ask { margin-bottom: 12px; padding-block: 14px 10px; gap: 8px 24px; } .ask > div:first-child { flex-basis: 100%; } .ask p:not(.ask-question) { display: none; } .ask-tools { width: 100%; justify-content: space-between; } .ask-tools .field > span { display: none; } .ask select { max-width: 200px; } }
+@media (min-width: 360px) and (max-width: 520px) { #lab-ask .ask-tools { flex-wrap: nowrap; gap: 16px; } #lab-ask .sim-mode-switch { flex: none; } #lab-ask .sim-mode-switch button { white-space: nowrap; } #lab-ask .field { flex: 1 1 120px; min-width: 0; } #lab-ask select { width: 100%; min-width: 0; } }

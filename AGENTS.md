@@ -50,6 +50,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 | Công việc | Nguồn chính | Cần kiểm tra thêm |
 | --- | --- | --- |
 | Route/lazy loading | `src/app/router.js`, `src/data/registry.js` | `src/main.js`, shell, chunk recovery, browser tests |
+| Trang chủ, câu hỏi mở đầu, ảnh dụng cụ | `src/pages/home*.js`, `src/core/home-benches.js`, `src/data/phenomena.js`, `public/cutouts/` | `tests/phenomena.test.js`, `npm run check:home`, `docs/PHYSICSLAB_5_0_UI.md` |
 | Mô phỏng | `src/core/<model>.js`, `src/simulations/**` | engines, registry, model/unit/browser tests |
 | Learning | `src/data/learning/**`, `src/pages/learning.js` | question engine, learning store/session, progress tests |
 | Laboratory | `src/core/lab-*.js`, `src/pages/lab*.js` | experiment store/session, notebook, backup tests |
@@ -66,6 +67,7 @@ Nguồn sự thật về kiến trúc là [`docs/AI_PROJECT_CONTEXT.md`](docs/AI
 - `npm run check:browser`: Playwright QA cho luồng thực, responsive, console và lifecycle.
 - `npm run check:field`: Playwright QA cho PhysicsLab Field (kéo, phóng hạt, mất ngữ cảnh WebGL, bộ nhớ, không có WebGL, năm cỡ màn hình).
 - `npm run check:scene3d`: Playwright QA cho 27 bàn 3D (kéo, bàn phím, oracle, toàn cảnh, không WebGL, bộ nhớ, bốn cỡ màn hình).
+- `npm run check:home`: Playwright QA cho trang chủ (sáu bàn sống: kéo, bàn phím, nhãn, tương phản, nhịp khung hình, không WebGL).
 - `npm run check:online`: production build + migrate client SW cũ, reload/lazy-route/new-tab QA.
 - `npm run check:release`: toàn bộ release gate ở trên.
 

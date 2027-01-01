@@ -67,7 +67,7 @@ input[type=range]:is(:hover:not(:disabled), :active, :focus-visible)::-moz-range
 .graph-card .graph-title h3 { color:var(--ink); font-size:clamp(16px,1.2vw,18px); }
 .graph-card .graph-title span { color:var(--muted); font-family:var(--font-science); font-style:italic; font-size:14px; }
 .graph-card .graph-value { margin:6px 0 0; color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums; }
-.viewport-panel, .mechanics-viewport, .panel, .graph-card { scroll-margin-top:100px; }
+.viewport-panel, .mechanics-viewport, .panel, .graph-card { scroll-margin-top: 24px; }
 .viewport-panel, .mechanics-viewport, .wave-stage, .field-workbench, .em-workbench, .gas-workbench, .optics-workbench { overflow:hidden; }
 #scene-container, .mechanics-scene, .newton-scene, .inclined-visual, .wave-stage, .gas-workbench, .em-workbench, .optics-stage, .field-workbench { isolation:isolate; }
 button, .button, select { min-height:44px; }

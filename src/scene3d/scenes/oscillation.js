@@ -5,17 +5,18 @@ import { V, steady, rollingCart, uprightRule, paper } from './common.js';
 
 const milli = value => Math.round(value * 1e3) / 1e3;
 export const spring = (kit, source) => {
-  const { THREE } = kit, group = new THREE.Group(), c = rollingCart(kit, '#1d6a5d'), coil = kit.spring(18, 0.2, 0.03), rule = kit.strip(9.9, 0.19), sheet = paper(kit, 5, 2.4), pen = kit.lines(260, { width: 3 }), axis = kit.lines(6, { width: 1.5, opacity: 0.75 }), arrows = kit.arrows(4), model = keep(createOscillation), scale = steady(1.9, 0.2), push = steady(1.5), speed = steady(1.5), anchor = kit.part('anchor'), X0 = 0.6, LEFT = -4.45, PAPER = 1.15;
+  const { THREE } = kit, group = new THREE.Group(), c = rollingCart(kit, '#1d6a5d'), coil = kit.spring(18, 0.2, 0.03), rule = kit.strip(9.9, 0.19), sheet = paper(kit, 5, 2.4), pen = kit.lines(260, { width: 3 }), before = kit.lines(260, { width: 2.4, opacity: 0.75 }), axis = kit.lines(6, { width: 1.5, opacity: 0.75 }), arrows = kit.arrows(4), model = keep(createOscillation), scale = steady(1.9, 0.2), push = steady(1.5), speed = steady(1.5), anchor = kit.part('anchor'), X0 = 0.6, LEFT = -4.45, PAPER = 1.15;
   anchor.position.set(LEFT, 0, 0.33); coil.position.set(LEFT + 0.1, 0, 0.33); rule.mesh.position.set(0, -0.556, -0.1); sheet.position.set(X0, PAPER, 2.45);
-  group.add(kit.part('track'), anchor, c.cart, coil, rule.mesh, sheet, pen.mesh, axis.mesh, arrows.group);
-  let s, run, x, k, kf, kv, span;
+  group.add(kit.part('track'), anchor, c.cart, coil, rule.mesh, sheet, before.mesh, pen.mesh, axis.mesh, arrows.group);
+  let s, run, x, k, kf, kv, span; const earlier = keep(createOscillation);
   return {
     group, floor: -0.72, views: { home: { label: 'Tổng quan', toward: [-0.3, -1, 0.3], target: [-0.1, 0, 1.15], distance: 10.2, narrow: { distance: 10.4, wide: 1.5 } }, front: { label: 'Chính diện', toward: V.front, target: [0, 0, 1.15], distance: 10, narrow: { distance: 10.4, wide: 1.5 } }, near: { label: 'Cận cảnh', toward: [-0.35, -1, 0.34], get target() { return [x - 0.6, 0, 0.35]; }, distance: 5, narrow: { wide: 1.5 } } },
-    theme(dark) { sheet.theme(dark); pen.color(kit.tone.needle); axis.color(kit.tone.muted); },
+    theme(dark) { sheet.theme(dark); pen.color(kit.tone.needle); before.color(kit.tone.ghost); axis.color(kit.tone.muted); },
     update(now) {
-      s = now; const { p } = s; run = model(p); s.m ??= run.at(s.t); k = scale.for(p.amplitude); x = X0 + s.m.position * k; c.load(p.mass, 3.5); c.roll(x); coil.stretch(x - 0.93 - LEFT - 0.1); rule.draw((-4.9 - X0) / k, (4.9 - X0) / k, d => X0 + d * k);
+      s = now; const { p } = s; run = model(p); s.m ??= run.at(s.t); k = scale.for(Math.max(p.amplitude, s.extra?.widest || 0)); x = X0 + s.m.position * k; c.load(p.mass, 3.5); c.roll(x); coil.stretch(x - 0.93 - LEFT - 0.1); rule.draw((-4.9 - X0) / k, (4.9 - X0) / k, d => X0 + d * k);
       // The pen sits on the cart and the paper runs upwards: the curve is x(t) itself, newest point at the bottom.
       span = 2 * run.period; const n = 240, shown = Math.min(s.t, span); pen.set([Array.from({ length: n + 1 }, (_, i) => { const back = shown * i / n; return [X0 + run.at(s.t - back).position * k, PAPER - 0.03, 1.27 + 2.3 * back / span]; })]);
+      const old = s.extra?.before && earlier(s.extra.before); before.set(old ? [Array.from({ length: n + 1 }, (_, i) => { const back = shown * i / n; return [X0 + old.at((s.t - back) % old.duration).position * k, PAPER - 0.025, 1.27 + 2.3 * back / span]; })] : []);
       const A = p.amplitude * k; axis.set([[[X0, PAPER - 0.02, 1.25], [X0, PAPER - 0.02, 3.65]], [[X0 - A, PAPER - 0.02, 1.25], [X0 - A, PAPER - 0.02, 3.65]], [[X0 + A, PAPER - 0.02, 1.25], [X0 + A, PAPER - 0.02, 3.65]]]);
       const F = -p.stiffness * s.m.position; kf = push.for(p.stiffness * p.amplitude); kv = speed.for(p.amplitude * run.angularFrequency);
       arrows.set(0, [x, -0.66, 0.33], [Math.sign(F) || 1, 0, 0], Math.abs(F) * kf, kit.tone.force); arrows.set(1, [x, 0, c.top + 0.22], [Math.sign(s.m.velocity) || 1, 0, 0], Math.abs(s.m.velocity) * kv, kit.tone.velocity); arrows.flush();

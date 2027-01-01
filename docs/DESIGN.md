@@ -39,7 +39,7 @@ Signature Edition additions (Dec 2026):
 - Equal-time marks sit on the rail or board, as dots. No ghost outlines of the object.
 - A close-up that is not to scale says so ("phóng to, minh họa"). Friction surfaces touch and never interpenetrate (`contactProfiles`).
 - A readout keeps value and unit on one line.
-- After changing how a scene looks, retake its cards in `public/sim-cards/` and `public/lab-cards/`, light and dark.
+- After changing how a scene looks, retake its pictures in `public/cutouts/` (`scripts/cutouts.cjs`, then `scripts/cutouts.py`).
 
 Final completion additions (Dec 2026):
 
@@ -82,6 +82,16 @@ Final edition additions (Dec 2026):
 - Three views per bench; the camera moves only when asked. Each physics topic has its own apparatus, not one table for all.
 - Labels find a free place by themselves (`Labels.arrange`); a label whose subject is out of the picture goes.
 - Scales change in 1-2-5 steps and never during a drag.
+
+## Questions, paper and second looks (5.0)
+
+- A screen opens with a physics question the student can answer with the bench below it. The name of the topic is the small line, not the heading. Questions live in `src/data/phenomena.js`.
+- Each strand owns one paper colour (`data-paper`): mechanics yellow, oscillation and waves blue, electricity violet, thermal brick, magnetism dark green, optics near black. The dark theme has its own night papers. Paper is for the first screen, the question band and the picture of an instrument; everything else stays neutral so the colour can rest.
+- Instruments stand directly on the paper, cut out, with their own shadow. No frame, badge, pill, gradient or glow around them.
+- Hover or focus on an instrument shows the same bench after one named change, and says which. It never just lifts or zooms.
+- Home heroes share the grid, not the staging: each has its own camera, size, reading and way to be dragged.
+- Separate formulas go on separate lines. Never join them with a middle dot: it reads as multiplication.
+- On a phone a link to a bench shows the question, the whole scene and Run on the first screen.
 
 ## Files
 

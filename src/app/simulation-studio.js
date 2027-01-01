@@ -7,6 +7,8 @@ import { installPresentationFit } from './presentation-fit.js';
 import { installPhoneStage, installPhoneTransport } from './phone-stage.js';
 import { offerStage } from '../scene3d/index.js';
 import { simulationSource } from '../scene3d/sources.js';
+import { PAPER_LIGHT, SIMULATION_QUESTIONS } from '../data/phenomena.js';
+import { tintChrome } from './shell.js';
 const FIELD_SCENE={'electric-field':'dipole','magnetic-field':'circle'};   // the same phenomenon in PhysicsLab Field
 
 /** Classroom-first controls: a reversible visual-focus mode shared by every simulation.
@@ -58,9 +60,9 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
  }
  const previousGuide=main.querySelector('.experiment-guide');
  (previousGuide||heading).insertAdjacentElement('afterend',bar);
- // Mode switch sits directly above the scene so it is reachable on phones without scrolling past it.
+ // The page opens with the question on the paper of its strand; the mode switch closes the same band, directly above the scene.
  const toolbar=document.createElement('div');
- toolbar.className='sim-stage-toolbar';
+ toolbar.className='sim-stage-toolbar ask-tools';
  toolbar.innerHTML=`<div class="sim-mode-switch" role="group" aria-label="Chế độ mô phỏng"><button type="button" data-sim-mode="explore" aria-pressed="true" title="Không gian lớn, ít bảng số">Khám phá</button><button type="button" data-sim-mode="analyze" aria-pressed="false" title="Đồ thị, bảng dữ liệu, phép đo và so sánh">Phân tích</button></div><button type="button" class="sim-hint-toggle" data-sim-hints aria-pressed="true" title="Ẩn/hiện chữ hướng dẫn kéo thả trên cảnh; số đo và cảnh báo luôn hiển thị">Nhãn gợi ý</button><button type="button" class="sim-focus-toggle" data-studio-focus aria-pressed="false">Chỉ xem cảnh</button>`;
  const stage=main.querySelector(SIMULATION_STAGE_SELECTORS[id]||'.page-heading');
  const legacyScene=!context.visualScene&&stage?new VisualScene({root:stage,id:`${id}-adapter`}).mount():null;
@@ -68,7 +70,9 @@ export function installSimulationStudio(main,id,context,{returnHash=null}={}) {
   context.visualScene=legacyScene;
   if(stage.dataset)stage.dataset.pveCompatibility='legacy-adapter';
  }
- (stage||heading).insertAdjacentElement(stage?'beforebegin':'afterend',toolbar);
+ const {strand,question}=SIMULATION_QUESTIONS[id],about=context.registry.get(id),words=document.createElement('div');
+ words.innerHTML=`<h1 class="ask-question">${question}</h1><p>${about.title}, lớp ${about.grade}</p>`;
+ heading.className='ask';heading.dataset.paper=strand;heading.dataset.light=PAPER_LIGHT[strand];heading.replaceChildren(words,toolbar);tintChrome(strand);
  // Hint labels ("KÉO …") can be hidden for a clean view; readouts, units and warnings are never hidden.
  const HINTS_KEY='physicslab.simulation-hints';
  const hintsButton=toolbar.querySelector('[data-sim-hints]');

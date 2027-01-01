@@ -13,7 +13,7 @@ test('every lesson-to-experiment link exists and tells the student what to do an
   assert.ok(lessons.has(id),id);
   for(const task of tasks){
    assert.ok({lab:()=>labs.has(task.id),field:()=>PRESETS[task.id],simulation:()=>SimulationRegistry.get(task.id)}[task.type](),`${id} → ${task.type}/${task.id}`);
-   if(task.type==='field')for(const end of ['','-dark'])assert.ok(existsSync(new URL(`../public/field-cards/${task.id}${end}.webp`,import.meta.url)),`thiếu ảnh ${task.id}${end}`);
+   assert.ok(existsSync(new URL(`../public/cutouts/${task.type==='simulation'?'sim':task.type}-${task.id}.webp`,import.meta.url)),`thiếu ảnh ${task.type}-${task.id}`);
    assert.ok(task.task.length>=20&&task.look.length>=15,`${id}: ${task.id}`);
   }
  }

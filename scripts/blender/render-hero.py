@@ -41,7 +41,7 @@ kit.finish(sweep, tone)
 
 put(lambda: kit.stand(46), 30, 20, turn=12)
 put(kit.stand_arm, 43, 22.5, 40, turn=12)
-# The spring and its brass mass are live on the page (src/pages/home-hero.js); this is the hook they hang from.
+# The hook the spring and its brass mass hang from (home page of releases up to 4.3).
 put(kit.induction_coil, 74, 14, 11.0, turn=-38)
 put(kit.magnet, 56, -7, 1.8, turn=24)
 put(kit.lens_holder, 15, 5, turn=48)

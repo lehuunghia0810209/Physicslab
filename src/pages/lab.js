@@ -1,7 +1,9 @@
 import { installPhoneStage } from '../app/phone-stage.js';
 import { formatReading, formatUncertainty } from '../core/format-reading.js';
 import '../styles/lab.css';
-import { cardPicture, icon } from '../app/icons.js';
+import { icon } from '../app/icons.js';
+import { tintChrome } from '../app/shell.js';
+import { LAB_QUESTIONS, PAPER_LIGHT, cutout } from '../data/phenomena.js';
 import { EQUIPMENT_CATALOG, getEquipment, measureWithInstrument } from '../core/equipment.js';
 import { LAB_EXPERIMENTS, defaultLabSetup, getLabExperiment, measureLabExperiment } from '../core/lab-experiments.js';
 import { GraphRenderer } from '../engines/graph.js';
@@ -82,10 +84,9 @@ export function mount(main, context = {}) {
   let liveStage = null, stage3d = null;
   let genericAbort = new AbortController();
 
-  main.innerHTML = `<div class="page-heading lab-page-heading"><div><h1>Khám phá và thực hành</h1></div><div class="lab-heading-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div></div></div>
-    <section class="lab-discovery" aria-label="Chọn thí nghiệm"><div class="lab-discovery-head"><strong>Chọn bàn thí nghiệm</strong><span>Chạm một thí nghiệm để bắt đầu</span></div><div class="lab-discovery-grid"><button type="button" class="lab-discovery-card" id="lab-open-circuit" aria-pressed="true"><span class="lab-card-body"><span class="lab-card-head"><strong>Lắp mạch điện tương tác</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Lắp linh kiện, nối dây và đo cường độ dòng điện.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-hooke" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Lò xo Hooke</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Treo quả cân, đo độ dãn lò xo và xác định độ cứng.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-gas" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Bình khí & piston</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Bơm khí, gia nhiệt, kéo piston và đo áp suất.</small></span></button>${GENERIC_EXPERIMENTS.map(item=>`<button type="button" class="lab-discovery-card" data-open-lab="${item.id}" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>${item.title}</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>${item.description}</small></span></button>`).join('')}</div></section>
-    <section class="lab-guide" data-guide-for="circuit" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="circuit-workspace" hidden></div><section class="lab-guide" data-guide-for="hooke" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="hooke-workspace" hidden></div><section class="lab-guide" data-guide-for="gas" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="gas-workspace" hidden></div><section class="generic-lab" id="lab-generic-workspace" aria-labelledby="generic-lab-title" hidden>
-      <div class="lab-title"><div><h2 id="generic-lab-title"></h2><p id="generic-lab-lead"></p></div><label class="field"><span>Đổi thí nghiệm</span><select id="generic-experiment">${GENERIC_EXPERIMENTS.map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label></div>
+  main.innerHTML = `    <section class="lab-discovery" aria-label="Chọn thí nghiệm"><div class="lab-discovery-head"><h1>Phòng thí nghiệm</h1></div><div class="lab-discovery-grid"><button type="button" class="lab-discovery-card" id="lab-open-circuit" aria-pressed="true"><span class="lab-card-body"><span class="lab-card-head"><strong>Lắp mạch điện tương tác</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Lắp linh kiện, nối dây và đo cường độ dòng điện.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-hooke" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Lò xo Hooke</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Treo quả cân, đo độ dãn lò xo và xác định độ cứng.</small></span></button><button type="button" class="lab-discovery-card" id="lab-open-gas" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>Bình khí & piston</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>Bơm khí, gia nhiệt, kéo piston và đo áp suất.</small></span></button>${GENERIC_EXPERIMENTS.map(item=>`<button type="button" class="lab-discovery-card" data-open-lab="${item.id}" aria-pressed="false"><span class="lab-card-body"><span class="lab-card-head"><strong>${item.title}</strong><span class="lab-card-state" aria-hidden="true">Đang mở</span></span><small>${item.description}</small></span></button>`).join('')}</div></section>
+    <header class="ask" id="lab-ask"><div><h2 class="ask-question" id="lab-ask-question"></h2><p id="lab-ask-lead"></p></div><div class="ask-tools"><div class="sim-mode-switch" role="group" aria-label="Chế độ phòng thí nghiệm"><button type="button" data-lab-mode="guided" aria-pressed="true">Có hướng dẫn</button><button type="button" data-lab-mode="free" aria-pressed="false">Tự do</button></div><label class="field"><span>Đổi bàn</span><select id="generic-experiment">${LAB_EXPERIMENTS.map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label></div></header>
+    <section class="lab-guide" data-guide-for="circuit" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="circuit-workspace" hidden></div><section class="lab-guide" data-guide-for="hooke" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="hooke-workspace" hidden></div><section class="lab-guide" data-guide-for="gas" aria-label="Các bước thí nghiệm có hướng dẫn" hidden><ol></ol><p class="lab-guide-hint" role="status" aria-live="polite"></p></section><div id="gas-workspace" hidden></div><section class="generic-lab" id="lab-generic-workspace" aria-labelledby="lab-ask-question" hidden>
       <section class="lab-guide" id="lab-guide" data-guide-for="generic" aria-label="Các bước thí nghiệm có hướng dẫn"><ol id="lab-guide-steps"></ol><p class="lab-guide-hint" id="lab-guide-hint" role="status" aria-live="polite"></p></section>
       <div id="generic-apparatus" class="generic-apparatus"></div>
         <details class="lab15-advanced"><summary>Thông số và độ chia dụng cụ</summary><div class="lab15-advanced-wrap"><div id="generic-parameters" class="generic-parameters"></div><div id="generic-instruments" class="generic-instruments"></div></div></details>
@@ -105,7 +106,8 @@ export function mount(main, context = {}) {
     const simulationId=button.dataset.openLab||({'lab-open-circuit':'ohms-law','lab-open-gas':'gas-law'})[button.id]||'hooke-law';
     const experiment=LAB_EXPERIMENTS.find(item=>item.id===simulationId);
     if(!experiment)continue;
-    button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true">${cardPicture(`/lab-cards/${simulationId}`)}</span>`);
+    button.dataset.paper = LAB_QUESTIONS[simulationId].strand; button.dataset.light = PAPER_LIGHT[button.dataset.paper];
+    button.insertAdjacentHTML('afterbegin',`<span class="lab-card-preview" aria-hidden="true">${cutout('lab', simulationId)}</span>`);
     const preview=button.querySelector('.lab-card-preview');
     const img=preview?.querySelector('img');
     img?.addEventListener('error',()=>{
@@ -188,8 +190,6 @@ export function mount(main, context = {}) {
     const experiment = selectedExperiment();
     const apparatus = main.querySelector('#generic-apparatus');
     stage3d?.dispose(); stage3d = null; liveStage?.destroy();
-    main.querySelector('#generic-lab-title').textContent = experiment.title;
-    main.querySelector('#generic-lab-lead').textContent = experiment.description;
     apparatus.innerHTML = `<div id="lab15-scene-host"></div><details class="lab-apparatus-details"><summary>Dụng cụ trên bàn</summary><ul>${experiment.apparatus.map(item => `<li>${item}</li>`).join('')}</ul></details>`;
     liveStage = (LAB16_IDS.includes(experiment.id) ? mountLab16Workbench : mountLabLiveStage)(apparatus.querySelector('#lab15-scene-host'), {
       experiment, setup: genericSetup,
@@ -255,28 +255,37 @@ export function mount(main, context = {}) {
     circuitCard.setAttribute('aria-pressed',String(isCircuit));
     gasCard.setAttribute('aria-pressed',String(isGas));
     main.querySelectorAll('[data-open-lab]').forEach(button=>button.setAttribute('aria-pressed',String(!isHooke && !isCircuit && !isGas && button.dataset.openLab===activeExperimentId)));
-    notebook.select(isHooke ? 'hooke-law' : isCircuit ? 'ohms-law' : isGas ? 'gas-law' : activeExperimentId);
+    const id = isHooke ? 'hooke-law' : isCircuit ? 'ohms-law' : isGas ? 'gas-law' : activeExperimentId;
+    notebook.select(id); ask(id, isAdvanced);
     syncRails();
-
+  }
+  const band = main.querySelector('#lab-ask');
+  /** The sheet of paper above the bench carries the question this bench answers. */
+  function ask(id, hidden) {
+    const { strand, question } = LAB_QUESTIONS[id];
+    band.hidden = hidden; band.dataset.paper = strand; band.dataset.light = PAPER_LIGHT[strand]; tintChrome(hidden ? null : strand);
+    main.querySelector('#lab-ask-question').textContent = question; main.querySelector('#lab-ask-lead').textContent = getLabExperiment(id).description;
+    main.querySelector('#generic-experiment').value = id;
   }
   circuitCard.addEventListener('click', () => {
     if (!mountedCircuit) { mountCircuit(); mountedCircuit = true; }
     showWorkspace('circuit');
-    circuitWorkspace.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    band.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, { signal: genericAbort.signal });
-  hookeCard.addEventListener('click',()=>{if(!mountedHooke){disposeHooke=mountHookeWorkbench(hookeWorkspace,{progress});mountedHooke=true;}showWorkspace('hooke');hookeWorkspace.scrollIntoView({block:'start',behavior:'smooth'});},{signal:genericAbort.signal});
+  hookeCard.addEventListener('click',()=>{if(!mountedHooke){disposeHooke=mountHookeWorkbench(hookeWorkspace,{progress});mountedHooke=true;}showWorkspace('hooke');band.scrollIntoView({block:'start',behavior:'smooth'});},{signal:genericAbort.signal});
   gasCard.addEventListener('click',()=>{
     if(!mountedGas){mountGas();}
-    showWorkspace('gas');gasWorkspace.scrollIntoView({block:'start',behavior:'smooth'});
+    showWorkspace('gas');band.scrollIntoView({block:'start',behavior:'smooth'});
   },{signal:genericAbort.signal});
   main.querySelectorAll('[data-open-lab]').forEach(button=>button.addEventListener('click',()=>{
     main.querySelector('#generic-experiment').value = button.dataset.openLab;
     main.querySelector('#generic-experiment').dispatchEvent(new Event('change',{bubbles:true}));
-    showWorkspace('generic');
-    genericWorkspace.scrollIntoView({block:'start',behavior:'smooth'});
+    band.scrollIntoView({block:'start',behavior:'smooth'});
   },{signal:genericAbort.signal}));
   main.querySelector('#generic-experiment').value = activeExperimentId;
   main.querySelector('#generic-experiment').addEventListener('change', event => {
+    const dedicated = { 'ohms-law': circuitCard, 'hooke-law': hookeCard, 'gas-law': gasCard }[event.target.value];
+    if (dedicated) { dedicated.click(); return; }
     genericSetups[activeExperimentId] = { ...genericSetup };
     genericInstrumentSets[activeExperimentId] = { ...genericInstruments };
     activeExperimentId = event.target.value;
@@ -284,7 +293,7 @@ export function mount(main, context = {}) {
     genericInstruments = genericInstrumentSets[activeExperimentId] || {};
     renderGenericExperiment();
     persistGenericLab();
-    notebook.select(activeExperimentId);
+    showWorkspace('generic');
   }, { signal: genericAbort.signal });
   function updateGenericParameter(event) {
     const key = event.target.dataset.genericParameter;
@@ -470,13 +479,11 @@ export function mount(main, context = {}) {
     // The change handler assigns activeExperimentId after saving the previous bench's setup.
     main.querySelector('#generic-experiment').value=location.hash.slice('#/lab/'.length);
     main.querySelector('#generic-experiment').dispatchEvent(new Event('change',{bubbles:true}));
-    showWorkspace('generic');
   } else showWorkspace('circuit');
 
   // A link to one experiment must open on its bench, not on the chooser above it (the router has just scrolled to the top).
   if (!advancedRequested && location.hash.startsWith('#/lab/')) requestAnimationFrame(() => {
-    const bench = main.querySelector('#lab-generic-workspace:not([hidden]) #generic-apparatus,#gas-workspace:not([hidden]),#hooke-workspace:not([hidden]),#circuit-workspace:not([hidden])');
-    if (bench) { bench.style.scrollMarginTop = '80px'; bench.scrollIntoView({ block: 'start' }); }
+    band.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
 
   return () => {

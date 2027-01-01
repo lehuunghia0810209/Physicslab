@@ -332,7 +332,7 @@ export function mount(main, context) {
     $('#optics-orientation').textContent = state.magnification === null ? '' : state.magnification < 0 ? 'ngược chiều' : 'cùng chiều';
     $('#optics-equation').textContent = state.imageDistance === null
       ? 'Vật đặt tại tiêu điểm: các tia ló song song; ảnh ở vô cực.'
-      : `1/f = 1/d + 1/d′ · ${format(1 / params.focalLength)} = ${format(1 / params.objectDistance)} + ${format(1 / state.imageDistance)} m⁻¹ · h′/h = |d′|/d = ${format(Math.abs(state.magnification))}`;
+      : `1/f = 1/d + 1/d′\n${format(1 / params.focalLength)} = ${format(1 / params.objectDistance)} + ${format(1 / state.imageDistance)} m⁻¹\nh′/h = |d′|/d = ${format(Math.abs(state.magnification))}`;
     const focused = isScreenFocused(state.imageDistance, screenDistance);
     $('#optics-focus-state').textContent = focused
       ? 'Ảnh thật hội tụ rõ trên màn'

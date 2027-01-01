@@ -18,14 +18,16 @@ export function createContact(renderer) {
     void main(){
       if (textureLod(depth, vUv, 0.).r >= 1.) { gl_FragColor = vec4(1.); return; }
       vec2 px = 1. / size; vec3 p = at(vUv), r = at(vUv + vec2(px.x, 0.)), l = at(vUv - vec2(px.x, 0.)), u = at(vUv + vec2(0., px.y)), d = at(vUv - vec2(0., px.y));
-      vec3 dx = abs(r.z - p.z) < abs(l.z - p.z) ? r - p : p - l, dy = abs(u.z - p.z) < abs(d.z - p.z) ? u - p : p - d, n = normalize(cross(dx, dy));
+      vec3 dx = vUv.x < px.x || vUv.x < 1. - px.x && abs(r.z - p.z) < abs(l.z - p.z) ? r - p : p - l, dy = vUv.y < px.y || vUv.y < 1. - px.y && abs(u.z - p.z) < abs(d.z - p.z) ? u - p : p - d, n = normalize(cross(dx, dy));
       float turn = fract(52.9829189 * fract(dot(floor(mod(gl_FragCoord.xy, 4.)), vec2(.06711056, .00583715) * 17.))) * 6.2832, sum = 0.;
       for (int i = 0; i < 12; i++) {
         float k = (float(i) + .5) / 12., a = turn + float(i) * 2.39996, reach = .46 * k;
-        vec3 v = at(vUv + vec2(cos(a), sin(a)) * reach * scale / -p.z * vec2(size.y / size.x, 1.)) - p;
+        vec2 uv = vUv + vec2(cos(a), sin(a)) * reach * scale / -p.z * vec2(size.y / size.x, 1.);
+        if (any(lessThan(uv, vec2(0.))) || any(greaterThan(uv, vec2(1.)))) continue;      // nothing is known outside the picture: no false shadow along its edge
+        vec3 v = at(uv) - p;
         float far = dot(v, v); sum += max(0., dot(v, n) - .012) / (far + .01) * max(0., 1. - far / .36) * .55;
       }
-      gl_FragColor = vec4(vec3(max(0., 1. - sum / 3.4)), 1.);
+      gl_FragColor = vec4(vec3(clamp(1.09 - sum / 3.4, 0., 1.)), 1.);      // the first 9 % is rounding of the depth on a floor seen edge-on, not contact
     }`);
   const soften = pass(`uniform sampler2D source;
     void main(){ vec2 px = 1. / size; float here = at(vUv).z, sum = 0., weight = 1e-4;

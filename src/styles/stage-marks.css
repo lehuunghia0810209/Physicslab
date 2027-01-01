@@ -1,7 +1,6 @@
 /* Labels, rings and the lift handle drawn over a 3D stage: PhysicsLab Field and the 3D benches. */
 .field-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.field-label { position: absolute; left: 0; top: 0; font: 500 15px/1.15 var(--font); white-space: nowrap; color: var(--ink); -webkit-text-stroke: 5px #f3f5f4; paint-order: stroke fill; }
-body[data-theme='dark'] .field-label { -webkit-text-stroke-color: #151b19; }
+.field-label { position: absolute; left: 0; top: 0; font: 500 15px/1.15 var(--font); white-space: nowrap; color: var(--ink); -webkit-text-stroke: 5px var(--halo); paint-order: stroke fill; }
 .field-label var { font-size: 1.22em; font-weight: 600; }
 .field-label.electric { color: var(--primary); } .field-label.magnetic { color: var(--pve-field); } .field-label.force { color: var(--pve-force); } .field-label.velocity { color: var(--pve-velocity); }
 .field-label.positive { color: var(--pve-positive); } .field-label.negative { color: var(--pve-negative); } .field-label.current { color: var(--amber); } .field-label.ghost { font-size: 13px; color: var(--muted); }

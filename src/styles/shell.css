@@ -1,6 +1,7 @@
 /* Header: one row, with an engraved rule under it. The red pointer marks the section you are in. */
-.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); }
-.topbar-row { display: flex; align-items: center; gap: 24px; height: 60px; max-width: 1680px; margin: auto; padding-inline: clamp(16px, 2.6vw, 44px); }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); color: var(--ink); transition: background-color var(--motion-slow); }
+.topbar[data-paper] { --surface: var(--paper); }
+.topbar-row { display: flex; align-items: center; gap: 24px; height: 60px; max-width: 1800px; margin: auto; padding-inline: clamp(16px, 2.6vw, 44px); }
 .topbar::after { content: ''; display: block; height: 9px; border-top: 1px solid var(--ink);
   background: linear-gradient(90deg, var(--line-strong) 1px, transparent 1px) 50% 0 / 60px 8px repeat-x, linear-gradient(90deg, var(--line-strong) 1px, transparent 1px) 50% 0 / 12px 4px repeat-x, var(--bg); }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 19px; font-weight: 600; font-stretch: 108%; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
@@ -21,9 +22,9 @@
 .topbar-right kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--radius-s); font: 400 12px var(--font); color: var(--muted); }
 .role-toggle[aria-pressed='true'] { color: var(--primary); }
 
-main { max-width: 1680px; min-height: calc(100vh - 140px); margin: auto; padding: 28px clamp(16px, 2.6vw, 44px) 40px; min-width: 0; }
+main { max-width: 1800px; min-height: calc(100vh - 140px); margin: auto; padding: 28px clamp(16px, 2.6vw, 44px) 40px; min-width: 0; }
 main:focus { outline: none; }
-.page-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; max-width: 1680px; margin: auto; padding: 16px clamp(16px, 2.6vw, 44px) 28px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.page-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; max-width: 1800px; margin: auto; padding: 16px clamp(16px, 2.6vw, 44px) 28px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .page-footer > :last-child { margin-left: auto; }
 .ecosystem-footer { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); }
 .ecosystem-footer img { border-radius: var(--radius-s); background: #fff; }

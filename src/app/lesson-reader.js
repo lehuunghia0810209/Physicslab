@@ -1,8 +1,10 @@
-import { cardPicture, escapeHtml } from './icons.js';
+import { escapeHtml } from './icons.js';
 import { mountLessonAssessment } from './lesson-assessment.js';
+import { LAB_QUESTIONS, SIMULATION_QUESTIONS, chapter, cutout, paper } from '../data/phenomena.js';
 import { tasksForLesson } from '../data/learning/lesson-tasks.js';
 import { installLessonNoteAutosave } from '../core/note-autosave.js';
 
+const strandOf = (type, id) => type === 'field' ? (id === 'wire' ? 'magnetism' : 'electricity') : (type === 'lab' ? LAB_QUESTIONS : SIMULATION_QUESTIONS)[id].strand;
 const list = items => `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
 
 export function mountLessonReader(root, { content, questions, progress, store }) {
@@ -11,8 +13,8 @@ export function mountLessonReader(root, { content, questions, progress, store })
     return;
   }
 
-  const tasks = tasksForLesson(content.id);
-  const taskLink = ({ type, id, task, look }) => `<a class="lesson-media-link" href="#/${type}/${escapeHtml(id)}">${cardPicture(`/${type === 'simulation' ? 'sim' : type}-cards/${escapeHtml(id)}`)}<span class="lesson-media-copy"><strong>${{ lab: 'Thí nghiệm', field: 'Field 3D', simulation: 'Mô phỏng' }[type]}: ${escapeHtml(task)}</strong><small>Trả lời: ${escapeHtml(look)}</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`;
+  const tasks = tasksForLesson(content.id), [strand, kind, pictureId] = chapter(content.topic);
+  const taskLink = ({ type, id, task, look }) => `<a class="lesson-media-link" href="#/${type}/${escapeHtml(id)}"><span class="lesson-media-picture" ${paper(strandOf(type, id))}>${cutout(type === 'simulation' ? 'sim' : type, id)}</span><span class="lesson-media-copy"><strong>${{ lab: 'Thí nghiệm', field: 'Field 3D', simulation: 'Mô phỏng' }[type]}: ${escapeHtml(task)}</strong><small>Trả lời: ${escapeHtml(look)}</small></span><span class="lesson-media-arrow" aria-hidden="true">→</span></a>`;
   const mediaLinks = [
     ...tasks.map(taskLink),
     content.experiment.stationUrl
@@ -33,10 +35,10 @@ export function mountLessonReader(root, { content, questions, progress, store })
       <button type="button" data-lesson-anchor="lesson-summary">Tổng kết</button>
     </nav>
     <div class="lesson-body">
-      <header class="lesson-article-header">
+      <header class="lesson-article-header" ${paper(strand)}>
         <span class="lesson-kicker">Vật lí lớp ${content.grade} · ${escapeHtml(content.topic)}</span>
         <h2>${escapeHtml(content.title)}</h2>
-        <p class="lesson-meta">Thời lượng dự kiến: khoảng ${content.duration} phút</p>
+        <p class="lesson-meta">Thời lượng dự kiến: khoảng ${content.duration} phút</p>${pictureId ? cutout(kind, pictureId) : ''}
       </header>
       <nav class="lesson-path" aria-label="Gợi ý cách học bài này">
         <ol>${path.map(([anchor, label]) => `<li><button type="button" data-lesson-jump="${anchor}">${label}</button></li>`).join('')}</ol>

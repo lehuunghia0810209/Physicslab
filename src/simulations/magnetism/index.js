@@ -208,8 +208,8 @@ export function mount(main, context) {
     graph.setModel(model);
     main.querySelector('#em-mode-label').textContent = forceMode ? 'Lực Lorentz · Một hạt, hai hướng nhìn' : 'Cảm ứng điện từ · Nam châm và cuộn dây';
     main.querySelector('#em-equation').textContent = forceMode
-      ? 'F = |q|vB sinα · r = mv⊥/(|q|B) · T = 2πm/(|q|B)'
-      : 'Φ = BS cos(ωt) · ℰ = −N ΔΦ/Δt (Δt → 0) · I = ℰ/R';
+      ? 'F = |q|vB sinα\nr = mv⊥/(|q|B)\nT = 2πm/(|q|B)'
+      : 'Φ = BS cos(ωt)\nℰ = −N ΔΦ/Δt (Δt → 0)\nI = ℰ/R';
     main.querySelector('#em-assumption').textContent = forceMode
       ? 'Điện tích chuyển động trong từ trường đều, bỏ qua trọng lực. Khi nhìn dọc theo B, F luôn hướng về tâm quỹ đạo. Đường sức từ (tím) không phải đường đi của hạt (xanh). Giá trị F trên đồ thị mang dấu của q.'
       : 'Từ trường biến thiên điều hòa qua cuộn dây N vòng; điện trở toàn mạch là R.';

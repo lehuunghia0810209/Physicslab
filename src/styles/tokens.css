@@ -1,5 +1,5 @@
 /* Design language: docs/DESIGN.md */
-:root {
+:root, :where(body:not([data-theme='dark'])) [data-light='light'] {
   /* Enamel-grey ramp */
   --bg: #eceeed; --surface: #f8f9f8; --surface-alt: #e1e5e3; --line: #c9d0cd; --line-strong: #8f9a96;
   --ink: #151c1b; --muted: #505b58;
@@ -20,6 +20,7 @@
   --elevation-3: 0 1px 2px #0b12111f, 0 18px 48px #0b121133;
   --elevation-inset: none;
   --stage-border: var(--line);
+  --halo: #f3f5f4;   /* outline of the words drawn over a stage */
   /* fast = press, normal = hover and toggle, slow = panels. Physics motion uses simulation time. */
   --motion-fast: 120ms; --motion-normal: 160ms; --motion-slow: 240ms; --motion-page: 200ms; --motion-stagger: 0ms;
   --ease-standard: cubic-bezier(.2,0,0,1); --ease-emphasized: var(--ease-standard);
@@ -29,7 +30,7 @@
 body { --surface-floating: var(--surface); }
 @media (prefers-reduced-motion: reduce) { :root { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; --motion-page: 0ms; } }
 
-body[data-theme='dark'] {
+body[data-theme='dark'], [data-light='dark'] {
   color-scheme: dark;
   --bg: #141817; --surface: #1c2120; --surface-alt: #272e2c; --line: #38413e; --line-strong: #6f7b77;
   --ink: #edf1ef; --muted: #a8b3af;
@@ -40,7 +41,26 @@ body[data-theme='dark'] {
   --pve-force: #ffb45c; --pve-friction: #ff8f85; --pve-velocity: #8fbcff;
   --pve-field: #cba6ff; --pve-ray: #ffac7d; --pve-measurement: #74cdbb; --pve-highlight: #ffd36e;
   --pve-positive: #ff8d82; --pve-negative: #8cb9ff; --pve-apparatus: #a8b3af; --pve-grid: #3b4542; --pve-focus: #9bcbff;
-  --focus: #9bcbff;
+  --focus: #9bcbff; --halo: #151b19;
   --elevation-3: 0 0 0 1px #38413e, 0 18px 48px #000a;
 }
 html:has(body[data-theme='dark']) { color-scheme: dark; }
+
+/* Seamless paper. Every strand of physics is photographed on its own colour, and that colour follows it through the site.
+   At night the light papers turn to their own deep shade. data-light picks the ramp that reads on the paper; the meaning of the vector colours stays. */
+[data-paper] {
+  --bg: var(--paper); --halo: var(--paper); --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 24%, var(--paper)); --line-strong: color-mix(in srgb, var(--ink) 50%, var(--paper)); --surface-alt: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --button-bg: var(--ink); --button-hover: color-mix(in srgb, var(--ink) 82%, var(--paper)); --button-ink: var(--paper); --focus: var(--ink);
+  background-color: var(--paper); color: var(--ink);
+}
+body:not([data-theme='dark']) [data-paper='mechanics'] { --paper: #e4b63e; --needle: #b3240a; --pve-force: #8c3405; --pve-friction: #9c1c15; --pve-velocity: #174a91; --amber: #6b3a06; }
+body:not([data-theme='dark']) [data-paper='waves'] { --paper: #93c4db; --needle: #b32a0f; --pve-force: #7a3003; --pve-velocity: #174a91; --pve-field: #5a2b8c; }
+body:not([data-theme='dark']) [data-paper='electricity'] { --paper: #c9bee6; --needle: #b82a0f; --pve-force: #8c3a06; }
+[data-paper='mechanics'] { --paper: #4b3b12; }
+[data-paper='waves'] { --paper: #17404f; }
+[data-paper='electricity'] { --paper: #372e5c; }
+[data-paper='thermal'] { --paper: #5a2c20; }
+[data-paper='magnetism'] { --paper: #0f433b; }
+[data-paper='optics'] { --paper: #191b21; }
+body:not([data-theme='dark']) [data-paper='thermal'] { --paper: #dd917a; --needle: #98200a; --pve-force: #742a04; --pve-velocity: #163f7c; --pve-field: #50257f; --amber: #5d3004; }

@@ -15,7 +15,7 @@ body[data-theme='dark'] .cwb { --cwb-board: #252c2b; --cwb-wire: #5f93b4; --cwb-
 
 .cwb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 320px); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
 .cwb-main { min-width: 0; }
-.cwb-toolbox { display: grid; grid-template-columns: repeat(6, minmax(92px, 1fr)); overflow-x: auto; border-bottom: 1px solid var(--line-strong); }
+.cwb-toolbox { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); overflow-x: auto; border-bottom: 1px solid var(--line-strong); }
 .cwb-tool { display: grid; grid-template-rows: 46px auto; gap: 4px; justify-items: center; align-items: center; padding: 10px 6px 9px; border: 0; background: transparent; color: var(--ink); font: 500 14px/1.2 var(--font); cursor: grab; }
 .cwb-tool + .cwb-tool { border-left: 1px solid var(--line); }
 .cwb-tool:nth-child(6n + 1) { border-left: 0; }
@@ -24,7 +24,7 @@ body[data-theme='dark'] .cwb { --cwb-board: #252c2b; --cwb-wire: #5f93b4; --cwb-
 .cwb-tool-icon { position: relative; display: grid; place-items: center; }
 .cwb-tool-icon img { display: block; max-width: 74px; max-height: 46px; }
 .cwb-tool-icon b { position: absolute; font: 600 18px/1 var(--font); color: #1c2624; }
-.cwb-tool-icon .cwb-tool-r { right: -14px; bottom: 0; font: italic 500 19px/1 var(--font-science); color: var(--ink); }
+.cwb-tool-icon .cwb-tool-r { left: 14px; top: 11px; font: italic 500 20px/1 var(--font-science); color: #f4f5f2; }
 .cwb-task-pick { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
 .cwb-task-pick select { min-height: 44px; }
 
@@ -132,7 +132,7 @@ body[data-theme='dark'] #cwb-stage[data-view=photo] { background-image: url('/ki
 .cwb-scroll { max-width: 100%; overflow-x: auto; }
 .cwb-scroll table { width: 100%; min-width: 550px; }
 .cwb-disclaimer { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--muted); max-width: 120ch; }
-#circuit-workspace { scroll-margin-top: 20px; }
+#circuit-workspace { scroll-margin-top: 8px; }
 .cwb-zoom { display: none; }
 
 @media (max-width: 1080px) {

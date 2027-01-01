@@ -1,8 +1,7 @@
 /* Around every simulation: a slim row above the scene, then situations and a prediction under it. */
-.sim-stage-toolbar { display: flex; align-items: stretch; gap: 24px; margin: 0 0 10px; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
 .sim-mode-switch { display: flex; gap: 24px; }
 .sim-mode-switch button, .sim-hint-toggle, .sim-focus-toggle { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
-.sim-mode-switch button { position: relative; }
+.sim-mode-switch button { position: relative; min-width: 44px; }
 .sim-mode-switch button[aria-pressed=true] { color: var(--ink); font-weight: 600; }
 .sim-mode-switch button[aria-pressed=true]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--primary); }
 :is(.sim-mode-switch button, .sim-hint-toggle, .sim-focus-toggle):hover { color: var(--ink); }

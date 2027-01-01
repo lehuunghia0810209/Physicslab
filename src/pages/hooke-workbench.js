@@ -72,7 +72,7 @@ export function mountHookeWorkbench(root, { progress } = {}) {
     forceSteps: state.forceSteps, rulerSteps: state.rulerSteps, compensated: Number(state.compensated)
   }, measurements: state.rows });
   root.innerHTML = `<section class="hw" aria-label="Bàn thí nghiệm lò xo Hooke">
-    <header class="lab-title"><div><h2>Lò xo và định luật Hooke</h2><p>Treo quả cân, đọc độ dãn trên thước và tìm độ cứng của lò xo từ độ dốc của đồ thị.</p></div></header>
+    <header class="sr-only"><div><h2>Lò xo và định luật Hooke</h2><p>Treo quả cân, đọc độ dãn trên thước và tìm độ cứng của lò xo từ độ dốc của đồ thị.</p></div></header>
     <div class="bench hw-layout"><section class="bench-stage hw-bench" aria-label="Bàn treo lò xo">
       <div class="hw-scene"><svg id="hw-svg" viewBox="0 0 800 510" role="group" aria-label="Bàn thí nghiệm. Kéo quả cân dọc theo lò xo để làm vật dao động. Dùng các nút quả cân phía dưới để thêm khối lượng.">
         <defs><linearGradient id="hw-wall" x2="0" y2="1"><stop class="hw-wall-top"/><stop offset="1" class="hw-wall-low"/></linearGradient><radialGradient id="hw-contact"><stop offset=".3" stop-color="#0c1010" stop-opacity=".34"/><stop offset="1" stop-color="#0c1010" stop-opacity="0"/></radialGradient></defs>

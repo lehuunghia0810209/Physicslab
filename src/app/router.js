@@ -1,4 +1,4 @@
-import { updateNavigation } from './shell.js';
+import { updateNavigation, tintChrome } from './shell.js';
 import { escapeHtml } from './icons.js';
 import { isLazyModuleLoadFailure } from './chunk-recovery.js';
 import { addExperimentGuide } from './experiment-guide.js';
@@ -31,7 +31,7 @@ export function createRouter(main, context) {
   let initialRender = true; // on first load keep the natural Tab order (skip link first); focus <main> only after navigation
   async function render() {
     const token = ++sequence;
-    dispose(); dispose = () => {};
+    dispose(); dispose = () => {}; tintChrome();
     const [route, id] = (location.hash.replace(/^#\/?/, '').split('?')[0] || 'home').split('/');
     // Learning → simulation keeps a way back to the exact lesson the learner came from.
     const returnHash = route === 'simulation' && current?.route === 'learning' && /^[\w-]+$/.test(current.id || '') ? `#/learning/${current.id}` : null;

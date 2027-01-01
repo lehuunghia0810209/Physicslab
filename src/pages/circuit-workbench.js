@@ -137,7 +137,7 @@ export function mountCircuitWorkbench(host, options = {}) {
   const signal = controller.signal;
   const toolImage = key => ({ battery: 'battery', bulb: 'bulb-off', resistor: 'resistor', switch: 'switch-open', cell: 'battery', supply: 'dc-supply', rheostat: 'rheostat', changeover: 'changeover-1', button: 'button-up', multimeter: 'multimeter' })[key] || 'panel-meter';
   host.innerHTML = `<section class="cwb" aria-label="Bàn lắp mạch điện tương tác">
-    <header class="cwb-heading"><div><h2>Lắp mạch điện</h2><p>Kéo linh kiện vào bàn, chạm hai đầu nối để nối dây. Mạch kín thì đèn sáng.</p></div>
+    <header class="cwb-heading"><div><h2 class="sr-only">Lắp mạch điện</h2><p>Kéo linh kiện vào bàn, chạm hai đầu nối để nối dây. Mạch kín thì đèn sáng.</p></div>
     <div class="cwb-templates" role="group" aria-label="Bài thực hành mẫu"><button type="button" id="cwb-preset-series" data-preset="series" aria-pressed="true">Mạch nối tiếp</button><button type="button" id="cwb-preset-parallel" data-preset="parallel" aria-pressed="false">Mạch song song</button><button type="button" id="cwb-preset-empty" data-preset="empty" aria-pressed="false">Bàn trống</button></div>
     <label class="cwb-task-pick"><span>Bài thực hành</span><select id="cwb-task">${CIRCUIT_TASKS.map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label></header>
     <div class="cwb-layout">

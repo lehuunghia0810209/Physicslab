@@ -64,7 +64,7 @@ function toolbox(room, tone) {
   };
 }
 
-export async function createStage(container, entry, source, { onLost, onTier, onTouch, onView } = {}) {
+export async function createStage(container, entry, source, { onLost, onTier, onTouch, onView, aside, view: own, only, clear = [] } = {}) {
   const layer = document.createElement('div'); layer.className = 'field-labels'; layer.setAttribute('aria-hidden', 'true'); container.append(layer);
   const tone = {}; for (const key of ['force', 'friction', 'velocity', 'field', 'primary', 'ink', 'muted', 'ghost', 'ray', 'needle', 'positive', 'negative', 'amber']) tone[key] = new THREE.Color();
   const labels = new Labels(layer), ring = kind => { const node = document.createElement('i'); node.className = `field-ring ${kind}`; node.hidden = true; node.innerHTML = '<b></b>'; layer.append(node); return node; }, hoverRing = ring('is-hover'), cueRing = ring('is-cue'); cueRing.firstChild.textContent = 'Kéo';
@@ -78,15 +78,17 @@ export async function createStage(container, entry, source, { onLost, onTier, on
   try { scene = make(toolbox(room, tone), source); room.scene.add(scene.group); theme(); look('home', true); } catch (error) { room.dispose(); layer.remove(); throw error; }
 
   function theme() {
-    const css = getComputedStyle(document.body), get = name => css.getPropertyValue(name).trim(); dark = document.body.dataset.theme === 'dark';
+    const css = getComputedStyle(container), get = name => css.getPropertyValue(name).trim(); dark = document.body.dataset.theme === 'dark' || container.closest('[data-light]')?.dataset.light === 'dark';   // a sheet of coloured paper brings its own light
     const pick = { force: get('--pve-force'), friction: get('--pve-friction'), velocity: get('--pve-velocity'), field: get('--pve-field'), primary: get('--primary'), ink: get('--ink'), muted: get('--muted'), ghost: dark ? '#8d9a96' : '#87928f', ray: get('--pve-ray'), needle: get('--needle'), positive: get('--pve-positive'), negative: get('--pve-negative'), amber: get('--amber') };
     for (const [key, value] of Object.entries(pick)) tone[key].set(value);
     room.setTheme(dark); room.setFloor(scene.floor); scene.theme?.(dark); shown = null; room.invalidate();
   }
   function look(name, instant = false) {
-    const view = scene.views[name] || scene.views.home, narrow = camera.aspect < 1.25 && view.narrow ? { ...view, ...view.narrow } : view;
+    const view = name === 'home' && own ? { ...scene.views.home, ...own } : scene.views[name] || scene.views.home, narrow = camera.aspect < 1.25 && view.narrow ? { ...view, ...view.narrow } : view;
     // The distance of a view is meant for a stage 2.1 times as wide as high; the room itself steps back below 1.28.
-    room.look(narrow.toward, { target: narrow.target, distance: narrow.distance * Math.max(1, Math.min(2.1, narrow.wide || 2.1) / Math.max(1.28, camera.aspect)), instant });
+    const beside = aside?.();   // the home page writes on the stage: the bench stands beside the words, in `room` of the width, its middle `right` and `up` of the centre
+    room.stand(beside);
+    room.look(narrow.toward, { target: narrow.target, distance: narrow.distance * Math.max(1, beside ? 2.1 / (camera.aspect * beside.room) : Math.min(2.1, narrow.wide || 2.1) / Math.max(1.28, camera.aspect)), instant });
     seen = name; onView?.(name);
   }
   function onFrame() {
@@ -96,7 +98,7 @@ export async function createStage(container, entry, source, { onLost, onTier, on
     shown = now; scene.update(now); room.shade(); return true;
   }
   room.drawing = () => scene?.face?.(camera);
-  room.drawn = () => { if (!scene || !shown) return; scene.label?.((id, at, html, kind, shift) => labels.set(id, quiet ? null : at, html, kind, shift)); const ring = !touched && !quiet && handles().find(h => h.cue), at = ring && screen(ring.at); rings(labels.render(camera, container.clientWidth, container.clientHeight, at ? [...covered, { x: at[0], y: at[1], w: 48, h: 48, soft: true }] : covered)); };
+  room.drawn = () => { if (!scene || !shown) return; scene.label?.((id, at, html, kind, shift) => { if (!only || only.test(id)) labels.set(id, quiet ? null : at, html, kind, shift); }); const ring = !touched && !quiet && handles().find(h => h.cue), at = ring && screen(ring.at); rings(labels.render(camera, container.clientWidth, container.clientHeight, at ? [...covered, { x: at[0], y: at[1], w: 48, h: 48, soft: true }] : covered)); };
 
   /* ── Direct manipulation: every handle slides along a line or over a plane ── */
   const ray = new THREE.Raycaster(), pointer = new THREE.Vector2(), point = new THREE.Vector3(), v = p => new THREE.Vector3(...p);
@@ -165,9 +167,9 @@ export async function createStage(container, entry, source, { onLost, onTier, on
   // The readings and the situation buttons lie over the picture: labels keep clear of them.
   function cover() {
     const box = container.getBoundingClientRect();
-    covered = [...container.parentElement.querySelectorAll('.s3-read, .s3-picks button')].map(n => n.getBoundingClientRect()).filter(r => r.width && r.top < box.bottom && r.bottom > box.top).map(r => ({ x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, w: r.width, h: r.height })); room.invalidate();
+    covered = [...container.parentElement.querySelectorAll('.s3-read, .s3-picks button'), ...clear].map(n => n.getBoundingClientRect()).filter(r => r.width && r.top < box.bottom && r.bottom > box.top).map(r => ({ x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, w: r.width, h: r.height })); room.invalidate();
   }
-  const covers = new ResizeObserver(cover); for (const node of [container, ...container.parentElement.querySelectorAll('.s3-read, .s3-picks')]) covers.observe(node);
+  const covers = new ResizeObserver(cover); for (const node of [container, ...container.parentElement.querySelectorAll('.s3-read, .s3-picks'), ...clear]) covers.observe(node);
   document.fonts?.ready.then(() => { if (!disposed) { scene.fonts?.(); shown = null; room.invalidate(); } });
   return {
     room, scene, look, zoom, touch, screen, handles, QUALITY,

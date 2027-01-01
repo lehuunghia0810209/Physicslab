@@ -1,6 +1,7 @@
 import { icon } from './icons.js';
 import { summarizeSimulations } from '../data/simulation-stats.js';
 import { SimulationRegistry } from '../data/registry.js';
+import { PAPER_LIGHT } from '../data/phenomena.js';
 export const navigation = [
   ['home', 'Tổng quan', 'home'], ['simulations', 'Mô phỏng', 'grid'], ['learning', 'Học tập', 'book'], ['lab', 'Thí nghiệm', 'lab'], ['tools', 'Công cụ', 'tools'], ['field', 'Field 3D', 'magnet']
 ];
@@ -18,7 +19,13 @@ export function shell(root) {
 export function trackTopbarHeight() {
   const bar = document.querySelector('.topbar');
   const sync = () => document.documentElement.style.setProperty('--topbar-h', `${getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0}px`);
-  new ResizeObserver(sync).observe(bar);
+  sync(); new ResizeObserver(sync).observe(bar);
+}
+
+/** The header takes the paper colour of the strand on screen; without one it goes back to enamel. */
+export function tintChrome(strand = null) {
+  const { dataset } = document.querySelector('.topbar');
+  if (strand) { dataset.paper = strand; dataset.light = PAPER_LIGHT[strand]; } else { delete dataset.paper; delete dataset.light; }
 }
 
 export function updateNavigation(route, label = null) {

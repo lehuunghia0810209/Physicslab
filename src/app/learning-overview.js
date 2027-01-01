@@ -1,6 +1,8 @@
 import { escapeHtml } from './icons.js';
 import { filterLearningCatalog } from '../core/learning-catalog.js';
 import { topicsToReview, wrongRevisionQuestions } from '../core/revision-engine.js';
+import { tasksForLesson } from '../data/learning/lesson-tasks.js';
+import { chapter, cutout, paper } from '../data/phenomena.js';
 import { THPT_GRADES, THPT_SOURCE } from '../data/thpt-program.js';
 
 const html=escapeHtml;
@@ -15,7 +17,8 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
   const topics=topicsToReview(contents,questions,learningData).slice(0,3);
   const savedId=progress.get().sessions['learning-active']?.setup?.lessonId;
   const recent=catalog.find(item=>item.id===savedId);
-  let filters={...lastFilters};
+  const wanted=/[?&]grade=(10|11|12)\b/.exec(globalThis.location?.hash||'')?.[1];   // the class chosen on the home page
+  let filters=wanted?{grade:wanted,topic:'all',query:''}:{...lastFilters};
   // Next lesson: the first untested one after the lesson opened last, in the same class.
   const sameGrade=catalog.filter(item=>item.grade===(recent?.grade??Number(filters.grade)));
   const next=[...sameGrade.slice(sameGrade.indexOf(recent)+1),...sameGrade].find(item=>!attempts[item.id]&&item!==recent);
@@ -33,12 +36,11 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
   }
   main.innerHTML=`<header class="learning-home-heading">
     <div>
-      <p class="eyebrow">Học tập Vật lí THPT · GDPT 2018</p>
       <h1>Học Vật lí THPT</h1>
       <p>Chọn lớp, chọn chương và mở bài học. Lí thuyết, ví dụ, thí nghiệm và luyện tập ở cùng một nơi.</p>
     </div>
     <div class="learning-home-actions">
-      <a class="button primary" href="#/learning/revision">Ôn tập & kiểm tra</a>
+      <a class="button primary" href="#/learning/revision">Ôn tập và kiểm tra</a>
       ${recent?`<a class="button secondary" href="#/learning/${html(recent.id)}">Tiếp tục: ${html(recent.title)}</a>`:''}
     </div>
   </header>
@@ -61,6 +63,7 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
   const count=main.querySelector('#learning-filter-count');
   const empty=main.querySelector('#learning-filter-empty');
   const buttons=[...main.querySelectorAll('[data-learning-grade]')];
+  const heading=group=>{const {topic,grade}=group[0],[strand,kind,id]=chapter(topic);return `<div class="learning-home-topic-heading" ${paper(strand)}><h3>${html(topic)}</h3><span>${filters.grade==='all'?`Lớp ${grade}, `:''}${group.length} bài</span>${id?cutout(kind,id):''}</div>`;};
   function render(animate=true) {
     buttons.forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.learningGrade===filters.grade));});
     const topics=[...new Set(catalog.filter(x=>filters.grade==='all'||String(x.grade)===filters.grade).map(x=>x.topic))];
@@ -69,13 +72,13 @@ export function mountLearningOverview(main, { catalog, legacy, learningStore, pr
     topic.innerHTML=`<option value="all">Tất cả chủ đề</option>${topics.map(x=>`<option value="${html(x)}">${html(x)}</option>`).join('')}`;
     topic.value=filters.topic;
     const visible=filterLearningCatalog(catalog,filters);
-    count.textContent=`${visible.length}/${catalog.length} bài học · ${gradeLabel(filters.grade)}`;
+    count.textContent=`${visible.length} trong ${catalog.length} bài`;
     empty.hidden=visible.length>0;
     const groups=new Map();
     for(const item of visible){const key=`${item.grade}||${item.topic}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
     // Typing re-renders on every keystroke; only filter changes replay the card entrance.
     list.classList.toggle('no-enter',!animate);
-    list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}"><div class="learning-home-topic-heading"><h3>${html(group[0].topic)}</h3><span>Lớp ${group[0].grade} · ${group.length} bài</span></div><div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];const lessonNum=String(gradeLessonNumbers.get(item.id)).padStart(2,'0');const metaParts=[item.elective?'Chuyên đề tự chọn':'',item.hasExperiment?'Có thực nghiệm':''].filter(Boolean).join(' · ');const stateText=attempt?`Đã kiểm tra ${attempt.score}%`:started(item)?'Đang học':'';return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-row-num">${lessonNum}</span><span class="learning-row-body"><strong>${html(item.title)}</strong>${metaParts?`<span class="learning-home-card-meta">${html(metaParts)}</span>`:''}</span>${stateText?`<span class="learning-card-state ${attempt?'is-done':'is-started'}">${stateText}</span>`:''}</a>`;}).join('')}</div></section>`).join('');
+    list.innerHTML=[...groups.values()].map(group=>`<section class="learning-home-topic" aria-label="${html(group[0].topic)} — Lớp ${group[0].grade}">${heading(group)}<div class="learning-home-cards">${group.map(item=>{const attempt=attempts[item.id];const lessonNum=String(gradeLessonNumbers.get(item.id)).padStart(2,'0');const meta=tasksForLesson(item.id)[0]?.task||(item.hasExperiment?'Có bài thực hành kèm theo':'');const stateText=attempt?`Đã kiểm tra ${attempt.score}%`:started(item)?'Đang học':'';return `<a class="learning-home-card" href="#/learning/${html(item.id)}" data-lesson="${html(item.id)}"><span class="learning-row-num">${lessonNum}</span><span class="learning-row-body"><strong>${html(item.title)}</strong>${meta?`<span class="learning-home-card-meta">${html(meta)}</span>`:''}</span>${stateText?`<span class="learning-card-state ${attempt?'is-done':'is-started'}">${stateText}</span>`:''}</a>`;}).join('')}</div></section>`).join('');
     list.querySelectorAll('[data-lesson]').forEach(link=>link.addEventListener('click',()=>progress.session('learning-active',{setup:{lessonId:link.dataset.lesson}})));
   }
   buttons.forEach(button=>button.addEventListener('click',()=>{filters.grade=button.dataset.learningGrade;filters.topic='all';render();}));

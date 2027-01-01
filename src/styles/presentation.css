@@ -4,8 +4,10 @@ body.presentation-mode .topbar { min-height: 48px; padding-block: 2px; }
 body.presentation-mode .topbar :is(.quick-search-toggle, .local-label) { display: none; }
 body.presentation-mode #breadcrumb { font-size: 20px; }
 body.presentation-mode main { padding: 8px 16px 16px; }
-body.presentation-mode main:has(.sim-stage-toolbar) :is(.page-heading, .back-link) { display: none; }
-body.presentation-mode .sim-stage-toolbar { margin: 0 0 8px; padding-block: 4px; }
+body.presentation-mode main:has(.sim-stage-toolbar) .back-link { display: none; }
+body.presentation-mode .sim-stage-toolbar { margin: 0; }
+/* The question stays on the wall; the name of the simulation is already in the bar above. */
+body.presentation-mode #main > .ask:not(#lab-ask) { margin: -8px calc(50% - 50vw) 8px; padding-block: 6px; align-items: center; } body.presentation-mode .ask p:not(.ask-question) { display: none; }
 body.presentation-mode .sim-stage-toolbar > :is(span, p, small) { display: none; }
 
 body.presentation-mode :is(.viewport-panel, .mechanics-viewport, .wave-viewport, .field-workbench, .em-workbench, .optics-workbench, .gas-workbench) { padding: 10px; }

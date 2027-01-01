@@ -12,6 +12,7 @@ import './styles/phone-compact.css';
 import { icon } from './app/icons.js';
 import { shell, trackTopbarHeight } from './app/shell.js';
 import { installQuickSearch } from './app/quick-search.js';
+import { installSecondLook } from './app/second-look.js';
 import { installVectorNotation } from './app/vector-notation.js';
 import { createRouter } from './app/router.js';
 import { createProgress, browserStorage } from './core/progress.js';
@@ -146,6 +147,7 @@ importFile.addEventListener('change', async () => {
 });
 
 installVectorNotation(main);
+installSecondLook();
 const router = createRouter(main, context);
 installQuickSearch({ registry: SimulationRegistry, navigate: route => router.navigate(route) });
 context.interactions = { ...(progress.get().sessions['simulation-interactions']?.parameters || {}) };
