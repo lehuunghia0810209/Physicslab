@@ -72,7 +72,7 @@ Chọn targeted tests trong lúc phát triển, rồi chạy regression tương 
 
 ## Dữ liệu và online-only
 
-Các khóa tương thích hiện tại là `physicslab.progress.v1`, `physicslab.learning.v1` và `physicslab.experiments.v1`; tùy chọn UI `physicslab.simulation-mode` và `physicslab.lab-mode` chỉ là preference. Backup hợp nhất phải validate toàn bộ trước khi ghi và rollback best-effort khi lỗi. Không đổi semantics của dữ liệu lỗi/khác phiên bản: dữ liệu gốc phải còn cứu hộ được.
+Các khóa tương thích hiện tại là `physicslab.progress.v1`, `physicslab.learning.v1`, `physicslab.experiments.v1` và `physicslab.field.v1` (sổ thí nghiệm Field, tùy chọn trong backup); tùy chọn UI `physicslab.simulation-mode` và `physicslab.lab-mode` chỉ là preference. Backup hợp nhất phải validate toàn bộ trước khi ghi và rollback best-effort khi lỗi. Không đổi semantics của dữ liệu lỗi/khác phiên bản: dữ liệu gốc phải còn cứu hộ được.
 
 Push lên `main` tự động deploy production qua Cloudflare Pages; dùng nhánh khác để có preview (`docs/AI_PROJECT_CONTEXT.md` mục 10).
 

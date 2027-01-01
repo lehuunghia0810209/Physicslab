@@ -180,6 +180,7 @@ Mọi dữ liệu nằm trong trình duyệt của người dùng.
 | `physicslab.progress.v1` | Bài đã xem, tiến độ, phiên học |
 | `physicslab.learning.v1` | Lần làm bài, lịch sử điểm (`history`, không bắt buộc), câu sai, ghi chú |
 | `physicslab.experiments.v1` | Bản nháp và các lần chạy thí nghiệm |
+| `physicslab.field.v1` | Sổ thí nghiệm của PhysicsLab Field (từ 4.1) |
 | `physicslab.circuit-workbench.v1` | Mạch đang lắp, bảng số đo, mạch mẫu đang chọn (`task`, không bắt buộc) |
 | `physicslab.theme`, `physicslab.role`, `physicslab.lab-mode`, `physicslab.simulation-mode`, `physicslab.simulation-hints` | Tùy chọn giao diện |
 
@@ -246,9 +247,9 @@ Test PASS không có nghĩa là chuyên gia đã duyệt nội dung.
 
 ## 24. Trạng thái cuối
 
-**ACTIVE DEVELOPMENT, phiên bản 4.0.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
+**ACTIVE DEVELOPMENT, phiên bản 4.1.0 (2027-01-01).** Chế độ bảo trì của bản 3.0 kết thúc khi chủ dự án mở lại phát triển cho PhysicsLab Field. Phần còn lại của trang vẫn theo quy tắc cũ: sửa lỗi, sửa nội dung theo góp ý của giáo viên, cập nhật gói phụ thuộc.
 
-PhysicsLab Field: [kiến trúc](docs/PHYSICSLAB_FIELD_ARCHITECTURE.md), [kiểm chứng khoa học](docs/PHYSICSLAB_FIELD_SCIENTIFIC_VALIDATION.md), [duyệt hình ảnh](docs/PHYSICSLAB_FIELD_VISUAL_REVIEW.md), [phát hành](docs/PHYSICSLAB_FIELD_RELEASE.md).
+PhysicsLab Field: [kiến trúc](docs/PHYSICSLAB_FIELD_ARCHITECTURE.md), [kiểm chứng khoa học](docs/PHYSICSLAB_FIELD_SCIENTIFIC_VALIDATION.md), [duyệt hình ảnh](docs/PHYSICSLAB_FIELD_VISUAL_REVIEW.md), [phát hành 4.0](docs/PHYSICSLAB_FIELD_RELEASE.md), [bản 4.1 Field Elite](docs/PHYSICSLAB_FIELD_ELITE.md), [chuẩn bị ngày thi](docs/PHYSICSLAB_FIELD_CONTEST_GUIDE.md).
 
 Commit, mã deployment và kết quả kiểm tra production ghi ở đầu [`docs/PHYSICSLAB_MASTER_STATUS.md`](docs/PHYSICSLAB_MASTER_STATUS.md).
 

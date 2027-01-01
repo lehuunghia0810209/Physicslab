@@ -108,7 +108,7 @@ Một lesson chỉ được quảng bá khi đạt content contract và mapping 
 
 ### PhysicsLab Field
 
-Luồng một chiều: `src/core/field` (mô hình) → `src/field/state.js` (trạng thái dùng chung cho ba chế độ) → `src/field/stage` (Three.js) và `src/field/controls.js`, `plot.js`, `missions.js`, `tour.js` (giao diện). Mô hình không biết về Three.js; giao diện không tự tính vật lí. Nhiệm vụ đã xong lưu ở `progress` phiên `field`, không thêm khoá localStorage mới. Chi tiết: [`PHYSICSLAB_FIELD_ARCHITECTURE.md`](PHYSICSLAB_FIELD_ARCHITECTURE.md).
+Luồng một chiều: `src/core/field` (mô hình) → `src/field/state.js` (trạng thái dùng chung cho ba chế độ) → `src/field/stage` (Three.js) và `src/field/controls.js`, `plot.js`, `missions.js`, `tour.js` (giao diện). Mô hình không biết về Three.js; giao diện không tự tính vật lí. Nhiệm vụ đã xong lưu ở `progress` phiên `field`. Sổ thí nghiệm và so sánh A/B (`notebook.js`, `compare.js`, `records.js`) lưu ở khoá riêng `physicslab.field.v1`; lời dẫn Khám phá ở `guides.js`, `discover.js`; ghi chú người trình bày ở `presenter.js` và `src/data/field-tour-notes.js`. Chi tiết: [`PHYSICSLAB_FIELD_ARCHITECTURE.md`](PHYSICSLAB_FIELD_ARCHITECTURE.md).
 
 ## 8. Persistence, backup và recovery
 
@@ -118,6 +118,7 @@ Luồng một chiều: `src/core/field` (mô hình) → `src/field/state.js` (tr
 | Learning | `physicslab.learning.v1` | attempts, notes, `history` (không bắt buộc) |
 | Circuit workbench | `physicslab.circuit-workbench.v1` | mạch đang lắp, bảng số đo, `task` (không bắt buộc) |
 | Experiments | `physicslab.experiments.v1` | drafts và các lần chạy Experiment Studio |
+| Field | `physicslab.field.v1` | sổ thí nghiệm PhysicsLab Field, tối đa 60 mục; trong backup là phần tùy chọn `stores.field` |
 
 Store bảo vệ dữ liệu JSON lỗi/khác version bằng cách khóa ghi hoặc giữ raw bytes thay vì silently reset. Multi-tab ghi theo snapshot để tránh overwrite không phát hiện. `src/core/unified-backup.js` dùng format `physicslab-unified-backup` version 2, giới hạn 5 MB, validate cả ba store trước khi mutate và rollback best-effort nếu ghi thất bại. Backup progress v1 cũ chỉ thay Progress, không xóa Learning/Experiments.
 

@@ -65,16 +65,21 @@ Hằng số: `K_E`, `EPS0`, `MU0`, `E_CHARGE`, `U_MASS`, `E_MASS`.
 - Một hạt trong buồng. Không có trọng lực, va chạm với khí, bức xạ hay điện tích không gian. Trọng lực nhỏ hơn lực từ khoảng 10¹¹ lần ở thông số mặc định.
 - Không phải bộ giải phương trình Maxwell tổng quát.
 
-## Trạng thái, cảnh và giao diện (bản 4.0.0)
+## Trạng thái, cảnh và giao diện (bản 4.1.0)
 
 | File | Việc |
 | --- | --- |
 | `src/field/presets.js` | 17 hiện tượng: trạng thái đầu, lời dẫn, câu hỏi cho lớp; `SHORT` là tên ngắn trên thanh chọn |
 | `src/field/state.js` | `createLab()`: một trạng thái cho cả ba chế độ. `change(part, patch)` sửa, `subscribe(fn)` báo phần vừa đổi, `readings()` trả số đo |
 | `src/field/stage/room.js` | Renderer, ánh sáng, tải GLB, mức chất lượng, camera, vòng vẽ, mất và khôi phục ngữ cảnh, giải phóng |
+| `src/field/stage/contact.js` | Bóng tiếp xúc: vẽ trước chiều sâu của dụng cụ (layer `SOLID`), lấy 12 mẫu, làm mờ theo chiều sâu; vật liệu đọc kết quả qua `gl_FragCoord` |
 | `src/field/stage/marks.js` | Đường, mũi tên, mặt cắt, nhãn. Bộ đệm cấp một lần rồi ghi lại |
 | `src/field/stage/chambers.js` | Ba buồng: chuyển trạng thái thành vị trí, hướng và màu |
 | `src/field/stage/index.js` | Kéo thả, bàn phím, đồng hồ kim, góc nhìn |
+| `src/field/compare.js` | `snapshot()` chụp một lần chạy, `compareRuns()` tìm thông số đổi, tỉ số và quan hệ cần kiểm tra, `toCsv()` |
+| `src/field/notebook.js`, `records.js` | Sổ thí nghiệm ở khoá `physicslab.field.v1`; khung so sánh A/B |
+| `src/field/guides.js`, `discover.js` | Lời dẫn một việc, một quan sát cho 17 hiện tượng; điều kiện "đã làm" kiểm tra trên mô hình |
+| `src/field/presenter.js`, `src/data/field-tour-notes.js` | Cửa sổ ghi chú người trình bày |
 | `src/field/controls.js`, `plot.js`, `missions.js`, `tour.js` | Thanh trượt, đồ thị, nhiệm vụ, chuỗi dẫn chín bước |
 | `src/pages/field.js` | Ghép trang, chế độ, bảng số liệu, CSV, phương án khi không có WebGL |
 
@@ -84,12 +89,12 @@ Hằng số: `K_E`, `EPS0`, `MU0`, `E_CHARGE`, `U_MASS`, `E_MASS`.
 
 ### Mức chất lượng
 
-| Mức | Tỉ lệ điểm ảnh tối đa | Bóng đổ | Mặt cắt |
-| --- | --- | --- | --- |
-| Cao | 2 | 2048 | 200 điểm |
-| Vừa | 1,5 | 1024 | 140 |
-| Nhẹ | 1 | không | 100 |
-| Rất nhẹ | 0,5 | không | 70, chỉ tự động dùng khi máy không có GPU |
+| Mức | Tỉ lệ điểm ảnh tối đa | Bóng đổ | Bóng tiếp xúc | Mặt cắt |
+| --- | --- | --- | --- | --- |
+| Cao | 2 | 2048 | có | 200 điểm |
+| Vừa | 1,5 | 1024 | có | 140 |
+| Nhẹ | 1 | không | không | 100 |
+| Rất nhẹ | 0,5 | không | không | 70, chỉ tự động dùng khi máy không có GPU |
 
 Máy bắt đầu ở mức Cao và tự hạ khi các khung hình trễ quá 24 ms cộng dồn hơn 1,3 giây. Người dùng chọn tay được ở chế độ Khảo sát. Cảnh chỉ vẽ khi có thay đổi.
 

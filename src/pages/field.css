@@ -17,7 +17,7 @@ body.field-open .page-footer { display: none; }
 .field-stage { grid-area: stage; position: relative; overflow: hidden; min-height: 0; background: radial-gradient(120% 90% at 46% 30%, #fbfcfb 0%, #eceeed 46%, #d3d8d6 100%); }
 body[data-theme='dark'] .field-stage { background: radial-gradient(120% 90% at 46% 30%, #333b39 0%, #1f2523 48%, #121615 100%); }
 .field-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: 0; }
-.field-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); outline: 2px solid var(--focus); outline-offset: -2px; }
+.field-stage canvas:focus-visible:not(.by-pointer) { box-shadow: inset 0 0 0 2px var(--focus); outline: 2px solid var(--focus); outline-offset: -2px; }
 .field-stage canvas.can-grab { cursor: grab; } .field-stage canvas.is-grabbing { cursor: grabbing; }
 .field-stage.is-lost canvas { opacity: .25; } .field-stage.is-lost::after { content: 'Trình duyệt đang khôi phục hình ba chiều…'; position: absolute; inset: 0; display: grid; place-items: center; }
 .field-loading { position: absolute; inset: 0; display: grid; place-items: center; }

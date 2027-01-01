@@ -63,6 +63,10 @@ Final edition additions (Dec 2026):
 - The camera moves only when the user asks. Drawing stops when nothing changes.
 - Labels carry an outline in the background colour and step aside from each other. The reading beside the probe is the only boxed label.
 - The phenomenon is never covered: numbers in Present sit in the empty corner, controls below the stage.
+- Every real object touches what it stands on: contact shading on the instruments, none on field lines, arrows or planes. An insulated part looks insulated, and every probe is wired to the meter.
+- Each phenomenon has its own views (at the probe, on the plane, facing B, across B). `0` returns to the standard view.
+- Hover shows a ring, dragging shows the value. The reading never covers the handle. A cue ring appears in Discover only, until the student has acted.
+- Run A is always grey: grey track, grey arrow, dashed curve.
 - A hidden stretch of a track shows faintly through the instrument in front of it.
 
 ## Files

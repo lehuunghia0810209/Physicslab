@@ -103,8 +103,8 @@ export function readingRows(lab) {
   const { state } = lab, r = lab.readings(), full = state.mode === 'investigate';
   if (state.chamber === 'electric') return [
     ['Điện trường <var>E</var>', read('E', r.size)], ['Điện thế <var>V</var>', read('V', r.V)], [`Lực lên <var>q</var>₀ = ${r.q0 > 0 ? '+' : '−'}1 nC`, r.F ? read('Fq', Math.hypot(...r.F)) : 'không xác định'],
-    ...(full ? [['Thành phần <var>E</var>x; <var>E</var>y; <var>E</var>z', r.E ? r.E.map(x => number(Math.abs(x) < 1e-6 * r.size ? 0 : x, 3)).join('; ') + ' V/m' : 'không xác định'], ['Vị trí đầu dò', r.p.map(x => cm(x)).join('; ') + ' cm']] : [])];
-  if (state.chamber === 'magnetic') return [['Cảm ứng từ <var>B</var>', read('B', r.size)], ['Vị trí đầu dò', r.p.map(x => cm(x)).join('; ') + ' cm'], ...(full && r.B ? [['Thành phần <var>B</var>x; <var>B</var>y; <var>B</var>z', r.B.map(x => number(Math.abs(x) < 1e-6 * r.size ? 0 : x * 1e6, 3)).join('; ') + ' µT']] : [])];
+    ...(full ? [['Thành phần <var>E</var>x; <var>E</var>y; <var>E</var>z', r.E ? r.E.map(x => read('E', Math.abs(x) < 1e-6 * r.size ? 0 : x)).join('; ') : 'không xác định'], ['Vị trí đầu dò', r.p.map(x => cm(x)).join('; ') + ' cm']] : [])];
+  if (state.chamber === 'magnetic') return [['Cảm ứng từ <var>B</var>', read('B', r.size)], ['Vị trí đầu dò', r.p.map(x => cm(x)).join('; ') + ' cm'], ...(full && r.B ? [['Thành phần <var>B</var>x; <var>B</var>y; <var>B</var>z', r.B.map(x => read('B', Math.abs(x) < 1e-6 * r.size ? 0 : x)).join('; ')]] : [])];
   const p = r.prediction, rows = [['Thời gian bay <var>t</var>', read('t', r.t)], ['Tốc độ <var>v</var>', read('v', r.speed)], ['Động năng <var>W</var>đ', read('K', r.K)]];
   const force = Math.hypot(...r.forces.total); if (full) rows.push(['Hợp lực <var>F</var>', force < 1e-21 ? '0 N' : read('F', force)]);
   if (state.beam.B && !state.beam.E && p?.radius !== Infinity) rows.push(['Bán kính đo được', r.orbit ? read('r', r.orbit.radius) : 'cần nửa vòng', p ? `tính: ${read('r', p.radius)}` : 'không có công thức'], ['Chu kì đo được', r.orbit?.period ? read('t', r.orbit.period) : 'cần một vòng', p ? `tính: ${read('t', p.period)}` : 'không có công thức']);

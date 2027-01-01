@@ -141,7 +141,7 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
     if (event.button) return;
     const h = nearest(event);
     if (!h) { if (lab.state.selected && event.target === canvas) select(null); return; }
-    event.stopImmediatePropagation(); event.preventDefault(); canvas.focus({ preventScroll: true }); canvas.setPointerCapture(event.pointerId);
+    event.stopImmediatePropagation(); event.preventDefault(); canvas.classList.add('by-pointer'); canvas.focus({ preventScroll: true }); canvas.setPointerCapture(event.pointerId);
     select(h.pivot ? null : h.id);
     aimRay(event);
     if (h.pivot) grab = { ...h, reach: new THREE.Vector3(...toScene(h.at)).distanceTo(new THREE.Vector3(...toScene(h.pivot))) };
@@ -186,7 +186,9 @@ export async function createStage(container, lab, { onLost, onTier, onSelect, on
   lift.addEventListener('pointerdown', event => { const h = selected(); if (!h) return; lift.setPointerCapture(event.pointerId); lifting = { y: event.clientY, at: [...h.at], id: h.id }; event.preventDefault(); });
   lift.addEventListener('pointermove', event => { if (!lifting) return; const p = [...lifting.at]; p[PLANES[view.normal()].n] += (lifting.y - event.clientY) * 0.0006; view.move(lifting.id, limited(p)); });
   for (const type of ['pointerup', 'pointercancel']) lift.addEventListener(type, () => { lifting = null; });
+  canvas.addEventListener('blur', () => canvas.classList.remove('by-pointer'));
   canvas.addEventListener('keydown', event => {
+    canvas.classList.remove('by-pointer');                                       // the focus frame is for the keyboard only
     const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowDown: [2, -1], ArrowUp: [2, 1], PageUp: [1, 1], PageDown: [1, -1] }[event.key];
     if (!step) return;
     const h = selected() || view.handles().find(x => !x.pivot); if (!h) return;

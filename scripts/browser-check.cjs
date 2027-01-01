@@ -930,9 +930,8 @@ async function ensureBrowserServer() {
   assert.equal(Number(await page.locator('#optics-focalLength').inputValue()), 0.15);
   // Thin lens: 1/dᵢ = 1/f − 1/dₒ with dₒ = 0.30 m, f = 0.15 m → dᵢ = 0.30 m.
   assert.equal(await page.locator('#optics-di').textContent(), '0,30');
-  // boundingBox() reads the last painted frame; let the five key presses paint first.
-  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-  const focusBox = await page.locator('[data-focus-handle] .optics-focus-knob').boundingBox();
+  // boundingBox() can return the knob where the last painted frame had it, before the five key presses; ask the page for its layout now.
+  const focusBox = await page.locator('[data-focus-handle] .optics-focus-knob').evaluate(knob => { const { x, y, width, height } = knob.getBoundingClientRect(); return { x, y, width, height }; });
   await page.mouse.move(focusBox.x + focusBox.width / 2, focusBox.y + focusBox.height / 2); await page.mouse.down();
   await page.mouse.move(focusBox.x + focusBox.width / 2 - 30, focusBox.y + focusBox.height / 2, { steps: 4 }); await page.mouse.up();
   const draggedFocal = Number(await page.locator('#optics-focalLength').inputValue());

@@ -58,6 +58,12 @@ Các phép thử khác: động năng giữ nguyên đến 10⁻¹² sau mười
 - Dây thẳng được coi là dài vô hạn. Ống dây là chồng các vòng tròn, không có độ nghiêng của dây quấn.
 - Trong lòng nam châm không vẽ đường sức.
 
+## So sánh A/B và phép đo (4.1)
+
+- `tests/field-compare.test.js`: tỉ số bán kính theo B, v₀, loại hạt và góc; E theo q và khoảng cách; B theo I, từ dư, số vòng, khoảng cách tới dây và bán kính vòng; động năng theo E khi thả từ nghỉ. Kỳ vọng lấy từ nghiệm giải tích, số đo lấy từ lần bay thật. Máy không nêu quan hệ tỉ lệ khi nhiều thông số cùng đổi.
+- 36 cấu hình (4 loại hạt, 3 tốc độ, 4 giá trị B; chỉ tính quỹ đạo nằm gọn trong buồng): bán kính đo lệch công thức tối đa 5,7·10⁻⁵, chu kì dưới 10⁻¹⁴. Chạy lại cho kết quả giống hệt.
+- `tests/field-guides.test.js`: điều quan sát của 17 lời dẫn, hai lần đo của 9 nhiệm vụ và 9 bước trình diễn đều được chạy lại trên mô hình.
+
 ## Những gì là minh hoạ
 
 Đường sức, mũi tên, màu điện thế, vết bay và kích thước hạt là cách biểu diễn. Số đường sức tỉ lệ với |q|; đường sức đứng yên. Độ dài vectơ E và B trên cảnh tỉ lệ với căn bậc hai của độ lớn. Các điều này được ghi trong mục "Mô hình và giới hạn" của trang.
